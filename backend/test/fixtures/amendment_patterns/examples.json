@@ -713,12 +713,6 @@
     "law": "UK_asp_2009_12",
     "words": "The Part title of Part 3 of the 2009 Act becomes ."
   },
-  "UK_asp_2019_15/UK_asp_2009_12/section-1": {
-    "amending": "UK_asp_2019_15",
-    "id": "section-1",
-    "law": "UK_asp_2009_12",
-    "words": "Before section 1 of the 2009 Act (and the italic cross heading immediately preceding it), insert—"
-  },
   "UK_asp_2019_15/UK_asp_2009_12/section-28-4": {
     "amending": "UK_asp_2019_15",
     "id": "section-28-4",
@@ -742,6 +736,12 @@
     "id": "section-2-16",
     "law": "UK_asp_2009_12",
     "words": "In section 34—"
+  },
+  "UK_mwa_2009_2/UK_ukpga_2004_21/schedule-1-paragraph-33": {
+    "amending": "UK_mwa_2009_2",
+    "id": "schedule-1-paragraph-33",
+    "law": "UK_ukpga_2004_21",
+    "words": "After subsection (2) insert the following— ."
   },
   "UK_nia_2009_3/UK_nisi_1999_662/section-6": {
     "amending": "UK_nia_2009_3",
@@ -2063,23 +2063,11 @@
     "law": "UK_ukpga_1875_17",
     "words": "Regulation 2(a) Provision Extent of Repeal Section 8. The words from to . Section 11. The words from to the end of the section. Section 24. The words from to .Section 25. The whole section.Section 26. The words from to . Section 28. The words from to the end of the section. Section 29. The words .Section 37.The whole section.Sections 53 to 57.The whole section in each case.Section 59. The whole se"
   },
-  "UK_uksi_1974_1885/UK_ukpga_1875_17/schedule-2-paragraph-5": {
-    "amending": "UK_uksi_1974_1885",
-    "id": "schedule-2-paragraph-5",
-    "law": "UK_ukpga_1875_17",
-    "words": "In sections 9, 24, 60, 61, 64, 74 and 86 for the references to a government inspector there shall be substituted references to an inspector appointed by the Health and Safety Executive under section 19 of the 1974 Act."
-  },
   "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-1": {
     "amending": "UK_uksi_1974_1941",
     "id": "schedule-1",
     "law": "UK_ukpga_1961_34",
     "words": "Regulation 2(a) ProvisionExtent of repeal Section 1.Subsection (5).Section 2.Subsection (4).Section 3.Subsection (3).Section 4.Subsection (2).Section 5.Subsection (2).Section 7.Subsection (2).Section 9 and 10.The whole section in each case.Section 11.The whole section except in so far as it enables orders to be made otherwise than by statutory instrument.Section 13.Subsection (5) except in so far "
-  },
-  "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-14": {
-    "amending": "UK_uksi_1974_1941",
-    "id": "schedule-2-paragraph-14",
-    "law": "UK_ukpga_1961_34",
-    "words": "In section 182, for subsection (9) there shall be substituted the following subsection:—"
   },
   "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-2": {
     "amending": "UK_uksi_1974_1941",
@@ -2087,35 +2075,11 @@
     "law": "UK_ukpga_1961_34",
     "words": "Sections 33, 50, 51, 117 and 123 shall have effect as if the references to special regulations were references to regulations."
   },
-  "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-3": {
-    "amending": "UK_uksi_1974_1941",
-    "id": "schedule-2-paragraph-3",
-    "law": "UK_ukpga_1961_34",
-    "words": "In section 32(2)(d), for the words there shall be substituted the words ."
-  },
-  "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-4": {
-    "amending": "UK_uksi_1974_1941",
-    "id": "schedule-2-paragraph-4",
-    "law": "UK_ukpga_1961_34",
-    "words": "In sections 80(3), 82(2), 98(2), 129(6), 133(5), 138(4) and 158, after the word there shall be inserted the words ."
-  },
   "UK_uksi_1974_1943/UK_ukpga_1963_41/schedule-1": {
     "amending": "UK_uksi_1974_1943",
     "id": "schedule-1",
     "law": "UK_ukpga_1963_41",
     "words": "Regulation 2(a) ProvisionExtent of repeal Section 3.Subsection (3).Section 4.Subsection (3).Section 6.Subsection (5).Section 7.Subsection (2).Section 8.Subsection (2).Section 9.Subsection (3) and (4).Section 10.Subsection (3) and (4).Section 12.Subsection (3).Section 20 to 22.The whole section in each case.Section 23.Subsection (2).Section 25 and 26.The whole section in each case.Section 27.Subsec"
-  },
-  "UK_uksi_1974_1943/UK_ukpga_1963_41/schedule-2-paragraph-1": {
-    "amending": "UK_uksi_1974_1943",
-    "id": "schedule-2-paragraph-1",
-    "law": "UK_ukpga_1963_41",
-    "words": "In section 4(4), for the words form the beginning of the subsection to there shall be substituted the words ."
-  },
-  "UK_uksi_1974_1986/UK_ukpga_1962_58/schedule-2-paragraph-1": {
-    "amending": "UK_uksi_1974_1986",
-    "id": "schedule-2-paragraph-1",
-    "law": "UK_ukpga_1962_58",
-    "words": "In section 13(1), there shall be inserted after the words , the words ."
   },
   "UK_uksi_1974_2013/UK_ukpga_1954_70/schedule-2-paragraph-3": {
     "amending": "UK_uksi_1974_2013",
@@ -2254,6 +2218,12 @@
     "id": "schedule-paragraph-11",
     "law": "UK_ukpga_1962_58",
     "words": "In section 16–"
+  },
+  "UK_uksi_1999_742/UK_ukpga_1962_58/schedule-paragraph-15-a": {
+    "amending": "UK_uksi_1999_742",
+    "id": "schedule-paragraph-15-a",
+    "law": "UK_ukpga_1962_58",
+    "words": "before the definition of “agriculture”, there shall be inserted the following– ;"
   },
   "UK_uksi_1999_742/UK_ukpga_1962_58/schedule-paragraph-2-2": {
     "amending": "UK_uksi_1999_742",
@@ -2663,11 +2633,29 @@
     "law": "UK_eur_2009_392",
     "words": "In Article 10 (committee procedure)—"
   },
+  "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-10": {
+    "amending": "UK_uksi_2019_696",
+    "id": "schedule-31-paragraph-10",
+    "law": "UK_nisr_2016_366",
+    "words": "For regulation 11 (instructions and safety information), substitute— ."
+  },
+  "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-11-a": {
+    "amending": "UK_uksi_2019_696",
+    "id": "schedule-31-paragraph-11-a",
+    "law": "UK_nisr_2016_366",
+    "words": "in paragraph (1) after “appoint a person” insert ;"
+  },
   "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-11-b": {
     "amending": "UK_uksi_2019_696",
     "id": "schedule-31-paragraph-11-b",
     "law": "UK_nisr_2016_366",
     "words": "in paragraph (2)(a) omit “EU”."
+  },
+  "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-12": {
+    "amending": "UK_uksi_2019_696",
+    "id": "schedule-31-paragraph-12",
+    "law": "UK_nisr_2016_366",
+    "words": "In regulation 14 (requirements which must be satisfied before an importer places a civil explosive on the market), in paragraph (1)(c)(i) for “CE” substitute ."
   },
   "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-28": {
     "amending": "UK_uksi_2019_696",
@@ -2746,6 +2734,12 @@
     "id": "regulation-8-d",
     "law": "UK_uksi_2008_2841",
     "words": "in paragraph (2) omit “and confirmatory medical certificate” and for “those certificates” substitute ,"
+  },
+  "UK_uksi_2023_247/UK_uksi_2022_1378/regulation-13-a": {
+    "amending": "UK_uksi_2023_247",
+    "id": "regulation-13-a",
+    "law": "UK_uksi_2022_1378",
+    "words": "in paragraph (6)(b), for “the offshore” substitute ;"
   },
   "UK_uksi_2023_247/UK_uksi_2022_1378/regulation-8-5-c-iii": {
     "amending": "UK_uksi_2023_247",

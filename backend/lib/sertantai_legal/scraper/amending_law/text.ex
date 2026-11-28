@@ -162,17 +162,29 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Text do
   # 45B insert— <P2group><Title>45C Separate collection …</Title><P2>1 …":
   # SSI 2012/148 reg.2(5)): every path the quote makes is that number's
   # (7 amending laws; Environmental Protection, 2026-11-10)
-  @title_number ~r/^\s*(\d+[A-Z]*)\s+\S/u
+  # ("Article 37A Procedure …": SI 2019/720 Sch.2 para.34 on CLP; Settle,
+  # 2026-11-28 — its heading capitalised, never a title naming another
+  # Article: "Article 4 offences: clean-up costs" over 5C, NISI 2007/611
+  # art.7(1))
+  @title_number ~r/^\s*(?:(\d+[A-Z]*)\s+\S|Article\s+([A-Z]*\d+[A-Z]*[a-z]?)\s+[A-Z])/u
   defp titled(numbered, children, path) do
     with [{:xmlElement, group, _, _, _, _, _, _, kids, _, _, _} | _] <- elements(children),
          true <- group in [:P1group, :P2group],
          {:xmlElement, :Title, _, _, _, _, _, _, _, _, _, _} = title <-
            Enum.find(kids, &match?({:xmlElement, :Title, _, _, _, _, _, _, _, _, _, _}, &1)),
-         [_, n] <- Regex.run(@title_number, Doc.text(title)),
+         n when n != nil <- title_number(Doc.text(title)),
          false <- Enum.any?(numbered, &(Enum.at(&1, length(path)) == n)) do
       [path ++ [n] | Enum.map(numbered, &(path ++ [n] ++ Enum.drop(&1, length(path))))]
     else
       _ -> numbered
+    end
+  end
+
+  defp title_number(title) do
+    case Regex.run(@title_number, title) do
+      [_, n] -> n
+      [_, "", n] -> n
+      _ -> nil
     end
   end
 
@@ -192,6 +204,8 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Text do
     end
   end
 
+  @article_number ~r/^\s*Article\s+([A-Z]*\d+[A-Z]*[a-z]?)\s*$/u
+
   # a provision's own number: its Pnumber child
   defp number(children) do
     Enum.find_value(children, fn
@@ -204,8 +218,13 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Text do
       # a quoted EU Article: "<Part><Number>Article 53A</Number>" (SI
       # 2019/720 Sch.2 para.53 on CLP; its paragraphs had read as Articles
       # 1, 2: Amending-law reader: EU article naming, 2026-11-27)
-      {:xmlElement, :Number, _, _, _, _, _, _, _, _, _, _} = p ->
-        case Regex.run(~r/^\s*Article\s+(\d+[A-Z]*)\s*$/u, Doc.text(p)) do
+      # Its letter may be lower case or lead ("Article 3a", "Article A1"),
+      # or its Pblock's title may carry it ("<Pblock><Title>Article
+      # 2a</Title>"): SIs 2019/620, 2020/1418, 2020/1557, 2023/850 and
+      # 2025/100 had read their paragraphs as Articles 1, 2 (Settle,
+      # 2026-11-28)
+      {:xmlElement, kind, _, _, _, _, _, _, _, _, _, _} = p when kind in [:Number, :Title] ->
+        case Regex.run(@article_number, Doc.text(p)) do
           [_, n] -> n
           nil -> nil
         end

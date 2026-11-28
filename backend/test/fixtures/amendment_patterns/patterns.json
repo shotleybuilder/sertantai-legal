@@ -87,11 +87,11 @@
       ]
     },
     "instruction|inserted|block|body|named|none": {
-      "count": 290,
+      "count": 287,
       "examples": [
         "UK_anaw_2013_6/UK_ukpga_1995_25/schedule-4-paragraph-8-3",
         "UK_asp_2007_3/UK_asp_2002_3/schedule-5-paragraph-26-2",
-        "UK_asp_2019_15/UK_asp_2009_12/section-1"
+        "UK_mwa_2009_2/UK_ukpga_2004_21/schedule-1-paragraph-33"
       ]
     },
     "instruction|inserted|block|body|named|rules:inserted+substituted:provision": {
@@ -101,7 +101,7 @@
       ]
     },
     "instruction|inserted|block|body|named|rules:inserted:provision": {
-      "count": 3381,
+      "count": 3385,
       "examples": [
         "UK_anaw_2012_2/UK_ukpga_1991_59/schedule-2-paragraph-14-3",
         "UK_anaw_2016_3/UK_ukpga_1990_43/section-66-1",
@@ -117,7 +117,7 @@
       ]
     },
     "instruction|inserted|block|body|named|rules:inserted:words": {
-      "count": 73,
+      "count": 72,
       "examples": [
         "UK_asp_2012_8/UK_ukpga_2004_21/schedule-7-paragraph-66-3",
         "UK_asp_2019_15/UK_asp_2009_12/section-28-4",
@@ -279,7 +279,7 @@
       ]
     },
     "instruction|inserted|words|body|unnamed|none": {
-      "count": 170,
+      "count": 173,
       "examples": [
         "UK_anaw_2016_3/UK_mwa_2010_8/section-68-4",
         "UK_asp_2003_3/UK_ukpga_1968_47/schedule-3-paragraph-2-a",
@@ -287,11 +287,11 @@
       ]
     },
     "instruction|inserted|words|body|unnamed|rules:inserted:words": {
-      "count": 15,
+      "count": 12,
       "examples": [
         "UK_ukpga_1994_28/UK_ukpga_1979_39/section-3-2",
-        "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-4",
-        "UK_uksi_1974_1986/UK_ukpga_1962_58/schedule-2-paragraph-1"
+        "UK_uksi_1999_742/UK_ukpga_1962_58/schedule-paragraph-15-a",
+        "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-11-a"
       ]
     },
     "instruction|inserted|words|body|unnamed|rules:substituted:words": {
@@ -861,7 +861,7 @@
       ]
     },
     "instruction|substituted|block|body|named|rules:inserted+substituted:provision": {
-      "count": 755,
+      "count": 753,
       "examples": [
         "UK_asp_2005_3/UK_asp_2002_3/section-1-2",
         "UK_asp_2008_5/UK_ukpga_1990_43/section-113-4",
@@ -891,7 +891,7 @@
       ]
     },
     "instruction|substituted|block|body|named|rules:substituted:provision": {
-      "count": 1051,
+      "count": 1053,
       "examples": [
         "UK_anaw_2016_3/UK_wsi_2012_1903/section-5-2",
         "UK_asc_2021_1/UK_ukpga_1995_25/schedule-9-paragraph-34-3",
@@ -915,7 +915,7 @@
       ]
     },
     "instruction|substituted|block|body|unnamed|none": {
-      "count": 136,
+      "count": 137,
       "examples": [
         "UK_anaw_2016_3/UK_mwa_2010_8/section-68-6",
         "UK_asp_2003_3/UK_ukpga_1968_47/schedule-3-paragraph-10-2-d",
@@ -938,11 +938,11 @@
       ]
     },
     "instruction|substituted|block|body|unnamed|rules:substituted:provision": {
-      "count": 11,
+      "count": 10,
       "examples": [
         "UK_nisr_2009_248/UK_nisr_2006_425/schedule-paragraph-9",
-        "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-14",
-        "UK_uksi_1999_742/UK_ukpga_1962_58/schedule-paragraph-10"
+        "UK_uksi_1999_742/UK_ukpga_1962_58/schedule-paragraph-10",
+        "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-10"
       ]
     },
     "instruction|substituted|block|schedule|named|none": {
@@ -990,7 +990,7 @@
       ]
     },
     "instruction|substituted|none|body|named|rules:substituted:words": {
-      "count": 2613,
+      "count": 2612,
       "examples": [
         "UK_anaw_2016_3/UK_ukpga_2010_29/schedule-2-paragraph-25-6-a-iii",
         "UK_asp_2012_8/UK_asp_2005_5/schedule-7-paragraph-68-11-c",
@@ -998,17 +998,11 @@
       ]
     },
     "instruction|substituted|none|body|unnamed|none": {
-      "count": 110,
+      "count": 111,
       "examples": [
         "UK_nisr_2005_300/UK_nisr_2003_493/schedule-10-paragraph-9-2",
         "UK_ssi_2015_100/UK_ssi_2014_364/article-2",
         "UK_ssi_2017_282/UK_ssi_2006_209/schedule-10-paragraph-2-b"
-      ]
-    },
-    "instruction|substituted|none|body|unnamed|rules:substituted:provision": {
-      "count": 1,
-      "examples": [
-        "UK_uksi_1974_1885/UK_ukpga_1875_17/schedule-2-paragraph-5"
       ]
     },
     "instruction|substituted|none|body|unnamed|rules:substituted:words": {
@@ -1034,7 +1028,7 @@
       ]
     },
     "instruction|substituted|none|schedule|named|rules:substituted:words": {
-      "count": 10,
+      "count": 11,
       "examples": [
         "UK_nisr_2007_31/UK_nisr_1993_20/schedule-6",
         "UK_nisr_2016_95/UK_nisr_2005_300/regulation-4-3",
@@ -1050,7 +1044,7 @@
       ]
     },
     "instruction|substituted|words|body|named|none": {
-      "count": 610,
+      "count": 611,
       "examples": [
         "UK_asc_2026_7/UK_ukpga_1995_25/schedule-2-paragraph-315-6-b",
         "UK_nia_2011_23/UK_nisi_1994_1896/section-24-2",
@@ -1073,7 +1067,7 @@
       ]
     },
     "instruction|substituted|words|body|named|rules:substituted:words": {
-      "count": 5260,
+      "count": 5259,
       "examples": [
         "UK_anaw_2016_3/UK_ukpga_1990_43/schedule-2-paragraph-14-2",
         "UK_asc_2021_1/UK_anaw_2016_3/schedule-9-paragraph-46-a-i",
@@ -1081,7 +1075,7 @@
       ]
     },
     "instruction|substituted|words|body|unnamed|none": {
-      "count": 273,
+      "count": 276,
       "examples": [
         "UK_anaw_2016_3/UK_mwa_2010_8/schedule-2-paragraph-17-2",
         "UK_asp_2000_5/UK_ukpga_1980_45/schedule-12-paragraph-42-2-b",
@@ -1095,11 +1089,11 @@
       ]
     },
     "instruction|substituted|words|body|unnamed|rules:substituted:words": {
-      "count": 35,
+      "count": 32,
       "examples": [
         "UK_ukpga_2014_21/UK_ukpga_2003_37/schedule-7-paragraph-134-3-a",
-        "UK_uksi_1974_1941/UK_ukpga_1961_34/schedule-2-paragraph-3",
-        "UK_uksi_1974_1943/UK_ukpga_1963_41/schedule-2-paragraph-1"
+        "UK_uksi_2019_696/UK_nisr_2016_366/schedule-31-paragraph-12",
+        "UK_uksi_2023_247/UK_uksi_2022_1378/regulation-13-a"
       ]
     },
     "instruction|substituted|words|schedule|named|none": {
@@ -1205,7 +1199,7 @@
       ]
     },
     "no_verb|-|block|body|named|none": {
-      "count": 47,
+      "count": 48,
       "examples": [
         "UK_nisr_2007_165/UK_nisr_1996_228/schedule-3",
         "UK_nisr_2011_127/UK_nisr_2005_300/regulation-57",
@@ -1233,7 +1227,7 @@
       ]
     },
     "no_verb|-|none|body|named|none": {
-      "count": 1217,
+      "count": 1221,
       "examples": [
         "UK_anaw_2015_4/UK_ukpga_2006_16/schedule-2-paragraph-28",
         "UK_anaw_2016_3/UK_ukpga_2008_27/schedule-2-paragraph-12-2-a",
@@ -1286,7 +1280,7 @@
       ]
     },
     "no_verb|-|none|body|named|rules:inserted+substituted:provision+words": {
-      "count": 14,
+      "count": 12,
       "examples": [
         "UK_ukpga_1994_39/UK_ukpga_1980_45/schedule-13-paragraph-119-44",
         "UK_ukpga_1999_22/UK_ukpga_1995_21/schedule-13-paragraph-174",
@@ -1294,7 +1288,7 @@
       ]
     },
     "no_verb|-|none|body|named|rules:inserted+substituted:words": {
-      "count": 39,
+      "count": 38,
       "examples": [
         "UK_nisi_2006_1946/UK_nisi_1999_662/article-5-8",
         "UK_nisr_2007_165/UK_nisr_1995_340/regulation-2-2",
@@ -1318,7 +1312,7 @@
       ]
     },
     "no_verb|-|none|body|named|rules:inserted:words": {
-      "count": 19,
+      "count": 18,
       "examples": [
         "UK_asp_2010_8/UK_asp_2002_3/section-130-3",
         "UK_nisi_2006_1946/UK_nisi_1999_662/article-5-5",
@@ -1466,7 +1460,7 @@
       ]
     },
     "no_verb|-|words|body|named|none": {
-      "count": 35,
+      "count": 34,
       "examples": [
         "UK_asp_2013_5/UK_asp_2002_3/section-27-3",
         "UK_asp_2014_3/UK_ukpga_1995_25/schedule-3-paragraph-14-6",
@@ -1656,10 +1650,10 @@
   },
   "totals": {
     "amending_laws": 2322,
-    "examples": 477,
-    "not_alone": 52,
+    "examples": 476,
+    "not_alone": 59,
     "not_held": 40,
-    "patterns": 236,
+    "patterns": 235,
     "provisions": 34552,
     "unclassified": 0
   }

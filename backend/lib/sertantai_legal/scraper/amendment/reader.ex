@@ -38,6 +38,7 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
     Commencing,
     EuSpelling,
     LawNamed,
+    ModifyingSchedule,
     NewNumbers,
     RepealTable,
     Scope,
@@ -64,8 +65,10 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
   # the as-if form's own verb "there were substituted", before any lead-in
   # dash — never inside an inserted text that reads so (SI 1994/73 reg.2,
   # WSI 2019/414 reg.6(2)(b)(ii), not SI 2019/414 reg.8(4)(b); Waste,
-  # Water and Climate 2026-11-26)
-  @modification ~r/\b(?:(?:have|has|having) effect|be read|be construed|appl(?:y|ies|ying)\b[^.;]{0,200}?)\s*,?\s+as if\b|\b(?:have|has|having) effect\b[^.;]{0,200}?,\s*as if\b|^[^—–]*?\bthere\s+were\s+(?:substituted|inserted|omitted)\b/i
+  # Water and Climate 2026-11-26); "shall have effect subject to the
+  # modifications specified in that Schedule" (SI 1974/1885 reg.2(b);
+  # Settle, 2026-11-28; its Schedule: `ModifyingSchedule`)
+  @modification ~r/\b(?:(?:have|has|having) effect|be read|be construed|appl(?:y|ies|ying)\b[^.;]{0,200}?)\s*,?\s+as if\b|\b(?:have|has|having) effect\b[^.;]{0,200}?,\s*as if\b|^[^—–]*?\bthere\s+were\s+(?:substituted|inserted|omitted)\b|\b(?:have|has|having)\s+effect\s+subject\s+to\s+the\s+(?:following\s+)?modifications?\b/i
   # … but older drafting inserts a provision so ("The Factories Act 1961
   # shall have effect as if the following section were inserted after
   # section 10 thereof:— 10A": EMASA 1972 s.3, CV-06 S7); its target is held
@@ -120,8 +123,11 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
   instruction — never a whole Schedule or Part read as one.
   """
   @spec read(Doc.t(), String.t(), map(), [law_ref()]) :: [Rule.t()]
-  def read(doc, id, terms, laws),
-    do: doc |> read_provision(id, terms, laws) |> EuSpelling.rows_spelling(laws)
+  def read(doc, id, terms, laws) do
+    if ModifyingSchedule.within?(doc, id),
+      do: [],
+      else: doc |> read_provision(id, terms, laws) |> EuSpelling.rows_spelling(laws)
+  end
 
   defp read_provision(doc, id, terms, laws) do
     cond do

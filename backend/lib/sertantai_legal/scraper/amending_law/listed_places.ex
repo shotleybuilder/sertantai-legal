@@ -379,10 +379,17 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
   defp descendants(doc, id), do: Enum.filter(doc.ids, &String.starts_with?(&1, id <> "-"))
 
   # a "Regulation | Provision" table's rows as places: "regulation 11(7)",
-  # the number carried down from the row above when left empty
-  defp table_items(el) do
+  # the number carried down from the row above when left empty; each table
+  # under its own header ("Schedule | Paragraph" below it: "Schedule 10
+  # paragraph 19"), its column numbers "(1) (2) (3)" never rows (SI
+  # 2014/1771 Sch.2 Pts 1 and 2 had read as one table, "regulation (1)(2)"
+  # crossing (1) and (2) onto every regulation; Settle, 2026-11-28)
+  defp table_items(el),
+    do: el |> xpath(~x".//*[local-name()='table']"l) |> Enum.flat_map(&one_table/1)
+
+  defp one_table(table) do
     rows =
-      for tr <- xpath(el, ~x".//*[local-name()='tr']"l),
+      for tr <- xpath(table, ~x".//*[local-name()='tr']"l),
           do: Enum.map(xpath(tr, ~x"./*[local-name()='td' or local-name()='th']"l), &cell/1)
 
     case Enum.drop_while(rows, &(not header?(&1))) do
@@ -394,7 +401,9 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
   defp cell(td), do: td |> Doc.text() |> String.replace(~r/\s+/u, " ") |> String.trim()
 
   defp header?([a, b | _]),
-    do: a =~ ~r/^(?:Regulations?|Sections?|Articles?|Rules?)$/i and b =~ ~r/^Provisions?$/i
+    do:
+      (a =~ ~r/^(?:Regulations?|Sections?|Articles?|Rules?)$/i and b =~ ~r/^Provisions?$/i) or
+        (a =~ ~r/^Schedules?$/i and b =~ ~r/^Paragraphs?$/i)
 
   defp header?(_row), do: false
 
@@ -404,7 +413,7 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
         [n, p | _], above ->
           n = if n == "", do: above, else: n
           brackets = p |> String.split(~r/\s+/, trim: true) |> Enum.join(" and ")
-          if n, do: {["#{word} #{n}#{brackets}"], n}, else: {[], above}
+          if n, do: {[item(word, n, brackets)], n}, else: {[], above}
 
         _row, above ->
           {[], above}
@@ -412,6 +421,9 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
 
     items
   end
+
+  defp item("schedule", n, paragraph), do: "Schedule #{n} paragraph #{paragraph}"
+  defp item(word, n, brackets), do: "#{word} #{n}#{brackets}"
 
   # a list's items as places: captions dropped, "in section 1, subsections
   # (1) and (3A)" as "section 1(1) and (3A)"

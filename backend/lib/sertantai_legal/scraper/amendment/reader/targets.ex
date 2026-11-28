@@ -77,7 +77,7 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
         (numbers == [] and Clauses.captionless(text).instruction =~ @at_bracket)
 
   defp quoted_targets(text, named, numbers, p) do
-    anchor = subsection_anchor(text, numbers)
+    anchor = subsection_anchor(text, numbers, p)
 
     for path <- text.inserted,
         t <- anchored_paths(path, anchor, named, numbers, p),
@@ -91,13 +91,20 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
   # (boundaries of power under section 5A) after subsection (5) insert— 5A
   # … 5B": s.5B(5A), s.5B(5B), never ss.5A, 5B — 2017 c.3 Sch.2 para 113;
   # Fire and OH&S 2026-11-15)
+  # An EU Article's paragraph is named bare ("Article 3 is amended … After
+  # paragraph 3 insert— 3A …": Article 3(3A), never Article 3A — SI
+  # 2019/583 reg.4(2), SI 2019/758 Sch.1 para.2(4); Settle, 2026-11-28)
   @at_subsection ~r/\b(?:after|before|for)\s+(?:sub-?sections?|paragraphs?)\s+\((\d+[A-Z]*)\)/iu
-  defp subsection_anchor(_text, []), do: nil
+  @at_eu_paragraph ~r/\b(?:after|before|for)\s+paragraphs?\s+(\d+[A-Za-z]*)\b(?!\s*\()/iu
+  defp subsection_anchor(_text, [], _p), do: nil
 
-  defp subsection_anchor(text, _numbers) do
-    case Regex.run(@at_subsection, Clauses.captionless(text).instruction, capture: :all_but_first) do
+  defp subsection_anchor(text, _numbers, p) do
+    words = Clauses.captionless(text).instruction
+
+    case Regex.run(@at_subsection, words, capture: :all_but_first) ||
+           (p == "art" && Regex.run(@at_eu_paragraph, words, capture: :all_but_first)) do
       [n] -> n
-      nil -> nil
+      _ -> nil
     end
   end
 
@@ -305,7 +312,13 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
     end
   end
 
-  @item "(?:\\d+[A-Z]*(?:\\s+to\\s+\\d+[A-Z]*)?(?:\\([0-9A-Za-z]+\\))*|(?:\\([0-9A-Za-z]+\\))+)"
+  # an item's number: an EU Article's letter is lower case ("Omit Article
+  # 58a", "Articles 18a, 20": SI 2019/590 reg.98, SI 2018/1407 reg.2(16) had
+  # read Articles 58 and 18 repealed; Settle, 2026-11-28)
+  @number "\\d+[A-Z]*(?:[a-z](?![a-z]))?"
+  @item "(?:" <>
+          @number <>
+          "(?:\\s+to\\s+" <> @number <> ")?(?:\\([0-9A-Za-z]+\\))*|(?:\\([0-9A-Za-z]+\\))+)"
   # a provision's word written again before a later item is the same list
   # ("regulation 46(2)(a) … and regulation 60(b)(i)": SI 2017/879 reg.5;
   # "section 78A(7)(b)(i), section 78C(10)(b), …": SSI 2005/658 reg.2(2);
@@ -399,11 +412,11 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
   # levels above its own ("paragraph (a)(i), (iii) and (iv)": (a)(iii);
   # "(1)(e), (5)": (5))
   defp list_items(list) do
-    list = Regex.replace(~r/\b(\d+[A-Z]*)\s+to\s+(\d+[A-Z]*)\b(?!\s*\()/u, list, "\\1..\\2")
+    list = Regex.replace(~r/\b(#{@number})\s+to\s+(#{@number})\b(?!\s*\()/u, list, "\\1..\\2")
     # a bracket range is each bracket in it ("12(3) to (5)": (3), (4), (5))
     list = expand_ranges(list)
 
-    ~r/(\d+[A-Z]*(?:\.\.\d+[A-Z]*)?)?((?:\([0-9A-Za-z]+\))*)/u
+    ~r/(#{@number}(?:\.\.#{@number})?)?((?:\([0-9A-Za-z]+\))*)/u
     |> Regex.scan(list, capture: :all_but_first)
     |> Enum.reject(&(&1 in [["", ""], [""]]))
     |> Enum.map_reduce({nil, []}, fn
@@ -554,7 +567,7 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
     # "The Electricity Safety Regulations 2014": a title's year, never
     # regulation 2014 (sections do run past 999: Companies Act 2006 s.1300)
     year = if kind == :section, do: "", else: "(?!\\d{4}\\b)"
-    re = ~r/\b(?i:#{@kind_words[kind]}) #{year}(\d+[A-Z]*)(?:(?:,| and| or| to) (\d+[A-Z]*))*/u
+    re = ~r/\b(?i:#{@kind_words[kind]}) #{year}(#{@number})(?:(?:,| and| or| to) (#{@number}))*/u
 
     Enum.find_value(texts, :none, fn t ->
       case Regex.scan(re, t, capture: :first) do
@@ -567,8 +580,8 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
            |> List.flatten()
            |> Enum.flat_map(fn m ->
              m
-             |> String.replace(~r/(\d+[A-Z]*) to (\d+[A-Z]*)/, "\\1..\\2")
-             |> then(&Regex.scan(~r/\d+[A-Z]*(?:\.\.\d+[A-Z]*)?/, &1))
+             |> String.replace(~r/(#{@number}) to (#{@number})/, "\\1..\\2")
+             |> then(&Regex.scan(~r/#{@number}(?:\.\.#{@number})?/, &1))
            end)
            |> List.flatten()}
       end
@@ -604,10 +617,12 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Targets do
         ~r/\b(?:for|after|before)\s+(?:the\s+)?(?:sections?|regulations?|articles?|rules?)\s+\d+[A-Z]*\b(?!\s*\((?:\d+[A-Z]*|[a-z]{1,3})\))/i
 
   @doc """
-  Whether a quoted path is a provision's own (it starts with a number).
+  Whether a quoted path is a provision's own (it starts with a number, a
+  leading letter allowed: Article A1, SI 2019/620 reg.14(2); Settle,
+  2026-11-28).
   """
   @spec provision_path?([String.t()]) :: boolean()
-  def provision_path?([top | _]), do: top =~ ~r/^\d/
+  def provision_path?([top | _]), do: top =~ ~r/^[A-Z]*\d/
 
   @doc """
   A number grown from a provision named ("52A" from section 52, "2C" from
