@@ -13,9 +13,13 @@ defmodule Mix.Tasks.Lat.MergeCheck do
   else the groups not named; `--dump FILE` writes those groups for review,
   each change with its claims, its shape checks and the changes beside it
   (`ChangeVocabulary.MergeReview`), and prints each group's checks counted.
+  `--preview --laws A,B [--diff FILE]`: a merge fix previewed — each law's
+  changes built in memory by the code as it stands against the stored ones,
+  on full keys (`ChangeVocabulary.MergePreview`): gone, new, re-joined.
   Read-only.
 
       mix lat.merge_check --family "OH&S: Occupational" --strata
+      mix lat.merge_check --preview --laws UK_asp_2009_12,UK_ukpga_1991_56 [--diff FILE]
       mix lat.merge_check --family F --gate [--all] [--dump FILE]
       mix lat.merge_check --family F --stratum J --sample FILE --n 50 --seed N [--skip 50]
   """
@@ -27,7 +31,9 @@ defmodule Mix.Tasks.Lat.MergeCheck do
   alias SertantaiLegal.Scraper.Amendment.Store, as: Rules
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.{
+    Build,
     MergeGate,
+    MergePreview,
     MergeReview,
     MergeSample,
     MergeStrata,
@@ -51,6 +57,9 @@ defmodule Mix.Tasks.Lat.MergeCheck do
       OptionParser.parse(args,
         strict: [
           family: :string,
+          laws: :string,
+          preview: :boolean,
+          diff: :string,
           strata: :boolean,
           gate: :boolean,
           all: :boolean,
@@ -64,11 +73,33 @@ defmodule Mix.Tasks.Lat.MergeCheck do
         ]
       )
 
-    family = opts[:family] || Mix.raise(@usage)
-    stratum = stratum(opts[:stratum])
-
     Mix.Task.run("app.start")
     Logger.configure(level: :warning)
+    if opts[:preview], do: preview(opts), else: check(opts)
+  end
+
+  # a merge fix previewed: each law built in memory against its stored changes
+  defp preview(opts) do
+    laws = String.split(opts[:laws] || Mix.raise(@usage), ",", trim: true)
+
+    lines =
+      Enum.flat_map(laws, fn law ->
+        diff = MergePreview.diff(Store.for_law(law), Build.changes(law))
+
+        counts =
+          "gone #{length(diff.gone)}, new #{length(diff.added)}, re-joined #{length(diff.rejoined)}"
+
+        Mix.shell().info("#{law}: #{counts}")
+        ["#{law}: #{counts}" | MergePreview.lines(diff)]
+      end)
+
+    if path = opts[:diff], do: File.write!(path, Enum.join(lines, "\n") <> "\n")
+    nil
+  end
+
+  defp check(opts) do
+    family = opts[:family] || Mix.raise(@usage)
+    stratum = stratum(opts[:stratum])
 
     laws = PatternSource.family_laws(family)
     by_law = Map.new(laws, &{&1, Store.for_law(&1)})

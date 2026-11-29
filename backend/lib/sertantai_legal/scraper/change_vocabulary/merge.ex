@@ -156,9 +156,12 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge do
     end
   end
 
-  # the events by the record's law on its provision, above it and below it
+  # the events by the record's law on its provision, above it and below it;
+  # a row a whole substitution's quote no longer makes (`#dropped`) only on
+  # its own row: the effect above is the substitution, another change
+  # (Waste, Water and Climate: Merge, Decision 3: 61 events had taken one)
   defp candidates(orphan, law, by_target, below) do
-    for t <- LatRef.ancestors(orphan.target) ++ Map.get(below, orphan.target, []),
+    for t <- lines(orphan, below),
         c <- Map.get(by_target, t, []),
         c.key != orphan.key,
         law == nil or by(c) == law,
@@ -166,6 +169,12 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge do
         not inside_words?(orphan, c),
         not new_child?(orphan, c),
         do: c
+  end
+
+  defp lines(%Change{key: key, target: target}, below) do
+    if String.ends_with?(key, "#dropped"),
+      do: [target],
+      else: LatRef.ancestors(target) ++ Map.get(below, target, [])
   end
 
   # the event's placement with the record joined to it

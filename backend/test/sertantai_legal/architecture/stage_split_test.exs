@@ -58,8 +58,20 @@ defmodule SertantaiLegal.Architecture.StageSplitTest do
   test "the changes stage's version is exactly what a build reaches" do
     build = reach(@build, @io ++ stamps(Version))
     assert diff(build, files(Version)) == []
-    # in the version, never reached: add to its except:
-    assert diff(files(Version), build) == []
+    # in the version, never reached: add to its except: (a data file counts
+    # as reached when reached code reads it by its path: the proven feed
+    # errors, Waste, Water and Climate: Merge, Decision 1)
+    assert diff(files(Version), MapSet.union(build, read_by(files(Version), build))) == []
+  end
+
+  defp read_by(files, code) do
+    sources = Enum.map(code, &File.read!/1)
+
+    for f <- files,
+        Path.extname(f) != ".ex",
+        Enum.any?(sources, &String.contains?(&1, f)),
+        into: MapSet.new(),
+        do: f
   end
 
   test "the labels stage's version is exactly what the timeline path reaches" do

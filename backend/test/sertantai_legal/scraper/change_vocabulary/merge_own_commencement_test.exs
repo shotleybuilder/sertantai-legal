@@ -76,4 +76,86 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeOwnCommencementTest do
     assert [joined] = OwnCommencement.join([own, feed], law)
     assert "k-feed" in joined.aliases
   end
+
+  describe "the feed first (Waste, Water and Climate: Merge, Decision 1)" do
+    # NISR 2011/127 reg.28: the Reader reads 2011-04-08 (the paragraph
+    # delaying it is omitted from the current text); the feed has 2014-01-01
+    @nisr "UK_nisr_2011_127"
+    @own "UK_nisr_2011_127:commencement:reg.28@2011-04-08"
+
+    defp reader(key, target, date),
+      do:
+        change(key, target, [
+          {:commencement, :operation, :commenced},
+          {:commencement, :date, date}
+        ])
+
+    defp fed(key, target, by, date),
+      do:
+        change(key, target, [
+          {:feed, :operation, :commenced},
+          {:feed, :by, by},
+          {:feed, :date, date}
+        ])
+
+    test "on a row the feed dates, the Reader's other date gives way to the feed's" do
+      changes = [
+        reader(@own, "reg.28", ~D[2011-04-08]),
+        fed("k-2014", "reg.28", @nisr, ~D[2014-01-01])
+      ]
+
+      assert [%{key: "k-2014", aliases: aliases}] =
+               OwnCommencement.feed_first(changes, @nisr, MapSet.new())
+
+      assert @own in aliases
+    end
+
+    test "a proven feed error keeps the Reader's date, and the feed's other date gives way" do
+      changes = [
+        reader(@own, "reg.28", ~D[2011-04-08]),
+        fed("k-2014", "reg.28", @nisr, ~D[2014-01-01])
+      ]
+
+      assert [%{key: @own, aliases: aliases}] =
+               OwnCommencement.feed_first(changes, @nisr, MapSet.new(["reg.28"]))
+
+      assert "k-2014" in aliases
+    end
+
+    test "a row the feed does not date keeps the Reader's; a joined day stays" do
+      joined =
+        OwnCommencement.join(
+          [reader(@own, "reg.28", ~D[2014-01-01]), fed("k", "reg.28", @nisr, ~D[2014-01-01])],
+          @nisr
+        )
+
+      alone = reader("#{@nisr}:commencement:reg.29@2011-04-08", "reg.29", ~D[2011-04-08])
+
+      assert OwnCommencement.feed_first(joined ++ [alone], @nisr, MapSet.new()) ==
+               joined ++ [alone]
+    end
+
+    test "the Reader's stage on a day the feed holds joins it; its other stage gives way" do
+      joined =
+        OwnCommencement.join(
+          [
+            reader(@own, "reg.28", ~D[2011-04-08]),
+            reader("#{@nisr}:commencement:reg.28@2014-01-01", "reg.28", ~D[2014-01-01]),
+            fed("k-2014", "reg.28", @nisr, ~D[2014-01-01])
+          ],
+          @nisr
+        )
+
+      assert [%{key: "UK_nisr_2011_127:commencement:reg.28@2014-01-01", aliases: aliases}] =
+               OwnCommencement.feed_first(joined, @nisr, MapSet.new())
+
+      assert @own in aliases and "k-2014" in aliases
+    end
+
+    test "a feed record with no date (prospective) dates nothing: the Reader's stays" do
+      undated = change("k-pros", "reg.28", [{:feed, :operation, :commenced}, {:feed, :by, @nisr}])
+      changes = [reader(@own, "reg.28", ~D[2011-04-08]), undated]
+      assert OwnCommencement.feed_first(changes, @nisr, MapSet.new()) == changes
+    end
+  end
 end

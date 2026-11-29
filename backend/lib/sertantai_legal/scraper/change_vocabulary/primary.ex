@@ -135,9 +135,29 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Primary do
       made: made,
       own_commencement: own,
       own_context: own_context,
+      feed_errors: feed_errors(law),
       title: title,
       parts: parts(law)
     ]
+  end
+
+  @feed_errors "test/fixtures/commencement_check/feed_errors.json"
+
+  @doc """
+  The rows of `law` whose feed commencement date is proven wrong by the
+  law's own words (`feed_errors.json`, keyed "LAW row"): there the Reader's
+  date stands (`Merge.OwnCommencement.feed_first/3`).
+  """
+  @spec feed_errors(String.t()) :: MapSet.t()
+  def feed_errors(law) do
+    prefix = law <> " "
+
+    @feed_errors
+    |> File.read!()
+    |> Jason.decode!()
+    |> Map.keys()
+    |> Enum.filter(&String.starts_with?(&1, prefix))
+    |> MapSet.new(&String.replace_prefix(&1, prefix, ""))
   end
 
   @doc """

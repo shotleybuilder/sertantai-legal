@@ -169,6 +169,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary do
          ))
       |> Merge.merge(uris: Keyword.get(opts, :effect_uris, %{}))
       |> Merge.OwnCommencement.join(law_name)
+      # the feed's date first where it dates the row, unless proven wrong
+      # (Waste, Water and Climate: Merge, Decision 1)
+      |> Merge.OwnCommencement.feed_first(law_name, Keyword.get(opts, :feed_errors, MapSet.new()))
       # a gap no source fills: the amending law's commencement (the date)
       # and extent at the provision the note names (CV-07)
       |> Enum.map(fn c ->

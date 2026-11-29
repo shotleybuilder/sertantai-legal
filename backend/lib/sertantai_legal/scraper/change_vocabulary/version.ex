@@ -15,7 +15,10 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
   Amending-law reader, only the rule, the store's reads and the index's
   (whether a stored reading is current), by name: the build reads stored
   rules, never an amending law's text (the Amending-law reader stamps
-  session, 2026-11-26).
+  session, 2026-11-26). The proven feed errors (`feed_errors.json`) too:
+  where the feed is proven wrong the Reader's commencement stands
+  (`Merge.OwnCommencement.feed_first/3`; Waste, Water and Climate: Merge,
+  Decision 1).
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
@@ -36,6 +39,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
       lib/sertantai_legal/scraper/change_vocabulary/ref.ex
       lib/sertantai_legal/scraper/change_vocabulary/store.ex
       lib/sertantai_legal/scraper/change_vocabulary/version.ex
+      test/fixtures/commencement_check/feed_errors.json
       lib/sertantai_legal/scraper/change_vocabulary/readers/*.ex
       lib/sertantai_legal/scraper/change_vocabulary/readers/markup/*.ex
       lib/sertantai_legal/scraper/change_vocabulary/readers/amending_law/*.ex

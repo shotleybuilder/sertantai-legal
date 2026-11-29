@@ -27,8 +27,16 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Build do
   @doc "Build and store `law`'s merged changes; a line of its counts."
   @spec law(String.t()) :: String.t()
   def law(law) do
-    xml = clml(law)
+    {changes, effects, opts} = built(law)
+    {:ok, n} = Store.write(law, changes, inputs(law, effects, opts), start(law))
+    "#{n.changes} changes, #{n.claims} claims"
+  end
 
+  @doc "`law`'s merged changes built in memory, nothing written (a fix's preview)."
+  @spec changes(String.t()) :: [ChangeVocabulary.Change.t()]
+  def changes(law), do: law |> built() |> elem(0)
+
+  defp built(law) do
     effects =
       law
       |> LatStagedParser.law_effects(store: :only)
@@ -36,9 +44,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Build do
 
     all = rows(law)
     opts = law |> primary(effects) |> Keyword.merge(rows: Map.keys(all), xml_ids: xml_ids(law))
-    changes = ChangeVocabulary.changes(law, xml, effects, all, opts)
-    {:ok, n} = Store.write(law, changes, inputs(law, effects, opts), start(law))
-    "#{n.changes} changes, #{n.claims} claims"
+    {ChangeVocabulary.changes(law, clml(law), effects, all, opts), effects, opts}
   end
 
   @doc """

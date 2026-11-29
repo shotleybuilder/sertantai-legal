@@ -301,4 +301,68 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeTest do
     refute :provision in Change.values(c, :law_text, :level)
     assert Enum.any?(changes, &(&1.target == "s.51A(2)(c)(ii)"))
   end
+
+  describe "a row a whole substitution no longer makes (Waste, Water and Climate: Merge, Decision 3)" do
+    # asp 2019/15 s.18 on asp 2009/12 s.33: "For section 33 … substitute—";
+    # the new section has no (2A)(c), so the law's text ends it (#dropped);
+    # the feed's one effect substitutes s.33
+    @by "UK_asp_2019_15"
+    @sub "UK_asp_2019_15:section-18"
+
+    defp substitution_and_dropped,
+      do:
+        Merge.merge([
+          set("key-5f5766", "s.33", [
+            {:feed, :operation, :substituted},
+            {:feed, :level, :provision},
+            {:feed, :by, @by},
+            {:feed, :date, ~D[2020-03-23]},
+            {:feed, :affecting, ["s.18"]},
+            {:markup, :operation, :substituted},
+            {:markup, :level, :provision},
+            {:markup, :cited, @by}
+          ]),
+          # the feed also records the pieces, each its own effect citing s.18
+          set("key-2a", "s.33(2A)", [
+            {:feed, :operation, :substituted},
+            {:feed, :level, :provision},
+            {:feed, :by, @by},
+            {:feed, :date, ~D[2020-03-23]},
+            {:feed, :affecting, ["s.18"]}
+          ]),
+          set("key-2za", "s.33(2ZA)", [
+            {:feed, :operation, :substituted},
+            {:feed, :level, :provision},
+            {:feed, :by, @by},
+            {:feed, :date, ~D[2020-03-23]},
+            {:feed, :affecting, ["s.18"]}
+          ]),
+          set("#{@sub}#dropped", "s.33(2A)(c)", [
+            {:law_text, :operation, :repealed},
+            {:law_text, :level, :provision},
+            {:law_text, :by, @by},
+            {:commencement, :date, ~D[2020-03-23]}
+          ]),
+          set(@sub, "s.33", [
+            {:law_text, :operation, :substituted},
+            {:law_text, :level, :provision},
+            {:law_text, :by, @by},
+            {:commencement, :date, ~D[2020-03-23]}
+          ])
+        ])
+
+    test "the law's substitution joins the feed's effect on the provision it names" do
+      changes = substitution_and_dropped()
+
+      assert %{target: "s.33"} =
+               Enum.find(changes, &(@sub in &1.aliases and &1.key == "key-5f5766"))
+    end
+
+    test "the dropped row's ending stays its own change on its row, never lent to the parent's effect" do
+      changes = substitution_and_dropped()
+
+      assert [%{target: "s.33(2A)(c)", aliases: ["#{@sub}#dropped"]}] =
+               Enum.filter(changes, &("#{@sub}#dropped" in &1.aliases))
+    end
+  end
 end

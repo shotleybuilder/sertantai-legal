@@ -62,4 +62,63 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.OwnCommencement do
       end
     end)
   end
+
+  @doc """
+  The feed first (Waste, Water and Climate: Merge, Decision 1, Jason
+  2026-11-29: "Feed date wins unless proven wrong"; RULES
+  `feed-differences-are-patterns-by-feed-coverage`): on a row whose coming
+  into force the feed dates, the Reader's commencement on a day the feed
+  doesn't hold gives way, its key kept as an alias on the feed's earliest
+  record. On a proven feed error (`errors`: the law's rows in
+  `feed_errors.json`) the feed's record on a day the Reader doesn't hold
+  gives way instead. A row the feed doesn't date keeps the Reader's. Run
+  after `join/2`.
+  """
+  @spec feed_first([Change.t()], String.t(), MapSet.t()) :: [Change.t()]
+  def feed_first(changes, law, errors) do
+    prefix = law <> ":commencement:"
+
+    gone =
+      changes
+      |> Enum.filter(&commencement?(&1, prefix))
+      |> Enum.group_by(& &1.target)
+      |> Enum.flat_map(fn {t, on} -> giving_way(on, prefix, MapSet.member?(errors, t)) end)
+      |> Map.new()
+
+    for c <- changes, not Map.has_key?(gone, {c.key, c.target}) do
+      kept = for {{k, _}, to} <- gone, to == {c.key, c.target}, do: k
+      if kept == [], do: c, else: %{c | aliases: Enum.uniq(c.aliases ++ kept)}
+    end
+  end
+
+  defp commencement?(c, prefix), do: String.starts_with?(c.key, prefix) or feed_dated?(c)
+
+  # {gone, kept} pairs on one row: the Reader's records on a day the feed
+  # doesn't date (on a proven feed error, the feed's on a day the Reader
+  # doesn't), each kept as an alias on the row's earliest winner
+  defp giving_way(on, prefix, error?) do
+    {reader, feed} = Enum.split_with(on, &String.starts_with?(&1.key, prefix))
+    reader_only = Enum.reject(reader, &feed_dated?/1)
+    winners = if error?, do: reader, else: Enum.filter(on, &feed_dated?/1)
+    losers = if error?, do: feed, else: reader_only
+    date = if error?, do: &reader_date/1, else: &feed_date/1
+    loser_date = if error?, do: &feed_date/1, else: &reader_date/1
+    days = MapSet.new(winners, date)
+
+    case Enum.sort_by(winners, date, Date) do
+      [] ->
+        []
+
+      [first | _] ->
+        for c <- losers,
+            not MapSet.member?(days, loser_date.(c)),
+            do: {{c.key, c.target}, {first.key, first.target}}
+    end
+  end
+
+  defp feed_dated?(c),
+    do: Change.value(c, :feed, :operation) == :commenced and feed_date(c) != nil
+
+  defp feed_date(c), do: Change.value(c, :feed, :date)
+  defp reader_date(c), do: Change.value(c, :commencement, :date)
 end
