@@ -1,20 +1,20 @@
 {
-  "at": "2026-11-26T18:32:24.754390Z",
+  "at": "2026-11-28T15:59:35.268615Z",
   "family": "Waste, Water and Climate",
   "level": {
-    "agree": 11566,
-    "differ": 232
+    "agree": 14495,
+    "differ": 322
   },
   "operation": {
-    "agree": 10752,
-    "differ": 849,
-    "gov_only": 13236,
-    "law_only": 1711
+    "agree": 13656,
+    "differ": 962,
+    "gov_only": 10287,
+    "law_only": 1944
   },
   "strata": {
-    "A": 10702,
-    "D": 1026,
-    "L": 1584
+    "A": 13554,
+    "D": 1233,
+    "L": 1775
   },
-  "text_changes": 26548
+  "text_changes": 26849
 }

@@ -32,11 +32,16 @@ The next round takes the QQ legal register's families not already covered (Jason
   8. ✅ `2026-11-25-extent-reader-stamps.md`: stamps that follow what changed, the mixed modules split, the build's stamp to the lookup only (readiness review, Decision 1) (closed 2026-11-25)
   9. ✅ `2026-11-25-extent-reader-step-procedures.md`: the extents write's preview and stale mode, the re-read substep, the feed yardstick by coverage, the skill and WORKFLOW §5 (readiness review, Decision 1) (closed 2026-11-25)
 - ✅ Extent reader (step 5): `2026-11-26-waste-water-and-climate-extent-reader.md` (closed 2026-11-26; check PASS, causes 135 → 0 not named, bound by the law's text 40.9% → 68.4%; the switched families PASS; one rule for Jason: `list-only-act-no-default`)
-- ⬜ Before the Amending-law reader (Jason 2026-11-26), in order:
+- ✅ Before the Amending-law reader (Jason 2026-11-26), in order:
   1. ✅ `2026-11-26-amending-law-reader-readiness-review.md`: the Commencement and Extent retrospectives' lessons applied (closed 2026-11-26; spec AMENDING-LAW-READER.md; rule `amending-legislation-gov-uk-first-where-it-speaks`)
   2. ✅ `2026-11-26-amending-law-reader-stamps.md`: stamps that follow what changed, the mixed modules split, the build's fallback dropped (Decision 1) (closed 2026-11-26; `:amending_reader`, 23 reader files out of the build's version; golden's 596 amenders written)
-  3. ⬜ `2026-11-26-amending-law-reader-step-procedures.md`: `--read --stale --family`, the re-read substep, `lat.stale`, the gate by coverage, the skill and WORKFLOW §6 (Decisions 1 and 2)
-- ⬜ Amending-law reader (step 6)
+  3. ✅ `2026-11-26-amending-law-reader-step-procedures.md`: `--read --stale --family`, the re-read substep, `lat.stale`, the gate by coverage, the skill and WORKFLOW §6 (Decisions 1 and 2) (closed 2026-11-26; `Amendment.TextAmenders`, 122 uncleared pairs → 0)
+- ✅ Amending-law reader (step 6): `2026-11-26-waste-water-and-climate-amending-law-reader.md` (closed partial 2026-11-29, pushed `11db75af`; every gate of the round and the four switched families PASS, round 808 groups named, golden 27/27; the step close fails only on other steps' checks). Three named sessions inside it before its Settle write:
+  1. ✅ `2026-11-27-amending-law-reader-eu-article-naming.md`: EU laws' changes from their amending SIs' own text, six reader faults fixed (closed 2026-11-27)
+  2. ✅ `2026-11-27-amending-law-reader-amending-schedules.md`: amending laws' own Schedules read, 396 laws' Schedules fetched, six classes fixed (closed 2026-11-27)
+  3. ✅ `2026-11-27-amending-law-reader-yield.md`: a rule for 84.8% of the feed's text changes on held laws (from 81.1%), ten fix batches (closed partial 2026-11-28)
+- ✅ Merge (step 7): `2026-11-29-waste-water-and-climate-merge.md` (closed partial 2026-11-29, `bf782c17`, not pushed; the five merge gates PASS, 426 groups named, golden 27/27, tests green; the feed's commencement date first unless proven wrong (#200), the exact amending provision decides; the step close fails only on other steps' checks: Sources 19 (#206), Extent reader 9 (#207), checked rows 52, stale labels 565)
+- ⬜ Evidence (step 8)
 
 ## Dependencies
 
