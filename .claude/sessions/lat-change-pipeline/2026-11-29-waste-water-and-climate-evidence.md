@@ -1,9 +1,57 @@
 ---
 session: 'Waste, Water and Climate: Evidence'
-status: active
+status: closed
+lane: build
 opened: 2026-11-29
+closed: 2026-11-29
+outcome: partial
 family: Waste, Water and Climate (round)
 step: Evidence
+
+summary: >
+  Evidence now takes legislation.gov.uk's value over the law's text where they differ like for like (operation and level where the feed places the effect, the amendment date with its partly flag and commencing law, the feed's effect extent as the bound, capped by the amending law's own extent), with a register for proven errors. All five Evidence gates and Merge's gate PASS, golden 27/27, after four rebuilds with none failed.
+  The step close fails only on inherited checks: Sources 19, Extent reader 9, checked rows 51 (52 at Merge), stale labels 565.
+
+decisions:
+  - what: "Decisions 1-3: legislation.gov.uk's value over the law's text where they differ, unless proven wrong (operation and level placed on the row; amendment date with partial and commenced_by; feed effect extent bounding first)"
+    why: "RULES amending-legislation-gov-uk-first-where-it-speaks, extent-feed-first-where-it-speaks, feed-differences-are-patterns-by-feed-coverage (#203, #202, #200)"
+    result: "RULES section 7 legislation-gov-uk-over-the-law-where-they-differ; errors register legislation_gov_uk_errors.json (empty), a per-law build input"
+  - what: "Decision 4: the gate's groups named by shape, written as keys"
+    why: "a dry run of why the winner won covers the widest groups in code; nothing read twice"
+    result: "evidence.json 99 -> 393 entries, added only"
+  - what: "Decision 5: the feed's earlier partial stage keeps its own commencing law; like-for-like counts it no disagreement"
+    why: "the stage and the commencing law go together (stages-go-with-the-date)"
+    result: "fixed test first, then rebuilt; conflicts are worked out on read, so the gate showed it at once"
+  - what: "Stamp gap: this step's dependency only; the rest parked (#212)"
+    why: "ModuleReach follows only a file's last module; fixing it exposed 8 stamps, other steps' code"
+    result: "Evidence.Resolved and Conflicts.Report split out; conflicts.ex and evidence/resolved.ex in Version and FoldVersion"
+  - what: "Decision 6: the amending law's extent is a ceiling on the feed's effect extent (their overlap)"
+    why: "no law changes what lies beyond its extent: the GB-only Mines Regulations 2014 against the feed's E+W+S+NI broke two checked rows (596 changes store-wide)"
+    result: "territory moved on 323 changes in the five families; checked rows 54 -> 51; golden 27/27"
+  - what: "Decision 7: this step names Merge's 21 operation-differs groups its rules moved"
+    why: "the cause is this step's rule; MergeReview.propose/3 named all 21, 0 by hand"
+    result: "merges.json 779 -> 800 entries, added only; Merge's gate PASS"
+
+metrics:
+  strata_after: { round: "V 1,318 D 304 A 21,965", fire: "V 219 D 34", ep: "V 460 D 93", maritime: "V 116 D 9", occupational: "V 125 D 17" }
+  strata_baseline: { round: "V 1,248 D 304", fire: "V 227 D 34", ep: "V 440 D 93", maritime: "V 92 D 9", occupational: "V 122 D 17" }
+  gates: { evidence_five: PASS, merge: PASS, golden: "27/27", checked_rows_changed: 51 }
+  rebuilds: { count: 4, failed: 0, laws: 1092, labels_refolded: 527 }
+
+lessons:
+  - title: Golden and the checked rows caught what the in-memory preview could not
+    detail: "The preview showed the winners moved but not whether they were right: golden caught a territorial sunset read as repealed in part (Coronavirus Act s.78), the step close two checked rows (a GB-only revoker given NI). Run golden and the checked rows on the previewed values before a rebuild."
+    tag: data
+  - title: A feed-first rule needs the primary's limits as ceilings
+    detail: "legislation.gov.uk first where it speaks still cannot exceed what the amending law can reach; its own extent caps the feed's effect extent. State a rule's ceilings when it is decided."
+    tag: data
+  - title: A rule change in one step moves the next step's gate
+    detail: "Merge's gate inherits by the chosen values, so Evidence's overrides opened 21 Merge groups; the step close's rerun of earlier gates found them."
+    tag: tooling
+  - title: ModuleReach follows only a file's last module
+    detail: "conflicts.ex was in no version while the build decided overrides through it; nested modules in one file hide dependencies from the stamps (#212)."
+    tag: tooling
+
 bugs:
   - pattern: "A substitution's quote re-listing numbers the provision already holds is read as inserting them; the feed (substituted) is right and now wins (e.g. EPA 1990 s.153(1)(b)-(zz) by SI 2015/479 art.2; (aaa), dropped from the quote, read as substituted, not repealed)"
     category: quote-new-numbers-already-held
@@ -27,9 +75,44 @@ bugs:
     step: Store and build
     status: open
     issue: 212
+  - pattern: "Evidence takes the law's text first for operation and level where legislation.gov.uk speaks"
+    category: amending-legislation-gov-uk-first-not-built
+    module: change_vocabulary/evidence.ex
+    affected: "846 in the round"
+    fix: "built (Decision 1): the feed's operation and level placed on the row override the law's where they differ"
+    step: Evidence
+    status: fixed
+  - pattern: "An amendment's date: where the commencement and the feed differ, Evidence picks the commencement"
+    category: amendment-date-feed-first
+    module: change_vocabulary/evidence.ex
+    affected: "880 changes in about 60 laws"
+    fix: "built (Decision 3): the feed's date with its partly flag and commencing law"
+    step: Evidence
+    status: fixed
+
+artifacts:
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/evidence.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/evidence/resolved.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/conflicts.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/conflicts/report.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/legislation_gov_uk_errors.ex
+  - backend/test/fixtures/evidence/evidence.json
+  - backend/test/fixtures/evidence/legislation_gov_uk_errors.json
+  - backend/test/fixtures/merge/merges.json
+  - docs/lat-change-pipeline/RULES.md
+  - docs/lat-change-pipeline/WORKFLOW.md
+  - .claude/skills/evidence-check/SKILL.md
+  - backend/data/reports/evidence/wwc-*-2026-11-29.txt
+
+depends_on:
+  - 2026-11-29-waste-water-and-climate-merge
+  - 2026-11-29-merge-retrospective
+
+enables:
+  - "Waste, Water and Climate: Label fold"
 ---
 
-# Session: Waste, Water and Climate: Evidence (ACTIVE)
+# Session: Waste, Water and Climate: Evidence (CLOSED)
 
 ## Problem
 
@@ -40,11 +123,11 @@ The round's changes are merged (Merge closed partial, `bf782c17`). Evidence stil
 - ✅ 1 Measure: the five baselines (`wwc-*-gate-strata-0`); `mix lat.evidence_check --preview` (a candidate table resolved in memory) sizes each decision
 - ✅ 2 Find: the decisions' shapes read in the sources (the gate's 215 groups are read by shape in todo 6, after the rebuild, since the decided rules move their winners)
 - ✅ 3 Decisions for Jason: 1 operation and level (#203), 2 extent (#202), 3 amendment dates (#200, #210 A6), any `fix:` class; other steps' faults parked
-- ⬜ 4 Fix, test first: the decided table and the errors register, RULES §7; preview the winners and the switched families' labels; the pre-flight with the step close's cheap checks
-- ⬜ 5 Rebuild (on Jason's go): restore point, the five families
-- ⬜ 6 Settle: names after the rebuild (dry run, then `evidence.json`), five gates
-- ⬜ 7 Check: golden 27/27, `mix test`, Credo diff, strata, winners, gaps
-- ⬜ 8 Step close (on Jason's go), docs, commits, the step report
+- ✅ 4 Fix, test first: the decided table and the errors register, RULES §7; preview the winners and the switched families' labels; the pre-flight with the step close's cheap checks
+- ✅ 5 Rebuild (on Jason's go): restore point, the five families
+- ✅ 6 Settle: names after the rebuild (dry run, then `evidence.json`), five gates
+- ✅ 7 Check: golden 27/27, `mix test`, Credo diff, strata, winners, gaps
+- ✅ 8 Step close (on Jason's go), docs, commits, the step report
 
 ## Dependencies
 
@@ -275,7 +358,7 @@ The preview's operation moves (789 in the five families) were split by the law's
   - (b) Errors register entries, one per change (596), each with its proof.
   - (c) No change: the 596 bound by the feed, two checked rows wrong.
 - **Recommendation:** (a). It is the rule's own exception, read once in code, not 596 times by hand.
-
+- **Decided (Jason 2026-11-29):** "Yes: the overlap of the two (Recommended)": (a). Built test first (`86a559b7`), RULES (`8f21abd4`); in-memory reach: territory moved on 92 round changes, 68 Fire, 6 EP, 2 Maritime, 155 Occupational (the law's extent where the feed is wider). Restore point `wwc-evidence-rebuild-3`, rebuild 4 20:50 to 21:10, 1,092 laws and 527 labels, 0 failed.
 ## Decision 7: the Merge gate's 21 groups
 
 - **Question:** who names the 21 "operation differs" groups this step's rules moved?
@@ -284,6 +367,12 @@ The preview's operation moves (789 in the five families) were split by the law's
   - (a) This step names them in `merges.json` (lifting its freeze for these 21 only) by the same shapes as Decision 4. The Merge gate passes again.
   - (b) Park them with Merge; the step close records them as caused here.
 - **Recommendation:** (a). The cause is this step's rule, and the shapes are those already named in `evidence.json`.
+- **Decided (Jason 2026-11-29):** "This step, by shape (Recommended)": (a). `mix lat.merge_check --gate --dump` proposed all 21 by `MergeReview.propose/3` (one event; the operation is the Amending-law reader's and Evidence's), 0 to read by hand; added, sorted, nothing changed (`a74611d7`, 779 to 800 entries).
+## Step close (todo 8), second run
+
+- `wwc-step-close-2-2026-11-29.txt`: Feed, Markup, Commencement, Amending-law readers, **Merge** and **Evidence** PASS. Inherited and unchanged: Sources 19, Extent reader 9, stale laws 565 (labels version on unswitched laws; change register 0). Checked rows **51** (52 at Merge's close; the two Mines rows back, one more matching), the rest as at Merge.
+- After Decision 6: golden **27/27** (`wwc-golden-3`); five gates PASS (`wwc-*-gate-strata-5`), V and D as after rebuild 3 (round 1,318 / 304, Fire 219 / 34, EP 460 / 93, Maritime 116 / 9, Occupational 125 / 17); the change_vocabulary and architecture tests pass.
+- Docs: WORKFLOW §8 (the round's paragraph), the evidence-check skill (step 2a, the preview), RULES §7 and the three rules' build lines.
 
 ## Parking list
 
@@ -295,3 +384,49 @@ The preview's operation moves (789 in the five families) were split by the law's
 
 - #203 operation and level, #202 extent, #200 amendment dates: Decisions 1–3.
 - #210 A6 (the giving-way commencement's other claims): answered in Decision 3; the code is Merge's.
+
+## Step report
+
+**1. Verdict: PASSED for Evidence** (the step close fails only on inherited checks)
+
+| Pass rule | Result |
+|---|---|
+| The round's Evidence gate PASS | ✅ every group named (393 names) |
+| The four switched families' gates PASS | ✅ Fire, EP, Maritime, Occupational |
+| No regression in V and D, unless a rule explains it | ✅ D unchanged; V up (round 1,248 to 1,318), all from the feed's "inserted" against the law's "substituted" now reported (Decision 1) |
+| Golden 27/27 | ✅ 27/27 |
+| Tests, Credo diff and hooks clean | ✅ |
+| Winners, gaps and a quality statement published | ✅ strata reports |
+| The label change previewed before the rebuild | ✅ |
+| The step close recorded, failures parked | ⚠️ Sources 19, Extent reader 9, checked rows 51, stale labels 565: inherited |
+
+**2. The phases as run**
+
+| Phase | What happened |
+|---|---|
+| Measure | Five baselines; a new in-memory preview sized each rule |
+| Find | The shapes behind the three rules were read in the sources |
+| Fix | The three rules built test first, with an errors register; a territorial sunset fixed after golden caught it; a stamp gap closed |
+| Settle | 294 groups named by shape |
+| Rebuild | Four rebuilds of the five families, none failed |
+| Check and close | The first step close caught two checked rows and 21 Merge groups. The extent ceiling and the Merge names fixed both. Golden 27/27, every gate passes |
+
+**3. Decisions, in plain words**
+
+| Question | Chosen | What it means |
+|---|---|---|
+| Where the law's text and legislation.gov.uk differ, which wins? (1–3) | legislation.gov.uk, unless proven wrong | Labels follow legislation.gov.uk's operation, date and extent; proven errors go in one register |
+| How are the gate's groups named? (4) | By shape, in code | 294 names from a dry run, none read twice |
+| The feed's earlier partial stage? (5) | It keeps its own commencing law | No false conflict on staged commencements |
+| The stamp gap? | This step's part only | The rest is parked (#212) |
+| Can the feed's extent exceed the amending law's? (6) | No: their overlap | A GB-only revocation no longer ends a provision in NI |
+| Who names Merge's 21 new groups? (7) | This step | Merge's gate passes again |
+
+**4. Bugs by owner**
+
+| Owner | Bugs |
+|---|---|
+| This step, fixed | 2: operation and level first (#203); amendment date first (#200); also #202's extent bound |
+| This step, left open | none |
+| Passed to other steps | Amending-law reader: a quote re-listing held numbers (about 50 changes); Commencement reader: own commencement read partly against a complete feed (42 changes); Store and build: module reach (#212, 8 stamps) |
+| Inherited | Sources 19, Extent reader 9, checked rows 51, stale labels 565 |

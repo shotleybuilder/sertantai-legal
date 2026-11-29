@@ -577,6 +577,15 @@ Before this, OH&S used agents over V in full and D by pattern, and pooled A samp
   - All four gates PASS (95, 188, 61, 57), and golden is 27/27.
   - The round's gaps: commenced_by 1,677 (43 with no commencement rules), date 156, level 68, by 10.
 
+
+**Waste, Water and Climate** (round, 2026-11-29). The three "legislation.gov.uk first" rules were built (Decisions 1-3; RULES `legislation-gov-uk-over-the-law-where-they-differ`):
+- **The feed's value overrides the law's text where they differ like for like:** operation and level where it places the effect, the amendment date with its partly flag and commencing law, and the effect extent as the bound. The amending law's extent is a ceiling on it (Decision 6). Where they agree, the law stays the winner. The markup never overrides.
+- **Proven errors:** one register, `test/fixtures/evidence/legislation_gov_uk_errors.json` (empty so far), a per-law build input.
+- **Before any rebuild:** `mix lat.evidence_check --preview` (a candidate resolved in memory; its first line is what the current code no longer reproduces), then a label preview on the switched families.
+- **What it found:** golden caught a territorial sunset read as "repealed in part" (Coronavirus Act 2020 s.78). The step close caught two checked rows: the GB-only Mines Regulations 2014 against the feed's E+W+S+NI, which led to the ceiling. Tracing it showed `conflicts.ex` was in no version (`ModuleReach` follows only a file's last module, #212). `Conflicts.Report` was split out and the dependency stamped.
+- **The names:** 294 groups named by shape from a dry run (Decision 4). Merge's gate gained 21 "operation differs" groups, named by `MergeReview.propose/3` (Decision 7).
+- **Result:** five gates PASS; golden 27/27. V: round 1,248 to 1,318 (the feed's "inserted" against the law's "substituted" now reported), D unchanged. Checked rows 52 to 51. Four rebuilds, 0 failed.
+
 **Skill.** `evidence-check`.
 
 ## 9. Label fold

@@ -46,6 +46,7 @@ All steps are read-only.
    - Review each group left in the sources' own records, and write `backend/data/reports/evidence/<family>-gate-review-N.md`.
    - A wrong value chosen from a misread primary claim is the reader's: name it `known:` with its parked bug (`bug-raise`).
    - The gaps print last, by cause: a published figure.
+2a. **A rule change, previewed first** (Waste, Water and Climate, 2026-11-29): `mix lat.evidence_check --family "F" --preview NAMES [--diff FILE]` resolves the stored claims in memory. Its first line is what the current code no longer reproduces: the moves a rebuild will make. Then preview the switched families' labels, and run golden before the rebuild, since golden caught what the preview could not. Name the gate's groups by shape (why the winner won) as a dry run; write the keys only after Jason decides, sorted, adding only.
 3. **Golden from inputs** after any fix: `mix lat.vocabulary --golden --workers 1` (~5 min).
 
 **Pass** (Decision 1, Maritime Safety: Evidence, 2026-11-06):
