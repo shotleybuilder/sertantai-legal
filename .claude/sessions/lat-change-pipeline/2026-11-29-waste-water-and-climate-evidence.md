@@ -258,6 +258,33 @@ The preview's operation moves (789 in the five families) were split by the law's
 - **Rebuild 3:** restore point `wwc-evidence-rebuild-2`, then 1,092 laws and 527 labels 19:32 to 19:48, 0 failed.
 - **After it:** five gates PASS (`wwc-*-gate-strata-4`). V: round 1,318, Fire 219, EP 460, Maritime 116, Occupational 125. D is unchanged in every family. **Golden 27/27** (`wwc-golden-2`). `mix test`: the full suite's one failure (staleness inputs) fixed; the affected tests pass. Credo diff: no new issues.
 
+## Step close (todo 8), first run
+
+- `wwc-step-close-2026-11-29.txt`: FAIL. Evidence PASS. Sources 19, Extent reader 9 and stale laws 565 are as at Merge's close. Two results are this step's doing:
+  - **The Merge gate, 21 groups "operation differs"** (it passed at Merge's close). Merge's gate flags any change with an operation conflict and inherits the Amending-law reader's statuses by the chosen values; since Decision 1 those values and the conflicts moved (law inserted against feed substituted 84, law substituted against feed inserted 50, the markup 18, others 12). `merges.json` is frozen for this step.
+  - **Checked rows 52 to 54:** SI 2008/1597 reg.27(2)(e) and (h), revoked by the Mines Regulations 2014 (SI 2014/3248). The feed's effect extent is E+W+S+NI; the Regulations' text is `RestrictExtent="E+W+S"` throughout (98 marks), so the feed bounding first takes the rows out of NI too, which is wrong.
+- **The shape behind the checked rows:** the feed's effect extent includes NI and the amending law's own extent does not. 596 changes in 68 laws, 45 amending laws (SI 2014/3248 121, SI 2013/3135 83, SI 2022/8 54).
+
+## Decision 6: the amending law's extent as a ceiling
+
+- **Question:** where the feed's effect extent is wider than the amending law's own extent, does the law's extent cut it?
+- **Aim:** `binds-on-date` (a revocation by a GB-only law must not end the provision in NI).
+- **Rule served:** `extent-feed-first-where-it-speaks` ("unless the amending law's own words prove it wrong"). An amending law cannot change what lies beyond its own extent, so its extent clause is that proof wherever the feed is wider.
+- **Options:**
+  - (a) The bound is the feed's effect extent cut to the amending law's extent where both speak (their overlap). The feed still narrows where it is narrower, and still bounds alone where the law is silent. Test first, then rebuild the five families and refold (about 15 minutes).
+  - (b) Errors register entries, one per change (596), each with its proof.
+  - (c) No change: the 596 bound by the feed, two checked rows wrong.
+- **Recommendation:** (a). It is the rule's own exception, read once in code, not 596 times by hand.
+
+## Decision 7: the Merge gate's 21 groups
+
+- **Question:** who names the 21 "operation differs" groups this step's rules moved?
+- **Aim:** `fix-where-owned`.
+- **Options:**
+  - (a) This step names them in `merges.json` (lifting its freeze for these 21 only) by the same shapes as Decision 4. The Merge gate passes again.
+  - (b) Park them with Merge; the step close records them as caused here.
+- **Recommendation:** (a). The cause is this step's rule, and the shapes are those already named in `evidence.json`.
+
 ## Parking list
 
 - Amending-law reader: quote-new-numbers-already-held — a quote re-listing held numbers read as inserting them (EPA 1990 s.153(1) by SI 2015/479)
