@@ -70,9 +70,10 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.OwnCommencement do
   into force the feed dates, the Reader's commencement on a day the feed
   doesn't hold gives way, its key kept as an alias on the feed's earliest
   record. On a proven feed error (`errors`: the law's rows in
-  `feed_errors.json`) the feed's record on a day the Reader doesn't hold
-  gives way instead. A row the feed doesn't date keeps the Reader's. Run
-  after `join/2`.
+  `feed_errors.json`) nothing gives way: the Reader's date governs as
+  before, and the feed's record stays, the error's evidence the
+  commencement check proves each entry against. A row the feed doesn't
+  date keeps the Reader's. Run after `join/2`.
   """
   @spec feed_first([Change.t()], String.t(), MapSet.t()) :: [Change.t()]
   def feed_first(changes, law, errors) do
@@ -82,7 +83,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.OwnCommencement do
       changes
       |> Enum.filter(&commencement?(&1, prefix))
       |> Enum.group_by(& &1.target)
-      |> Enum.flat_map(fn {t, on} -> giving_way(on, prefix, MapSet.member?(errors, t)) end)
+      |> Enum.reject(fn {t, _on} -> MapSet.member?(errors, t) end)
+      |> Enum.flat_map(fn {_t, on} -> giving_way(on, prefix) end)
       |> Map.new()
 
     for c <- changes, not Map.has_key?(gone, {c.key, c.target}) do
@@ -94,24 +96,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.OwnCommencement do
   defp commencement?(c, prefix), do: String.starts_with?(c.key, prefix) or feed_dated?(c)
 
   # {gone, kept} pairs on one row: the Reader's records on a day the feed
-  # doesn't date (on a proven feed error, the feed's on a day the Reader
-  # doesn't), each kept as an alias on the row's earliest winner
-  defp giving_way(on, prefix, error?) do
-    {reader, feed} = Enum.split_with(on, &String.starts_with?(&1.key, prefix))
-    reader_only = Enum.reject(reader, &feed_dated?/1)
-    winners = if error?, do: reader, else: Enum.filter(on, &feed_dated?/1)
-    losers = if error?, do: feed, else: reader_only
-    date = if error?, do: &reader_date/1, else: &feed_date/1
-    loser_date = if error?, do: &feed_date/1, else: &reader_date/1
-    days = MapSet.new(winners, date)
+  # doesn't date, each kept as an alias on the row's earliest feed record
+  defp giving_way(on, prefix) do
+    reader_only =
+      Enum.filter(on, &(String.starts_with?(&1.key, prefix) and not feed_dated?(&1)))
 
-    case Enum.sort_by(winners, date, Date) do
+    winners = Enum.filter(on, &feed_dated?/1)
+    days = MapSet.new(winners, &feed_date/1)
+
+    case Enum.sort_by(winners, &feed_date/1, Date) do
       [] ->
         []
 
       [first | _] ->
-        for c <- losers,
-            not MapSet.member?(days, loser_date.(c)),
+        for c <- reader_only,
+            not MapSet.member?(days, reader_date(c)),
             do: {{c.key, c.target}, {first.key, first.target}}
     end
   end

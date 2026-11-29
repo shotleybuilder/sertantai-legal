@@ -110,16 +110,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeOwnCommencementTest do
       assert @own in aliases
     end
 
-    test "a proven feed error keeps the Reader's date, and the feed's other date gives way" do
+    test "a proven feed error: nothing gives way, the feed's record kept as the error's evidence" do
+      # (the commencement check proves each register entry against the
+      # stored feed record: dropping it staled 416 entries, 2026-11-29)
       changes = [
         reader(@own, "reg.28", ~D[2011-04-08]),
         fed("k-2014", "reg.28", @nisr, ~D[2014-01-01])
       ]
 
-      assert [%{key: @own, aliases: aliases}] =
-               OwnCommencement.feed_first(changes, @nisr, MapSet.new(["reg.28"]))
-
-      assert "k-2014" in aliases
+      assert OwnCommencement.feed_first(changes, @nisr, MapSet.new(["reg.28"])) == changes
     end
 
     test "a row the feed does not date keeps the Reader's; a joined day stays" do
