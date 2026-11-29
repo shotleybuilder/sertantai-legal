@@ -12,6 +12,13 @@ bugs:
     fix: "a number the quote makes that the provision already holds is substituted; one the quote drops is repealed"
     step: Amending-law reader
     status: open
+  - pattern: "A law's own commencement read as bringing provisions in partly where legislation.gov.uk's feed says complete on the same day (e.g. SI 2012/2079 reg.51, the feed 'complete + purposes')"
+    category: own-commencement-partly-against-feed-complete
+    module: commencement/ (own clause, partial)
+    affected: "42 changes in 3 laws (SI 2012/2079 35, SI 2024/1332 6, SI 2015/1469 1)"
+    fix: "read the clause's purposes against the feed's complete record; partly only where the clause keeps purposes back"
+    step: Commencement reader
+    status: open
 ---
 
 # Session: Waste, Water and Climate: Evidence (ACTIVE)
@@ -217,6 +224,7 @@ The preview's operation moves (789 in the five families) were split by the law's
   - (b) As (a), but the feed-won shape is ruled in the gate's code (like the Amending-law reader's gate), with no keys written.
   - (c) Read every group by hand.
 - **Recommendation:** (a). It is the plan's order (a dry run, then names written), and every key stays reviewable. (b) changes the gate in the step that is checked by it.
+- **Decided (Jason 2026-11-29):** "By shape, written as keys (Recommended)": (a).
 
 ## Decision 5: the commencing law of the feed's earlier partial stage
 
@@ -227,10 +235,18 @@ The preview's operation moves (789 in the five families) were split by the law's
   - (a) Fix it test first in `Conflicts`. Then rebuild the five families again (about 8 minutes; labels unchanged) and drop the 4 groups.
   - (b) Name the 4 groups "known: by design" and park the fix.
 - **Recommendation:** (a). It is Evidence's own class, 47 changes and four amending laws, over the triage size.
+- **Decided (Jason 2026-11-29):** "Fix it, then rebuild (Recommended)": (a).
+
+## Settle (todo 6), done
+
+- Decision 5's fix (`2c3a667c`): conflicts are derived on read (`Evidence.derive/1`), so it moved no stored value. `--build --stale` found 0 laws stale and 0 labels to refold. V: round 1,365 to 1,318, Fire and OH&S 229 to 219.
+- Names (Decision 4 (a), `settle_names.exs` in scratch, dry run then `--write`): 294 keys added to `evidence.json` (99 to 393), sorted; no existing entry changed. By shape: legislation-gov-uk-speaks 184, by design 95, both in one group 9, the Commencement reader's 6 (3 known limits by name, 3 parked).
+- **Five gates PASS** (`wwc-*-gate-strata-3`).
 
 ## Parking list
 
 - Amending-law reader: quote-new-numbers-already-held — a quote re-listing held numbers read as inserting them (EPA 1990 s.153(1) by SI 2015/479)
+- Commencement reader: own-commencement-partly-against-feed-complete — the law's own commencement read partly where the feed says complete the same day (SI 2012/2079, 42 changes)
 
 ## Parked for this step
 
