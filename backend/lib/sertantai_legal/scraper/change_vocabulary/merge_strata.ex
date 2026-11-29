@@ -31,7 +31,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeStrata do
   @doc "One law's text changes in a stratum, each with it."
   @spec classify([Change.t()]) :: [{Change.t(), stratum()}]
   def classify(changes) do
-    report = Conflicts.report(changes)
+    report = Conflicts.Report.report(changes)
     unjoined = for %{kind: :unjoined} = u <- report, into: MapSet.new(), do: {u.key, u.target}
 
     twins =

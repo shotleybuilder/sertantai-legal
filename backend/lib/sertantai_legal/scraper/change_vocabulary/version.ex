@@ -31,7 +31,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
       lib/sertantai_legal/scraper/change_vocabulary/change.ex
       lib/sertantai_legal/scraper/change_vocabulary/claim.ex
       lib/sertantai_legal/scraper/change_vocabulary/effect_verb.ex
+      lib/sertantai_legal/scraper/change_vocabulary/conflicts.ex
       lib/sertantai_legal/scraper/change_vocabulary/evidence.ex
+      lib/sertantai_legal/scraper/change_vocabulary/evidence/resolved.ex
       lib/sertantai_legal/scraper/change_vocabulary/feed_savings.ex
       lib/sertantai_legal/scraper/change_vocabulary/feed_uris.ex
       lib/sertantai_legal/scraper/change_vocabulary/legislation_gov_uk_errors.ex

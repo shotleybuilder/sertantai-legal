@@ -57,7 +57,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.StoreInputsDbTest do
   test "a build recorded before the fingerprints were is stale on those it lacks" do
     law = law()
     {:ok, _} = Store.write(law, [], %{clml_valid: "2026-07-16", amendment_rules: nil})
-    assert reasons(law) == [:lat_rows, :law_text, :feed, :commencement_rules, :extent_rules]
+
+    assert reasons(law) == [
+             :lat_rows,
+             :law_text,
+             :feed,
+             :commencement_rules,
+             :extent_rules,
+             :legislation_gov_uk_errors
+           ]
   end
 
   defp commencement(commences, source_law),

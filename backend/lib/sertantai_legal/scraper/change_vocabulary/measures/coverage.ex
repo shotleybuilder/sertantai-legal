@@ -65,7 +65,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.Coverage do
   @doc """
   CV-S06's coverage table: text changes by who states them, the
   derived-only ones placed by their entry in `conflicts`
-  (`Conflicts.report/2` over the same changes, with the read pass's
+  (`Conflicts.Report.report/2` over the same changes, with the read pass's
   pointers).
   """
   @spec law_text_coverage([Change.t()], [map()]) :: %{atom() => non_neg_integer()}

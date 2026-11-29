@@ -32,7 +32,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.HandSample do
         do: {law, c, conflicts, strata}
   end
 
-  defp with_conflicts({law, changes}), do: {law, changes, Conflicts.report(changes)}
+  defp with_conflicts({law, changes}), do: {law, changes, Conflicts.Report.report(changes)}
   defp with_conflicts({_law, _changes, _conflicts} = entry), do: entry
 
   @doc "`n` members drawn on `seed`, as JSON-ready items numbered from 1."

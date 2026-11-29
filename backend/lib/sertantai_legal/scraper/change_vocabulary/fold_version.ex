@@ -29,7 +29,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.FoldVersion do
       lib/sertantai_legal/scraper/change_vocabulary/windsor.ex
       lib/sertantai_legal/scraper/change_vocabulary/change.ex
       lib/sertantai_legal/scraper/change_vocabulary/claim.ex
+      lib/sertantai_legal/scraper/change_vocabulary/conflicts.ex
       lib/sertantai_legal/scraper/change_vocabulary/evidence.ex
+      lib/sertantai_legal/scraper/change_vocabulary/evidence/resolved.ex
       lib/sertantai_legal/scraper/change_vocabulary/ref.ex
       lib/sertantai_legal/scraper/change_vocabulary/store.ex
       lib/sertantai_legal/scraper/change_vocabulary/store/codec.ex

@@ -44,16 +44,16 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.GoldenTest do
     end
   end
 
-  test "Conflicts.counts/2 counts by kind, most first; with detail by sources, sorted" do
+  test "Conflicts.Report.counts/2 counts by kind, most first; with detail by sources, sorted" do
     report = [
       %{kind: :value, attribute: :date, primary: {:law_text, nil}, derived: {:feed, nil}},
       %{kind: :value, attribute: :date, primary: {:law_text, nil}, derived: {:markup, nil}},
       %{kind: :uncovered, missing: :derived}
     ]
 
-    assert Conflicts.counts(report) == [{{:value, :date}, 2}, {{:uncovered, :derived}, 1}]
+    assert Conflicts.Report.counts(report) == [{{:value, :date}, 2}, {{:uncovered, :derived}, 1}]
 
-    assert Conflicts.counts(report, detail: true) == [
+    assert Conflicts.Report.counts(report, detail: true) == [
              {{:uncovered, :derived}, 1},
              {{:value, :date, :law_text, :feed}, 1},
              {{:value, :date, :law_text, :markup}, 1}

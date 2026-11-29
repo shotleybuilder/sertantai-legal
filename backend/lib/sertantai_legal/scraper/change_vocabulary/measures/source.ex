@@ -97,5 +97,5 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.Source do
 
   @doc "The conflict report over a law's changes, with the read pass's pointers."
   @spec conflicts([Change.t()]) :: [map()]
-  def conflicts(changes), do: Conflicts.report(changes, pointers(changes))
+  def conflicts(changes), do: Conflicts.Report.report(changes, pointers(changes))
 end

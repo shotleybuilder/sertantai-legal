@@ -170,9 +170,9 @@ defmodule Mix.Tasks.Lat.Vocabulary do
       laws
       |> Enum.flat_map(fn law ->
         changes = Store.for_law(law)
-        Conflicts.report(changes, pointers(changes))
+        Conflicts.Report.report(changes, pointers(changes))
       end)
-      |> Conflicts.counts()
+      |> Conflicts.Report.counts()
 
     Mix.shell().info("\nconflicts over #{length(laws)} laws:")
     for {k, n} <- counts, do: Mix.shell().info("  #{n}  #{inspect(k)}")
@@ -204,9 +204,9 @@ defmodule Mix.Tasks.Lat.Vocabulary do
     for law <- laws do
       changes = Store.for_law(law)
 
-      report = Conflicts.report(changes, pointers(changes))
+      report = Conflicts.Report.report(changes, pointers(changes))
 
-      counts = Conflicts.counts(report, detail: true)
+      counts = Conflicts.Report.counts(report, detail: true)
 
       Mix.shell().info("\n## #{law}: #{length(changes)} changes, #{length(report)} conflicts")
       for {k, n} <- counts, do: Mix.shell().info("  #{n}  #{inspect(k)}")

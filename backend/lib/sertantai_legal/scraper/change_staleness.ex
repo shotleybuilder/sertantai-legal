@@ -10,7 +10,9 @@ defmodule SertantaiLegal.Scraper.ChangeStaleness do
   - an input that moved since the build (`inputs/0`): `:lat_rows` (the
     rows the build placed changes on), `:law_text` and `:feed` (the stored
     documents' content), `:amendment_rules`, `:commencement_rules`,
-    `:extent_rules` (each store's latest reading the build read)
+    `:extent_rules` (each store's latest reading the build read),
+    `:legislation_gov_uk_errors` (the law's own entries in
+    legislation.gov.uk's proven errors)
   - a reader whose readings the build read are by other reader code
     (`Store.Inputs.readers/3`, #193): `:commencement_reader`,
     `:extent_reader`, `:amending_reader` (an amending law's index not
@@ -22,7 +24,15 @@ defmodule SertantaiLegal.Scraper.ChangeStaleness do
   --build`.
   """
 
-  @inputs [:lat_rows, :law_text, :feed, :amendment_rules, :commencement_rules, :extent_rules]
+  @inputs [
+    :lat_rows,
+    :law_text,
+    :feed,
+    :amendment_rules,
+    :commencement_rules,
+    :extent_rules,
+    :legislation_gov_uk_errors
+  ]
 
   @type build :: %{code_version: String.t() | nil, inputs: map()}
   @type reason ::
@@ -34,6 +44,7 @@ defmodule SertantaiLegal.Scraper.ChangeStaleness do
           | :amendment_rules
           | :commencement_rules
           | :extent_rules
+          | :legislation_gov_uk_errors
           | :commencement_reader
           | :extent_reader
           | :amending_reader

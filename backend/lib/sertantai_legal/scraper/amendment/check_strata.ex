@@ -33,7 +33,7 @@ defmodule SertantaiLegal.Scraper.Amendment.CheckStrata do
   @spec classify([Change.t()]) :: [{Change.t(), stratum()}]
   def classify(changes) do
     unjoined =
-      for %{kind: :unjoined} = u <- Conflicts.report(changes),
+      for %{kind: :unjoined} = u <- Conflicts.Report.report(changes),
           into: MapSet.new(),
           do: {u.key, u.target}
 

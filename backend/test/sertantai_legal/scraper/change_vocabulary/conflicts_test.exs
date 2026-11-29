@@ -105,7 +105,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.ConflictsTest do
         {:law_text, :by, "UK_ukpga_2005_14"}
       ])
 
-    report = Conflicts.report([p, d, other, alone, unread])
+    report = Conflicts.Report.report([p, d, other, alone, unread])
 
     assert [%{kind: :unjoined, target: "s.78(7)", twins: [{"key-b", "s.78(7)(c)", :repealed}]}] =
              Enum.filter(report, &(&1.kind == :unjoined))
@@ -146,7 +146,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.ConflictsTest do
         {:law_text, :by, "UK_ukpga_2005_14"}
       ])
 
-    report = Conflicts.report([d, p])
+    report = Conflicts.Report.report([d, p])
     assert [%{kind: :unread, target: "s.81"}] = Enum.filter(report, &(&1.kind == :unread))
   end
 end
