@@ -182,6 +182,52 @@ The preview's operation moves (789 in the five families) were split by the law's
   - OH&S: Occupational: 11 laws, 48 rows (REACH 23).
   - No fold errors in any family.
 
+## Rebuild (todo 5)
+
+- Restore point `wwc-evidence-rebuild` (provision_changes, provision_change_claims, lat_events, lat_label_timeline). The five families were rebuilt 17:53 to 18:01, 1,092 laws, 0 failed (`wwc-rebuild-1-2026-11-29.txt`). The switched laws were refolded by `--build --stale` 18:02 to 18:11: 527 labels, 0 failed (`wwc-relabel-1-2026-11-29.txt`). The stored values now reproduce the decided rules (the preview's residual is back to the 13 changes it never reproduced).
+
+## Settle (todo 6): the gates after the rebuild, and the names' dry run
+
+- **Gates** (`wwc-*-gate-strata-1`): not named round 231 (was 215), Fire 15 (13), EP 32 (26), Maritime 12 (7), Occupational 16 (13).
+- **V rose** in every family (round 1,248 to 1,365). All of the rise is operation law against feed, law "substituted" against the feed's "inserted": 120 in the round (101 won by the feed, 19 by the law where the feed places it elsewhere), 24 in Maritime Safety. These used to be counted as agreeing and are now disagreements by the decided rule (A fell by the same). Law-against-markup fell (operation 215 to 196, level 111 to 65): those reports go where the feed wins and the markup agrees with it.
+- **The names' dry run** (`settle_dry.exs`, in scratch: each unnamed group's changes sorted by why the winner won; no group of unknown shape):
+
+  | Shape | Round | Fire | EP | Maritime | Occupational |
+  |---|---|---|---|---|---|
+  | the feed won (differs from the law) | 131 (476) | 14 (21) | 23 (69) | 11 (35) | 13 (20) |
+  | the feed places the effect elsewhere (law won) | 11 (13) | 1 (1) | 3 (3) | 0 | 2 (2) |
+  | both of those in one group | 8 (82) | 0 | 1 (9) | 0 | 0 |
+  | the markup never overrides (law won) | 33 (50) | 0 | 2 (3) | 1 (1) | 1 (1) |
+  | markup against feed, no law claim (table order) | 38 (174) | 0 | 2 (13) | 0 | 0 |
+  | application stays the law's | 0 | 0 | 1 (7) | 0 | 0 |
+  | dates agree; "partly" or commencing law differs | 10 (128) | 0 | 0 | 0 | 0 |
+
+  (groups, with changes in brackets)
+- **The last shape, read:**
+  - Commencing law, 4 groups, 47 changes (2014 c.21 on WIA s.33A to C, asp 2013/5, 2010 c.29, 2021 c.30). The feed's commencing law is its earlier partial stage's (WIA s.33A: the feed 6 Apr 2015 partly by SI 2015/773; the law 18 Dec 2015 by SI 2015/1938). The date check already treats an earlier partial stage as no other date; the commencing-law check does not. It is Evidence's own like-for-like gap. The label is right (the law's full date and its commencing law), but the report is false.
+  - Partly, 6 groups, 81 changes. Three are known limits RULES names (NISR 2007/194's table limits 36, WSI 2004/1488's territory paragraph 2, SI 2009/359's application exception 1). Three are an own commencement read "partly" where the feed says complete on the same day (SI 2012/2079 35, SI 2024/1332 6, SI 2015/1469 1). Those are the Commencement reader's.
+
+## Decision 4: naming the gate's groups by shape
+
+- **Question:** may the groups be named by their shape, as the dry run sorts them?
+- **Aim:** `fix-where-owned` (the gate names who owns each difference); `binds-on-date`.
+- **Rule served:** `legislation-gov-uk-over-the-law-where-they-differ` and `amending-legislation-gov-uk-first-where-it-speaks` (where legislation.gov.uk speaks, a reader's misread is a known limit and the feed the yardstick).
+- **Options:**
+  - (a) Each group keyed "cause @ amending law" in `evidence.json` with its shape's status: the feed won "known: legislation-gov-uk-speaks"; the feed elsewhere, the markup, the table order and application "known: by design" with the rule; the three named known limits by name; the three own-commencement "partly" groups "known: the Commencement reader's", parked there. Written by a checked script, sorted.
+  - (b) As (a), but the feed-won shape is ruled in the gate's code (like the Amending-law reader's gate), with no keys written.
+  - (c) Read every group by hand.
+- **Recommendation:** (a). It is the plan's order (a dry run, then names written), and every key stays reviewable. (b) changes the gate in the step that is checked by it.
+
+## Decision 5: the commencing law of the feed's earlier partial stage
+
+- **Question:** fix the conflict check so the feed's commencing law on an earlier partial stage is no claim, as its date already is?
+- **Aim:** `binds-on-date` (no label changes; the report is false).
+- **Rule served:** `disagreements-reported-not-reconciled` (only like-for-like claims are compared).
+- **Options:**
+  - (a) Fix it test first in `Conflicts`. Then rebuild the five families again (about 8 minutes; labels unchanged) and drop the 4 groups.
+  - (b) Name the 4 groups "known: by design" and park the fix.
+- **Recommendation:** (a). It is Evidence's own class, 47 changes and four amending laws, over the triage size.
+
 ## Parking list
 
 - Amending-law reader: quote-new-numbers-already-held — a quote re-listing held numbers read as inserting them (EPA 1990 s.153(1) by SI 2015/479)
