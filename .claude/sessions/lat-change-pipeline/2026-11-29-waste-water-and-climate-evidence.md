@@ -4,6 +4,14 @@ status: active
 opened: 2026-11-29
 family: Waste, Water and Climate (round)
 step: Evidence
+bugs:
+  - pattern: "A substitution's quote re-listing numbers the provision already holds is read as inserting them; the feed (substituted) is right and now wins (e.g. EPA 1990 s.153(1)(b)-(zz) by SI 2015/479 art.2; (aaa), dropped from the quote, read as substituted, not repealed)"
+    category: quote-new-numbers-already-held
+    module: amendment/ (Amendment.Reader, the quote new-numbers rule)
+    affected: "about 50 changes, 1 amending law (EPA 1990); store-wide not counted"
+    fix: "a number the quote makes that the provision already holds is substituted; one the quote drops is repealed"
+    step: Amending-law reader
+    status: open
 ---
 
 # Session: Waste, Water and Climate: Evidence (ACTIVE)
@@ -173,6 +181,10 @@ The preview's operation moves (789 in the five families) were split by the law's
     - s.153(1) by SI 2015/479 art.2: (b) to (zz) existed before (SI 1995/1085, 1995/3099), so the feed's "substituted", and "repealed" for (aaa), is right. The law's "inserted" is an Amending-law reader miss (the new-numbers rule on numbers already held).
   - OH&S: Occupational: 11 laws, 48 rows (REACH 23).
   - No fold errors in any family.
+
+## Parking list
+
+- Amending-law reader: quote-new-numbers-already-held — a quote re-listing held numbers read as inserting them (EPA 1990 s.153(1) by SI 2015/479)
 
 ## Parked for this step
 
