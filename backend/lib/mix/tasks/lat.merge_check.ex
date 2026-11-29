@@ -10,10 +10,13 @@ defmodule Mix.Tasks.Lat.MergeCheck do
   `--gate [--all]`: the family gate (`ChangeVocabulary.MergeGate`; Decision
   1, Maritime Safety: Merge), each merge decision by cause and amending law,
   reviewed in `test/fixtures/merge/merges.json`; `--all` prints every group,
-  else the groups not named. Read-only.
+  else the groups not named; `--dump FILE` writes those groups for review,
+  each change with its claims, its shape checks and the changes beside it
+  (`ChangeVocabulary.MergeReview`), and prints each group's checks counted.
+  Read-only.
 
       mix lat.merge_check --family "OH&S: Occupational" --strata
-      mix lat.merge_check --family F --gate [--all]
+      mix lat.merge_check --family F --gate [--all] [--dump FILE]
       mix lat.merge_check --family F --stratum J --sample FILE --n 50 --seed N [--skip 50]
   """
   use Mix.Task
@@ -22,7 +25,15 @@ defmodule Mix.Tasks.Lat.MergeCheck do
 
   alias SertantaiLegal.Scraper.Amendment.{CheckSample, Disagreement, PatternSource}
   alias SertantaiLegal.Scraper.Amendment.Store, as: Rules
-  alias SertantaiLegal.Scraper.ChangeVocabulary.{MergeGate, MergeSample, MergeStrata, Store}
+
+  alias SertantaiLegal.Scraper.ChangeVocabulary.{
+    MergeGate,
+    MergeReview,
+    MergeSample,
+    MergeStrata,
+    Store
+  }
+
   alias SertantaiLegal.Scraper.Commencement.Leftovers
 
   @shortdoc "The merge check's strata and samples for a family (read-only)"
@@ -43,6 +54,7 @@ defmodule Mix.Tasks.Lat.MergeCheck do
           strata: :boolean,
           gate: :boolean,
           all: :boolean,
+          dump: :string,
           by_design: :boolean,
           sample: :string,
           stratum: :string,
@@ -67,7 +79,7 @@ defmodule Mix.Tasks.Lat.MergeCheck do
     Mix.shell().info("#{length(laws)} laws; text changes in a stratum: #{length(classified)}")
 
     if opts[:strata], do: strata(classified, by_law)
-    step = if opts[:gate], do: gate(by_law, opts[:all])
+    step = if opts[:gate], do: gate(by_law, opts[:all], opts[:dump])
     if path = opts[:sample], do: sample(path, opts, classified, by_law, stratum)
     step
   end
@@ -107,7 +119,7 @@ defmodule Mix.Tasks.Lat.MergeCheck do
   # the family gate: each merge decision by cause and amending law, reviewed
   # in merges.json (Decision 1, 2026-11-06); an operation conflict takes the
   # amending-law reader's status where its gate named it
-  defp gate(by_law, all?) do
+  defp gate(by_law, all?, dump) do
     shell = Mix.shell()
     entries = Enum.flat_map(by_law, fn {law, changes} -> MergeGate.entries(law, changes) end)
     items = MergeGate.items(entries, reviewed(@reviewed), reader_status(entries))
@@ -129,16 +141,62 @@ defmodule Mix.Tasks.Lat.MergeCheck do
       "\n#{if all?, do: "every group", else: "not named"} (widest reach first): #{length(shown)}"
     )
 
-    for i <- shown do
-      shell.info("  #{pad(i.reach)}  #{i.shape} @ #{i.law}  [#{i.status || "no status"}]")
-      for w <- Enum.take(i.words, 4), do: shell.info("           #{w}")
-    end
+    review = if dump, do: review(entries, shown, by_law, dump), else: %{}
+    Enum.each(shown, &show_group(&1, review))
 
     shell.info(
       "\n#{if gate.pass?, do: "PASS", else: "FAIL"} (groups not named: #{length(gate.failing)})"
     )
 
     Step.new("Merge", gate.pass?, length(gate.failing))
+  end
+
+  defp show_group(i, review) do
+    shell = Mix.shell()
+    shell.info("  #{pad(i.reach)}  #{i.shape} @ #{i.law}  [#{i.status || "no status"}]")
+    if checks = review[{i.shape, i.law}], do: shell.info("           checks: #{checks}")
+    for w <- Enum.take(i.words, 4), do: shell.info("           #{w}")
+  end
+
+  # the shown groups for review: written to `path`, each group's checks counted
+  defp review(entries, shown, by_law, path) do
+    by_group = Enum.group_by(entries, &{&1.cause, &1.by})
+
+    groups =
+      for i <- shown do
+        changes = MergeReview.group(by_group[{i.shape, i.law}], by_law)
+        %{cause: i.shape, by: i.law, reach: i.reach, status: i.status, changes: changes}
+      end
+
+    File.write!(path, Jason.encode!(groups, pretty: true))
+    Mix.shell().info("review: #{length(groups)} groups -> #{path}")
+    splits(by_law)
+
+    Map.new(groups, fn g ->
+      {{g.cause, g.by}, MergeReview.summary(Enum.map(g.changes, & &1.checks))}
+    end)
+  end
+
+  # the invisible-split scan: law-text-only changes beside a feed effect
+  # naming their own amending provision; those in no stratum, the rows a
+  # parent's substitution no longer makes apart, the rest listed to read
+  defp splits(by_law) do
+    hits = for {law, changes} <- by_law, h <- MergeReview.invisible_splits(changes), do: {law, h}
+    hidden = Enum.filter(hits, fn {_, h} -> h.stratum == nil end)
+    {dropped, to_read} = Enum.split_with(hidden, fn {_, h} -> h.kind == :dropped_under_parent end)
+
+    Mix.shell().info(
+      "invisible-split scan: #{length(hits)} law-text-only changes beside a feed effect " <>
+        "naming their amending provision; #{length(hidden)} in no stratum: " <>
+        "#{length(dropped)} rows their parent's substitution no longer makes (apart by design), " <>
+        "#{length(to_read)} to read"
+    )
+
+    for {law, h} <- to_read,
+        do:
+          Mix.shell().info(
+            "  #{law} #{h.target} <- #{h.key} (beside #{Enum.join(h.twins, ", ")})"
+          )
   end
 
   # an operation conflict's status in the amending-law reader's gate
