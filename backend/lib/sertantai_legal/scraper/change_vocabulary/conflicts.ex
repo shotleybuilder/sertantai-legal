@@ -133,7 +133,20 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Conflicts do
         not (Change.value(c, :feed, :partial) == true and is_struct(value, Date) and
                is_struct(other, Date) and Date.compare(other, value) == :lt)
 
+  # nor is its commencing law: the earlier stage's, not the full date's (WIA
+  # 1991 s.33A by 2014 c.21; Waste, Water and Climate: Evidence, Decision 5)
+  defp like?(c, :feed, :commenced_by, _value, _other), do: not earlier_stage?(c)
+
   defp like?(_c, _s, _attribute, _value, _other), do: true
+
+  defp earlier_stage?(%Change{resolved: %{date: %Date{} = date}} = c) do
+    feed = Change.value(c, :feed, :date)
+
+    Change.value(c, :feed, :partial) == true and is_struct(feed, Date) and
+      Date.compare(feed, date) == :lt
+  end
+
+  defp earlier_stage?(_c), do: false
 
   defp legacy?(ref) when is_binary(ref), do: ref =~ ~r/^(?:d\d+p\d+|M_F_|V_NI_)/
   defp legacy?(_ref), do: false

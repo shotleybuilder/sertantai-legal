@@ -87,6 +87,34 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidenceTest do
     refute c.resolved.partial
   end
 
+  test "the feed's earlier partial stage's commencing law is no conflict with the law's (Waste, Water and Climate: Evidence, Decision 5)" do
+    # WIA 1991 s.33A by 2014 c.21: the feed 6 Apr 2015 partly by SI 2015/773;
+    # the law 18 Dec 2015 by SI 2015/1938
+    c =
+      change([
+        {:commencement, :date, ~D[2015-12-18]},
+        {:commencement, :commenced_by, "UK_uksi_2015_1938"},
+        {:feed, :date, ~D[2015-04-06]},
+        {:feed, :partial, true},
+        {:feed, :commenced_by, "UK_uksi_2015_773"}
+      ])
+      |> Evidence.resolve(nil)
+
+    assert c.resolved.commenced_by == "UK_uksi_2015_1938"
+    assert c.resolved.conflicts == []
+
+    whole =
+      change([
+        {:commencement, :date, ~D[2015-12-18]},
+        {:commencement, :commenced_by, "UK_uksi_2015_1938"},
+        {:feed, :date, ~D[2015-12-18]},
+        {:feed, :commenced_by, "UK_uksi_2015_773"}
+      ])
+      |> Evidence.resolve(nil)
+
+    assert [{:commenced_by, _, _}] = whole.resolved.conflicts
+  end
+
   test "the feed's earlier partial stage is no conflict with the law's full date" do
     c =
       change([
