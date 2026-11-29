@@ -167,7 +167,12 @@ The preview's operation moves (789 in the five families) were split by the law's
 - **RULES:** §7 `legislation-gov-uk-over-the-law-where-they-differ` (new). `primary-first-derived-fills` names its exceptions. `disagreements-reported-not-reconciled` reports whichever wins. The build lines of `extent-feed-first-where-it-speaks`, `amending-legislation-gov-uk-first-where-it-speaks` and `feed-differences-are-patterns-by-feed-coverage` are written.
 - **Labels previewed** (scratch `label_preview.exs`: a renamed copy of `LabelSource` folding the re-resolved changes, old rules against decided; nothing written, the fold's code untouched):
   - Maritime Safety: 14 laws, 107 rows move (in force from 42, status 37, territory 36, changed by 35, commenced by 33).
-  - The other three families: pending.
+  - Fire and OH&S: 14 laws, 72 rows (most UK_asp_2005_5, 34).
+  - ENVIRONMENTAL PROTECTION: 13 laws, 784 rows; EPA 1990 592 of them (status 462, changed by 478). Two shapes, both the decisions':
+    - EPA Part I ss.1-28, by 1999 c.24 Sch.3: the feed's whole repeal is in force only "for S." from 2015-04-01 (SSI 2015/74) and prospective elsewhere, so the feed's staged "repealed in part" is right. The law's text took the repeal as done; the label moves from repealed to partly in force.
+    - s.153(1) by SI 2015/479 art.2: (b) to (zz) existed before (SI 1995/1085, 1995/3099), so the feed's "substituted", and "repealed" for (aaa), is right. The law's "inserted" is an Amending-law reader miss (the new-numbers rule on numbers already held).
+  - OH&S: Occupational: 11 laws, 48 rows (REACH 23).
+  - No fold errors in any family.
 
 ## Parked for this step
 
