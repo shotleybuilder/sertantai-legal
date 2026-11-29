@@ -19,6 +19,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
   where the feed is proven wrong the Reader's commencement stands
   (`Merge.OwnCommencement.feed_first/3`; Waste, Water and Climate: Merge,
   Decision 1).
+  legislation.gov.uk's proven errors (`legislation_gov_uk_errors.json`) are
+  not: each law's entries are its own build input (`Store.Inputs`), so an
+  entry stales only its law (Waste, Water and Climate: Evidence; #210).
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
@@ -31,6 +34,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
       lib/sertantai_legal/scraper/change_vocabulary/evidence.ex
       lib/sertantai_legal/scraper/change_vocabulary/feed_savings.ex
       lib/sertantai_legal/scraper/change_vocabulary/feed_uris.ex
+      lib/sertantai_legal/scraper/change_vocabulary/legislation_gov_uk_errors.ex
       lib/sertantai_legal/scraper/change_vocabulary/merge.ex
       lib/sertantai_legal/scraper/change_vocabulary/parts.ex
       lib/sertantai_legal/scraper/change_vocabulary/placement.ex

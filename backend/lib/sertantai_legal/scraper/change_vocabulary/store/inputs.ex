@@ -8,6 +8,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Store.Inputs do
     id, extent, XML id), digested
   - `:law_text` — the stored law text's content (`ClmlStore.digest/2`)
   - `:feed` — the stored changes-feed pages' content
+  - `:legislation_gov_uk_errors` — the law's own entries in
+    legislation.gov.uk's proven errors (`LegislationGovUkErrors.digest/2`)
   - `:amendment_rules`, `:commencement_rules`, `:extent_rules` — each
     store's latest `read_at` over the rows the build reads: the amendment
     rules on the law; the commencement rules commencing the law or a law
@@ -27,13 +29,22 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Store.Inputs do
   """
 
   alias SertantaiLegal.Repo
+  alias SertantaiLegal.Scraper.ChangeVocabulary.LegislationGovUkErrors
   alias SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion, as: ExtentReadVersion
   alias SertantaiLegal.Scraper.AmendingLaw.Extent.Store, as: ExtentStore
   alias SertantaiLegal.Scraper.Amendment.{Index, TextAmenders}
   alias SertantaiLegal.Scraper.Commencement.Store, as: CommencementStore
   alias SertantaiLegal.Scraper.LegislationGovUk.ClmlStore
 
-  @keys [:lat_rows, :law_text, :feed, :amendment_rules, :commencement_rules, :extent_rules]
+  @keys [
+    :lat_rows,
+    :law_text,
+    :feed,
+    :amendment_rules,
+    :commencement_rules,
+    :extent_rules,
+    :legislation_gov_uk_errors
+  ]
 
   @doc "The fingerprints `of/3` takes (the lists it records beside them aside)."
   @spec keys() :: [atom()]
@@ -56,6 +67,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Store.Inputs do
         latest("SELECT max(read_at) FROM extent_rules WHERE source_law = ANY($1)", [
           extended(affecting, sources)
         ]),
+      legislation_gov_uk_errors: LegislationGovUkErrors.digest(law),
       affecting: Enum.sort(affecting),
       commencement_sources: Enum.sort(sources)
     }

@@ -100,6 +100,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary do
     do: if(Keyword.get(opts, key), do: Keyword.update!(opts, key, f), else: opts)
 
   defp build(law_name, doc, effects, provisions, opts, facts) do
+    rules = Evidence.rules(Keyword.get(opts, :legislation_gov_uk_errors, MapSet.new()))
+
     # the document's provisions as our rows name them (one namer, CV-S02):
     # "section-76-12" is OSRPA s.76(1), its (1)(2) repealed into one element
     xml_ids = Keyword.get(opts, :xml_ids, %{})
@@ -197,8 +199,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary do
       |> Enum.map(fn c ->
         %{c | claims: c.claims ++ AffectingMade.claims(c, Keyword.get(opts, :made, %{}))}
       end)
+      # legislation.gov.uk first where it differs, but not on its proven
+      # errors (Waste, Water and Climate: Evidence, Decisions 1-3)
       |> Enum.map(
-        &Evidence.resolve(&1, extent(provisions, &1.target), Map.get(facts, &1.target, %{}))
+        &Evidence.resolve(
+          &1,
+          extent(provisions, &1.target),
+          Map.get(facts, &1.target, %{}),
+          rules
+        )
       )
       |> existing()
       |> Enum.reject(&(&1.target == "?"))

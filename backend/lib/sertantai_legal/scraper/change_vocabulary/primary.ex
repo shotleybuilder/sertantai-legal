@@ -136,6 +136,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Primary do
       own_commencement: own,
       own_context: own_context,
       feed_errors: feed_errors(law),
+      legislation_gov_uk_errors:
+        SertantaiLegal.Scraper.ChangeVocabulary.LegislationGovUkErrors.for_law(law),
       title: title,
       parts: parts(law)
     ]

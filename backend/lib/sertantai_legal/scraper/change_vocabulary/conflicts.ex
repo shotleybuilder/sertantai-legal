@@ -40,8 +40,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Conflicts do
 
   @type value_conflict :: {atom(), {atom(), term()}, {atom(), term()}}
 
-  # a primary value and a derived one that say the same thing
-  @agree [{:operation, :substituted, :inserted}]
+  # a primary value and the markup's that say the same thing: its Addition
+  # marks a substitution's new words (CV-S08). The feed's "inserted" against
+  # the law's "substituted" is a disagreement: a quote's new number (asp
+  # 2002/3 s.29C; Waste, Water and Climate: Evidence, Decision 1)
+  @agree [{:markup, :operation, :substituted, :inserted}]
 
   @text ~w(inserted substituted repealed repealed_in_part renumbered)a
 
@@ -58,23 +61,51 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Conflicts do
     # build, 2026-11-06)
     derived = for s <- @legislation_gov_uk, Evidence.tier(s) == :derived, do: s
 
-    for {attribute, source} <- Enum.sort(r.sources),
-        Evidence.tier(source) == :primary,
-        value = Map.get(r, attribute),
-        s <- derived,
-        other <- Change.values(c, s, attribute),
-        other != value,
-        {attribute, value, other} not in @agree,
-        not placed_above?(c, attribute, value, other),
-        like?(c, s, attribute, value, other),
-        do: {attribute, {source, value}, {s, other}}
+    own =
+      for {attribute, source} <- Enum.sort(r.sources),
+          Evidence.tier(source) == :primary,
+          value = Map.get(r, attribute),
+          s <- derived,
+          other <- Change.values(c, s, attribute),
+          disagree?(c, s, attribute, value, other),
+          do: {attribute, {source, value}, {s, other}}
+
+    own ++ overridden(c, r)
   end
+
+  # legislation.gov.uk's value taken over the law's (`Evidence` overrides,
+  # Waste, Water and Climate: Evidence): the law's differing claim is still
+  # reported, primary first
+  defp overridden(c, r) do
+    for {attribute, source} <- Enum.sort(r.sources),
+        source in @legislation_gov_uk,
+        value = Map.get(r, attribute),
+        primary <- [:law_text, :commencement],
+        own <- Change.values(c, primary, attribute),
+        disagree?(c, source, attribute, own, value),
+        uniq: true,
+        do: {attribute, {primary, own}, {source, value}}
+  end
+
+  defp disagree?(c, s, attribute, value, other),
+    do:
+      other != value and {s, attribute, value, other} not in @agree and
+        not placed_above?(c, attribute, value, other) and
+        like_for_like?(c, s, attribute, value, other)
 
   # like for like (CV-S08 round 1): the feed's level speaks only for the
   # provision it placed the event on (its "words" on s.11(4)(b) is no claim
   # on the new s.11(4)(i)); its "in part" is the law's words omitted; its
   # first stage ("for specified purposes") is not the date the law brings
   # the change fully into force — the feed's own completing date is
+  @doc """
+  True when legislation.gov.uk's `other` (from source `s`) is a claim on
+  the same thing as the law's `value` (like for like, CV-S08 round 1):
+  what `Evidence` overrides on, and what is reported as a conflict.
+  """
+  @spec like_for_like?(Change.t(), atom(), atom(), term(), term()) :: boolean()
+  def like_for_like?(c, s, attribute, value, other), do: like?(c, s, attribute, value, other)
+
   defp like?(c, :feed, :level, :words, :provision),
     do: Evidence.placed_here?(c) and Change.value(c, :feed, :operation) != :repealed_in_part
 

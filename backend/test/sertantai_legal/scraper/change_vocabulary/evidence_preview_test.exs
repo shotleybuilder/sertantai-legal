@@ -30,12 +30,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
         {:feed, :date, ~D[2014-01-01]}
       ])
 
+  # the rules before the decisions: the law's text first throughout
+  defp law_first, do: %{Evidence.rules() | overrides: %{}, bound: [{:law_text, :extent}]}
+
   defp agree,
     do: change("key-b", [{:law_text, :operation, :repealed}, {:feed, :operation, :repealed}])
 
   test "legislation.gov.uk's value overrides the law's text where they differ" do
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:operation])
-    assert Evidence.resolve(differ(), "E+W").resolved.operation == :inserted
+    rules = EvidencePreview.feed_first(law_first(), [:operation])
+    assert Evidence.resolve(differ(), "E+W", %{}, law_first()).resolved.operation == :inserted
 
     r = Evidence.resolve(differ(), "E+W", %{}, rules).resolved
 
@@ -44,7 +47,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
   end
 
   test "where they agree, the law's text stays the winner, and its tier" do
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:operation])
+    rules = EvidencePreview.feed_first(law_first(), [:operation])
     r = Evidence.resolve(agree(), "E+W", %{}, rules).resolved
 
     assert {r.operation, r.sources.operation, r.tiers.operation} ==
@@ -52,7 +55,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
   end
 
   test "the override is legislation.gov.uk's entries in the table's own order, with their conditions; the table is unchanged" do
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:date, :level])
+    rules = EvidencePreview.feed_first(law_first(), [:date, :level])
     assert rules.table == Evidence.table()
 
     assert rules.overrides.date == [
@@ -68,7 +71,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
   end
 
   test "the feed's operation speaks only for the provision it places the effect on" do
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:operation])
+    rules = EvidencePreview.feed_first(law_first(), [:operation])
     assert rules.overrides.operation == [{:feed, :operation, :placed_here}, {:markup, :operation}]
 
     # WIA s.42(1A)(a): the feed substitutes s.42(1A); the quote inserts (a)
@@ -84,16 +87,16 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
   end
 
   test "the feed's effect extent first bounds the territory where it speaks" do
-    base = Evidence.resolve(differ(), "E+W").resolved
+    base = Evidence.resolve(differ(), "E+W", %{}, law_first()).resolved
     assert {base.territory, base.sources.territory} == {"E", :law_text}
 
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:bound])
+    rules = EvidencePreview.feed_first(law_first(), [:bound])
     assert Evidence.resolve(differ(), "E+W", %{}, rules).resolved.territory == nil
   end
 
   test "the diff counts each attribute's winner moved, from source to source, and the values changed" do
-    base = Enum.map([differ(), agree()], &Evidence.resolve(&1, "E+W"))
-    rules = EvidencePreview.feed_first(Evidence.rules(), [:operation, :date])
+    base = Enum.map([differ(), agree()], &Evidence.resolve(&1, "E+W", %{}, law_first()))
+    rules = EvidencePreview.feed_first(law_first(), [:operation, :date])
     candidate = Enum.map([differ(), agree()], &Evidence.resolve(&1, "E+W", %{}, rules))
 
     moves = EvidencePreview.diff(base, candidate)

@@ -145,9 +145,23 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
     commenced_by: [{:commencement, :commenced_by}, {:feed, :commenced_by}]
   ]
 
-  # what bounds where a change applies: the amending provision's extent
-  # (primary: its Act's extent clause, `bound/3`)
-  @bound [{:law_text, :extent}]
+  # legislation.gov.uk first where it differs from the law's text (Waste,
+  # Water and Climate: Evidence, Decisions 1 and 3, Jason 2026-11-29; RULES
+  # `amending-legislation-gov-uk-first-where-it-speaks`,
+  # `feed-differences-are-patterns-by-feed-coverage`): the feed's value,
+  # never the markup's (its one Substitution wraps a substitution's new
+  # numbers); its operation and level only where it places the effect on the
+  # change's own provision, never on a row Merge lent the event to
+  @overrides %{
+    operation: [{:feed, :operation, :placed_here}],
+    level: [{:feed, :level, :placed_here}],
+    date: [{:feed, :date_first, :not_made_day}, {:feed, :date, :not_made_day}]
+  }
+
+  # what bounds where a change applies: the feed's effect extent, else the
+  # amending provision's extent (its Act's extent clause; Decision 2, RULES
+  # `extent-feed-first-where-it-speaks`; `bound/3`)
+  @bound [{:feed, :effect_extent}, {:law_text, :extent}]
 
   @doc "The tier of a claim source: `:primary` (the legal text) or `:derived`."
   @spec tier(atom()) :: :primary | :derived | nil
@@ -168,11 +182,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
   `amending-legislation-gov-uk-first-where-it-speaks`); where they agree
   the law's text stays the winner, and its tier.
   """
-  @type rules :: %{table: keyword(), bound: [{atom(), atom()}], overrides: %{atom() => [tuple()]}}
+  @type rules :: %{
+          table: keyword(),
+          bound: [{atom(), atom()}],
+          overrides: %{atom() => [tuple()]},
+          errors: MapSet.t()
+        }
 
-  @doc "The rules the build resolves by: the table and the bound's sources."
-  @spec rules() :: rules()
-  def rules, do: %{table: @table, bound: @bound, overrides: %{}}
+  @doc """
+  The rules the build resolves by: the table, the bound's sources, the
+  overrides, and the law's proven legislation.gov.uk `errors` (`{target,
+  attribute}`: there the law's value stands; `LegislationGovUkErrors`).
+  """
+  @spec rules(MapSet.t()) :: rules()
+  def rules(errors \\ MapSet.new()),
+    do: %{table: @table, bound: @bound, overrides: @overrides, errors: errors}
 
   @doc """
   The change with each attribute chosen; `extent` is the provision's
@@ -184,8 +208,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
     chosen =
       rules.table
       |> Map.new(fn {attribute, order} -> {attribute, first(c, order, extent, facts)} end)
-      |> override(c, rules.overrides, extent, facts)
-      |> bound(first(c, rules.bound, extent, facts), extent)
+      |> override(c, rules, extent, facts)
+      |> bound(first(c, bound_entries(c, rules), extent, facts), extent)
       |> partial_with_date()
 
     value = &elem(chosen[&1], 0)
@@ -257,16 +281,45 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
 
   # legislation.gov.uk's value over the law's text where it gives another;
   # where they agree, or it gives none, the table's winner stays
-  defp override(chosen, c, overrides, extent, facts) do
-    Enum.reduce(overrides, chosen, fn {attribute, entries}, acc ->
+  # only where it says another thing like for like (`Conflicts.like_for_like?/5`:
+  # the law's "words repealed" is the feed's "repealed in part", WRA 1991
+  # s.17(4) by 1994 c.39 Sch.14; the feed's earlier partial stage is no other
+  # date, HSWA s.47(4)); never on a proven legislation.gov.uk error
+  defp override(chosen, c, rules, extent, facts) do
+    rules.overrides
+    |> Enum.reject(fn {attribute, _} -> MapSet.member?(rules.errors, {c.target, attribute}) end)
+    |> Enum.reduce(chosen, fn {attribute, entries}, acc ->
       with {v, source} <- acc[attribute],
            :primary <- tier(source),
-           {other, by} when other not in [nil, v] <- first(c, entries, extent, facts) do
+           {other, by} when other not in [nil, v] <- first(c, entries, extent, facts),
+           true <- Conflicts.like_for_like?(c, by, attribute, v, other) do
         %{acc | attribute => {other, by}}
       else
         _ -> acc
       end
     end)
+    |> with_date(chosen, c)
+  end
+
+  # the feed's date taken over the law's: its partial flag and commencing law
+  # with it, as its stages (Decision 3)
+  defp with_date(%{date: {_, :feed}} = now, %{date: {_, was}}, c) when was != :feed,
+    do: %{now | partial: from_feed(c, :partial), commenced_by: from_feed(c, :commenced_by)}
+
+  defp with_date(now, _was, _c), do: now
+
+  defp from_feed(c, attribute) do
+    case Change.value(c, :feed, attribute) do
+      nil -> {nil, nil}
+      v -> {v, :feed}
+    end
+  end
+
+  # a proven feed error on the extent: the law's bound
+  defp bound_entries(c, %{bound: bound, errors: errors}) do
+    if MapSet.member?(errors, {c.target, :extent}),
+      do: Enum.reject(bound, &(elem(&1, 0) == :feed)),
+      else: bound
   end
 
   # partial is the date's: a date from the law (its commencement, its own

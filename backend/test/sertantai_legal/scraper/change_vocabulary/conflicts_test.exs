@@ -18,10 +18,13 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.ConflictsTest do
   end
 
   test "a value's conflicts come in a fixed source order, markup then feed, in every VM (Maritime Safety: Store and build: a map's atom keys iterate in atom-table order)" do
+    # the feed placed elsewhere, so the law's text keeps the win (Waste,
+    # Water and Climate: Evidence, Decision 1)
     c =
       change("k0", "reg.12", [
         {:law_text, :operation, :repealed},
         {:feed, :operation, :repealed_in_part},
+        {:feed, :placed, "reg.1"},
         {:markup, :operation, :repealed_in_part}
       ])
 
