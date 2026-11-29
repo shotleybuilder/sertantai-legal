@@ -19,6 +19,14 @@ bugs:
     fix: "read the clause's purposes against the feed's complete record; partly only where the clause keeps purposes back"
     step: Commencement reader
     status: open
+  - pattern: "ModuleReach follows only a file's last module, so code stamps miss files their code reaches and the coverage tests can't see it (e.g. evidence.ex: Version missed conflicts.ex)"
+    category: module-reach-last-module-only
+    module: test/support/module_reach.ex; the stamps it exposes
+    affected: "8 stamps; the build's own part fixed here (8f177833)"
+    fix: "group modules by file and follow each; then complete each stamp and re-read or rebuild what moves"
+    step: Store and build
+    status: open
+    issue: 212
 ---
 
 # Session: Waste, Water and Climate: Evidence (ACTIVE)
@@ -243,10 +251,18 @@ The preview's operation moves (789 in the five families) were split by the law's
 - Names (Decision 4 (a), `settle_names.exs` in scratch, dry run then `--write`): 294 keys added to `evidence.json` (99 to 393), sorted; no existing entry changed. By shape: legislation-gov-uk-speaks 184, by design 95, both in one group 9, the Commencement reader's 6 (3 known limits by name, 3 parked).
 - **Five gates PASS** (`wwc-*-gate-strata-3`).
 
+## Check (todo 7)
+
+- **Golden, first run: 26/27.** The Coronavirus Act 2020 s.78 broke. Its s.89(1) sunset repeals s.78 for E+W+S (the law's text gives the territory), and the feed writes "repealed in part". The override made the territorial repeal a partial one, so Wales was never taken out. That is one reading, as "words repealed" is, so `like?/5` treats it as no disagreement (`e6e1bc98`). It moved no stored value in the five families.
+- **The stamp gap found on the way.** The build has decided overrides through `Conflicts` since Decision 1, but `conflicts.ex` was in no version, because `ModuleReach` follows only a file's last module (`evidence.ex`: `Resolved`). Fixing `ModuleReach` exposed 8 stamps (Jason: this step's dependency only, the rest parked, #212). So `Evidence.Resolved` moved to its own file, `Conflicts.Report` (the checks' report, reader code) was split out with its 7 callers migrated, and `conflicts.ex` and `evidence/resolved.ex` are now in `Version` and `FoldVersion`. `ChangeStaleness` compares the errors register as an input, missed in `2aa73093` and found by the full suite (`8f177833`).
+- **Rebuild 3:** restore point `wwc-evidence-rebuild-2`, then 1,092 laws and 527 labels 19:32 to 19:48, 0 failed.
+- **After it:** five gates PASS (`wwc-*-gate-strata-4`). V: round 1,318, Fire 219, EP 460, Maritime 116, Occupational 125. D is unchanged in every family. **Golden 27/27** (`wwc-golden-2`). `mix test`: the full suite's one failure (staleness inputs) fixed; the affected tests pass. Credo diff: no new issues.
+
 ## Parking list
 
 - Amending-law reader: quote-new-numbers-already-held — a quote re-listing held numbers read as inserting them (EPA 1990 s.153(1) by SI 2015/479)
 - Commencement reader: own-commencement-partly-against-feed-complete — the law's own commencement read partly where the feed says complete the same day (SI 2012/2079, 42 changes)
+- Store and build: module-reach-last-module-only — #212 (8 stamps; this step stamped its own Conflicts dependency)
 
 ## Parked for this step
 
