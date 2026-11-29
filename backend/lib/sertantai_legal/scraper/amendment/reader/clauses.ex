@@ -167,6 +167,22 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Clauses do
   defp parent_words?(%Text{parents: [p | _]}), do: p =~ ~r/\bfor\s+[“"][^”"]*[”"]\s*[—–:]\s*$/u
   defp parent_words?(_text), do: false
 
+  @word_caption ~r/(\b(?:Articles?|regulations?|sections?|rules?|paragraphs?)\s+\d+[0-9A-Za-z()]*)\s*\([a-z]+\)/u
+  # a place by number: "after paragraph 43", "For Article 3", "omit
+  # paragraph 43" (never "at the appropriate places", "omit the second
+  # subparagraph": the caption's "definitions" tells words there — 2013
+  # c.29 Sch.37 para.4, SI 2019/270 reg.4(3))
+  @numbered_place ~r/\b(?:after|before|for|omit)\s+(?:Articles?|regulations?|sections?|sub-?sections?|paragraphs?|rules?)\s+\(?\d/iu
+  @doc """
+  The text without a provision's one-word caption ("Article 3
+  (definitions)" → "Article 3") where it places by number; else as it is.
+  """
+  @spec no_word_caption(String.t()) :: String.t()
+  def no_word_caption(s) do
+    bare = Regex.replace(@word_caption, s, "\\1")
+    if bare =~ @numbered_place, do: bare, else: s
+  end
+
   @doc """
   The instruction's operation, its captions aside; an insertion quoting no
   provision "at the end" / "at the appropriate place" — and naming no kind
@@ -175,7 +191,10 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.Clauses do
   """
   @spec operation(Text.t()) :: {String.t(), String.t()} | nil
   def operation(text) do
-    case Operation.of(captionless(text)) do
+    # (a one-word caption too: "In Article 3 (definitions), after paragraph
+    # 43 insert— 44 …" inserts numbered paragraphs, never words — SI
+    # 2021/904 reg.3 on REACH; step close, 2026-11-28)
+    case Operation.of(captionless(%{text | instruction: no_word_caption(text.instruction)})) do
       {verb, verb} = op when verb != "inserted" ->
         if words_unnamed?(text.instruction) or words_listed?(text) or inline_words?(text),
           do: {verb, "words #{verb}"},

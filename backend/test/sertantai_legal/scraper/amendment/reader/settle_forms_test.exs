@@ -220,4 +220,67 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader.SettleFormsTest do
                Reader.read(d, "schedule-2-paragraph-1", %{}, [@explosives])
     end
   end
+
+  describe "an EU Article's bare paragraph under a lead (step close)" do
+    @reach Reader.law_ref("UK_eur_2006_1907", "Regulation (EC) No 1907/2006", "art")
+    @gas Reader.law_ref("UK_eur_2019_661", "Regulation (EU) 2019/661", "art")
+
+    # SI 2019/590 reg.91(1), (4) on the waste shipments Regulation's Article 50
+    test "\"In paragraph 2a\" under \"Article 50 is amended\" places 50(2a) (SI 2019/590 reg.91(4))" do
+      body =
+        ~S|<P1 id="regulation-90"><P1para><Text>Regulation (EC) No 1013/2006 of the European Parliament and of the Council on shipments of waste is amended as follows.</Text></P1para></P1><P1 id="regulation-91"><P1para><P2 id="regulation-91-1"><P2para><Text>Article 50 is amended as follows.</Text></P2para></P2><P2 id="regulation-91-4"><P2para><Text>In paragraph 2a, for the first sentence substitute—</Text><BlockAmendment TargetClass="unknown" TargetSubClass="unknown" Context="unknown" Format="double"><Text>The Secretary of State shall ensure that one or more plans are maintained.</Text></BlockAmendment></P2para></P2></P1para></P1>|
+
+      ts = targets(doc("UK_uksi_2019_590", body), "regulation-91-4", [@shipments])
+      assert ts == ["art.Article 50(2a)"], inspect(ts)
+    end
+
+    # SI 2021/543 reg.3(3)(b) on Regulation 2019/661's Article 3
+    test "\"in paragraph 2, …, for … and for … substitute\" keeps 3(2) for the second change (SI 2021/543 reg.3(3)(b))" do
+      body =
+        ~S|<P1 id="regulation-2"><P1para><Text>Regulation (EU) 2019/661 of the European Parliament and of the Council ensuring the smooth functioning of the electronic registry for quotas is amended as follows.</Text></P1para></P1><P1 id="regulation-3"><P1para><P2 id="regulation-3-3"><P2para><Text>In Article 3—</Text><P3 id="regulation-3-3-b"><P3para><Text>in paragraph 2, in the introduction, for “Union” substitute “United Kingdom” and for “Commission” substitute “appropriate regulator”;</Text></P3para></P3></P2para></P2></P1para></P1>|
+
+      ts = targets(doc("UK_uksi_2021_543", body), "regulation-3-3-b", [@gas])
+      assert ts != [] and Enum.all?(ts, &(&1 == "art.Article 3(2)")), inspect(ts)
+    end
+
+    # 2013 c.29 Sch.37 para.4 on the Vehicle Excise and Registration Act 1994, s.62(1)
+    test "definitions inserted \"at the appropriate places\" under a (definitions) caption stay words (2013 c.29 Sch.37 para.4)" do
+      fa = Reader.law_ref("UK_ukpga_1994_22", "Vehicle Excise and Registration Act", "s")
+
+      body =
+        ~S|<P1 id="regulation-3"><P1para><Text>The Vehicle Excise and Registration Act 1994 is amended as follows.</Text></P1para></P1><P1 id="regulation-4"><P1para><Text>In section 62(1) (definitions), at the appropriate places insert—</Text><BlockAmendment TargetClass="primary" TargetSubClass="unknown" Context="main" Format="default"><P2para><Text>“<Term>armed forces independence payment</Term>” means armed forces independence payment under a scheme,</Text></P2para></BlockAmendment><AppendText>, and</AppendText><BlockAmendment TargetClass="unknown" TargetSubClass="unknown" Context="unknown" Format="default"><P2para><Text>“<Term>personal independence payment</Term>” means personal independence payment under—</Text><P3><Pnumber>a</Pnumber><P3para><Text>the Welfare Reform Act 2012, or</Text></P3para></P3><P3><Pnumber>b</Pnumber><P3para><Text>the corresponding provision having effect in Northern Ireland,</Text></P3para></P3></P2para></BlockAmendment><AppendText>.</AppendText></P1para></P1>|
+
+      rules = Reader.read(doc("UK_ukpga_2013_29", body), "regulation-4", %{}, [fa])
+
+      assert rules != [] and Enum.all?(rules, &(&1.level == :words)),
+             inspect(Enum.map(rules, &{&1.level, &1.targets}))
+    end
+
+    # SI 2019/270 reg.4(3) on Regulation 788/2014's Article 2
+    test "\"In Article 2 (definitions), omit the second subparagraph\" is words, never the Article (SI 2019/270 reg.4(3))" do
+      law = Reader.law_ref("UK_eur_2014_788", "Regulation (EU) No 788/2014", "art")
+
+      body =
+        ~S|<P1 id="regulation-3"><P1para><Text>Commission Delegated Regulation (EU) No 788/2014 is amended as follows.</Text></P1para></P1><P1 id="regulation-4"><P1para><P2 id="regulation-4-3"><P2para><Text>In Article 2 (definitions), omit the second subparagraph.</Text></P2para></P2></P1para></P1>|
+
+      rules = Reader.read(doc("UK_uksi_2019_270", body), "regulation-4-3", %{}, [law])
+
+      assert rules != [] and Enum.all?(rules, &(&1.level == :words)),
+             inspect(Enum.map(rules, &{&1.level, &1.targets}))
+    end
+
+    # SI 2021/904 reg.3 on REACH Article 3 (definitions)
+    test "numbered definition paragraphs inserted after paragraph 43 are provisions (SI 2021/904 reg.3)" do
+      body =
+        ~S|<P1 id="regulation-2"><P1para><Text>Regulation (EC) No 1907/2006 of the European Parliament and of the Council concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals is amended as follows.</Text></P1para></P1><P1 id="regulation-3"><P1para><Text>In Article 3 (definitions), after paragraph 43 insert—</Text><BlockAmendment TargetSubClass="unknown" Context="unknown" TargetClass="unknown" Format="double"><P1><Pnumber>44</Pnumber><P1para><Text>relevant medical device: means a medical device within the scope of—</Text><P3><Pnumber>a</Pnumber><P3para><Text>the Medical Devices Regulations 2002;</Text></P3para></P3></P1para></P1><P1><Pnumber>45</Pnumber><P1para><Text>relevant in vitro diagnostic medical device: means a device within the scope of—</Text><P3><Pnumber>a</Pnumber><P3para><Text>the Medical Devices Regulations 2002;</Text></P3para></P3></P1para></P1></BlockAmendment></P1para></P1>|
+
+      rules = Reader.read(doc("UK_uksi_2021_904", body), "regulation-3", %{}, [@reach])
+      ts = Enum.flat_map(rules, & &1.targets)
+      assert "art.Article 3(45)(a)" in ts, inspect(ts)
+      refute "art.Article 3" in ts, inspect(ts)
+
+      assert Enum.all?(rules, &(&1.level == :provision)),
+             inspect(Enum.map(rules, &{&1.level, &1.targets}))
+    end
+  end
 end

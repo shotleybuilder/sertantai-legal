@@ -293,6 +293,7 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
   # ("omit “either”; and at the end insert—") its own level, brackets and
   # numbers; the quote is the clause's that introduces it
   defp rules(text, texts, law, source, terms) do
+    text = eu_paragraphs(text, law.kind)
     asideless = Clauses.no_effect_asides(text.instruction)
     entryless = Clauses.no_entry_names(asideless)
 
@@ -320,6 +321,22 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
           text
         )
   end
+
+  # an EU Article's bare paragraphs bracketed once, before the clauses
+  # split, as its rows name them: a sub-item under "Article 3 is amended
+  # as follows" ("In paragraphs 11, 13 and 14, for …") and the second
+  # clause of "in paragraph 2, …, for … substitute … and for … substitute"
+  # keep their paragraph (SI 2019/590 reg.91(4), SI 2021/543 reg.3(3)(b),
+  # SI 2019/696, SI 2019/720 Sch.2 para.17: had read as the Article; step
+  # close, 2026-11-28)
+  defp eu_paragraphs(%Text{} = text, :article),
+    do: %{
+      text
+      | instruction: Brackets.eu_paragraphs(text.instruction, :article),
+        parents: Enum.map(text.parents, &Brackets.eu_paragraphs(&1, :article))
+    }
+
+  defp eu_paragraphs(text, _kind), do: text
 
   # (`written`: the instruction as written, before its asides go — "in the
   # text of section 22 … as it has effect as substituted by that regulation"
@@ -450,7 +467,10 @@ defmodule SertantaiLegal.Scraper.Amendment.Reader do
             # own lettered paragraphs, which are words in the provision
             # defining ("after the definition of “x” insert— “y” means (a) …")
             r ->
-              whole? = c.text.inserted != [] and not (c.text.instruction =~ ~r/\bdefinitions?\b/i)
+              whole? =
+                c.text.inserted != [] and
+                  not (Clauses.no_word_caption(c.text.instruction) =~ ~r/\bdefinitions?\b/i)
+
               %{r | treatment: :quoted, level: if(whole?, do: :provision, else: r.level)}
           end
       end
