@@ -399,9 +399,26 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidenceTest do
       assert Evidence.resolve(c, nil).resolved.date == ~D[2013-10-01]
     end
 
+    test "the amending law's extent is a ceiling on the feed's effect extent (Decision 6)" do
+      # SI 2008/1597 reg.27(2)(h): the Mines Regulations 2014 (GB only)
+      # revoke it; the feed's effect extent says E+W+S+NI
+      wider = change([{:law_text, :extent, "E+W+S"}, {:feed, :effect_extent, "E+W+S+NI"}])
+      r = Evidence.resolve(wider, "E+W+S+NI").resolved
+      assert {r.territory, r.sources.territory} == {"E+W+S", :law_text}
+
+      # the feed narrower: the feed's, as before
+      narrower = change([{:law_text, :extent, "E+W+S"}, {:feed, :effect_extent, "E+W"}])
+      r = Evidence.resolve(narrower, "E+W+S+NI").resolved
+      assert {r.territory, r.sources.territory} == {"E+W", :feed}
+
+      # overlapping: what both reach
+      overlap = change([{:law_text, :extent, "E+W"}, {:feed, :effect_extent, "W+S"}])
+      assert Evidence.resolve(overlap, "E+W+S+NI").resolved.territory == "W"
+    end
+
     test "the feed's effect extent bounds the change first; the law's extent where the feed gives none" do
-      both = change([{:law_text, :extent, "E"}, {:feed, :effect_extent, "E+W"}])
-      assert Evidence.resolve(both, "E+W").resolved.territory == nil
+      both = change([{:law_text, :extent, "E+W"}, {:feed, :effect_extent, "E"}])
+      assert Evidence.resolve(both, "E+W").resolved.territory == "E"
 
       law_only = change([{:law_text, :extent, "E"}])
       assert Evidence.resolve(law_only, "E+W").resolved.territory == "E"

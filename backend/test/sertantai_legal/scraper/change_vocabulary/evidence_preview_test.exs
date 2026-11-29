@@ -87,11 +87,10 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidencePreviewTest do
   end
 
   test "the feed's effect extent first bounds the territory where it speaks" do
-    base = Evidence.resolve(differ(), "E+W", %{}, law_first()).resolved
-    assert {base.territory, base.sources.territory} == {"E", :law_text}
-
+    # the feed narrower than the law (the law's extent a ceiling, Decision 6)
+    narrower = change("key-c", [{:law_text, :extent, "E+W"}, {:feed, :effect_extent, "E"}])
     rules = EvidencePreview.feed_first(law_first(), [:bound])
-    assert Evidence.resolve(differ(), "E+W", %{}, rules).resolved.territory == nil
+    assert Evidence.resolve(narrower, "E+W", %{}, rules).resolved.territory == "E"
   end
 
   test "the diff counts each attribute's winner moved, from source to source, and the values changed" do

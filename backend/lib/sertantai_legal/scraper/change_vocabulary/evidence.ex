@@ -164,7 +164,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
       rules.table
       |> Map.new(fn {attribute, order} -> {attribute, first(c, order, extent, facts)} end)
       |> override(c, rules, extent, facts)
-      |> bound(first(c, bound_entries(c, rules), extent, facts), extent)
+      |> bound(ceiling(c, bound_entries(c, rules), extent, facts), extent)
       |> partial_with_date()
 
     value = &elem(chosen[&1], 0)
@@ -267,6 +267,26 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
     case Change.value(c, :feed, attribute) do
       nil -> {nil, nil}
       v -> {v, :feed}
+    end
+  end
+
+  # the bound: the first source that speaks, cut to the amending law's own
+  # extent where that speaks too: no law changes what lies beyond its extent
+  # (Waste, Water and Climate: Evidence, Decision 6: the GB-only Mines
+  # Regulations 2014 against the feed's E+W+S+NI)
+  defp ceiling(c, entries, extent, facts) do
+    case for(e <- entries, {v, _} = said = first(c, [e], extent, facts), v != nil, do: said) do
+      [] -> {nil, nil}
+      [{v, :feed}, {law, :law_text} | _] -> cut(v, law)
+      [said | _] -> said
+    end
+  end
+
+  defp cut(feed, law) do
+    case Territory.subtract(feed, Territory.subtract(feed, law) || "") do
+      ^feed -> {feed, :feed}
+      nil -> {law, :law_text}
+      both -> {both, :law_text}
     end
   end
 
