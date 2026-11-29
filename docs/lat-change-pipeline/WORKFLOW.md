@@ -402,6 +402,8 @@ So a catalogue or tool edit stales nothing stored, and a reader fix stales build
 
 7. **Yield against the feed** (Waste, Water and Climate: Amending-law reader, 2026-11-28; AMENDING-LAW-READER §6): `yield/feed_yield.py` over a fresh read of every amending law, run alone, gives the feed's text changes met by a rule and the unmet groups; each fix's reach is found by code, re-read and spliced, and every fresh diff is read in full and arbitrated by the feed's own pairs before the next fix batch. Recorded at each step; not yet a pass rule item (a later version's).
 
+8. **Checked rows before the close** (Waste, Water and Climate: Amending-law reader, 2026-11-28): after the Settle write, `mix lat.label_checked --list` against the last close's list; every new changed row is traced by its stored changes to the reading or step that moved it. A right reading can move a row (a later step's fault, raised); a misread can show only there (fixed in-step). Run `mix format` before every write: the reader's stamp hashes raw text.
+
 **Pass rule** (Decision 1, Jason 2026-11-06, Maritime Safety: Amending-law reader):
 - the read pass is current (`mix lat.stale --family F` shows no `:amending_reader`);
 - the gate prints PASS: every L group named `known:`, the D groups `known:` by coverage unless reviewed otherwise;

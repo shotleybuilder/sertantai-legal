@@ -241,3 +241,12 @@ Maritime Safety (second family, 2026-11-06, `.claude/sessions/lat-change-pipelin
   - A "no record" proposal is read, never stamped. Two misread classes were inside the 84 "no record" groups.
   - After the last fix, preview all amenders (`--preview --all`, 16 min), then check that the write changes the same laws. The follow-up over-reach (a title's year as a list item) showed only there.
   - A build can print "built N laws" with every law FAILED. Count the FAILED lines before the gates.
+
+### Waste, Water and Climate (the round, 2026-11-26 → 2026-11-29)
+
+`.claude/sessions/lat-change-pipeline/2026-11-26-waste-water-and-climate-amending-law-reader.md`, with three named sessions (EU article naming, amending Schedules, yield).
+- **Settle:** two writes after five misread classes found in the first's gates (lettered Articles, an inserted EU Article's title number, tables of places, Schedules of modifications, EU paragraphs); 89 groups named; catalogue accepted.
+- **Close:** the step close's checked rows found two more of this reader's classes (an EU Article's bare paragraph under a lead; a one-word "(definitions)" caption deciding the level), fixed with a third write; the other steps' failures raised one issue per step (#206–#209).
+- **Final:** round 808 groups, every switched family's gate PASS; golden 27/27; operation agreement 93.4% (round).
+- **Lessons:** format before the write (a whitespace re-wrap staled every index); read the checked rows' new changes before the close; a reader fixture's law title has no year.
+

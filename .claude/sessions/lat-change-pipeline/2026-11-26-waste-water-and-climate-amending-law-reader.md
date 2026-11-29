@@ -1,11 +1,48 @@
 ---
 session: 'Waste, Water and Climate: Amending-law reader'
-status: suspended
-suspended: '2026-11-27'
-suspended_reason: 'The three named sessions are closed: EU article naming (764fd74e), amending Schedules (15f092d2), yield (2026-11-28, partial: round yield 81.1% → 84.8%; remaining round groups parked by size). The catalogue accepted 2026-11-28 (bce30c8a). Next: the Settle write (todo 7), on Jason''s go'
+status: closed
 opened: '2026-11-26'
+closed: '2026-11-29'
+outcome: partial
 family: 'Waste, Water and Climate (round)'
+summary: >
+  The round's amending-law reader step: four writes (first, Settle twice, close), seven misread classes fixed test first in
+  the Settle and the close beside the three named sessions' work; every gate of the round and the four switched families
+  PASS (round 808 groups named), golden 27/27, catalogue accepted. The step close FAILs only on other steps' checks
+  (Sources 19, Extent reader 9, checked rows, stale labels), raised one issue per step (#206-#209).
 bugs:
+  - pattern: "Amending laws first read in this step lack Schedules, feeds or introductions in the store (19: SI 2019/583 Schedules for EU 2007/1497, asp 2012/5 feed, SI 1999/416 introduction …)"
+    category: amending-sources-not-held
+    module: sources
+    affected: 19
+    fix: "mix lat.sources --family F --fetch on Jason's go"
+    step: "Sources"
+    status: open
+    issue: 206
+  - pattern: "No-bound extent groups not named for amending laws first read in this step (9 groups: SI 2019/583 law_no_powers 18 changes, introduction not held; 2013 c.22 unread statement …)"
+    category: extent-no-bound-new-amenders
+    module: amending_law/extent
+    affected: 9
+    fix: "After the Sources fetch, re-run the extent check and name or fix what is left"
+    step: "Extent reader"
+    status: open
+    issue: 207
+  - pattern: "CLP Art.37(7)-(9) ended in GB by SI 2019/720's 1-5 substitution (2020-12-31) are not revived by SI 2026/484's later E+W+S substitution of Article 37 (7 checked rows)"
+    category: revival-after-territorial-ending
+    module: change_vocabulary/label
+    affected: 7
+    fix: "Revive a row ended in one territory when an ancestor's later whole substitution there shows its text"
+    step: "Label fold"
+    status: open
+    issue: 208
+  - pattern: "An amending change dated from the amending law, not the order commencing it (NISI 1997/1774 reg.7(3) by 2005 c.15 Sch.17: 2005-04-07, not 1.4.2006 by SI 2006/378; NISR 1993/37 reg.6(3)(b) by SR 2003/152: 2003-04-25, not 30.5.2003)"
+    category: amending-change-dated-by-amender
+    module: commencement/amending.ex
+    affected: 2
+    fix: "Date by the order or clause stage commencing the amending provision; review both checked rows' expectations"
+    step: "Commencement reader"
+    status: open
+    issue: 209
   - pattern: "The amendment catalogue's fixture is behind the notes table: the same 1,436 amending laws and 161 patterns, but 34 more provisions read (15,008 → 15,042) and 14 patterns' counts changed"
     category: fixture-behind-store
     module: test/fixtures/amendment_patterns
@@ -183,9 +220,75 @@ bugs:
     fix: "Known limit until Sources holds text for them (39 rows); SI 1995/2586 confirmed PDF only at the fetch"
     step: "Sources"
     status: open
+  - pattern: "Settle classes: a lettered Article lost its letter (Omit Article 58a read as 58); an inserted EU Article's title number unread (Article 37A); a table of places crossed numbered columns (SI 2014/1771 Sch.2); a Schedule of modifications read as 42 text changes (SI 1974/1885); an EU 'after paragraph 3 insert' read as Article 3A"
+    category: settle-misread-classes
+    module: amendment/reader, amending_law/text.ex, amending_law/listed_places.ex
+    affected: 119
+    fix: "Fixed 35a7b513 (tests in settle_forms_test)"
+    step: "Amending-law reader"
+    status: fixed
+  - pattern: "An EU Article's bare paragraph lost under a lead or in a second clause ('In paragraph 2a' read as Article 50; SI 2021/543 reg.3(3)(b)'s second change on Article 3), and a one-word (definitions) caption deciding the level (SI 2021/904 reg.3 read as words)"
+    category: eu-bare-paragraph-under-lead
+    module: amendment/reader.ex, reader/brackets.ex, reader/clauses.ex
+    affected: 30
+    fix: "Fixed 321604f3: eu_paragraphs before the clause split; lettered numbers; no_word_caption only where the place is a number"
+    step: "Amending-law reader"
+    status: fixed
+  - pattern: "REACH Article 3's definition rows hold no CLML id (136 of 1,322 rows), so the vocabulary's held set lacks them and a words change read right on 3(11), (13), (14) is lifted to Article 3 (SI 2019/758 Sch.1 para.4(6), (9); checked row Art.3)"
+    category: eu-rows-without-xml-id
+    module: lat_parser
+    affected: 3
+    fix: "Named known limit (RULES); the parse to give EU definition rows their ids"
+    step: "LAT parser"
+    status: open
+decisions:
+  - what: "Fix the Settle's five new misread classes before closing (a)"
+    why: "Each over the triage size in this reader's code; the first Settle gates showed them"
+    result: "119 rules in 35 laws corrected; second Settle write 0 failed, gates PASS after 89 names"
+  - what: "Write the 89 gate names and accept the catalogue with asp 2019/15 s.1's move (a)"
+    why: "Every group read in its words; the move is a right reading (s.A1 inserted)"
+    result: "All five gates PASS; AmendmentPatternsTest 480/480"
+  - what: "Restamp after the commit's auto-format"
+    why: "ReaderVersion hashes raw text; a whitespace re-wrap staled every index"
+    result: "2,075 laws re-read, 0 changed"
+  - what: "At the failed step close: fix this reader's two new classes, raise the rest one issue per step (Jason)"
+    why: "Two checked rows moved by this reader's misreads; the rest are other steps' (Sources, Extent, Label fold, Commencement)"
+    result: "Close write 16 laws as previewed; #206-#209 raised"
+metrics:
+  writes: { first: 873, settle_1: 2076, settle_2: 2076, close: 2075 }
+  round_gate: { groups: 808, named: 808 }
+  switched_gates: { fire_and_ohs: 191, environmental_protection: 292, maritime_safety: 114, occupational: 158 }
+  operation_agreement: { round: 93.4, fire_and_ohs: 93.0, environmental_protection: 91.8, maritime_safety: 95.8, occupational: 91.6 }
+  golden: { pass: 27, of: 27 }
+  checked_rows: { baseline_changed: 46, close_changed: 56 }
+  step_close: { sources: 19, extent_reader: 9, checked_rows: 56, stale_laws: 565 }
+lessons:
+  - title: "Format before the write, never at the commit"
+    detail: "The pre-commit hook re-wrapped targets.ex after the Settle write; ReaderVersion hashes raw file text, so every amending law's index went stale with no reading changed (25-minute restamp)."
+    tag: tooling
+  - title: "The step close's checked rows find misreads the gates do not"
+    detail: "REACH 3(45)(a) and Article 3 moved only in the checked rows; a right reading (CLP Art.37's GB ending) can also move them, a later step's fault. Trace each new changed row by its stored changes."
+    tag: data
+  - title: "A one-word caption can be the only sign of words"
+    detail: "Dropping '(definitions)' fixed EU numbered insertions but turned 'at the appropriate places insert' and 'omit the second subparagraph' into provisions; the full preview caught both before the write."
+    tag: data
+  - title: "Hand fixtures that pass without the fix test nothing"
+    detail: "Twice here (the table of places, REACH Art.3): the real law's context was missing; a reader fixture's law title also needs no year or the reader returns []."
+    tag: tooling
+artifacts:
+  - backend/lib/sertantai_legal/scraper/amendment/reader/modifying_schedule.ex
+  - backend/test/sertantai_legal/scraper/amendment/reader/settle_forms_test.exs
+  - backend/data/reports/amending-reader/wwc/review-settle.md
+  - backend/data/reports/amending-reader/wwc/step-close-2.txt
+depends_on:
+  - 2026-11-26-waste-water-and-climate-extent-reader.md
+  - 2026-11-27-amending-law-reader-yield.md
+enables:
+  - "Waste, Water and Climate: Merge"
+  - "Sources fetch #206, then Extent reader #207"
 ---
 
-# Session: Waste, Water and Climate: Amending-law reader (SUSPENDED)
+# Session: Waste, Water and Climate: Amending-law reader (CLOSED)
 
 ## Problem
 
@@ -202,8 +305,8 @@ Step 6 of the round. Each amending provision's own words must give the right ame
 - ✅ 4. Find: the 15 parked bugs' reach (round and corpus); review every L group not named, widest first; Decisions; `--write` names
 - ✅ 5. Fix: the gate's `fix:` classes and the 15 parked bugs, test first; field diff per fix; `--preview --all` after the last (twice). Then suspend for the three named sessions (suspended 2026-11-27: EU article naming first)
 - ✅ 6. Fix: catalogue cold dry run to a scratch copy, held moves to Jason, `--accept` (two cold runs; five moves decided (a); `3b74c86d`)
-- ⬜ 7. Settle: the last write after the last reader commit (restore point); round and switched families rebuilt; golden 27/27; gates PASS; final yardstick; `mix test`, Credo diff, Dialyzer
-- ⬜ 8. Check and close: `mix lat.step_close`; RULES, WORKFLOW §6, the skill's history, gotchas; meta row; bugs updated; commits by path; step report; no push unless asked
+- ✅ 7. Settle: the last write after the last reader commit (restore point); round and switched families rebuilt; golden 27/27; gates PASS; final yardstick; `mix test`, Credo diff, Dialyzer
+- ✅ 8. Check and close: `mix lat.step_close`; RULES, WORKFLOW §6, the skill's history, gotchas; meta row; bugs updated; commits by path; step report; no push unless asked
 
 ## Pass rule (fixed)
 
@@ -508,3 +611,112 @@ Tests are in `test/sertantai_legal/scraper/amendment/reader/waste_water_climate_
 - **Options:** (a) accept all, the limit named; (b) hold s.70(8)(b) as `pending` and accept the rest.
 - **Recommendation: (a).** The class's operation was already "repealed" before the move; the move only adds the right place.
 - **Decided (a), Jason 2026-11-28:** `--accept` (`yield/catalogue-accept-2026-11-28.txt`) wrote the 31 new patterns and dropped the 9; the 11 held moves were written into `expected.json` as the dry run read them (NIA 2011/5 s.5(2)(b) drifted only after the regenerated examples; right: words substituted and inserted). `AmendmentPatternsTest` 481/481; full suite 13,031/13,032 (one flaky, passed on rerun). Code `bce30c8a`. Next: the Settle write (todo 7), on Jason's go.
+
+## Settle write (todo 7)
+
+- **Jason's go (2026-11-28):** "continue with the parent step's Settle write".
+- **Before:** every amending law is stale on this reader's stamp (2,353 on old code, 15 never read). The yield's new files also staled the Commencement and Extent readers' stamps, so each family's chain re-reads those too (zero-diff expected). Round chain: amendments 1,115, own commencement 675, amending 981, orders 111, extents 1,602, then the build and the stale check.
+- **Restore point:** `restore-points/2026-11-28-wwc-amending-settle`, the six tables (amendment_rules, commencement_rules, extent_rules, lat_events, provision_change_claims, provision_changes) and `amendment-index-wwc-amending-settle.tar.gz`. (`nas-backup.sh --tag` adds the date itself: pass the bare name.)
+- **The chains** (`lat.reread --family F --run --tag wwc-settle-<family>`; the first try lacked `--tag` and wrote nothing), in order: the round, Fire and OH&S, Environmental Protection, Maritime Safety, Occupational. Logs `wwc/settle-<family>.log`.
+- **Result:** all five chains exit 0, 0 FAILED, 66 min (the round 43 min: amendments 1,186 s, extents 771 s, build 222 s). Built: the round 565, Fire and OH&S 139, Environmental Protection 122, Maritime Safety 117, Occupational 149. Each family's change register 0 stale, no `:amending_reader` (pass item 1). LAT or labels still stale on `fold_version`/`labels_version` (Label fold's, Store and build's). Logs `reread/wwc-settle-<family>-<substep>.txt`.
+- **Golden:** 27/27 (`wwc/settle-golden.txt`).
+- **Yardstick and strata** (`wwc/settle-strata-<family>.txt`): the round 16,613 changes the law's text states (from 13,430 at write 1), operation agreement where both state it 93.4% (92.6%), level 97.8%; A 13,505, D 1,244, L 1,864. Fire and OH&S 93.0%; EP 91.8%; Maritime 95.8%; Occupational 92.9%.
+- **Gates** (`wwc/settle-gate-<family>.txt`): FAIL on new groups not named, as expected after the reader sessions: the round 76 (59 unreviewed and 17 `fix:` groups from review 1 still holding changes), Fire and OH&S 10, EP 13, Maritime 8, Occupational 12. Under review.
+- **Review of the unnamed groups** (dumps `wwc/settle-dump-<family>.json`). Most are right readings legislation.gov.uk does not record (EU law amended at Brexit; SI 2011/971 on WSI 2005/1806; "omit the words 'This Regulation shall be binding …'" after the last Article). New misread classes at or over the triage size:
+  1. **An inserted EU Article's quote read as Articles 1, 2, 3**: SI 2025/100 art.12 "After Article 2 insert— Article 2a …" read as Articles 1–3 (the quote's heading number lost). SIs 2019/620, 2020/1557, 2022/1173, 2023/850, 2025/100, 2020/1418, 2019/720: about 57 changes, 7 laws.
+  2. **A lettered Article loses its letter**: "Omit Article 58a" (SI 2019/590), "Omit Articles 18a, 20, 21 and 22" (SI 2018/1407), "Omit Articles 5a to 5c" (SI 2025/100), "Omit Article 53a/b/c" (SI 2022/1037) read as repeals of Articles 58, 18, 5, 53. 6 changes, 4 laws; each repeals the wrong Article.
+  3. **A list of provisions reads paragraphs it never names**: SI 2014/1771 reg.3(3) "regulation 11(7); regulation 11(8); …" adds reg.11(1), 11(2) and the like (27 changes); NISR 2020/330 reg.12(2) likewise (7).
+  4. **A modifications Schedule read as text amendments**: SI 1974/1885 reg.2(b) "shall have effect subject to the modifications specified in that Schedule" on the Explosives Act 1875: 42 changes read as substitutions and insertions (Fire and OH&S).
+  5. **An EU "paragraph" read as an Article**: SI 2019/583 reg.4(2) "After paragraph 3 insert—" → Article 3A–3E; SI 2019/758 Sch.1 para.2(4) → Article 2A, 2B. 5 changes, 2 laws.
+- **Below the triage size** (named known limits): 2026 c.23 Sch.25 para.4(2) "Before Schedule A1 insert—" read as s.1(1)… (5); SI 2023/1267 Sch. para.59–60 "Articles 39(5)(a) and 40(3)(a)" second place given the first's number (2); "Regulation (EC) No 1497/2007" read as an Article's "(EC)" (2); 2007 c.15 Sch.10 para.26 "(b) and (c)" placed under both s.96(6) and (7) (3); SI 1994/1386 reg.3 deletions also on reg.7(1) (5).
+- **The 17 `fix:` groups from review 1** still holding changes: their changes are now right (the junk crossed targets name no row); renamed by their standard cause.
+
+### Decision: the Settle's new misreads (2026-11-28)
+
+- **Question:** the Settle gate finds five new misread classes, about 140 changes. Fix them now, at the cost of a second Settle write, or carry them to a later version with the 22 groups?
+- **Aim:** `binds-on-date`. Classes 2 and 4 make labels wrong: an Article shown repealed that is in force (Articles 5, 18, 53, 58), and Explosives Act sections shown amended that are only modified.
+- **Options:**
+  - **(a) Fix the five, test first, then a second Settle write and gate review.** About half a day: the fixes, the write (about 70 min, every amending law again), the gates.
+  - **(b) Name all five as known limits carried to a later version.** The gates pass today; the wrong repeals and modifications stay in the labels until then.
+  - **(c) Fix only 2 and 4** (the wrong-label classes, small and contained); carry 1, 3 and 5. Still one more Settle write.
+- **Recommendation: (a).** The second write costs the same for one class as for five, and classes 1, 3 and 5 are each a contained form.
+- **Decided (a), Jason 2026-11-28:** fix all five, test first, then a second Settle write and gate review.
+
+### Settle fixes (2026-11-28, test first: `reader/settle_forms_test.exs`, 12 tests, each red without its fix)
+
+- **Lettered Article** (class 2): `Targets` item and `numbers/2` take an EU number's lower-case letter ("58a"; `@number`). 
+- **Inserted Article's own number** (class 1): `AmendingLaw.Text` reads "Article 3a", "Article A1" in a quote's `<Number>` or a Pblock's `<Title>`, and a group title "Article 37A Procedure …"; `Targets.provision_path?/1` and `EuSpelling.target/1` take a leading letter (A1).
+- **EU paragraph after a paragraph** (class 5): `Targets.subsection_anchor/3` reads an EU "after paragraph 3" bare.
+- **Two tables read as one** (class 3): `ListedPlaces.table_items/1` reads each table under its own header (SI 2014/1771 Sch.2 Pts 1 and 2: "regulation (1)(2)" from Part 2's column numbers had crossed (1), (2) onto every regulation); a "Schedule | Paragraph" table reads "Schedule N paragraph M". NISR 2020/330 reg.12(2) is a different path, 7 changes on 1 law: a named known limit.
+- **A Schedule of modifications** (class 4): `Reader.ModifyingSchedule` (new; in this reader's and the catalogue's stamps) — a Schedule whose Reference's provision says "shall have effect subject to the modifications" changes no text; the lead's own words join `@modification`.
+- **Catalogue drift:** asp 2019/15 s.1 now reads s.A1 inserted ("Before section 1 … insert— A1"), right; a held move for Jason with the next cold dry run.
+- Reader, amending_law and architecture tests green apart from that drift; Credo diff adds no issues; 8 laws added to `regression.txt`.
+- **Reach** (`wwc/settle-fix-preview-diff.json`, `--preview --all`): within the 2,076 amending laws the Settle read, 119 rules in 35 laws change, each read: the five classes, plus the same forms elsewhere (Articles 13a, 30a, 32a, 59a, 12a kept; s.A1, s.A2, reg.A12, reg.A48 inserted where nothing was; SI 2019/308 and SI 2023/1394 EU paragraphs 3(3A), 2(2A); SIs 1974/1941, 1943, 1986, 2013 Sch.2 likewise Schedules of modifications). One regression found and fixed before the write: NISI 2007/611 art.7(1)'s group title "Article 4 offences: clean-up costs" read as Article 4 (the Article title form now needs a capitalised heading; test added). Re-preview: 34 laws changed as read; `--preview --regression` reaches the same laws inside the Settle (37 outside are other families' amenders stale since yield, for their steps).
+- **Second Settle write:** restore point `restore-points/2026-11-28-wwc-amending-settle-2` (six tables and the index tar); chains tagged `wwc-settle2-<family>`, logs `wwc/settle2-<family>.log`.
+- **Second write result:** all five chains exit 0, 0 FAILED, 25 min (the round 13 min: amendments 460 s, build 218 s; the commencement and extent re-reads had nothing stale). Built 565, 139, 122, 117, 149; each family's change register 0 stale (pass item 1). Logs `reread/wwc-settle2-<family>-<substep>.txt`.
+- **After the second write:** golden 27/27 (`wwc/settle2-golden.txt`). Operation agreement where both state it: round 93.4%, Fire and OH&S 93.0%, EP 91.8%, Maritime 95.8%, Occupational 91.6%. Gates FAIL only on groups not named: round 59 (46 unreviewed, 13 review-1 `fix:` groups whose changes now read right), Fire and OH&S 7, EP 13, Maritime 8, Occupational 10. Each read (`wwc/review-settle.md`): 81 right readings legislation.gov.uk records nothing of (or records with no operation), 8 one-law wordings (named known limits, under the triage size), among them SI 2025/100 art.14's two-letter "Article 3za" (7).
+- **Catalogue cold dry run** (`wwc/settle-catalogue-dry.txt`, 1,092 laws, 766 s): 0 new patterns, 0 unclassified; 1 pattern no longer seen (SI 1974/1885's modifications, now no change); one held example moves: asp 2019/15 s.1 none → inserted provision (s.A1), right.
+
+### Decision: the Settle's names and the catalogue's held move (2026-11-28)
+
+- **Question:** write the 89 proposed group names (`wwc/review-settle.md`) into `disagreements.json`, and accept the catalogue with asp 2019/15 s.1's move?
+- **Aim:** `binds-on-date`; the gates pass only with every group named.
+- **Options:** (a) write both as proposed; (b) review the names first; (c) hold the catalogue move.
+- **Recommendation: (a).** Every group was read in its words; the move is a right reading.
+- **Decided (a), Jason 2026-11-28:** the 89 names written into `disagreements.json` (sorted keys; 76 new, 13 review-1 `fix:` groups renamed); the catalogue accepted (`wwc/settle-catalogue-accept.txt`; asp 2019/15 s.1 → s.A1 inserted; SI 1974/1885's pattern gone); `AmendmentPatternsTest` 480/480.
+- **Gates after naming** (`wwc/settle2-gate-named-<family>.txt`): PASS on all five, every group known: round 809, Fire and OH&S 191, EP 292, Maritime 114, Occupational 158.
+- **Checks:** full `mix test` 13,044 passed, 0 failed (`wwc/settle2-mix-test.txt`); Credo diff no new issue; Dialyzer passed. Code committed with hooks: `35a7b513`.
+- **The commit's format staled the index.** The pre-commit hook asked for `mix format`; it re-wrapped `targets.ex` (whitespace only, after the write), and `ReaderVersion` hashes raw file text, so every amending law's index stamp (`49e7c6fb4772`) no longer matches the code (`daf8afeaf04d`). The stored rules are the code's readings; a re-read should change none. Needs a restamp run before the step close (`lat.reread` per family, about 25 min, expected zero rule changes) — asked of Jason.
+- **Restamp (Jason's go):** five chains `wwc-restamp-<family>`, about 25 min: every amending law re-read, 0 changed (round 1,117 laws 39,328 rules; Fire and OH&S 287/7,746; EP 305/6,015; Maritime 168/2,621; Occupational 198/2,073); builds 0 FAILED; each family's change register 0 stale. The `amending_reader` counts the stale report prints are corpus-wide (other families' built laws: 288 amenders on old code, for their steps).
+
+## Step close (todo 8)
+
+`mix lat.step_close --family "Waste, Water and Climate" --step "Amending-law reader"` (`wwc/step-close.txt`): **FAIL**. Feed, Markup, Commencement and Amending-law reader gates PASS; Sources FAIL 18, Extent reader FAIL 9, Checked rows FAIL 57, Stale laws 565 (labels, as at the previous close).
+
+- **Sources 18:** amending laws newly read in this step whose Schedules, feeds, orders or introductions are not held (SI 2018/1407, 2019/583, 2019/550, 2019/846, 2020/1418, 2021/898 Schedules for EU law; asp 2000/5, asp 2012/5, 2017 c.4 feeds; SI 1999/416, 1997/2971 introductions; 4 stale). A fetch, the Sources step's.
+- **Extent reader 9:** no-bound groups not named, from the same newly read laws (6 `law_no_powers`, 5 of them "introduction not held"; 3 `same_or_not_named`; 1 `unread_statement`, 2013 c.22). The Extent reader's gate; most clear with the Sources fetch.
+- **Checked rows 57 (46 at the baseline, all parked with the Commencement reader):** 11 new, moved by this step's writes (`wwc/settle-checked-list.txt`), each traced:
+  - **CLP Art.37(5)(c)(iv), (7), (8), (9)(a), (9)(d)(i), (ii), (iv) (7 rows):** SI 2019/720 Sch.2 para.33's substitution of Article 37 now reads its quote's own number (the Settle's Article title fix), so its paragraphs 1–5 end the old 6–9 in GB on 2020-12-31 (batch 7 rule) — right. SI 2026/484's later substitution of Article 37 (E+W+S, 2026-05-21) does not bring them back: the Label fold's revival. → Label fold.
+  - **REACH Art.3 (1 row):** SI 2019/758 Sch.1 para.4(6), (9) "In paragraphs 11, 13 and 14, for …" placed on Article 3 itself, the bare EU paragraph numbers lost. This step's class: 9 rules, 5 laws (SI 2019/590 "paragraph 2a/4a/4b", SI 2019/696, SI 2021/543, SI 2019/720 Sch.2 para.17) — over the triage size.
+  - **REACH Art.3(45)(a) (1 row):** SI 2021/904 reg.3 "In Article 3 (definitions), after paragraph 43 insert— 44 … 45 …" read as words (paragraphs 44–45 are numbered provisions), so 3(45)(a) gets nothing. This step's; 1 law, 2 rules (under the size).
+  - **NISI 1997/1774 reg.7(3) (1 row):** 2005 c.15 Sch.17 Pt.2's words repeal now read (right; legislation.gov.uk shows it), dated 2005-04-07 from the Act, not 1.4.2006 by SI 2006/378. → Commencement reader (date).
+  - **NISR 1993/37 reg.6(3)(b) (1 row):** SR 2003/152's repeal dated 2003-04-25, the row's note and expectation 30.5.2003. → Commencement reader (date).
+
+### Decision: the step close's new failures (2026-11-28)
+
+- **Question:** fix this step's two new classes now (a lost bare EU paragraph, 9 rules in 5 laws; a numbered definition paragraph read as words, 1 law), or park them and close?
+- **Aim:** `binds-on-date`: REACH Article 3's paragraphs carry the wrong change today.
+- **Options:** (a) fix both test first, re-read the 6 laws, rebuild the five families, gates and golden again; park the rest with their owners (CLP revival → Label fold; the two dates → Commencement reader; Sources 18 and Extent 9 → their steps, a fetch on Jason's go); the step closes partial. (b) Park all and close now, the two classes as open bugs of this step.
+- **Recommendation: (a).** Both are this reader's, small and in hand (about an hour with the targeted write); (b) leaves a known misread on a checked row.
+- **Decided, Jason 2026-11-28:** fix both of this step's classes; raise the rest as one GitHub issue per owning step, with its step label (Sources, Extent reader, Label fold, Commencement reader).
+
+### Close fixes (2026-11-28)
+
+- **Raised** (Jason: one issue per step, step labels): #206 Sources (18 not held), #207 Extent reader (9 no-bound groups), #208 Label fold (CLP Art.37 revival, 7 checked rows), #209 Commencement reader (amending changes dated by the amender, 2 checked rows). In the frontmatter.
+- **A lost bare EU paragraph** (9 rules, 5 laws): `Brackets.eu_paragraphs` ran only where a clause names its law, so a sub-item under "Article 50 is amended as follows" and the second clause of "in paragraph 2, …, for … and for … substitute" lost the paragraph; and "2a"/"2A" were not numbers (`Brackets.bracket?`). Fix: `Reader.rules/5` brackets an EU Article's bare paragraphs once before the clauses split; both patterns take a lettered number. Tests: SI 2019/590 reg.91(4), SI 2021/543 reg.3(3)(b), red first.
+- **A one-word caption decided the level:** "In Article 3 (definitions), after paragraph 43 insert— 44 …" read as words (SI 2021/904 reg.3), since `captionless` keeps a caption with no space. Fix: `Clauses.no_word_caption/1` for the operation and the quote's whole check (a first try with `uncaptioned` moved NISR 2012/177 Sch.1's table class; narrowed). Test red first.
+- **REACH Art.3 itself** (SI 2019/758 Sch.1 para.4(6), (9)): read right (3(11), (13), (14); 3(20)(b), (c)), but REACH's definition rows have no CLML id (136 of 1,322), so the vocabulary's held set lacks them and `or_article` lifts the words to Article 3. A named known limit (1 law, 3 changes): the rows' ids are the LAT parse's. A fixture of it passed with no fix and was dropped.
+- Suites 2,803 green; `--preview --all` running (`wwc/close-fix-preview*.txt`).
+- **Reach** (`wwc/close-fix-preview*.txt`, `--preview --all`): within the round's amending laws 18 laws, 37 rules, each read. Two regressions found and fixed before the write: the one-word caption had told words where the place is not a number ("In section 62(1) (definitions), at the appropriate places insert—", 2013 c.29 Sch.37 para.4; "In Article 2 (definitions), omit the second subparagraph", SI 2019/270 reg.4(3)): `no_word_caption` now drops it only where the instruction places by number; tests red first. Re-preview: 16 laws, 30 rules, all right (lettered EU paragraphs, inserted reg.2A, s.33(1A), Article 3(22), 3(44)–(45); "For Article 3 (definitions) substitute" whole). Suites 2,805 green.
+- **Close write:** restore point `restore-points/2026-11-28-wwc-amending-close` (six tables, index tar); chains `wwc-close-<family>` (the stamp moved, so every amending law re-reads).
+- **Close write result:** 0 FAILED; exactly the 16 previewed laws changed (round 9, EP 2, Fire and OH&S 2, Occupational 2, Maritime 1); change register 0 stale. Golden 27/27; gates PASS on all five (round 808 groups). Checked rows 56 changed (REACH 3(45)(a) now matches; the 10 left of the 11: CLP 7 #208, the two NI dates #209, REACH Art.3 the named limit). Full `mix test` 13,048/13,049: one 60 s timeout (Making laws checked, 1991 c.56) under the gates' load; the module alone passes 379/379. Credo diff clean. Committed with hooks `321604f3`; the stamp held (index = code, formatted before the write).
+
+## Step report
+
+**1. Verdict and pass rule:** step close FAIL; this step's own gate PASS, the failures other steps', raised.
+
+| Pass item | | Figure |
+|---|---|---|
+| Change register current (no stale amending law) | ✅ | 0 stale in all five families |
+| Gate PASS, every group named | ✅ | round 808; Fire and OH&S 191; EP 292; Maritime 114; Occupational 158 |
+| Catalogue test, fixed forms unit-tested | ✅ | 480/480; settle_forms_test 18 |
+| Golden | ✅ | 27/27 |
+| No regression in families through | ✅ | operation agreement 93.0–95.8% |
+| `mix test`, Credo diff, Dialyzer | ✅ | 13,048/13,049 (one timeout under load; passes alone); Credo clean; Dialyzer passed |
+| Step close: earlier steps' gates | ⚠️ | Sources 19 (#206), Extent reader 9 (#207), checked rows 56 (#208, #209, baseline 46), stale labels 565 |
+
+**2. Phases as run:** Measure: baselines and the first write (873 laws). Find: the fetch, the gate review, three named sessions. Fix: the gate's classes and 15 parked bugs; the catalogue accepted. Settle: two writes (five new classes fixed between them), 89 groups named, a restamp after the commit's re-wrap. Check and close: the close found two more classes in the checked rows; fixed with a close write (16 laws); the rest raised per step.
+
+**3. Decisions:** fix the Settle's five classes (yes); write the 89 names and accept asp 2019/15 s.1 (yes); restamp (yes); at the failed close, fix this reader's two classes and raise the rest one issue per step (Jason).
+
+**4. Bugs by owner:** this step fixed 24 classes, none left open; passed to other steps: Sources (#206, plus two older), Extent reader (#207, plus three older), Label fold (#208), Commencement reader (#209, plus two older), LAT parser (REACH rows without ids, a named limit); inherited: the baseline's 46 checked rows (Commencement reader) and the 565 stale labels.
