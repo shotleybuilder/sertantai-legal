@@ -318,6 +318,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.EvidenceTest do
       assert {r.operation, r.level} == {:repealed, :words}
     end
 
+    test "a repeal the law confines to a territory and the feed's 'repealed in part' are one reading: the law's operation stays (Coronavirus Act 2020 s.78, golden)" do
+      # s.89(1): the sunset repeals s.78 for E+W+S; NI kept it
+      c =
+        change([
+          {:law_text, :operation, :repealed},
+          {:law_text, :territory, "E+W+S"},
+          {:feed, :operation, :repealed_in_part},
+          {:feed, :placed, "s.1"}
+        ])
+
+      r = Evidence.resolve(c, "E+W+NI").resolved
+      assert {r.operation, r.sources.operation} == {:repealed, :law_text}
+      assert r.conflicts == []
+    end
+
     test "the feed's level, placed on the row, over the law's where they differ" do
       c = change([{:law_text, :level, :provision}, {:feed, :level, :words}])
       assert Evidence.resolve(c, nil).resolved.level == :words

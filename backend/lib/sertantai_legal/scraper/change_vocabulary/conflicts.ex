@@ -122,8 +122,13 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Conflicts do
             not legacy?(&1.ref))
       )
 
+  # the law's "words repealed", or its repeal confined to a territory, is
+  # the feed's "repealed in part" (WRA 1991 s.17(4); Coronavirus Act 2020
+  # s.78 by its s.89(1), E+W+S: Waste, Water and Climate: Evidence, golden)
   defp like?(c, _s, :operation, :repealed, :repealed_in_part),
-    do: Change.value(c, :law_text, :level) != :words
+    do:
+      Change.value(c, :law_text, :level) != :words and
+        Change.value(c, :law_text, :territory) == nil
 
   # (an earlier stage the feed marks partial — its completion a record of
   # its own, HSWA s.47(7) — is no claim on the full date either)
