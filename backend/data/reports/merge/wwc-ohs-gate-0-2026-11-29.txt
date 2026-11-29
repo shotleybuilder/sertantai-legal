@@ -1,0 +1,91 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+149 laws; text changes in a stratum: 2674
+
+merge decisions by cause (test/fixtures/merge/merges.json): 471 groups; known 449, unreviewed 22
+   1762  same amending provision, same operation
+    385  same effect id
+    106  markup alone
+    101  operation differs
+     79  several markup records of one effect
+     72  legacy markup id
+     61  a joined event lent to a provision its effect doesn't name
+     61  related amending provision
+     49  several markup records
+     44  legislation.gov.uk names no amending provision
+     37  spread: legislation.gov.uk's own effect
+     25  spread: joined across provisions
+     25  unjoined
+     15  same amending provision, same operation, dates differ
+     10  legacy note names the feed's amending provision
+      9  markup alone beside its joined twin
+      5  two law-text records the feed names together
+      4  related amending provision, dates differ
+      1  operations differ in legislation.gov.uk: inserted/renumbered
+
+not named (widest reach first): 22
+     32  operation differs @ UK_uksi_2019_720  [no status]
+           UK_eur_2008_1272 art.Article 37(3)(a) (schedule-2-paragraph-33#dropped)
+           UK_eur_2008_1272 art.Article 37(3)(b) (schedule-2-paragraph-33#dropped)
+           UK_eur_2008_1272 art.Article 37(3)(c) (schedule-2-paragraph-33#dropped)
+           UK_eur_2008_1272 art.Article 37(5)(a) (schedule-2-paragraph-33#dropped)
+      5  unjoined @ UK_uksi_2019_720  [no status]
+           UK_eur_2008_1272 art.Article 2 (schedule-2-paragraph-14-a)
+           UK_eur_2008_1272 art.Article 2 (schedule-2-paragraph-14-b)
+           UK_eur_2008_1272 art.Article 2 (schedule-2-paragraph-14-c)
+           UK_eur_2008_1272 art.Article 4(3) (schedule-2-paragraph-15-a-i-aa)
+      5  unjoined @ UK_uksi_2019_758  [no status]
+           UK_eur_2006_1907 art.Article 26(3)(a) (schedule-1-paragraph-24-3-b)
+           UK_eur_2006_1907 art.Article 26(3)(b) (schedule-1-paragraph-24-3-b)
+           UK_eur_2006_1907 art.Article 3 (schedule-1-paragraph-4-6)
+           UK_eur_2006_1907 art.Article 3 (schedule-1-paragraph-4-9-a)
+      5  markup alone @ UK_uksi_2020_1577  [no status]
+           UK_eur_2006_1907 art.Article 139A
+           UK_eur_2006_1907 art.Article 139B
+           UK_eur_2006_1907 art.Article 139C
+           UK_eur_2006_1907 art.Article 139D
+      4  related amending provision @ UK_uksi_2008_2852  [no status]
+           UK_nisr_2007_31 reg.25(1) (schedule-10-part-5-paragraph-8)
+           UK_nisr_2007_31 reg.32 (schedule-10-part-5-paragraph-9)
+           UK_nisr_2007_31 reg.34(2) (schedule-10-part-5-paragraph-10)
+           UK_uksi_2002_2677 reg.4(2)(a) (schedule-10-part-3-paragraph-6)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_758  [no status]
+           UK_eur_2006_1907 art.Article 2(2D) (schedule-1-paragraph-2-4)
+           UK_eur_2006_1907 art.Article 77(2)(b) (schedule-1-paragraph-62-4-b)
+           UK_eur_2006_1907 art.Article 77(2)(c) (schedule-1-paragraph-62-4-b)
+      2  legislation.gov.uk names no amending provision @ UK_uksi_2013_448  [no status]
+           UK_uksi_1992_2966 reg.3(3)(f) (schedule)
+           UK_uksi_1998_2306 reg.12(5)(e) (schedule)
+      1  related amending provision, dates differ @ UK_nisr_2003_152  [no status]
+           UK_nisr_1993_37 reg.6(3)(b) (schedule-8)
+      1  related amending provision @ UK_nisr_2016_427  [no status]
+           UK_uksi_2008_1597 reg.27(2)(i) (schedule-4)
+      1  related amending provision, dates differ @ UK_ssi_2009_319  [no status]
+           UK_ukpga_1961_34 s.182(8) (schedule-3)
+      1  several markup records @ UK_ukpga_1975_71  [no status]
+           UK_ukpga_1974_37 s.28(9) (schedule-15-paragraph-9)
+      1  markup alone @ UK_uksi_1974_1941  [no status]
+           UK_ukpga_1961_34 s.182(9)
+      1  markup alone @ UK_uksi_1974_1943  [no status]
+           UK_ukpga_1963_41 s.4(4)
+      1  related amending provision, dates differ @ UK_uksi_2002_2776  [no status]
+           UK_uksi_1992_3004 reg.6(3)(b) (schedule-7)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2008_2852  [no status]
+           UK_nisr_2007_31 reg.31(2) (schedule-10-part-5-paragraph-10)
+      1  related amending provision, dates differ @ UK_uksi_2008_2852  [no status]
+           UK_nisr_2003_34 reg.4(2)(a) (schedule-10-part-5-paragraph-6)
+      1  unjoined @ UK_uksi_2008_960  [no status]
+           UK_ukpga_1995_15 s.1 (schedule-3)
+      1  operation differs @ UK_uksi_2013_1471  [no status]
+           UK_uksi_1996_1513 reg.5(2)(b) (schedule-4)
+      1  legislation.gov.uk names no amending provision @ UK_uksi_2013_1512  [no status]
+           UK_uksi_2005_735 reg.3(4)(b) (schedule)
+      1  unjoined @ UK_uksi_2015_21  [no status]
+           UK_uksi_2002_2677 reg.2(1) (regulation-12-2-i-i)
+      1  related amending provision @ UK_uksi_2019_720  [no status]
+           UK_eur_2008_1272 art.Article 4(3) (schedule-2-paragraph-15-a-i-bb)
+      1  spread: joined across provisions @ UK_uksi_2020_1577  [no status]
+           UK_eur_2006_1907 M_F_a4bfc9aa-7ac7-4b99-89f3-d2a11b366c9f-1645008486187: 5 top provisions (art.Article 139A, art.Article 139B, art.Article 139C, art.Article 139D, art.Article 139E…)
+
+FAIL (groups not named: 22)

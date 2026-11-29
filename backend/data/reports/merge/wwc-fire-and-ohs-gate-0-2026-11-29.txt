@@ -1,0 +1,120 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+139 laws; text changes in a stratum: 3381
+
+merge decisions by cause (test/fixtures/merge/merges.json): 475 groups; known 445, unreviewed 30
+   2330  same amending provision, same operation
+    276  same effect id
+    160  a joined event lent to a provision its effect doesn't name
+    131  operation differs
+    108  related amending provision
+     82  several markup records of one effect
+     77  two law-text records the feed names together
+     76  two law-text records
+     53  same amending provision, same operation, dates differ
+     53  spread: legislation.gov.uk's own effect
+     40  markup alone
+     38  unjoined
+     12  several markup records
+     11  legislation.gov.uk names no amending provision
+     11  spread: joined across provisions
+     10  legacy note names the feed's amending provision
+      6  operations differ in legislation.gov.uk: renumbered/substituted
+      5  related amending provision, dates differ
+      3  legacy markup id
+      2  operations differ in legislation.gov.uk: inserted/renumbered
+      1  law-text copy apart from its joined event
+      1  markup alone beside its joined twin
+      1  operations differ in legislation.gov.uk: repealed/repealed_in_part
+
+not named (widest reach first): 30
+      8  unjoined @ UK_uksi_1993_208  [no status]
+           UK_uksi_1956_1943 reg.43 (schedule)
+           UK_uksi_1956_1943 reg.44 (schedule)
+           UK_uksi_1956_1943 reg.45 (schedule)
+           UK_uksi_1956_1943 reg.46 (schedule)
+      6  two law-text records @ UK_uksi_2015_398  [no status]
+           UK_uksi_1996_913 reg.12(3) (schedule-13, schedule-13-paragraph-28-b)
+           UK_uksi_1996_913 reg.18(5) (schedule-13, schedule-13-paragraph-30)
+           UK_uksi_1996_913 reg.18(6) (schedule-13, schedule-13-paragraph-30)
+           UK_uksi_1996_913 reg.18(8) (schedule-13, schedule-13-paragraph-30)
+      4  related amending provision @ UK_nisr_2016_406  [no status]
+           UK_nisr_1995_345 reg.6(1)(c) (schedule-14)
+           UK_nisr_1996_228 reg.18(5) (schedule-14)
+           UK_nisr_1996_228 reg.18(6) (schedule-14)
+           UK_nisr_1996_228 reg.18(8) (schedule-14)
+      4  markup alone @ UK_uksi_1974_2013  [no status]
+           UK_ukpga_1954_70 s.152(1)(d)
+           UK_ukpga_1954_70 s.152(4)(c)
+           UK_ukpga_1954_70 s.156(c)
+           UK_ukpga_1954_70 s.157(d)
+      3  a joined event lent to a provision its effect doesn't name @ UK_nisr_2006_425  [no status]
+           UK_ukpga_1875_17 s.63 (schedule-6-paragraph-1-5)
+           UK_ukpga_1875_17 s.64 (schedule-6-paragraph-1-5)
+           UK_ukpga_1875_17 s.65 (schedule-6-paragraph-1-5)
+      3  operation differs @ UK_uksi_2013_1471  [no status]
+           UK_uksi_1996_551 reg.7(14) (schedule-4)
+           UK_uksi_1996_913 reg.9(2) (schedule-4)
+           UK_uksi_1999_2024 reg.40(3) (schedule-4)
+      3  related amending provision @ UK_uksi_2015_398  [no status]
+           UK_uksi_1995_738 reg.2 (schedule-13)
+           UK_uksi_1995_743 reg.6(1)(c) (schedule-13)
+           UK_uksi_1996_913 reg.2(4)(b) (schedule-13)
+      3  operation differs @ UK_uksi_2016_315  [no status]
+           UK_uksi_2014_1638 reg.3(4)(b) (regulation-5-a)
+           UK_uksi_2014_1638 reg.45 (regulation-8-b)
+           UK_uksi_2014_1638 reg.80 (regulation-8-b)
+      2  operation differs @ UK_asc_2021_1  [no status]
+           UK_ukpga_2004_21 s.24(4) (section-168-3)
+           UK_ukpga_2004_21 s.24(5) (section-168-3)
+      2  legislation.gov.uk names no amending provision @ UK_asp_2016_1  [no status]
+           UK_asp_2012_8 s.20(2) (schedule-2-paragraph-41)
+           UK_asp_2012_8 s.20(3) (schedule-2-paragraph-41)
+      2  unjoined @ UK_nisr_2016_406  [no status]
+           UK_nisr_1996_228 reg.12(3) (schedule-14)
+           UK_nisr_1996_228 reg.24 (schedule-14)
+      2  related amending provision @ UK_ukpga_2004_14  [no status]
+           UK_ukpga_1971_40 s.33 (schedule-1)
+           UK_ukpga_1971_40 s.34 (schedule-1)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2011_2305  [no status]
+           UK_ukpga_1998_17 s.15(3)(c)(i) (schedule-paragraph-8-a)
+           UK_ukpga_1998_17 s.15(3)(c)(iii) (schedule-paragraph-8-a)
+      2  related amending provision @ UK_uksi_2014_1637  [no status]
+           UK_uksi_2002_2776 reg.17(4) (schedule-4)
+           UK_uksi_2002_2776 reg.17(5) (schedule-4)
+      2  unjoined @ UK_uksi_2015_398  [no status]
+           UK_uksi_1989_1671 reg.2 (schedule-13)
+           UK_uksi_2005_3117 reg.2(1) (schedule-13)
+      1  related amending provision, dates differ @ UK_asp_2000_5  [no status]
+           UK_ukpga_1969_10 s.36(3)(b)(i) (schedule-13)
+      1  related amending provision, dates differ @ UK_nisr_2003_152  [no status]
+           UK_nisr_1991_509 reg.29(a) (schedule-8)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2009_248  [no status]
+           UK_nisr_2006_425 reg.10(2)(e)(ii) (schedule-paragraph-4-a-i)
+      1  related amending provision @ UK_nisr_2009_248  [no status]
+           UK_nisr_2006_425 reg.3(2)(b) (schedule-paragraph-2-a)
+      1  related amending provision @ UK_nisr_2016_427  [no status]
+           UK_nisr_2003_152 reg.3(2)(e) (schedule-4)
+      1  legislation.gov.uk names no amending provision @ UK_ssi_2005_344  [no status]
+           UK_uksi_1989_1401 reg.2 (schedule-2)
+      1  markup alone beside its joined twin @ UK_ukpga_1998_17  [no status]
+           UK_ukpga_1992_15 s.1(4B)
+      1  two law-text records @ UK_ukpga_2003_44  [no status]
+           UK_ukpga_1883_3 s.6(3) (schedule-37, schedule-3-paragraph-31)
+      1  related amending provision, dates differ @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1998_17 s.45 (schedule-8-paragraph-8-2)
+      1  related amending provision @ UK_ukpga_2013_22  [no status]
+           UK_ukpga_1969_10 s.28 (schedule-9-paragraph-52-1-b)
+      1  spread: joined across provisions @ UK_uksi_1993_208  [no status]
+           UK_uksi_1956_1943 UK_uksi_1993_208:schedule: 8 top provisions (reg.43, reg.44, reg.45, reg.46, reg.47…)
+      1  related amending provision @ UK_uksi_1995_738  [no status]
+           UK_uksi_1989_971 reg.2 (schedule-2)
+      1  operation differs @ UK_uksi_1996_973  [no status]
+           UK_ukpga_1962_58 s.37(2)(b) (schedule-paragraph-1-b-ii)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2009_1307  [no status]
+           UK_ukpga_1962_58 s.48 (schedule-1-paragraph-48-a)
+      1  related amending provision @ UK_uksi_2016_1154  [no status]
+           UK_ukpga_1998_17 s.4B(8) (schedule-29-part-1-paragraph-14)
+
+FAIL (groups not named: 30)

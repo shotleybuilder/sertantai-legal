@@ -1,0 +1,93 @@
+117 laws; text changes in a stratum: 2413
+
+strata:
+  J  joined (over-join risk): 2404
+  U  unjoined (split risk): 9
+  C  candidates (split risk): 0
+
+join rate: of each source's text changes, those a feed effect states too (29971 stored changes):
+  law_text: 2182/2401 (90.9%)
+  markup: 1670/1691 (98.8%)
+
+keys under more than 3 top provisions (an over-join's shape, to read): 19
+  UK_uksi_1998_2070 key-…dd5941: 28 (reg.21, reg.22, reg.23, reg.24, reg.25…)
+  UK_ukpga_1979_39 key-…3e978c: 27 (s.14, s.15, s.16, s.17, s.18…)
+  UK_ukpga_1995_21 key-…b01bb9: 26 (h.255A, h.255B, h.255J, h.255R, pt.9A…)
+  UK_uksi_1993_3138 key-…96521c: 14 (pt.10A, reg.87A, reg.87B, reg.87C, reg.87D…)
+  UK_uksi_2014_1613 key-…36919d: 11 (pt.10A, reg.53A, reg.53B, reg.53C, reg.53D…)
+  UK_uksi_2014_1613 key-…054563: 10 (pt.10B, reg.53K, reg.53L, reg.53M, reg.53N…)
+  UK_uksi_1993_1213 key-…02dd67: 10 (reg.10, reg.11, reg.12, reg.13, reg.4…)
+  UK_ukpga_1974_43 key-…e10203: 10 (s.1, s.2, s.3, s.4, s.4A…)
+  UK_ukpga_1979_39 key-…c56afd: 9 (s.41, s.42, s.43, s.45, s.48…)
+  UK_ukpga_1974_43 key-…652237: 9 (s.16, s.17, s.18, s.19, s.21…)
+  UK_uksi_2015_410 key-…5b389e: 7 (reg.27, reg.28, reg.29, reg.30, reg.31…)
+  UK_uksi_1998_1691 key-…12f215: 6 (reg.3, reg.4, reg.5, reg.6, reg.7…)
+  UK_ukpga_1995_21 key-…7b9490: 6 (s.137, s.138, s.138A, s.139, s.140…)
+  UK_uksi_1994_2464 key-…5ff716: 5 (reg.4, reg.5, reg.6, reg.6A, reg.6B…)
+  UK_ukpga_1991_52 key-…9908e4: 5 (s.31, s.32, s.33, s.34, s.36…)
+
+merge decisions by cause (test/fixtures/merge/merges.json): 340 groups; known 328, unreviewed 12
+   1950  same amending provision, same operation
+    193  same effect id
+     95  a joined event lent to a provision its effect doesn't name
+     69  operation differs
+     67  several markup records of one effect
+     19  spread: legislation.gov.uk's own effect
+     12  markup alone
+      9  unjoined
+      6  same amending provision, same operation, dates differ
+      5  operations differ in legislation.gov.uk: inserted/renumbered
+      5  related amending provision
+      5  two law-text records the feed names together
+      3  legacy markup id
+      3  legislation.gov.uk names no amending provision
+      2  several markup records
+      1  markup alone beside its joined twin
+      1  two law-text records
+
+not named (widest reach first): 12
+review: 12 groups -> /tmp/claude-1000/-var-home-jason-Desktop-sertantai-legal/b76f3af3-b9b6-4d29-990b-1ac0dab89760/scratchpad/merge/maritime-1.json
+invisible-split scan: 27 law-text-only changes beside a feed effect naming their amending provision; 24 in no stratum: 22 rows their parent's substitution no longer makes (apart by design), 2 to read
+  UK_uksi_1998_2241 reg.2(1) <- UK_uksi_2011_603:schedule-2-paragraph-5-2#inserted (beside reg.2(1))
+  UK_uksi_1972_1701 reg.1(2) <- UK_uksi_2018_1109:regulation-5-2-a#substituted (beside reg.1(2))
+      3  unjoined @ UK_uksi_2019_649  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 3
+           UK_eur_2009_392 art.Article 2 (regulation-6-3-b#repealed)
+           UK_eur_2009_392 art.Article 2 (regulation-6-3-b#substituted)
+           UK_eur_2010_1177 art.Article 31 (regulation-7-17)
+      2  related amending provision @ UK_ukpga_2003_44  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1995_21 s.57(2)(a) (schedule-37)
+           UK_ukpga_1995_21 s.57(2)(b) (schedule-37)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2020_4  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2003_3049 reg.4(bb) (schedule-paragraph-24-2)
+      1  related amending provision @ UK_ukpga_1995_4  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_52 s.41(3) (schedule-29)
+      1  related amending provision @ UK_ukpga_2003_26  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_52 s.29 (schedule-8)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_1999_992  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_1998_1011 reg.25 (regulation-32)
+      1  related amending provision @ UK_uksi_2006_1244  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1995_21 s.170(1) (regulation-23-2)
+      1  legislation.gov.uk names no amending provision @ UK_uksi_2013_1512  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2003_2002 reg.12(2)(b) (schedule)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2017_1149  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2003_3049 reg.4(f) (regulation-6)
+      1  legislation.gov.uk names no amending provision @ UK_uksi_2019_42  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2004_2110 reg.22(3) (schedule)
+      1  legislation.gov.uk names no amending provision @ UK_uksi_2020_673  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2004_2110 reg.22(5) (schedule)
+      1  unjoined @ UK_uksi_2026_563  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2016_1026 reg.17 (schedule-4)
+
+FAIL (groups not named: 12)

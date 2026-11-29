@@ -1,0 +1,32 @@
+122 laws; text changes in a stratum: 5031
+
+merge decisions by cause (test/fixtures/merge/merges.json): 734 groups; known 734
+   3530  same amending provision, same operation
+    557  same effect id
+    293  operation differs
+    127  several markup records of one effect
+    109  a joined event lent to a provision its effect doesn't name
+     73  markup alone
+     71  legacy note names the feed's amending provision
+     61  related amending provision
+     56  legacy markup id
+     52  same amending provision, same operation, dates differ
+     38  unjoined
+     36  spread: legislation.gov.uk's own effect
+     32  legislation.gov.uk names no amending provision
+     26  several markup records
+     22  two law-text records the feed names together
+     16  candidate
+     14  operations differ in legislation.gov.uk: repealed/substituted
+     12  operations differ in legislation.gov.uk: inserted/renumbered
+      7  two law-text records
+      4  markup alone beside its joined twin
+      3  operations differ in legislation.gov.uk: renumbered/substituted
+      2  operations differ in legislation.gov.uk: repealed/repealed_in_part
+      2  related amending provision, dates differ
+      2  spread: joined across provisions
+      1  legislation.gov.uk names no amending provision, dates differ
+
+not named (widest reach first): 0
+
+PASS (groups not named: 0)

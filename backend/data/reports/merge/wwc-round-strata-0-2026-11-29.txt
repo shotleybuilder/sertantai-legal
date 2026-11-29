@@ -1,0 +1,34 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+565 laws; text changes in a stratum: 17451
+
+strata:
+  J  joined (over-join risk): 17192
+  U  unjoined (split risk): 167
+  C  candidates (split risk): 92
+
+join rate: of each source's text changes, those a feed effect states too (139065 stored changes):
+  law_text: 14427/16540 (87.2%)
+  markup: 12138/13160 (92.2%)
+
+keys under more than 3 top provisions (an over-join's shape, to read): 175
+  UK_uksi_2013_1119 key-…29b9e6: 122 (pt.1, pt.1.ch.1, pt.1.ch.2, pt.10, pt.11…)
+  UK_uksi_2012_3038 key-…5851cc: 106 (pt.1, pt.10, pt.11, pt.2, pt.2.ch.1…)
+  UK_ukpga_1975_23 key-…beaceb: 49 (h.4, s.1, s.10, s.11, s.12…)
+  UK_uksi_2012_3030 key-…3a3844: 45 (pt.1, pt.2, pt.2A, pt.3, pt.3A…)
+  UK_uksi_1996_972 key-…8811c1: 42 (reg.1, reg.10, reg.10A, reg.11, reg.12…)
+  UK_uksi_2012_3038 key-…f785de: 29 (reg.16, reg.17, reg.18, reg.19, reg.20…)
+  UK_uksi_2020_1265 key-…34e082: 27 (pt.4A, pt.4A.ch.1, pt.4A.ch.2, pt.4A.ch.3, reg.34A…)
+  UK_ukpga_1991_57 key-…ea3f8e: 24 (s.120, s.121, s.122, s.123, s.124…)
+  UK_ukpga_1991_56 key-…46197f: 22 (h.117A, h.117P, pt.IV.ch.2A, s.117A, s.117B…)
+  UK_ukpga_1974_40 UK_ukpga_1989_15:schedule-23-paragraph-4: 21 (s.30A, s.30B, s.30C, s.30D, s.30E…)
+  UK_ukpga_1991_57 key-…0030cb: 21 (s.189, s.190, s.191, s.191A, s.191B…)
+  UK_ssi_2006_209 key-…ea6edc: 20 (reg.10, reg.11, reg.12, reg.13, reg.14…)
+  UK_ukpga_2014_21 key-…9d3b54: 18 (s.64, s.65, s.66, s.67, s.68…)
+  UK_ukpga_1991_56 UK_ukpga_2003_37:schedule-4-paragraph-2: 18 (s.17A, s.17B, s.17C, s.17D, s.17E…)
+  UK_uksi_2008_594 key-…125a64: 18 (pt.3, reg.17A, reg.17B, reg.17C, reg.17D…)
+
+real	0m32.147s
+user	0m28.981s
+sys	0m3.328s

@@ -185,3 +185,16 @@ Fire and OH&S, the round of five families (2026-11-15, `.claude/sessions/lat-cha
 - **Lessons:**
   - A split that stands in no stratum (a law-text record beside a feed effect it should have joined) is invisible to the gate. Scan the law-text-only changes against the feed claims of their law.
   - Compare previews on full keys: ids cut short for display hid a loss.
+
+Waste, Water and Climate (round, 2026-11-29). The session is `.claude/sessions/lat-change-pipeline/2026-11-29-waste-water-and-climate-merge.md`.
+- **Review:** `mix lat.merge_check --gate --dump FILE` writes each group's changes with their shape checks (`MergeReview.checks/2`). Beside it, it writes the names proposed by shape (`FILE.names.json`, `MergeReview.propose/3`, a dry run for `merges.json`), lists the groups left to read, and runs the invisible-split scan. That named 385 of 426 groups.
+- **Fixes:**
+  - the feed first (#200);
+  - a dropped row's ending kept on its row;
+  - the one exact amending provision among several events.
+
+  Each was previewed with `mix lat.merge_check --preview --laws A,B --diff FILE`, the stored changes against a build in memory, before a rebuild.
+- **Strata after:** J 17,127 / U 154 / C 92; join rate law text 86.9%, markup 92.2%. All five gates PASS; golden 27/27.
+- **Lessons:**
+  - Before dropping a record, find every reader of it. The commencement check proves each feed error against the stored feed record.
+  - Ask the step close's full set early, since it caught what the gates could not.

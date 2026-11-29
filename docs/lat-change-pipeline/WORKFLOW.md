@@ -501,6 +501,25 @@ Before this, OH&S used agents over U and C in full and pooled J samples to the 9
 - **Result:** the round J 3,222 / U 41 / C 0; join rate law text 86.9%, markup 95.8%. All four gates PASS (455, 718, 440, 319); U fell in three families; golden 27/27.
 - **Lesson:** a preview that shortens ids for display can hide a loss (a staged effect's `id` and `id@date` collapsed into one). Compare on full keys.
 
+**Waste, Water and Climate** (round, 2026-11-29). The Amending-law reader's Settle left 357 groups not named in the round, and 88 in the four switched families.
+- **Review by shape in code:**
+  - `MergeReview` (`mix lat.merge_check --dump`) checks each change and proposes a group's name when every change passes its cause's rule. That covered 385 groups; 41 were read by hand.
+  - The invisible-split scan runs in code too: the law-text-only changes beside a feed effect naming their amending provision.
+- **Four Merge fixes, each test first, previewed in memory** (`--preview`: stored changes against a build in memory, on full keys):
+  - **The feed first** (#200, Decision 1). On a row the feed dates, a Reader commencement on another day gives way: 1,114 rows in 69 laws. On a proven feed error nothing gives way: the feed's record is the evidence the commencement check proves each entry against. Dropping it staled 416 entries, found by the step close.
+  - **A dropped row's ending stays on its row** (Decision 3): 61 events in 31 laws.
+  - **The one exact amending provision decides** among several events (Decision 4): 14 records in 6 laws.
+- **Passed to other steps:**
+  - the Feed reader's bare "Sch." dropped;
+  - the Markup reader's notes read short, and a braced paragraph dropped;
+  - legislation.gov.uk's editorial text after the Water Act 2003 s.36(2) modification (268 changes);
+  - the covered-law rows the feed leaves undated (Commencement reader);
+  - the amendment dates (Evidence).
+- **Three rebuilds of the five families**, each after a restore point, 0 failed.
+- **Result:** the round J 17,127 / U 154 / C 92 (U 167 before); join rate law text 86.9%, markup 92.2%. All five gates PASS; golden 27/27; `mix test` green.
+- **The step close:** FAIL only on other steps' checks: Sources 19, Extent reader 9, Checked rows 52 (56 before) and Stale labels 565.
+- **Lesson:** a rule that drops a record must ask who else reads it. Decision 1's first form dropped the feed's record on a proven error's row, and the commencement check, which proves each entry against it, failed 416 entries.
+
 **Skill.** `merge-check`. Design: [CHANGE-IDENTITY-DESIGN.md](CHANGE-IDENTITY-DESIGN.md).
 
 ## 8. Evidence

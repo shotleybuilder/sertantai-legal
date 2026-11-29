@@ -1,0 +1,1596 @@
+565 laws; text changes in a stratum: 17373
+
+strata:
+  J  joined (over-join risk): 17127
+  U  unjoined (split risk): 154
+  C  candidates (split risk): 92
+
+join rate: of each source's text changes, those a feed effect states too (138846 stored changes):
+  law_text: 14375/16551 (86.9%)
+  markup: 12138/13160 (92.2%)
+
+keys under more than 3 top provisions (an over-join's shape, to read): 175
+  UK_uksi_2013_1119 key-…29b9e6: 122 (pt.1, pt.1.ch.1, pt.1.ch.2, pt.10, pt.11…)
+  UK_uksi_2012_3038 key-…5851cc: 106 (pt.1, pt.10, pt.11, pt.2, pt.2.ch.1…)
+  UK_ukpga_1975_23 key-…beaceb: 49 (h.4, s.1, s.10, s.11, s.12…)
+  UK_uksi_2012_3030 key-…3a3844: 45 (pt.1, pt.2, pt.2A, pt.3, pt.3A…)
+  UK_uksi_1996_972 key-…8811c1: 42 (reg.1, reg.10, reg.10A, reg.11, reg.12…)
+  UK_uksi_2012_3038 key-…f785de: 29 (reg.16, reg.17, reg.18, reg.19, reg.20…)
+  UK_uksi_2020_1265 key-…34e082: 27 (pt.4A, pt.4A.ch.1, pt.4A.ch.2, pt.4A.ch.3, reg.34A…)
+  UK_ukpga_1991_57 key-…ea3f8e: 24 (s.120, s.121, s.122, s.123, s.124…)
+  UK_ukpga_1991_56 key-…46197f: 22 (h.117A, h.117P, pt.IV.ch.2A, s.117A, s.117B…)
+  UK_ukpga_1974_40 UK_ukpga_1989_15:schedule-23-paragraph-4: 21 (s.30A, s.30B, s.30C, s.30D, s.30E…)
+  UK_ukpga_1991_57 key-…0030cb: 21 (s.189, s.190, s.191, s.191A, s.191B…)
+  UK_ssi_2006_209 key-…ea6edc: 20 (reg.10, reg.11, reg.12, reg.13, reg.14…)
+  UK_ukpga_2014_21 key-…9d3b54: 18 (s.64, s.65, s.66, s.67, s.68…)
+  UK_ukpga_1991_56 UK_ukpga_2003_37:schedule-4-paragraph-2: 18 (s.17A, s.17B, s.17C, s.17D, s.17E…)
+  UK_uksi_2008_594 key-…125a64: 18 (pt.3, reg.17A, reg.17B, reg.17C, reg.17D…)
+
+merge decisions by cause (test/fixtures/merge/merges.json): 1763 groups; known 1408, unreviewed 355
+  12119  same amending provision, same operation
+   2169  same effect id
+    722  markup alone
+    669  operation differs
+    636  a joined event lent to a provision its effect doesn't name
+    517  several markup records of one effect
+    199  legislation.gov.uk names no amending provision
+    191  same amending provision, same operation, dates differ
+    154  unjoined
+    153  legacy markup id
+    153  spread: legislation.gov.uk's own effect
+    109  operations differ in legislation.gov.uk: repealed/repealed_in_part
+     92  candidate
+     90  markup alone beside its joined twin
+     85  related amending provision
+     84  two law-text records the feed names together
+     82  several markup records
+     46  operations differ in legislation.gov.uk: inserted/renumbered
+     28  legacy note names the feed's amending provision
+     27  two law-text records
+     22  spread: joined across provisions
+      5  operations differ in legislation.gov.uk: inserted/repealed_in_part
+      2  operations differ in legislation.gov.uk: inserted/repealed
+      2  operations differ in legislation.gov.uk: renumbered/substituted
+      2  related amending provision, dates differ
+      1  law-text copy apart from its joined event
+      1  operations differ in legislation.gov.uk: repealed/substituted
+      1  same effect id, dates differ
+
+not named (widest reach first): 355
+review: 355 groups -> /tmp/claude-1000/-var-home-jason-Desktop-sertantai-legal/b76f3af3-b9b6-4d29-990b-1ac0dab89760/scratchpad/merge/round-3.json
+proposed names (dry run): 319 groups -> /tmp/claude-1000/-var-home-jason-Desktop-sertantai-legal/b76f3af3-b9b6-4d29-990b-1ac0dab89760/scratchpad/merge/round-3.names.json; 36 groups to read
+  to read:    40  candidate @ UK_eudr_2018_851
+  to read:    15  markup alone @ UK_ukpga_1989_15
+  to read:    15  unjoined @ UK_ukpga_2003_37
+  to read:    12  candidate @ UK_eur_2014_660
+  to read:    11  candidate @ UK_eur_2018_259
+  to read:    10  candidate @ UK_eudr_2013_38
+  to read:    10  several markup records @ UK_uksi_2019_620
+  to read:     7  candidate @ UK_eur_2018_258
+  to read:     6  candidate @ UK_eudr_2017_2110
+  to read:     6  unjoined @ UK_nisr_2011_127
+  to read:     6  candidate @ UK_ssi_2006_181
+  to read:     5  related amending provision @ UK_ukpga_1982_43
+  to read:     5  markup alone beside its joined twin @ UK_ukpga_2004_21
+  to read:     5  related amending provision @ UK_uksi_2016_1154
+  to read:     5  unjoined @ UK_wsi_2013_755
+  to read:     3  markup alone beside its joined twin @ UK_nisr_2011_127
+  to read:     2  markup alone beside its joined twin @ UK_nisi_2007_611
+  to read:     2  markup alone beside its joined twin @ UK_nisr_2003_496
+  to read:     2  related amending provision @ UK_ukpga_1984_54
+  to read:     1  two law-text records @ UK_asp_2014_3
+  to read:     1  markup alone beside its joined twin @ UK_eudr_2018_851
+  to read:     1  markup alone beside its joined twin @ UK_nia_2014_7
+  to read:     1  same effect id, dates differ @ UK_nia_2016_7
+  to read:     1  markup alone @ UK_nisi_2006_3336
+  to read:     1  unjoined @ UK_nisi_2006_3336
+  to read:     1  markup alone beside its joined twin @ UK_nisr_2016_333
+  to read:     1  markup alone beside its joined twin @ UK_nisr_2019_240
+  to read:     1  markup alone @ UK_ukpga_1989_29
+  to read:     1  markup alone beside its joined twin @ UK_ukpga_1995_25
+  to read:     1  markup alone beside its joined twin @ UK_ukpga_1999_9
+  to read:     1  markup alone beside its joined twin @ UK_ukpga_2008_17
+  to read:     1  markup alone beside its joined twin @ UK_ukpga_2010_29
+  to read:     1  markup alone beside its joined twin @ UK_ukpga_2013_24
+  to read:     1  markup alone @ UK_uksi_2001_2237
+  to read:     1  markup alone beside its joined twin @ UK_uksi_2004_1261
+  to read:     1  law-text copy apart from its joined event @ UK_uksi_2007_2903
+invisible-split scan: 336 law-text-only changes beside a feed effect naming their amending provision; 299 in no stratum: 286 rows their parent's substitution no longer makes (apart by design), 13 to read
+  UK_uksi_2010_740 reg.7(1)n1 <- UK_uksi_2020_1617:regulation-4-6#dropped (beside reg.7(1)n1)
+  UK_nisi_1997_2778 reg.5A(2) <- UK_nia_2011_5:section-5-2-b#substituted (beside reg.5A(2))
+  UK_ukpga_1980_45 s.76(3) <- UK_ukpga_1994_39:schedule-14 (beside s.76(3))
+  UK_ukpga_1993_11 s.64(1) <- UK_ukpga_1994_19:schedule-9-paragraph-18#inserted (beside s.64(1))
+  UK_ukpga_1993_11 s.59(1) <- key-1cfacb… (beside s.59(1))
+  UK_ukpga_1991_56 s.156(8)(b) <- UK_ukpga_2006_16:schedule-11-paragraph-131-4 (beside s.156(8))
+  UK_ukpga_1991_56 s.156(8) <- UK_ukpga_2006_16:schedule-11-paragraph-131-4#inserted (beside s.156(8), s.156(8)(a))
+  UK_ukpga_1991_56 s.23(4)(b)n1 <- UK_ukpga_2014_21:schedule-7-paragraph-35-7#dropped (beside s.23(4)(b)n1)
+  UK_uksi_2001_838 reg.2(1) <- UK_uksi_2007_2903:schedule-1 (beside reg.2(1))
+  UK_uksi_2013_1675 reg.3(4) <- UK_uksi_2025_1129:regulation-4-b (beside reg.3(4)(a)n1)
+  UK_uksi_2013_1675 reg.3(5) <- UK_uksi_2025_1129:regulation-4-c (beside reg.3(5)(a)n1)
+  UK_uksi_2013_1675 reg.13(2)(a)n1 <- UK_uksi_2025_1129:regulation-7-b#dropped (beside reg.13(2)(a)n1)
+  UK_ukpga_1996_37 s.3(1)(b)n1 <- UK_nia_2011_23:schedule-1-paragraph-4-2-b#dropped (beside s.3(1)(b)n1)
+    213  markup alone @ UK_ukpga_2003_37  [no status]
+           checks: named 0/213, related 0, one operation family 213/213, note cites the law 213, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 4
+           UK_ukpga_1991_56 *
+           UK_ukpga_1991_56 h.207
+           UK_ukpga_1991_56 s.10(4)
+           UK_ukpga_1991_56 s.100(3)(b)
+    106  operations differ in legislation.gov.uk: repealed/repealed_in_part @ UK_uksi_2021_511  [no status]
+           checks: named 0/106, related 0, one operation family 106/106, note cites the law 106, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_2012_3038 pt.1
+           UK_uksi_2012_3038 pt.10
+           UK_uksi_2012_3038 pt.11
+           UK_uksi_2012_3038 pt.2
+     67  markup alone beside its joined twin @ UK_ukpga_2003_37  [no status]
+           checks: named 0/67, related 0, one operation family 67/67, note cites the law 67, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 67
+           UK_ukpga_1991_56 s.100(8)
+           UK_ukpga_1991_56 s.14(5)
+           UK_ukpga_1991_56 s.14(5)(a)(ii)
+           UK_ukpga_1991_56 s.14(5)(b)
+     67  operation differs @ UK_ukpga_2014_21  [no status]
+           checks: named 67/67, related 0, one operation family 67/67, note cites the law 28, not 0, dates agree 39, differ 0, placed related 67, not 0, with partners 6
+           UK_ukpga_1991_56 s.100 (schedule-7-paragraph-88)
+           UK_ukpga_1991_56 s.100A (schedule-7-paragraph-88)
+           UK_ukpga_1991_56 s.104(3) (section-11-2-b)
+           UK_ukpga_1991_56 s.104(4) (section-11-2-b)
+     52  legacy markup id @ UK_eudr_2018_851  [no status]
+           checks: named 0/52, related 0, one operation family 52/52, note cites the law 52, not 0, dates agree 0, differ 0, placed related 52, not 0, with partners 0
+           UK_eudr_2008_98 art.Article 1
+           UK_eudr_2008_98 art.Article 10
+           UK_eudr_2008_98 art.Article 11(1)
+           UK_eudr_2008_98 art.Article 11(2)
+     48  a joined event lent to a provision its effect doesn't name @ UK_nisr_2017_88  [no status]
+           checks: named 48/48, related 0, one operation family 48/48, note cites the law 0, not 0, dates agree 48, differ 0, placed related 0, not 48, with partners 4
+           UK_nisi_1973_69 reg.12(a) (regulation-21)
+           UK_nisi_1973_69 reg.12(b) (regulation-21)
+           UK_nisi_1973_69 reg.12A(1) (regulation-21)
+           UK_nisi_1973_69 reg.12A(10) (regulation-21)
+     40  candidate @ UK_eudr_2018_851  [no status]
+           checks: named 0/40, related 0, one operation family 40/40, note cites the law 18, not 0, dates agree 0, differ 0, placed related 22, not 0, with partners 40
+           UK_eudr_2008_98 art.Article 11
+           UK_eudr_2008_98 art.Article 11(2)
+           UK_eudr_2008_98 art.Article 11(2)(c)
+           UK_eudr_2008_98 art.Article 11(2)(d)
+     39  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2014_21  [no status]
+           checks: named 39/39, related 0, one operation family 39/39, note cites the law 30, not 0, dates agree 21, differ 5, placed related 0, not 39, with partners 3
+           UK_ukpga_1991_56 s.110K (section-32)
+           UK_ukpga_1991_56 s.110L (section-32)
+           UK_ukpga_1991_56 s.110M (section-32)
+           UK_ukpga_1991_56 s.110N (section-32)
+     37  a joined event lent to a provision its effect doesn't name @ UK_ssi_2017_112  [no status]
+           checks: named 37/37, related 0, one operation family 37/37, note cites the law 0, not 0, dates agree 37, differ 0, placed related 0, not 37, with partners 0
+           UK_ssi_2010_426 reg.3(1) (regulation-3)
+           UK_ssi_2010_426 reg.3(2) (regulation-3)
+           UK_ssi_2010_426 reg.4(1) (regulation-3)
+           UK_ssi_2010_426 reg.4(2) (regulation-3)
+     35  operation differs @ UK_ukpga_2003_37  [no status]
+           checks: named 35/35, related 0, one operation family 34/35, note cites the law 11, not 0, dates agree 26, differ 0, placed related 35, not 0, with partners 3
+           UK_ukpga_1991_56 s.103(3)(a) (section-96-2-b)
+           UK_ukpga_1991_56 s.103(3)(b) (section-96-2-b)
+           UK_ukpga_1991_56 s.104(1)(b) (section-96-4-a)
+           UK_ukpga_1991_56 s.158(7)(b)(i) (section-97-4)
+     34  a joined event lent to a provision its effect doesn't name @ UK_uksi_2017_246  [no status]
+           checks: named 33/34, related 0, one operation family 34/34, note cites the law 34, not 0, dates agree 34, differ 0, placed related 0, not 34, with partners 0
+           UK_uksi_2008_594 reg.10(2) (regulation-6-b)
+           UK_uksi_2008_594 reg.10(6)(a) (regulation-6-c)
+           UK_uksi_2008_594 reg.11(2) (regulation-6-b)
+           UK_uksi_2008_594 reg.11(2)(a)
+     30  legacy markup id @ UK_eur_2018_258  [no status]
+           checks: named 0/30, related 0, one operation family 30/30, note cites the law 30, not 0, dates agree 0, differ 0, placed related 30, not 0, with partners 0
+           UK_eur_2011_725 art.Article 10
+           UK_eur_2011_725 art.Article 11(2)
+           UK_eur_2011_725 art.Article 11(4)
+           UK_eur_2011_725 art.Article 12(1)
+     27  legacy markup id @ UK_eur_2018_259  [no status]
+           checks: named 0/27, related 0, one operation family 27/27, note cites the law 27, not 0, dates agree 0, differ 0, placed related 27, not 0, with partners 0
+           UK_eur_2014_427 art.Article 10
+           UK_eur_2014_427 art.Article 11(2)
+           UK_eur_2014_427 art.Article 11(4)
+           UK_eur_2014_427 art.Article 12(1)
+     27  related amending provision @ UK_nia_2011_23  [no status]
+           checks: named 0/27, related 27, one operation family 27/27, note cites the law 0, not 0, dates agree 27, differ 0, placed related 27, not 0, with partners 0
+           UK_nisi_1978_1049 reg.37(a) (schedule-4)
+           UK_nisi_1978_1049 reg.38 (schedule-4)
+           UK_nisi_1978_1049 reg.39 (schedule-4)
+           UK_nisi_1978_1049 reg.49(1)(a) (schedule-4)
+     25  a joined event lent to a provision its effect doesn't name @ UK_uksi_2020_1557  [no status]
+           checks: named 25/25, related 0, one operation family 25/25, note cites the law 25, not 0, dates agree 25, differ 0, placed related 0, not 25, with partners 0
+           UK_uksi_2020_1265 reg.25A (article-15)
+           UK_uksi_2020_1265 reg.34A (article-18)
+           UK_uksi_2020_1265 reg.34B (article-18)
+           UK_uksi_2020_1265 reg.34C (article-18)
+     22  legislation.gov.uk names no amending provision @ UK_asp_2019_15  [no status]
+           checks: named 0/22, related 0, one operation family 22/22, note cites the law 0, not 0, dates agree 22, differ 0, placed related 22, not 0, with partners 0
+           UK_asp_2009_12 s.14 (schedule-paragraph-4)
+           UK_asp_2009_12 s.21 (schedule-paragraph-4)
+           UK_asp_2009_12 s.22 (schedule-paragraph-4)
+           UK_asp_2009_12 s.23 (schedule-paragraph-4)
+     22  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2013_24  [no status]
+           checks: named 15/22, related 0, one operation family 22/22, note cites the law 22, not 0, dates agree 22, differ 0, placed related 0, not 22, with partners 0
+           UK_nisi_2006_3336 reg.21 (schedule-6-paragraph-184-8)
+           UK_nisi_2006_3336 reg.26 (schedule-6-paragraph-188-4)
+           UK_nisi_2006_3336 reg.26(7)(a) (schedule-6-paragraph-188-3)
+           UK_nisi_2006_3336 reg.27 (schedule-6-paragraph-189-4)
+     19  operation differs @ UK_ukpga_2010_29  [no status]
+           checks: named 19/19, related 0, one operation family 19/19, note cites the law 9, not 0, dates agree 1, differ 1, placed related 19, not 0, with partners 0
+           UK_ukpga_1975_23 s.1(1) (schedule-4-paragraph-3-1)
+           UK_ukpga_1975_23 s.1(2) (schedule-4-paragraph-3-1)
+           UK_ukpga_1975_23 s.1(3) (schedule-4-paragraph-3-1)
+           UK_ukpga_1975_23 s.21(2) (schedule-4-paragraph-5-b)
+     19  operation differs @ UK_ukpga_2022_31  [no status]
+           checks: named 19/19, related 0, one operation family 19/19, note cites the law 0, not 0, dates agree 0, differ 0, placed related 19, not 0, with partners 0
+           UK_ukpga_1991_56 s.87(3A) (section-175-2-a)
+           UK_ukpga_1991_56 s.87(7A) (section-175-2-e)
+           UK_ukpga_1991_56 s.87(7B) (section-175-2-e)
+           UK_ukpga_1991_56 s.87A(3A) (section-175-3)
+     17  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2002_40  [no status]
+           checks: named 17/17, related 0, one operation family 17/17, note cites the law 0, not 0, dates agree 17, differ 0, placed related 0, not 17, with partners 0
+           UK_ukpga_1991_56 s.17(2)(a) (schedule-9-paragraph-7-2)
+           UK_ukpga_1991_56 s.32(a) (section-70-1)
+           UK_ukpga_1991_56 s.32(b) (section-70-1)
+           UK_ukpga_1991_56 s.33(1) (section-70-1)
+     16  unjoined @ UK_ukpga_1989_15  [no status]
+           checks: named 0/16, related 0, one operation family 16/16, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 15
+           UK_ukpga_1973_37 s.34 (schedule-27)
+           UK_ukpga_1974_40 s.14(11) (schedule-25-paragraph-48-5-c)
+           UK_ukpga_1974_40 s.3(5) (schedule-25-paragraph-48-2)
+           UK_ukpga_1974_40 s.30A (schedule-23-paragraph-4)
+     16  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2003_37  [no status]
+           checks: named 16/16, related 0, one operation family 16/16, note cites the law 6, not 0, dates agree 14, differ 0, placed related 0, not 16, with partners 1
+           UK_ukpga_1975_23 s.12A (section-77)
+           UK_ukpga_1975_23 s.27A (section-80)
+           UK_ukpga_1991_56 s.2(3)(a) (section-39-4)
+           UK_ukpga_1991_56 s.2(3)(c) (section-39-4)
+     15  legislation.gov.uk names no amending provision @ UK_asp_2014_16  [no status]
+           checks: named 0/15, related 0, one operation family 15/15, note cites the law 0, not 0, dates agree 1, differ 0, placed related 15, not 0, with partners 0
+           UK_asp_2014_2 s.22(9)(b) (schedule-4-paragraph-10-4)
+           UK_asp_2014_2 s.23(2)(b) (schedule-4-paragraph-10-5)
+           UK_asp_2014_2 s.26 (schedule-4-paragraph-10-8)
+           UK_asp_2014_2 s.28 (schedule-4-paragraph-10-9)
+     15  markup alone @ UK_ukpga_1989_15  [no status]
+           checks: named 0/15, related 0, one operation family 15/15, note cites the law 15, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 6
+           UK_ukpga_1973_37 s.34(2)
+           UK_ukpga_1973_37 s.35(3)
+           UK_ukpga_1973_37 s.36(1)
+           UK_ukpga_1973_37 s.36(2)
+     15  operation differs @ UK_ukpga_1990_43  [no status]
+           checks: named 0/15, related 15, one operation family 15/15, note cites the law 5, not 0, dates agree 0, differ 0, placed related 15, not 0, with partners 0
+           UK_ukpga_1974_40 s.10 (schedule-16)
+           UK_ukpga_1974_40 s.14 (schedule-16)
+           UK_ukpga_1974_40 s.16 (schedule-16)
+           UK_ukpga_1974_40 s.17 (schedule-16)
+     15  unjoined @ UK_ukpga_2003_37  [no status]
+           checks: named 0/15, related 0, one operation family 15/15, note cites the law 0, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 13
+           UK_ukpga_1989_15 s.174(2)(a) (schedule-7-paragraph-26-2-a-i-a)
+           UK_ukpga_1989_15 s.174(2)(a) (schedule-7-paragraph-26-2-a-i-b)
+           UK_ukpga_1991_56 s.20(1)(c) (section-49-3)
+           UK_ukpga_1991_56 s.20(4)(b) (section-49-3)
+     14  legacy markup id @ UK_eudr_2013_38  [no status]
+           checks: named 0/14, related 0, one operation family 14/14, note cites the law 14, not 0, dates agree 0, differ 0, placed related 14, not 0, with partners 0
+           UK_eudr_2009_16 art.Article 10(3)
+           UK_eudr_2009_16 art.Article 14(4)
+           UK_eudr_2009_16 art.Article 15(4)
+           UK_eudr_2009_16 art.Article 18
+     13  two law-text records @ UK_ukpga_2003_37  [no status]
+           checks: named 13/13, related 0, one operation family 13/13, note cites the law 0, not 0, dates agree 9, differ 0, placed related 13, not 0, with partners 0
+           UK_ukpga_1975_23 s.22(1)(a) (schedule-9, section-79-2)
+           UK_ukpga_1991_56 s.102(1)(a) (schedule-9, section-96-1-a)
+           UK_ukpga_1991_56 s.195(2)(d) (schedule-9, section-48-2)
+           UK_ukpga_1991_56 s.30 (schedule-9, section-46-2)
+     13  a joined event lent to a provision its effect doesn't name @ UK_uksi_2003_604  [no status]
+           checks: named 13/13, related 0, one operation family 13/13, note cites the law 13, not 0, dates agree 13, differ 0, placed related 0, not 13, with partners 0
+           UK_uksi_2001_838 reg.51A (regulation-19)
+           UK_uksi_2001_838 reg.51B (regulation-19)
+           UK_uksi_2001_838 reg.51C (regulation-19)
+           UK_uksi_2001_838 reg.51D (regulation-19)
+     13  operation differs @ UK_uksi_2019_590  [no status]
+           checks: named 12/13, related 0, one operation family 13/13, note cites the law 6, not 0, dates agree 13, differ 0, placed related 13, not 0, with partners 3
+           UK_eur_2006_1013 art.Article 1(2)(a) (regulation-46-2)
+           UK_eur_2006_1013 art.Article 1(2)(d) (regulation-46-2)
+           UK_eur_2006_1013 art.Article 11(1)(h)(i) (regulation-52-2-e)
+           UK_eur_2006_1013 art.Article 11(1)(h)(ii) (regulation-52-2-e)
+     12  legislation.gov.uk names no amending provision @ UK_asp_2010_8  [no status]
+           checks: named 0/12, related 0, one operation family 12/12, note cites the law 0, not 0, dates agree 0, differ 0, placed related 12, not 0, with partners 4
+           UK_asp_2002_3 s.2 (schedule-2-paragraph-21)
+           UK_asp_2002_3 s.27(1) (schedule-2-paragraph-8-a)
+           UK_asp_2002_3 s.27(4) (schedule-2-paragraph-8-b)
+           UK_asp_2002_3 s.29B(4)(a)(iii) (schedule-2-paragraph-10)
+     12  candidate @ UK_eur_2014_660  [no status]
+           checks: named 0/12, related 0, one operation family 12/12, note cites the law 6, not 0, dates agree 0, differ 0, placed related 6, not 0, with partners 12
+           UK_eur_2006_1013 art.Article 50
+           UK_eur_2006_1013 art.Article 50
+           UK_eur_2006_1013 art.Article 50
+           UK_eur_2006_1013 art.Article 50
+     11  a joined event lent to a provision its effect doesn't name @ UK_asp_2013_5  [no status]
+           checks: named 11/11, related 0, one operation family 11/11, note cites the law 10, not 0, dates agree 0, differ 9, placed related 0, not 11, with partners 0
+           UK_asp_2005_3 s.14(2)(a) (section-28-2)
+           UK_asp_2005_3 s.20A (section-32)
+           UK_asp_2005_3 s.20B (section-32)
+           UK_ukpga_1968_47 s.38A (section-37)
+     11  candidate @ UK_eur_2018_259  [no status]
+           checks: named 0/11, related 0, one operation family 11/11, note cites the law 5, not 0, dates agree 0, differ 0, placed related 6, not 0, with partners 11
+           UK_eur_2014_427 art.Article 3
+           UK_eur_2014_427 art.Article 3
+           UK_eur_2014_427 art.Article 3(3)
+           UK_eur_2014_427 art.Article 3(6)
+     11  operation differs @ UK_uksi_2018_374  [no status]
+           checks: named 11/11, related 0, one operation family 11/11, note cites the law 4, not 0, dates agree 11, differ 0, placed related 11, not 0, with partners 0
+           UK_uksi_2007_3072 reg.16(3)(g)(ii) (regulation-15-4-c)
+           UK_uksi_2007_3072 reg.16(3)(h) (regulation-15-4-c)
+           UK_uksi_2007_3072 reg.2(2)(c) (regulation-7-3)
+           UK_uksi_2007_3072 reg.2(2)(d) (regulation-7-3)
+     11  several markup records @ UK_uksi_2019_583  [no status]
+           checks: named 11/11, related 0, one operation family 11/11, note cites the law 11, not 0, dates agree 11, differ 0, placed related 11, not 0, with partners 0
+           UK_eur_2014_517 art.Article 10(1) (regulation-43-2-a)
+           UK_eur_2014_517 art.Article 10(1) (regulation-43-2-b)
+           UK_eur_2014_517 art.Article 10(10) (regulation-43-6)
+           UK_eur_2014_517 art.Article 10(12) (regulation-43-7-a)
+     11  operation differs @ UK_wsi_2013_755  [no status]
+           checks: named 11/11, related 0, one operation family 10/11, note cites the law 2, not 0, dates agree 11, differ 0, placed related 11, not 0, with partners 0
+           UK_ukpga_1975_23 s.10(3A)(a) (schedule-2-paragraph-468-2-b)
+           UK_ukpga_1991_56 s.110A(6)(b) (schedule-2-paragraph-238)
+           UK_ukpga_1991_56 s.37A(9)(a) (schedule-2-paragraph-229-3)
+           UK_ukpga_1991_56 s.37A(9)(b) (schedule-2-paragraph-229-3)
+     10  candidate @ UK_eudr_2013_38  [no status]
+           checks: named 0/10, related 0, one operation family 10/10, note cites the law 5, not 0, dates agree 0, differ 0, placed related 5, not 0, with partners 10
+           UK_eudr_2009_16 art.Article 2
+           UK_eudr_2009_16 art.Article 2(1)
+           UK_eudr_2009_16 art.Article 2(1)
+           UK_eudr_2009_16 art.Article 2(1)
+     10  markup alone @ UK_ukpga_1991_60  [no status]
+           checks: named 0/10, related 0, one operation family 10/10, note cites the law 10, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1989_15 s.13
+           UK_ukpga_1989_15 s.136
+           UK_ukpga_1989_15 s.141(1)
+           UK_ukpga_1989_15 s.141(2)
+     10  several markup records @ UK_uksi_1999_3270  [no status]
+           checks: named 10/10, related 0, one operation family 10/10, note cites the law 10, not 0, dates agree 10, differ 0, placed related 10, not 0, with partners 0
+           UK_uksi_1996_1527 reg.33(1) (regulation-6-a)
+           UK_uksi_1996_1527 reg.33(1)(e) (regulation-6-b)
+           UK_uksi_1996_1527 reg.33(1)(f) (regulation-6-d)
+           UK_uksi_1996_1527 reg.33(1)(g) (regulation-6-d)
+     10  several markup records @ UK_uksi_2019_620  [no status]
+           checks: named 9/10, related 0, one operation family 10/10, note cites the law 9, not 0, dates agree 0, differ 0, placed related 10, not 0, with partners 1
+           UK_eudn_2001_171 art.Article 5 (regulation-14-5-b-i)
+           UK_eur_2010_1103 art.Article 1(1A)
+           UK_ukpga_2003_33 s.37(2) (regulation-6-4-a-i)
+           UK_ukpga_2003_33 s.37(3) (regulation-6-4-b)
+     10  operation differs @ UK_uksi_2025_1129  [no status]
+           checks: named 10/10, related 0, one operation family 4/10, note cites the law 6, not 0, dates agree 10, differ 0, placed related 10, not 0, with partners 0
+           UK_uksi_2013_1675 reg.13(2)(a)(i) (regulation-7-b)
+           UK_uksi_2013_1675 reg.13(2)(a)(ii) (regulation-7-b)
+           UK_uksi_2013_1675 reg.14(4)n1 (regulation-8-b#dropped)
+           UK_uksi_2013_1675 reg.14(5)n1 (regulation-8-c#dropped)
+      9  a joined event lent to a provision its effect doesn't name @ UK_nisi_2007_611  [no status]
+           checks: named 1/9, related 0, one operation family 9/9, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 9, with partners 0
+           UK_nisi_1997_2778 reg.38(4)(c) (schedule)
+           UK_nisi_1997_2778 reg.39 (schedule)
+           UK_nisi_1997_2778 reg.39(2)(d) (schedule)
+           UK_nisi_1997_2778 reg.39(2)(e) (schedule)
+      9  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_583  [no status]
+           checks: named 9/9, related 0, one operation family 9/9, note cites the law 6, not 0, dates agree 9, differ 0, placed related 0, not 9, with partners 0
+           UK_eur_2014_517 art.Article 21(4) (regulation-53-4)
+           UK_eur_2014_517 art.Article 21(5) (regulation-53-4)
+           UK_eur_2014_517 art.Article 21(6) (regulation-53-4)
+           UK_eur_2014_517 art.Article 24A (regulation-56)
+      9  operation differs @ UK_uksi_2025_1369  [no status]
+           checks: named 9/9, related 0, one operation family 9/9, note cites the law 1, not 0, dates agree 9, differ 0, placed related 9, not 0, with partners 0
+           UK_uksi_2024_1332 reg.105(1)(a) (regulation-9)
+           UK_uksi_2024_1332 reg.11(1)(c)(ii) (regulation-4-4-a)
+           UK_uksi_2024_1332 reg.16(3)(a) (regulation-5-2-b)
+           UK_uksi_2024_1332 reg.16(3)(b) (regulation-5-2-b)
+      8  a joined event lent to a provision its effect doesn't name @ UK_nisr_2018_206  [no status]
+           checks: named 8/8, related 0, one operation family 8/8, note cites the law 8, not 0, dates agree 8, differ 0, placed related 0, not 8, with partners 0
+           UK_nisr_2015_425 reg.3(2)(c) (regulation-5-3)
+           UK_nisr_2015_425 reg.3(2)(d) (regulation-5-3)
+           UK_nisr_2015_425 reg.3(2)(e) (regulation-5-3)
+           UK_nisr_2015_425 reg.3(2)(f) (regulation-5-3)
+      8  operation differs @ UK_ukpga_1994_39  [no status]
+           checks: named 8/8, related 0, one operation family 8/8, note cites the law 1, not 0, dates agree 0, differ 0, placed related 8, not 0, with partners 0
+           UK_ukpga_1980_45 s.16(3) (schedule-14)
+           UK_ukpga_1980_45 s.16(8) (schedule-14)
+           UK_ukpga_1980_45 s.23(1A) (section-109)
+           UK_ukpga_1980_45 s.33(11) (schedule-14)
+      8  spread: joined across provisions @ UK_ukpga_2003_37  [no status]
+           checks: named 0/8, related 0, one operation family 8/8, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 UK_ukpga_2003_37:schedule-4-paragraph-2: 18 top provisions (s.17A, s.17B, s.17C, s.17D, s.17E…)
+           UK_ukpga_1991_56 UK_ukpga_2003_37:schedule-4-paragraph-3: 12 top provisions (s.66A, s.66B, s.66C, s.66D, s.66E…)
+           UK_ukpga_1991_56 UK_ukpga_2003_37:schedule-9: 16 top provisions (s.1, s.101A, s.103, s.104, s.12…)
+           UK_ukpga_1991_56 UK_ukpga_2003_37:section-43-1: 5 top provisions (s.27C, s.27D, s.27E, s.27F, s.27G…)
+      8  a joined event lent to a provision its effect doesn't name @ UK_uksi_2009_3104  [no status]
+           checks: named 8/8, related 0, one operation family 8/8, note cites the law 8, not 0, dates agree 8, differ 0, placed related 0, not 8, with partners 0
+           UK_ukpga_1991_57 s.161 (regulation-5)
+           UK_ukpga_1991_57 s.161A (regulation-5)
+           UK_ukpga_1991_57 s.161AA (regulation-5)
+           UK_ukpga_1991_57 s.161AB (regulation-5)
+      8  a joined event lent to a provision its effect doesn't name @ UK_uksi_2017_506  [no status]
+           checks: named 8/8, related 0, one operation family 8/8, note cites the law 8, not 0, dates agree 8, differ 0, placed related 0, not 8, with partners 0
+           UK_uksi_2016_614 reg.15(4)(b)(iii) (article-32-4)
+           UK_uksi_2016_614 reg.17(5)(b) (article-32-4)
+           UK_uksi_2016_614 reg.18(6) (article-32-4)
+           UK_uksi_2016_614 reg.27(5) (article-32-4)
+      7  operation differs @ UK_asp_2024_15  [no status]
+           checks: named 7/7, related 0, one operation family 5/7, note cites the law 4, not 0, dates agree 7, differ 0, placed related 7, not 0, with partners 0
+           UK_asp_2009_12 s.2C(3) (section-2-4-a-i)
+           UK_asp_2009_12 s.2C(3)(ab) (section-2-4-a-i)
+           UK_asp_2009_12 s.2C(4)(ab) (section-2-4-b)
+           UK_asp_2009_12 s.33(2A) (section-2-15-a)
+      7  candidate @ UK_eur_2018_258  [no status]
+           checks: named 0/7, related 0, one operation family 7/7, note cites the law 3, not 0, dates agree 0, differ 0, placed related 4, not 0, with partners 7
+           UK_eur_2011_725 art.Article 4(2)(f)
+           UK_eur_2011_725 art.Article 4(2)(f)
+           UK_eur_2011_725 art.Article 4(2)(f)(i)
+           UK_eur_2011_725 art.Article 4(2)(f)(ii)
+      7  operation differs @ UK_nisr_2011_127  [no status]
+           checks: named 7/7, related 0, one operation family 6/7, note cites the law 1, not 0, dates agree 6, differ 0, placed related 6, not 0, with partners 0
+           UK_nisi_1997_2778 reg.19(2)(b) (regulation-5-1-a)
+           UK_nisi_1997_2778 reg.19(4)(a) (regulation-5-1-b)
+           UK_nisi_1997_2778 reg.19(4)(b) (regulation-5-1-b)
+           UK_nisi_1997_2778 reg.19(4)(c) (regulation-5-1-b)
+      7  a joined event lent to a provision its effect doesn't name @ UK_ssi_2025_165  [no status]
+           checks: named 4/7, related 0, one operation family 6/7, note cites the law 4, not 0, dates agree 7, differ 0, placed related 0, not 7, with partners 0
+           UK_asp_2013_5 s.21 (schedule-22-paragraph-8-3)
+           UK_asp_2013_5 s.50 (schedule-22-paragraph-8-5)
+           UK_uksi_1995_288 reg.4 (schedule-21-paragraph-2)
+           UK_uksi_1996_1527 reg.33(4)(h)n1 (schedule-22-paragraph-12-a#dropped)
+      7  unjoined @ UK_ukpga_1994_39  [no status]
+           checks: named 3/7, related 0, one operation family 7/7, note cites the law 3, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 7
+           UK_ukpga_1968_47 s.59(1) (schedule-13-paragraph-75-28-d)
+           UK_ukpga_1968_47 s.59(1) (schedule-14)
+           UK_ukpga_1980_45 s.109(1) (schedule-13-paragraph-119-53-a-vi)
+           UK_ukpga_1980_45 s.109(1) (schedule-14)
+      7  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_590  [no status]
+           checks: named 7/7, related 0, one operation family 7/7, note cites the law 0, not 0, dates agree 7, differ 0, placed related 0, not 7, with partners 1
+           UK_eur_2006_1013 art.Article 11(1)(g)(i) (regulation-52-2-e)
+           UK_eur_2006_1013 art.Article 11(1)(g)(ii) (regulation-52-2-e)
+           UK_eur_2006_1013 art.Article 2(20) (regulation-47-15)
+           UK_eur_2006_1013 art.Article 35(6)(a) (regulation-72-8)
+      7  several markup records @ UK_uksi_2019_590  [no status]
+           checks: named 7/7, related 0, one operation family 7/7, note cites the law 7, not 0, dates agree 7, differ 0, placed related 7, not 0, with partners 0
+           UK_eur_2006_1013 art.Article 1(4) (regulation-46-4)
+           UK_eur_2006_1013 art.Article 2(15)(b) (regulation-47-14-b)
+           UK_eur_2006_1013 art.Article 2(30) (regulation-47-18)
+           UK_eur_2006_1013 art.Article 2(31) (regulation-47-19)
+      7  a joined event lent to a provision its effect doesn't name @ UK_uksi_2025_662  [no status]
+           checks: named 7/7, related 0, one operation family 7/7, note cites the law 1, not 0, dates agree 7, differ 0, placed related 0, not 7, with partners 4
+           UK_uksi_2008_594 reg.17D(1)(b) (regulation-7-2-a)
+           UK_uksi_2008_594 reg.17F(1)(a) (regulation-9-3)
+           UK_uksi_2008_594 reg.17F(1)(b) (regulation-9-3)
+           UK_uksi_2008_594 reg.17G(3)(a) (regulation-10-3)
+      6  a joined event lent to a provision its effect doesn't name @ UK_asp_2024_15  [no status]
+           checks: named 6/6, related 0, one operation family 6/6, note cites the law 0, not 0, dates agree 6, differ 0, placed related 0, not 6, with partners 0
+           UK_asp_2009_12 s.2 (section-2-2)
+           UK_asp_2009_12 s.3 (section-2-6)
+           UK_asp_2009_12 s.33(2)(a) (section-2-15-a)
+           UK_asp_2009_12 s.33(2)(b) (section-2-15-a)
+      6  candidate @ UK_eudr_2017_2110  [no status]
+           checks: named 0/6, related 0, one operation family 6/6, note cites the law 3, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 6
+           UK_eudr_2009_16 art.Article 2
+           UK_eudr_2009_16 art.Article 2
+           UK_eudr_2009_16 art.Article 2
+           UK_eudr_2009_16 art.Article 2(25)
+      6  legacy markup id @ UK_eur_2014_660  [no status]
+           checks: named 0/6, related 0, one operation family 6/6, note cites the law 6, not 0, dates agree 0, differ 0, placed related 6, not 0, with partners 0
+           UK_eur_2006_1013 art.Article 2(35)(g)(iii)
+           UK_eur_2006_1013 art.Article 26(4)
+           UK_eur_2006_1013 art.Article 50(3)
+           UK_eur_2006_1013 art.Article 50(4)
+      6  unjoined @ UK_nisr_2011_127  [no status]
+           checks: named 0/6, related 0, one operation family 6/6, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 6
+           UK_nisr_2005_300 reg.2(1) (regulation-45-2-b)
+           UK_nisr_2005_300 reg.2(1) (regulation-45-2-b-i)
+           UK_nisr_2005_300 reg.2(1) (regulation-45-2-b-ii)
+           UK_nisr_2005_300 reg.2(1) (regulation-45-2-b-iii)
+      6  candidate @ UK_ssi_2006_181  [no status]
+           checks: named 0/6, related 0, one operation family 6/6, note cites the law 3, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 6
+           UK_ukpga_1980_45 s.17(3)
+           UK_ukpga_1980_45 s.17(3)(b)
+           UK_ukpga_1980_45 s.17(5A)
+           UK_ukpga_1980_45 s.17(5A)
+      6  operation differs @ UK_ukpga_2012_7  [no status]
+           checks: named 6/6, related 0, one operation family 6/6, note cites the law 3, not 0, dates agree 0, differ 0, placed related 6, not 0, with partners 0
+           UK_ukpga_1991_56 s.87(10) (section-35-7)
+           UK_ukpga_1991_56 s.87(8) (section-35-7)
+           UK_ukpga_1991_56 s.87(9) (section-35-7)
+           UK_ukpga_1991_56 s.87B(2)(b) (section-35-10-b)
+      6  markup alone @ UK_uksi_2000_1973  [no status]
+           checks: named 0/6, related 0, one operation family 6/6, note cites the law 6, not 0, dates agree 0, differ 0, placed related 4, not 0, with partners 0
+           UK_ukpga_1991_56 s.138(1A)
+           UK_ukpga_1991_56 s.138(1B)
+           UK_ukpga_1993_11 s.31(4)(a)(i)
+           UK_ukpga_1993_11 s.31(4)(a)(ii)
+      6  a joined event lent to a provision its effect doesn't name @ UK_uksi_2014_3075  [no status]
+           checks: named 6/6, related 0, one operation family 6/6, note cites the law 6, not 0, dates agree 6, differ 0, placed related 0, not 6, with partners 0
+           UK_uksi_2005_2903 reg.5 (regulation-2-3)
+           UK_uksi_2005_2903 reg.6 (regulation-2-3)
+           UK_uksi_2005_2903 reg.7 (regulation-2-3)
+           UK_uksi_2005_2903 reg.8 (regulation-2-3)
+      6  several markup records @ UK_uksi_2018_255  [no status]
+           checks: named 5/6, related 0, one operation family 6/6, note cites the law 6, not 0, dates agree 6, differ 0, placed related 6, not 0, with partners 0
+           UK_uksi_2011_1524 reg.2 (regulation-3-2)
+           UK_uksi_2011_1524 reg.2(1) (regulation-3-1-b)
+           UK_uksi_2011_1524 reg.2(2)(b)
+           UK_uksi_2011_1524 reg.3(1) (regulation-4-1)
+      6  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_1440  [no status]
+           checks: named 2/6, related 0, one operation family 6/6, note cites the law 4, not 0, dates agree 6, differ 0, placed related 0, not 6, with partners 0
+           UK_uksi_2012_3038 reg.55(1)
+           UK_uksi_2012_3038 reg.56(1)
+           UK_uksi_2012_3038 reg.58(1)
+           UK_uksi_2012_3038 reg.58(5)
+      6  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_277  [no status]
+           checks: named 5/6, related 1, one operation family 6/6, note cites the law 2, not 0, dates agree 6, differ 0, placed related 0, not 6, with partners 0
+           UK_eur_2013_1257 art.Article 3(1)(11) (regulation-6-3-a-iii)
+           UK_eur_2013_1257 art.Article 3(1)(21) (regulation-6-3-a-iv)
+           UK_eur_2013_1257 art.Article 3(1)(22) (regulation-6-3-a-v)
+           UK_eur_2013_1257 art.Article 3(1)(7) (regulation-6-3-a-i)
+      5  a joined event lent to a provision its effect doesn't name @ UK_asp_2019_15  [no status]
+           checks: named 5/5, related 0, one operation family 2/5, note cites the law 1, not 0, dates agree 5, differ 0, placed related 0, not 5, with partners 0
+           UK_asp_2009_12 s.1 (section-2)
+           UK_asp_2009_12 s.32A (section-9)
+           UK_asp_2009_12 s.35(5)(a) (section-24-1#dropped)
+           UK_asp_2009_12 s.35B(2A)(a) (section-24-1#dropped)
+      5  markup alone @ UK_eudr_2013_38  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eudr_2009_16 *
+           UK_eudr_2009_16 art.Article 17
+           UK_eudr_2009_16 art.Article 19(2a)
+           UK_eudr_2009_16 art.Article 2(23)
+      5  markup alone @ UK_eudr_2013_64  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 5, not 0, with partners 0
+           UK_eudr_2000_60 art.Article 11(7)
+           UK_eudr_2000_60 art.Article 11(8)
+           UK_eudr_2000_60 art.Article 13(6)
+           UK_eudr_2000_60 art.Article 13(7)
+      5  markup alone @ UK_eur_2014_660  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2006_1013 art.Article 2(35a)
+           UK_eur_2006_1013 art.Article 2(7a)
+           UK_eur_2006_1013 art.Article 26(5)
+           UK_eur_2006_1013 art.Article 26(6)
+      5  markup alone @ UK_nia_2014_7  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_nisr_2013_4 reg.2(1)
+           UK_nisr_2013_4 reg.2(3)
+           UK_nisr_2013_4 reg.7
+           UK_nisr_2013_4 reg.9(3)(a)
+      5  a joined event lent to a provision its effect doesn't name @ UK_nia_2016_7  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 4, not 0, dates agree 1, differ 4, placed related 0, not 5, with partners 0
+           UK_nisi_2006_3336 reg.159 (schedule-2-paragraph-4-2)
+           UK_nisi_2006_3336 reg.161 (schedule-2-paragraph-6-2)
+           UK_nisi_2006_3336 reg.169 (schedule-2-paragraph-10-2)
+           UK_nisi_2006_3336 reg.171 (schedule-2-paragraph-11-2)
+      5  a joined event lent to a provision its effect doesn't name @ UK_ssi_2025_188  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 0, not 0, dates agree 5, differ 0, placed related 0, not 5, with partners 0
+           UK_ssi_2020_154 reg.31(1)(h) (regulation-28-a)
+           UK_ssi_2020_154 reg.31(1)(i) (regulation-28-a)
+           UK_ssi_2020_154 reg.31(8)(a) (regulation-28-g)
+           UK_ssi_2020_154 reg.31(8)(b) (regulation-28-g)
+      5  several markup records @ UK_ukpga_1980_65  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.13(1) (schedule-2-paragraph-10-1)
+           UK_ukpga_1974_40 s.13(1A) (schedule-2-paragraph-10-1)
+           UK_ukpga_1974_40 s.13(5) (schedule-2-paragraph-10-3)
+           UK_ukpga_1974_40 s.13(5A) (schedule-2-paragraph-10-3)
+      5  related amending provision @ UK_ukpga_1982_43  [no status]
+           checks: named 0/5, related 5, one operation family 3/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.22 (schedule-4)
+           UK_ukpga_1974_40 s.23 (schedule-4)
+           UK_ukpga_1980_45 s.10(1A) (section-57-a)
+           UK_ukpga_1980_45 s.10(5) (section-57-b)
+      5  markup alone @ UK_ukpga_1992_14  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1980_45 s.35(5)
+           UK_ukpga_1980_45 s.56A
+           UK_ukpga_1980_45 s.9A(1)(a)
+           UK_ukpga_1980_45 s.9A(1)(b)
+      5  operations differ in legislation.gov.uk: inserted/repealed_in_part @ UK_ukpga_1995_21  [no status]
+           checks: named 0/5, related 0, one operation family 0/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 5, not 0, with partners 0
+           UK_ukpga_1971_60 s.29(2)
+           UK_ukpga_1971_60 s.30(1)
+           UK_ukpga_1971_60 s.5
+           UK_ukpga_1971_60 s.6(1)(a)
+      5  markup alone beside its joined twin @ UK_ukpga_2004_21  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 5
+           UK_ukpga_1991_56 s.147(1)(a)
+           UK_ukpga_1991_56 s.57(2)
+           UK_ukpga_1991_56 s.57(4)
+           UK_ukpga_1991_56 s.57(5)
+      5  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2025_5  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 2, differ 0, placed related 0, not 5, with partners 0
+           UK_ukpga_1991_56 s.205A (section-3)
+           UK_ukpga_1991_56 s.205B (section-3)
+           UK_ukpga_1991_56 s.205C (section-3)
+           UK_ukpga_1991_56 s.35E (section-2)
+      5  a joined event lent to a provision its effect doesn't name @ UK_uksi_2002_1152  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 5, differ 0, placed related 0, not 5, with partners 0
+           UK_uksi_2001_838 reg.6B (regulation-2)
+           UK_uksi_2001_838 reg.6C (regulation-2)
+           UK_uksi_2001_838 reg.6D (regulation-2)
+           UK_uksi_2001_838 reg.6E (regulation-2)
+      5  a joined event lent to a provision its effect doesn't name @ UK_uksi_2011_833  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 0, not 0, dates agree 5, differ 0, placed related 0, not 5, with partners 0
+           UK_uksi_2005_1530 reg.4(3)(b) (regulation-3-3-a)
+           UK_uksi_2005_1530 reg.4(3)(c) (regulation-3-3-a)
+           UK_uksi_2005_1530 reg.4(3)(d) (regulation-3-3-a)
+           UK_uksi_2005_1530 reg.5(2)(a)(i) (regulation-3-4-b)
+      5  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_3135  [no status]
+           checks: named 5/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 5, differ 0, placed related 0, not 5, with partners 0
+           UK_uksi_2005_2903 reg.14 (regulation-12)
+           UK_uksi_2005_2903 reg.15 (regulation-12)
+           UK_uksi_2005_2903 reg.16 (regulation-12)
+           UK_uksi_2005_2903 reg.17 (regulation-12)
+      5  related amending provision @ UK_uksi_2016_1154  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 5, not 0, dates agree 5, differ 0, placed related 5, not 0, with partners 0
+           UK_ukpga_1991_57 s.221(1) (schedule-29-part-1-paragraph-9)
+           UK_ukpga_2013_10 s.22(7)(a) (schedule-29-part-1-paragraph-19)
+           UK_uksi_1994_2841 reg.2(1) (schedule-29-part-2-paragraph-4)
+           UK_uksi_1996_1527 reg.33(4)(h) (schedule-29-part-2-paragraph-5)
+      5  operation differs @ UK_uksi_2019_1340  [no status]
+           checks: named 5/5, related 0, one operation family 4/5, note cites the law 0, not 0, dates agree 5, differ 0, placed related 5, not 0, with partners 0
+           UK_eur_2019_1021 art.Article 11(3)(a) (regulation-13-4)
+           UK_eur_2019_1021 art.Article 11(3)(b) (regulation-13-4)
+           UK_eur_2019_1021 art.Article 12 (regulation-14-3-a)
+           UK_eur_2019_1021 art.Article 4(2)(a) (regulation-7-2)
+      5  operation differs @ UK_uksi_2019_583  [no status]
+           checks: named 5/5, related 0, one operation family 0/5, note cites the law 2, not 0, dates agree 5, differ 0, placed related 5, not 0, with partners 1
+           UK_eur_2014_517 art.Article 14(4) (regulation-46-3-a)
+           UK_eur_2014_517 art.Article 14(4) (regulation-46-3-b)
+           UK_eur_2014_517 art.Article 21(2) (regulation-53-3-b)
+           UK_eur_2014_517 art.Article 6(4) (regulation-40-4-a)
+      5  unjoined @ UK_wsi_2013_755  [no status]
+           checks: named 0/5, related 0, one operation family 5/5, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 5
+           UK_ukpga_1991_56 s.141(1)(a) (schedule-2-paragraph-248)
+           UK_ukpga_1991_56 s.141(1)(b) (schedule-2-paragraph-248)
+           UK_ukpga_1991_57 s.186(1)(a) (schedule-2-paragraph-297-2)
+           UK_ukpga_1991_57 s.186(1)(b) (schedule-2-paragraph-297-2)
+      4  legislation.gov.uk names no amending provision @ UK_asp_2006_17  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 0, not 0, dates agree 0, differ 0, placed related 4, not 0, with partners 0
+           UK_asp_2003_3 s.24(5) (schedule)
+           UK_asp_2003_3 s.24(7) (schedule)
+           UK_asp_2003_3 s.36(3) (schedule)
+           UK_asp_2003_3 s.36(6)(a) (schedule)
+      4  legacy markup id @ UK_eudr_2017_2110  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 4, not 0, dates agree 0, differ 0, placed related 4, not 0, with partners 0
+           UK_eudr_2009_16 art.Article 13
+           UK_eudr_2009_16 art.Article 14a
+           UK_eudr_2009_16 art.Article 16(1)
+           UK_eudr_2009_16 art.Article 3(1)
+      4  a joined event lent to a provision its effect doesn't name @ UK_nia_2011_23  [no status]
+           checks: named 4/4, related 0, one operation family 4/4, note cites the law 0, not 1, dates agree 4, differ 0, placed related 0, not 4, with partners 0
+           UK_nisi_1994_1896 reg.5(3)(a) (section-15-2)
+           UK_nisi_1994_1896 reg.5(3)(b) (section-15-2)
+           UK_ukpga_1996_37 s.2 (schedule-1-paragraph-2)
+           UK_ukpga_1996_37 s.4 (schedule-1-paragraph-5)
+      4  unjoined @ UK_nisr_2016_333  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 4
+           UK_nisr_2009_195 reg.2 (regulation-3-2)
+           UK_nisr_2009_195 reg.2 (regulation-3-3)
+           UK_nisr_2009_195 reg.2 (regulation-3-4)
+           UK_nisr_2009_195 reg.2 (regulation-3-5)
+      4  a joined event lent to a provision its effect doesn't name @ UK_nisr_2020_285  [no status]
+           checks: named 4/4, related 0, one operation family 4/4, note cites the law 0, not 0, dates agree 4, differ 0, placed related 0, not 4, with partners 0
+           UK_nisr_2011_127 reg.19(2)(a) (regulation-10-7)
+           UK_nisr_2011_127 reg.19(2)(b) (regulation-10-7)
+           UK_nisr_2011_127 reg.19(2)(c) (regulation-10-7)
+           UK_nisr_2011_127 reg.19(2)(d) (regulation-10-7)
+      4  markup alone @ UK_ukpga_1968_62  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 4, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1956_52 s.21(1)(b)
+           UK_ukpga_1956_52 s.21(1)(c)
+           UK_ukpga_1956_52 s.21(1)(d)
+           UK_ukpga_1956_52 s.21(1)(e)
+      4  related amending provision @ UK_ukpga_2004_14  [no status]
+           checks: named 0/4, related 4, one operation family 4/4, note cites the law 0, not 0, dates agree 4, differ 0, placed related 4, not 0, with partners 0
+           UK_ukpga_1974_40 s.109(3) (schedule-1)
+           UK_ukpga_1989_14 s.11(2) (schedule-1)
+           UK_ukpga_1993_11 s.30(5) (schedule-1)
+           UK_ukpga_1993_11 s.68(2) (schedule-1)
+      4  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2010_29  [no status]
+           checks: named 4/4, related 0, one operation family 3/4, note cites the law 4, not 0, dates agree 0, differ 4, placed related 0, not 4, with partners 0
+           UK_ukpga_1991_56 s.23(3)n1 (schedule-5-paragraph-6-1#dropped)
+           UK_ukpga_1991_56 s.23(3A) (schedule-5-paragraph-6-1)
+           UK_ukpga_1991_56 s.23(3B) (schedule-5-paragraph-6-1)
+           UK_ukpga_1991_56 s.23(3C) (schedule-5-paragraph-6-1)
+      4  unjoined @ UK_ukpga_2014_21  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 3
+           UK_ukpga_1991_56 s.66A(7) (schedule-2-paragraph-1)
+           UK_ukpga_1991_56 s.69(1) (schedule-7-paragraph-68-2)
+           UK_ukpga_1991_56 s.69(2) (schedule-7-paragraph-68-2)
+           UK_ukpga_2003_37 s.58(2) (schedule-7-paragraph-134-3-a)
+      4  markup alone @ UK_uksi_2020_1540  [no status]
+           checks: named 0/4, related 0, one operation family 4/4, note cites the law 1, not 0, dates agree 0, differ 0, placed related 4, not 0, with partners 0
+           UK_eudn_2009_359 art.Article 1B(1)
+           UK_eudn_2009_359 art.Article 1B(2)
+           UK_eudn_2009_359 art.Article 1B(7)
+           UK_uksi_2008_2164 reg.2(1)
+      4  a joined event lent to a provision its effect doesn't name @ UK_uksi_2020_489  [no status]
+           checks: named 4/4, related 0, one operation family 4/4, note cites the law 4, not 0, dates agree 4, differ 0, placed related 0, not 4, with partners 0
+           UK_uksi_2000_1043 reg.13(2)(c)(ia) (regulation-2-7)
+           UK_uksi_2000_1043 reg.13(2)(c)(ib) (regulation-2-7)
+           UK_uksi_2000_1043 reg.4(3B) (regulation-2-3-b)
+           UK_uksi_2000_1043 reg.4(3C) (regulation-2-3-b)
+      4  a joined event lent to a provision its effect doesn't name @ UK_uksi_2020_904  [no status]
+           checks: named 4/4, related 0, one operation family 4/4, note cites the law 1, not 0, dates agree 4, differ 0, placed related 0, not 4, with partners 0
+           UK_uksi_2011_988 reg.14(2)(a) (regulation-15-8)
+           UK_uksi_2011_988 reg.14(2)(b) (regulation-15-8)
+           UK_uksi_2011_988 reg.14(2)(c) (regulation-15-8)
+           UK_uksi_2011_988 reg.5(c)(iv) (regulation-15-4-b-iii)
+      3  unjoined @ UK_asp_2010_8  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 3
+           UK_asp_2002_3 s.28(3)(a) (schedule-2-paragraph-9-a)
+           UK_asp_2002_3 s.28(3)(a) (schedule-2-paragraph-9-b)
+           UK_asp_2002_3 s.28(3)(a) (section-130-3-a)
+      3  legacy markup id @ UK_eudr_2008_32  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 0
+           UK_eudr_2000_60 art.Article 20
+           UK_eudr_2000_60 art.Article 21
+           UK_eudr_2000_60 art.Article 8(3)
+      3  markup alone @ UK_eudr_2009_31  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_eudr_2000_60 art.Article 11(3)
+           UK_eur_2006_1013 art.Article 1(3)(h)
+           UK_eur_2006_1013 art.Article 2A(1)(b)
+      3  two law-text records @ UK_nia_2011_23  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 3, differ 0, placed related 3, not 0, with partners 0
+           UK_nisi_1978_1049 reg.30(4) (schedule-4, section-8-4)
+           UK_ukpga_1996_37 s.2(7) (schedule-4, section-60-4)
+           UK_ukpga_1996_37 s.8(8) (schedule-4, section-61-1)
+      3  operation differs @ UK_nia_2011_5  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 2, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 0
+           UK_nisi_1997_2778 reg.5A(12A) (section-5-2-e)
+           UK_nisi_1997_2778 reg.5A(2) (section-5-2-b#inserted)
+           UK_nisi_1997_2778 reg.5B(2)(a) (section-5-3)
+      3  markup alone beside its joined twin @ UK_nisr_2011_127  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 3
+           UK_nisr_2005_300 reg.2(1)
+           UK_nisr_2005_300 reg.2(1)
+           UK_nisr_2005_300 reg.2(1)
+      3  a joined event lent to a provision its effect doesn't name @ UK_nisr_2012_112  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_nisr_1999_362 reg.4(4) (regulation-2-2-a)
+           UK_nisr_1999_362 reg.4(4) (regulation-2-2-b)
+           UK_nisr_1999_362 reg.4(4) (regulation-2-2-c)
+      3  operation differs @ UK_nisr_2017_81  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 1, not 0, dates agree 3, differ 0, placed related 3, not 0, with partners 0
+           UK_nisr_2009_254 reg.10(4)(a) (schedule-4-paragraph-4-5)
+           UK_nisr_2009_254 reg.10(4)(b) (schedule-4-paragraph-4-5)
+           UK_nisr_2011_238 reg.2(1) (schedule-4-paragraph-6-2-b)
+      3  markup alone @ UK_ukpga_1980_65  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.23(5)
+           UK_ukpga_1974_40 s.23(6A)
+           UK_ukpga_1974_40 s.23(9)
+      3  spread: joined across provisions @ UK_ukpga_1989_15  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 UK_ukpga_1989_15:schedule-23-paragraph-4: 21 top provisions (s.30A, s.30B, s.30C, s.30D, s.30E…)
+           UK_ukpga_1974_40 UK_ukpga_1989_15:schedule-23-paragraph-5: 12 top provisions (s.46, s.46A, s.46B, s.46C, s.46D…)
+           UK_ukpga_1974_40 UK_ukpga_1989_15:schedule-23-paragraph-6: 5 top provisions (s.53, s.54, s.55, s.55A, s.56…)
+      3  operations differ in legislation.gov.uk: repealed/repealed_in_part @ UK_ukpga_1990_43  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 0
+           UK_ukpga_1974_40 s.28
+           UK_ukpga_1974_40 s.29
+           UK_ukpga_1974_40 s.30
+      3  markup alone @ UK_ukpga_1992_43  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 s.10(1)
+           UK_ukpga_1991_56 s.10(3A)
+           UK_ukpga_1991_56 s.96(2)(bb)
+      3  operation differs @ UK_uksi_1994_1386  [no status]
+           checks: named 1/3, related 2, one operation family 1/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 0
+           UK_uksi_1990_161 reg.2(1) (regulation-3-a-i)
+           UK_uksi_1990_161 reg.6(2) (regulation-3-c-iv)
+           UK_uksi_1990_161 reg.7(1) (regulation-3-c-i)
+      3  several markup records @ UK_uksi_2003_2313  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 3, differ 0, placed related 3, not 0, with partners 0
+           UK_uksi_1996_1527 reg.33(2)(da) (regulation-3-a)
+           UK_uksi_1996_1527 reg.33(2A) (regulation-3-b)
+           UK_uksi_1996_1527 reg.33(3A) (regulation-3-c)
+      3  operation differs @ UK_uksi_2005_1716  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 1, not 0, dates agree 3, differ 0, placed related 3, not 0, with partners 1
+           UK_uksi_2001_838 reg.51A (regulation-7-1)
+           UK_uksi_2001_838 reg.51A(1) (regulation-7-1)
+           UK_uksi_2001_838 reg.51B(6)(a) (regulation-7-5)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_139  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_uksi_2012_2079 reg.42A (regulation-7)
+           UK_uksi_2012_2079 reg.42B (regulation-7)
+           UK_uksi_2012_2079 reg.42C (regulation-7)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2017_926  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_uksi_2017_462 reg.4(d)(iii) (article-2-2)
+           UK_uksi_2017_462 reg.4(d)(iv) (article-2-2)
+           UK_uksi_2017_462 reg.5(e)(iv) (article-2-3-c)
+      3  unjoined @ UK_uksi_2018_1407  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 3
+           UK_eur_2006_166 art.Article 3 (regulation-2-4-a)
+           UK_eur_2006_166 art.Article 7(2) (regulation-2-8-b)
+           UK_eur_2006_166 art.Article 7(3) (regulation-2-8-c)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2018_706  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_uksi_2016_614 reg.5(3)(a) (regulation-2-4-a)
+           UK_uksi_2016_614 reg.5(3)(b) (regulation-2-4-a)
+           UK_uksi_2016_614 reg.5(3)(c) (regulation-2-4-a)
+      3  operation differs @ UK_uksi_2019_188  [no status]
+           checks: named 3/3, related 0, one operation family 0/3, note cites the law 2, not 0, dates agree 0, differ 0, placed related 3, not 0, with partners 0
+           UK_uksi_2009_890 reg.2(1A) (regulation-14-2-c)
+           UK_uksi_2015_1640 reg.4(3)n1 (regulation-20-5-b#dropped)
+           UK_uksi_2015_1640 reg.4(4)n1 (regulation-20-5-b#dropped)
+      3  unjoined @ UK_uksi_2019_539  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_2010_2617 reg.2(2)(d) (schedule-1-paragraph-2-3#dropped)
+           UK_uksi_2010_2617 reg.7(2)(a) (schedule-1-paragraph-7-3#dropped)
+           UK_uksi_2010_2617 reg.7(2)(b) (schedule-1-paragraph-7-3#dropped)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_620  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 0, differ 0, placed related 0, not 3, with partners 0
+           UK_eudn_2003_33 art.Article A3 (regulation-15-2)
+           UK_eur_2013_715 art.Article 2(1)(4) (regulation-12-2-b-ii-aa)
+           UK_eur_2013_715 art.Article 2(1)(4) (regulation-12-2-b-ii-bb)
+      3  unjoined @ UK_uksi_2019_74  [no status]
+           checks: named 0/3, related 0, one operation family 3/3, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 3
+           UK_uksi_2012_1715 reg.3(2) (regulation-5)
+           UK_uksi_2012_1715 reg.3(2)(a) (regulation-5)
+           UK_uksi_2012_1715 reg.3(2)(b) (regulation-5)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2022_1050  [no status]
+           checks: named 3/3, related 0, one operation family 3/3, note cites the law 3, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_uksi_2021_534 reg.41A (article-22)
+           UK_uksi_2021_534 reg.41B (article-22)
+           UK_uksi_2021_534 reg.41C (article-22)
+      3  a joined event lent to a provision its effect doesn't name @ UK_uksi_2025_813  [no status]
+           checks: named 3/3, related 0, one operation family 2/3, note cites the law 1, not 0, dates agree 3, differ 0, placed related 0, not 3, with partners 0
+           UK_uksi_2012_1976 reg.14(2)(a) (regulation-2-10)
+           UK_uksi_2012_1976 reg.14(2)(d) (regulation-2-10)
+           UK_uksi_2012_2999 reg.7(7)n1 (regulation-3-7-d#dropped)
+      2  markup alone @ UK_asp_2001_8  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1968_47 s.59(3A)
+           UK_ukpga_1980_45 s.50(1)(bb)
+      2  legislation.gov.uk names no amending provision @ UK_asp_2004_6  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_asp_2002_3 s.54(2) (schedule-7-paragraph-13-b)
+           UK_asp_2002_3 s.54(4) (schedule-7-paragraph-13-d-ii)
+      2  unjoined @ UK_asp_2005_3  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_ukpga_1968_47 s.1(4) (section-23-1-a-i)
+           UK_ukpga_1968_47 s.1(4) (section-23-1-a-ii)
+      2  several markup records @ UK_asp_2008_5  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1993_11 s.61(4)(a)
+           UK_ukpga_1993_11 s.61(4)(b)
+      2  legislation.gov.uk names no amending provision @ UK_asp_2012_5  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1980_45 s.109(5) (schedule-5-paragraph-21-4)
+           UK_ukpga_1983_35 s.8(4) (schedule-5-paragraph-24-b)
+      2  unjoined @ UK_asp_2019_15  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_asp_2009_12 s.98 (schedule-paragraph-14-a)
+           UK_asp_2009_12 s.98 (schedule-paragraph-14-b)
+      2  markup alone @ UK_eudr_2011_92  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eudr_2009_31 art.Article 31
+           UK_eudr_2009_31 art.Article 37
+      2  legislation.gov.uk names no amending provision @ UK_nisi_2007_611  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_nisi_1997_2778 reg.2(2) (schedule)
+           UK_nisi_1997_2778 reg.43 (schedule)
+      2  markup alone beside its joined twin @ UK_nisi_2007_611  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_nisi_1997_2778 reg.5C
+           UK_nisi_1997_2778 reg.5D
+      2  markup alone beside its joined twin @ UK_nisr_2003_496  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_nisr_2003_493 reg.9(1)(o)
+           UK_nisr_2003_493 reg.9(1)(p)
+      2  a joined event lent to a provision its effect doesn't name @ UK_nisr_2014_304  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_nisr_2013_160 reg.7(2)(b) (regulation-4-a)
+           UK_nisr_2013_160 reg.7(4)(b) (regulation-4-a)
+      2  a joined event lent to a provision its effect doesn't name @ UK_nisr_2019_183  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_nisr_2019_81 reg.39 (regulation-16)
+           UK_nisr_2019_81 reg.40 (regulation-16)
+      2  a joined event lent to a provision its effect doesn't name @ UK_ssi_2006_181  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_ukpga_1974_40 s.30Y (schedule)
+           UK_ukpga_1974_40 s.30Z (schedule)
+      2  a joined event lent to a provision its effect doesn't name @ UK_ssi_2009_447  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_ssi_2008_298 reg.25(2)(a) (regulation-7-2)
+           UK_ssi_2008_298 reg.25(2)(c) (regulation-7-2)
+      2  a joined event lent to a provision its effect doesn't name @ UK_ssi_2017_139  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_ssi_2015_3 reg.8(4)(b) (regulation-4)
+           UK_ssi_2015_3 reg.8(4)(c) (regulation-4)
+      2  a joined event lent to a provision its effect doesn't name @ UK_ssi_2020_434  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_ssi_2000_95 reg.13(2)(c)(ia) (regulation-2-7)
+           UK_ssi_2000_95 reg.13(2)(c)(ib) (regulation-2-7)
+      2  markup alone @ UK_ukpga_1974_40  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1956_52 s.25(a)
+           UK_ukpga_1956_52 s.25(b)
+      2  unjoined @ UK_ukpga_1974_40  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1956_52 s.25(a) (section-79-10)
+           UK_ukpga_1956_52 s.25(b) (section-79-10)
+      2  related amending provision @ UK_ukpga_1984_54  [no status]
+           checks: named 0/2, related 2, one operation family 1/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1978_3 s.3(4) (schedule-9-paragraph-78-3-c)
+           UK_ukpga_1980_45 s.10(5)(b) (schedule-9-paragraph-81-3-a)
+      2  spread: joined across provisions @ UK_ukpga_1990_43  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 UK_ukpga_1990_43:schedule-16: 5 top provisions (s.1, s.100, s.15, s.2, s.22…)
+           UK_ukpga_1989_14 UK_ukpga_1990_43:schedule-15-paragraph-31-2: 5 top provisions (s.1, s.2, s.3, s.4, s.5…)
+      2  legacy markup id @ UK_ukpga_1994_39  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1980_45 s.1
+           UK_ukpga_1980_45 s.21
+      2  unjoined @ UK_ukpga_1998_38  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.97(5)(b) (schedule-15-paragraph-17-b)
+           UK_ukpga_1991_56 s.97(5)(c) (schedule-15-paragraph-17-a)
+      2  operation differs @ UK_ukpga_1998_41  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.17(1) (schedule-10-paragraph-13-5-a)
+           UK_ukpga_1991_56 s.17(2) (schedule-10-paragraph-13-5-b-ii)
+      2  related amending provision @ UK_ukpga_1999_9  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.148(2)(c) (section-9-a)
+           UK_ukpga_1991_56 s.148(2)(e) (section-9-b)
+      2  related amending provision @ UK_ukpga_2003_37  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 0, not 0, dates agree 1, differ 0, placed related 2, not 0, with partners 1
+           UK_ukpga_1991_56 s.44(3)(b) (section-91-3-c-ii)
+           UK_ukpga_1991_57 s.31 (schedule-9)
+      2  several markup records @ UK_ukpga_2003_37  [no status]
+           checks: named 1/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 1, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.205(1) (schedule-8-paragraph-46-2-d)
+           UK_ukpga_1991_56 s.86(4)(b)
+      2  a joined event lent to a provision its effect doesn't name @ UK_ukpga_2003_38  [no status]
+           checks: named 2/2, related 0, one operation family 1/2, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 2, with partners 0
+           UK_ukpga_1996_37 s.9(4) (section-42-5)
+           UK_ukpga_1996_37 s.9(4)n1 (section-42-5#dropped)
+      2  related amending provision @ UK_ukpga_2003_44  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1961_50 s.12(2) (schedule-37)
+           UK_ukpga_1991_56 s.206(9) (schedule-37)
+      2  unjoined @ UK_ukpga_2005_16  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1996_37 s.2 (schedule-1-paragraph-2)
+           UK_ukpga_1996_37 s.2(2) (schedule-1-paragraph-3-2)
+      2  spread: joined across provisions @ UK_ukpga_2010_29  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1975_23 UK_ukpga_2010_29:schedule-4-paragraph-4: 4 top provisions (s.2B, s.2C, s.2D, s.2E…)
+           UK_ukpga_1991_56 UK_ukpga_2010_29:section-35-1: 7 top provisions (s.36A, s.36B, s.36C, s.36D, s.36E…)
+      2  several markup records @ UK_ukpga_2013_22  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.150A(6)(b) (schedule-9-paragraph-52-1-b)
+           UK_ukpga_1991_56 s.30A(5)(b) (schedule-9-paragraph-52-1-b)
+      2  several markup records @ UK_ukpga_2014_21  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 1, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1991_56 s.39A(1B) (schedule-7-paragraph-51-3)
+           UK_ukpga_1991_56 s.45(6A) (section-18-3-c)
+      2  unjoined @ UK_ukpga_2021_30  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_ukpga_1993_11 s.20 (schedule-12-paragraph-14-2)
+           UK_ukpga_1993_11 s.21 (schedule-12-paragraph-15-2)
+      2  related amending provision, dates differ @ UK_ukpga_2023_28  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 2, placed related 2, not 0, with partners 0
+           UK_uksi_2018_129 reg.10 (schedule-1)
+           UK_uksi_2018_129 reg.9 (schedule-1)
+      2  operation differs @ UK_ukpga_2023_55  [no status]
+           checks: named 2/2, related 0, one operation family 1/2, note cites the law 1, not 0, dates agree 0, differ 2, placed related 2, not 0, with partners 0
+           UK_uksi_2011_988 reg.16(3) (schedule-8-paragraph-32)
+           UK_uksi_2011_988 reg.16(3)(ba) (schedule-8-paragraph-32)
+      2  markup alone @ UK_uksi_1992_3079  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_59 s.37(5)(d)
+           UK_ukpga_1991_59 s.37(5)(e)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_1994_1386  [no status]
+           checks: named 1/2, related 1, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_1990_161 reg.6(2) (regulation-3-c-v)
+           UK_uksi_1990_161 reg.7(2) (regulation-3-c-iv)
+      2  markup alone @ UK_uksi_2001_4050  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 2, not 0, with partners 0
+           UK_ukpga_1989_15 s.174(3)(lm)
+           UK_ukpga_1991_56 s.184(1)(b)(vi)
+      2  markup alone @ UK_uksi_2007_611  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_nisi_1997_2778 reg.42A
+           UK_nisi_1997_2778 reg.42B
+      2  operation differs @ UK_uksi_2008_770  [no status]
+           checks: named 2/2, related 0, one operation family 0/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_uksi_1996_1527 reg.34(1)(h) (regulation-4-3)
+           UK_uksi_1996_1527 reg.34(1)(j) (regulation-4-3)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2011_2937  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2007_3072 reg.12(1)(a) (article-8-1)
+           UK_uksi_2007_3072 reg.12(1)(b) (article-8-1)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2012_1659  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_ukpga_1991_57 s.130 (schedule-3-paragraph-11-4)
+           UK_ukpga_1991_57 s.66 (schedule-3-paragraph-11-2)
+      2  operation differs @ UK_uksi_2012_2140  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 1, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_uksi_2005_1530 reg.4(3A)(e) (regulation-3-4-b)
+           UK_uksi_2005_1530 reg.4(4) (regulation-3-4-c-ii)
+      2  unjoined @ UK_uksi_2012_2788  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_nisr_2010_151 reg.4(2)(g)(i) (regulation-15-1-a-ii)
+           UK_nisr_2010_151 reg.4(2)(g)(iii) (regulation-15-1-a-ii)
+      2  several markup records @ UK_uksi_2013_1244  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_uksi_2010_740 reg.2(1) (regulation-2-2)
+           UK_uksi_2010_740 reg.7(1A) (regulation-2-3)
+      2  operation differs @ UK_uksi_2013_139  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 1, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 1
+           UK_uksi_2012_2079 reg.2(1) (regulation-3-b)
+           UK_uksi_2012_2079 reg.59(1)(b)(i) (regulation-11-b)
+      2  spread: joined across provisions @ UK_uksi_2013_755  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_57 UK_uksi_2013_755:schedule-2-paragraph-294: 9 top provisions (s.175, s.176, s.177, s.178, s.179…)
+           UK_uksi_2011_695 UK_uksi_2013_755:schedule-4-paragraph-396: 6 top provisions (reg.14, reg.18, reg.19, reg.22, reg.27…)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_816  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2007_3072 reg.5(1)(a) (article-9)
+           UK_uksi_2007_3072 reg.5(1)(b) (article-9)
+      2  unjoined @ UK_uksi_2014_1771  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 2, placed related 2, not 0, with partners 2
+           UK_uksi_2013_3113 reg.38(2)(c)(i) (regulation-2-5)
+           UK_uksi_2013_3113 reg.38(2)(c)(ii) (regulation-2-5)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2015_1936  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2004_3202 reg.29(c) (regulation-15-b-ii)
+           UK_uksi_2004_3202 reg.29(d) (regulation-15-b-ii)
+      2  unjoined @ UK_uksi_2016_1154  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_ukpga_1974_40 s.30(5) (schedule-29-part-1-paragraph-3-a)
+           UK_ukpga_1974_40 s.30(5)(b) (schedule-29-part-1-paragraph-3-b)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2016_139  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2003_3245 reg.5(2)(a) (schedule-1-paragraph-4-a)
+           UK_uksi_2003_3245 reg.5(2)(b) (schedule-1-paragraph-4-a)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2018_374  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2007_3072 reg.4(3)(a)(i) (regulation-9-4)
+           UK_uksi_2007_3072 reg.4(3)(a)(ii) (regulation-9-4)
+      2  several markup records @ UK_uksi_2018_98  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 2, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_uksi_2015_310 reg.28 (regulation-23-2)
+           UK_uksi_2015_310 reg.28(4) (regulation-23-4)
+      2  unjoined @ UK_uksi_2019_271  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_nisr_2005_300 reg.10 (regulation-3-4)
+           UK_nisr_2005_300 reg.9 (regulation-3-4)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_539  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 1, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2010_2617 reg.20C (schedule-1-paragraph-11)
+           UK_uksi_2010_2617 reg.20D (schedule-1-paragraph-11)
+      2  related amending provision @ UK_uksi_2019_550  [no status]
+           checks: named 0/2, related 2, one operation family 2/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_eur_2011_725 art.Article 11(2) (regulation-5-8-b-i)
+           UK_eur_2014_427 art.Article 11(2) (regulation-32-8-b-i)
+      2  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_558  [no status]
+           checks: named 2/2, related 0, one operation family 2/2, note cites the law 1, not 0, dates agree 2, differ 0, placed related 0, not 2, with partners 0
+           UK_uksi_2017_407 reg.20(2)(j)(iv) (regulation-20-7-b)
+           UK_uksi_2017_407 reg.20(2)(j)(iv)(bb) (regulation-20-7-c)
+      2  unjoined @ UK_uksi_2019_590  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_eur_2006_1013 art.Article 37(1) (regulation-75-2-b)
+           UK_eur_2006_1013 art.Article 64 (regulation-101)
+      2  unjoined @ UK_uksi_2019_620  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eudn_2003_33 art.Article 6 (regulation-15-7-b-ii-aa)
+           UK_eudn_2003_33 art.Article 6 (regulation-15-7-b-ii-bb)
+      2  operation differs @ UK_uksi_2019_696  [no status]
+           checks: named 2/2, related 0, one operation family 0/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 2
+           UK_uksi_2001_1701 reg.17(2)(a) (schedule-8-paragraph-13-b)
+           UK_uksi_2001_1701 reg.17(2)(b) (schedule-8-paragraph-13-b)
+      2  operation differs @ UK_uksi_2019_93  [no status]
+           checks: named 2/2, related 0, one operation family 0/2, note cites the law 0, not 0, dates agree 2, differ 0, placed related 2, not 0, with partners 0
+           UK_nisi_2006_3336 reg.29(3)(c) (schedule-1-paragraph-12-3)
+           UK_ukpga_1991_56 s.31(3)(c) (schedule-1-paragraph-4-3)
+      2  unjoined @ UK_uksi_2020_1418  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_eur_2019_631 art.Article 1(4) (regulation-3-2-d-ii)
+           UK_eur_2019_631 art.Article 1(5) (regulation-3-2-e-ii)
+      2  unjoined @ UK_wsi_2001_3545  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_uksi_1996_972 reg.1(4) (regulation-3-a)
+           UK_uksi_1996_972 reg.1(4) (regulation-3-b)
+      2  unjoined @ UK_wsi_2018_1216  [no status]
+           checks: named 0/2, related 0, one operation family 2/2, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 2
+           UK_uksi_1994_2841 reg.2(1) (regulation-2-2-a)
+           UK_uksi_1994_2841 reg.2(1) (regulation-2-2-b)
+      1  unjoined @ UK_anaw_2016_3  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_2010_29 s.22 (schedule-2-paragraph-25-4)
+      1  a joined event lent to a provision its effect doesn't name @ UK_asc_2024_2  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ukpga_1993_11 s.27 (schedule-1-paragraph-15-a)
+      1  spread: joined across provisions @ UK_asc_2024_2  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1993_11 UK_asc_2024_2:schedule-1-paragraph-12: 4 top provisions (s.20, s.21, s.22, s.23…)
+      1  legislation.gov.uk names no amending provision @ UK_asp_2005_10  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ssi_2002_167 reg.2(1) (schedule-4-paragraph-17)
+      1  a joined event lent to a provision its effect doesn't name @ UK_asp_2005_3  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 1, with partners 0
+           UK_asp_2002_3 s.5(2)(b) (schedule-5-paragraph-7-1)
+      1  unjoined @ UK_asp_2012_5  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1983_35 s.8(3)(a) (schedule-5-paragraph-24-a-ii)
+      1  a joined event lent to a provision its effect doesn't name @ UK_asp_2013_7  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_asp_2003_3 s.9(1)(ii) (section-54-4-a-ii)
+      1  a joined event lent to a provision its effect doesn't name @ UK_asp_2014_3  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_asp_2009_12 s.88A (section-43-2)
+      1  two law-text records @ UK_asp_2014_3  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_asp_2011_9 s.87(c) (schedule-3-paragraph-13-9, schedule-3-paragraph-13-8)
+      1  legislation.gov.uk names no amending provision @ UK_asp_2018_8  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_asp_2009_12 s.59 (schedule-2)
+      1  unjoined @ UK_asp_2024_13  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_asp_2009_12 s.88A (section-10-6)
+      1  unjoined @ UK_asp_2024_15  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_asp_2009_12 s.34(1) (section-2-16-a-i)
+      1  markup alone beside its joined twin @ UK_eudr_2018_851  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_eudr_2008_98 art.Article 2(2)
+      1  markup alone @ UK_eur_2009_967  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2007_1418 art.Article 1a
+      1  legacy markup id @ UK_eur_2013_1088  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2009_1005 art.Article 18(3)(i)
+      1  markup alone @ UK_eur_2013_1088  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2009_1005 art.Article 18(3)(j)
+      1  legacy markup id @ UK_eur_2013_1257  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2006_1013 art.Article 1(3)(i)
+      1  markup alone @ UK_eur_2013_1257  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2006_1013 art.Article 2A(1)(c)
+      1  legacy markup id @ UK_eur_2017_1375  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2014_1191 art.Article 1
+      1  legacy markup id @ UK_eur_2018_1999  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eudr_2009_31 art.Article 27(1)
+      1  markup alone @ UK_eur_2018_258  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2011_725 art.Article 3(e)(i)
+      1  markup alone @ UK_eur_2019_1010  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2006_166 *
+      1  markup alone beside its joined twin @ UK_nia_2014_7  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisr_2013_4 reg.6
+      1  a joined event lent to a provision its effect doesn't name @ UK_nia_2016_13  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisi_2006_3336 reg.30(6)(c)(ia) (section-19-2)
+      1  unjoined @ UK_nia_2016_13  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisi_2006_3336 reg.107(2) (schedule-2)
+      1  same effect id, dates differ @ UK_nia_2016_7  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 1, placed related 1, not 0, with partners 0
+           UK_nisi_2006_3336 reg.168(1)(a)(i)
+      1  several markup records @ UK_nia_2016_7  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 1, with partners 1
+           UK_nisi_2006_3336 reg.70A
+      1  markup alone @ UK_nisi_2006_3336  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisi_1999_662 reg.3(1)
+      1  operation differs @ UK_nisi_2006_3336  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_nisi_1999_662 reg.38A (article-288-1)
+      1  related amending provision @ UK_nisi_2006_3336  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_nisi_1999_662 reg.10 (article-281-1)
+      1  unjoined @ UK_nisi_2006_3336  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisi_1999_662 reg.3(1) (article-291-6)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2004_297  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisr_2003_496 reg.12(2) (regulation-5-3-a)
+      1  markup alone @ UK_nisr_2006_280  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_nisi_1997_2778 reg.5(3)(g)
+      1  several markup records @ UK_nisr_2011_127  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 1
+           UK_nisr_2005_300 reg.2(1)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2013_248  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisr_1999_362 reg.4(4) (regulation-2-2-a)
+      1  markup alone @ UK_nisr_2015_14  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_nisi_1997_2778 reg.20(1)(b)
+      1  markup alone beside its joined twin @ UK_nisr_2016_333  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisr_2009_195 reg.2
+      1  several markup records @ UK_nisr_2016_333  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisr_2009_195 reg.2 (regulation-3-1)
+      1  operations differ in legislation.gov.uk: repealed/substituted @ UK_nisr_2018_200  [no status]
+           checks: named 0/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 1
+           UK_nisr_2003_493 reg.1(3)
+      1  unjoined @ UK_nisr_2018_200  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisr_2003_493 reg.1(3) (schedule-1-paragraph-3-c)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2019_209  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisi_1999_662 reg.45(1A)n1 (regulation-18-2#dropped)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2019_240  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ukpga_2003_33 s.20 (regulation-14-a)
+      1  markup alone beside its joined twin @ UK_nisr_2019_240  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisi_1997_2778 reg.19(2)
+      1  a joined event lent to a provision its effect doesn't name @ UK_nisr_2025_111  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisr_2000_232 reg.4(3)(a) (regulation-4-2)
+      1  markup alone @ UK_ssi_2000_323  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1993_11 s.31(4)(a)(i)
+      1  operation differs @ UK_ssi_2000_432  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1993_1155 reg.2 (regulation-3-2)
+      1  operation differs @ UK_ssi_2004_204  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1996_972 reg.15A(5) (regulation-2)
+      1  related amending provision @ UK_ssi_2010_95  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1980_45 s.76L(1) (regulation-5-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_ssi_2017_347  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_asp_2013_5 s.3(1)(e) (regulation-2)
+      1  operations differ in legislation.gov.uk: renumbered/substituted @ UK_ssi_2020_118  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ssi_2014_161 reg.7(1)
+      1  a joined event lent to a provision its effect doesn't name @ UK_ssi_2021_73  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ssi_2013_148 reg.6(6)(a)(iia) (regulation-15-2-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_ssi_2022_31  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ssi_2013_148 reg.6(6)(a)(iia) (regulation-15-a-i)
+      1  a joined event lent to a provision its effect doesn't name @ UK_ssi_2022_387  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ssi_2014_364 reg.33(2)(i) (regulation-15-b)
+      1  markup alone @ UK_ukpga_1964_56  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1956_52 s.14(1)(cc)
+      1  markup alone @ UK_ukpga_1970_38  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1956_52 s.10(5)
+      1  markup alone @ UK_ukpga_1979_39  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1971_60 s.18(3)(a)
+      1  markup alone @ UK_ukpga_1980_58  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.88(4)(c)
+      1  markup alone @ UK_ukpga_1984_54  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.106(4)
+      1  unjoined @ UK_ukpga_1984_54  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 s.106(4) (schedule-9-paragraph-74-7)
+      1  markup alone @ UK_ukpga_1989_17  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1968_62 s.1(1A)
+      1  markup alone @ UK_ukpga_1989_29  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1974_40 s.21(2)
+      1  unjoined @ UK_ukpga_1989_29  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1974_40 s.21(2) (schedule-16-paragraph-18-3)
+      1  related amending provision @ UK_ukpga_1991_28  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1980_45 s.76K(1) (schedule-10-paragraph-9-4-a)
+      1  spread: joined across provisions @ UK_ukpga_1993_11  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1974_40 UK_ukpga_1993_11:schedule-6: 12 top provisions (s.103, s.109, s.75, s.76, s.77…)
+      1  two law-text records @ UK_ukpga_1994_19  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1975_23 s.2(1) (schedule-11-paragraph-1-a, schedule-18)
+      1  related amending provision @ UK_ukpga_1994_21  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1974_40 s.25 (schedule-11)
+      1  markup alone @ UK_ukpga_1994_39  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1968_47 s.50(2)(a)(aa)
+      1  operations differ in legislation.gov.uk: inserted/repealed @ UK_ukpga_1994_39  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1974_40 s.106(3) (schedule-14)
+      1  two law-text records @ UK_ukpga_1994_39  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1980_45 s.13(6) (schedule-13-paragraph-119-7-d, schedule-14)
+      1  markup alone beside its joined twin @ UK_ukpga_1995_25  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.143(3A)
+      1  related amending provision @ UK_ukpga_1995_25  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1993_11 s.59(1) (schedule-22-paragraph-197-a)
+      1  related amending provision @ UK_ukpga_1996_18  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1989_15 s.194(7)(d) (schedule-3)
+      1  related amending provision @ UK_ukpga_1996_8  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1989_15 s.95(10) (schedule-41)
+      1  related amending provision @ UK_ukpga_1998_38  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.41(2)(d)(ii) (schedule-18)
+      1  two law-text records @ UK_ukpga_1998_41  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.12(5) (schedule-14, schedule-10-paragraph-13-2-b)
+      1  markup alone @ UK_ukpga_1999_11  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 s.209A
+      1  markup alone beside its joined twin @ UK_ukpga_1999_9  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.144B
+      1  markup alone @ UK_ukpga_2002_1  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_nisi_1999_659 reg.7(3)
+      1  markup alone @ UK_ukpga_2002_40  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 s.31(4ZA)
+      1  legacy markup id @ UK_ukpga_2003_37  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 1
+           UK_ukpga_1991_56 s.39(1)(b)
+      1  markup alone @ UK_ukpga_2005_4  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 s.137(2)
+      1  markup alone beside its joined twin @ UK_ukpga_2008_17  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.97
+      1  markup alone beside its joined twin @ UK_ukpga_2010_29  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_57 s.165
+      1  several markup records @ UK_ukpga_2010_29  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1975_23 s.22C (schedule-4-paragraph-36)
+      1  spread: joined across provisions @ UK_ukpga_2011_20  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_2008_27 UK_ukpga_2011_20:schedule-25: 5 top provisions (s.71, s.72, s.73, s.74, s.75…)
+      1  markup alone @ UK_ukpga_2012_11  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_1996_1527 *
+      1  related amending provision @ UK_ukpga_2013_22  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.51B(5) (schedule-9-paragraph-52-1-b)
+      1  markup alone beside its joined twin @ UK_ukpga_2013_24  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_nisi_2006_3336 reg.21(5)
+      1  unjoined @ UK_ukpga_2013_24  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.17P (schedule-6-paragraph-65-3)
+      1  related amending provision @ UK_ukpga_2014_2  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2008_2038 reg.21(1) (schedule-1)
+      1  unjoined @ UK_ukpga_2016_22  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_2008_27 s.86 (section-211-7)
+      1  legacy markup id @ UK_ukpga_2019_1  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2012_3038 reg.52(2A)
+      1  unjoined @ UK_ukpga_2025_5  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.86 (section-12-2)
+      1  markup alone @ UK_uksi_1985_1884  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1978_3 s.3(10)
+      1  markup alone @ UK_uksi_1999_1148  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.73(1A)
+      1  markup alone @ UK_uksi_2000_1842  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1991_56 s.158(8)
+      1  several markup records @ UK_uksi_2000_1842  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.158(9) (regulation-2-3)
+      1  markup alone @ UK_uksi_2000_323  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_ukpga_1993_11 s.36(2A)n1
+      1  markup alone @ UK_uksi_2001_2237  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.97(4A)
+      1  unjoined @ UK_uksi_2001_2237  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.97(4A) (article-27-a)
+      1  operation differs @ UK_uksi_2003_2096  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1996_1527 reg.47(3)(a) (schedule-paragraph-67-b-i#inserted)
+      1  operations differ in legislation.gov.uk: renumbered/substituted @ UK_uksi_2003_604  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2001_838 reg.46
+      1  markup alone beside its joined twin @ UK_uksi_2004_1261  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_ukpga_1991_56 s.31(4A)
+      1  several markup records @ UK_uksi_2007_1898  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1996_1527 reg.33(1C)(a) (schedule-1-paragraph-22)
+      1  law-text copy apart from its joined event @ UK_uksi_2007_2903  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2001_838 reg.2(1) (schedule-1)
+      1  unjoined @ UK_uksi_2007_2903  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2001_838 reg.35(1) (schedule-1#substituted)
+      1  several markup records @ UK_uksi_2008_1597  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2001_1701 reg.2(2)
+      1  related amending provision @ UK_uksi_2008_375  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2006_2238 reg.19(2) (regulation-3-b)
+      1  several markup records @ UK_uksi_2009_1890  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1996_1527 reg.33(9)(a)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2011_2499  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ukpga_2003_33 s.21 (regulation-6-1)
+      1  operation differs @ UK_uksi_2011_2911  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisr_2010_151 reg.4 (schedule-paragraph-31-a)
+      1  spread: joined across provisions @ UK_uksi_2011_2937  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_2007_3072 UK_uksi_2011_2937:article-22: 6 top provisions (reg.25, reg.26, reg.27, reg.28, reg.29…)
+      1  several markup records @ UK_uksi_2011_833  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 1
+           UK_uksi_2005_1530 reg.7(1)
+      1  several markup records @ UK_uksi_2012_2897  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2011_1524 reg.4(4) (article-42)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_1036  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_ukpga_1991_59 s.31 (schedule-1-paragraph-215-a)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_1119  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2010_768 reg.75 (schedule-9-paragraph-15)
+      1  unjoined @ UK_uksi_2013_1119  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2010_768 * (article-96-1)
+      1  markup alone @ UK_uksi_2013_1582  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_56 s.192
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_472  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisi_2006_3336 reg.265(4)(i) (schedule-2-paragraph-122)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2013_713  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2001_838 reg.11(1)(bb) (regulation-3-a)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2014_656  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2011_988 reg.45A (regulation-7)
+      1  markup alone @ UK_uksi_2015_1936  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_2004_3202 reg.9(1)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2015_1968  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2013_3113 reg.20(1)(c) (regulation-2-10)
+      1  markup alone @ UK_uksi_2016_1154  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_2007_1711 *
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2016_1190  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2015_668 reg.5(5)(b) (regulation-4-e)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2017_211  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2013_3103 reg.7(1)(h) (regulation-2-3-b)
+      1  related amending provision @ UK_uksi_2018_1407  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 1
+           UK_eur_2006_166 art.Article 5(1)(c) (regulation-2-6-b-i)
+      1  operation differs @ UK_uksi_2018_396  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_1996_1527 reg.16(6) (regulation-13-d)
+      1  unjoined @ UK_uksi_2018_396  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_uksi_1996_1527 reg.21(7) (regulation-19-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2018_98  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2015_310 reg.31A (regulation-27)
+      1  unjoined @ UK_uksi_2018_98  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2015_310 reg.25(1)(a) (regulation-20-2-a)
+      1  related amending provision @ UK_uksi_2019_1056  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_2008_27 s.1(1) (article-2-2)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_112  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_nisr_2017_81 reg.20(2)(j)(iv) (regulation-12-7-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_188  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2005_894 reg.5(3) (regulation-11-4-b)
+      1  related amending provision @ UK_uksi_2019_277  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisr_2015_229 reg.6(1) (regulation-4-5)
+      1  several markup records @ UK_uksi_2019_279  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisr_2017_85 reg.2(1) (regulation-5-2)
+      1  related amending provision @ UK_uksi_2019_289  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisr_2000_232 reg.2(2A) (schedule-1-paragraph-2-2-a)
+      1  several markup records @ UK_uksi_2019_31  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_nisi_1973_69 reg.12G(1) (regulation-2-6-a)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2019_473  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_eur_2006_1013 art.Article 26(4) (regulation-5-2)
+      1  related amending provision @ UK_uksi_2019_583  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 0, not 1, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2014_517 art.Article 18(1) (regulation-50-2-a)
+      1  unjoined @ UK_uksi_2019_583  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_eur_2015_2068 art.Article 2(7) (regulation-70-2-a)
+      1  related amending provision @ UK_uksi_2019_916  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2018_2067 art.Article 10(1)(p) (regulation-16-i-ii)
+      1  unjoined @ UK_uksi_2019_93  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_uksi_2004_3202 reg.32(aa) (schedule-2-paragraph-12-8A-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2020_1418  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_eur_2019_631 art.Article 19 (regulation-3-21-a)
+      1  operation differs @ UK_uksi_2020_1418  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_eur_2019_631 art.Article 18 (regulation-3-20-b)
+      1  markup alone @ UK_uksi_2020_1460  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2001_1701 reg.12C
+      1  unjoined @ UK_uksi_2020_904  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2011_988 reg.14(2)(d) (regulation-15-8)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2021_1420  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2007_3072 reg.4(1) (article-7-2)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2021_1455  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2020_1265 reg.60(2)(a) (article-19-2-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2021_543  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_eur_2019_661 art.Article 3(1)(i) (regulation-3-3-a-iii)
+      1  unjoined @ UK_uksi_2021_898  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 1
+           UK_eur_2019_631 art.Article 10 (regulation-2-8-a)
+      1  operations differ in legislation.gov.uk: inserted/repealed @ UK_uksi_2023_1226  [no status]
+           checks: named 0/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2012_1976 reg.12A(4)(aa)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2023_850  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2020_1265 reg.34C(1)(i) (article-6-2)
+      1  markup alone @ UK_uksi_2024_339  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_wsi_2011_656 reg.9(1)(a)(ii)
+      1  spread: joined across provisions @ UK_uksi_2025_100  [no status]
+           checks: named 0/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 0, differ 0, placed related 0, not 0, with partners 0
+           UK_eur_2019_1842 UK_uksi_2025_100:article-14: 7 top provisions (art.Article 1, art.Article 2, art.Article 3, art.Article 4, art.Article 5…)
+      1  operation differs @ UK_uksi_2025_1143  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2024_174 reg.2(1) (article-3)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2025_678  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2024_1130 reg.25(5) (article-3-3)
+      1  operation differs @ UK_uksi_2025_678  [no status]
+           checks: named 1/1, related 0, one operation family 0/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_uksi_2023_1394 reg.116(2)(b) (article-2-3-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2025_82  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_eudn_2009_359 art.Article 1B(1) (schedule-15-paragraph-83)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2025_910  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2013_3113 reg.88(1)(i) (regulation-17-b)
+      1  a joined event lent to a provision its effect doesn't name @ UK_uksi_2026_392  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2020_1265 reg.34ZA (article-3)
+      1  a joined event lent to a provision its effect doesn't name @ UK_wsi_2009_47  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 0, dates agree 1, differ 0, placed related 0, not 1, with partners 1
+           UK_wsi_2006_2629 reg.2 (regulation-7)
+      1  related amending provision @ UK_wsi_2013_755  [no status]
+           checks: named 0/1, related 1, one operation family 1/1, note cites the law 1, not 0, dates agree 1, differ 0, placed related 1, not 0, with partners 0
+           UK_ukpga_1991_57 s.156(1) (schedule-2-paragraph-280-2-a)
+      1  a joined event lent to a provision its effect doesn't name @ UK_wsi_2015_1388  [no status]
+           checks: named 1/1, related 0, one operation family 1/1, note cites the law 0, not 1, dates agree 1, differ 0, placed related 0, not 1, with partners 0
+           UK_uksi_2012_3038 reg.46(1)(a)(iv)n1 (regulation-14-2)
+
+FAIL (groups not named: 355)
