@@ -13,10 +13,15 @@ defmodule Mix.Tasks.Lat.EvidenceCheck do
   Safety: Evidence), each value conflict and markup–feed disagreement by
   cause and amending law, reviewed in `test/fixtures/evidence/evidence.json`
   (operation conflicts inherit the amending-law reader's status); `--all` prints every group, else the groups not
-  named; then the gaps by cause. Read-only.
+  named; then the gaps by cause. `--preview NAME[,NAME]` (Waste, Water and
+  Climate: Evidence): each stored change resolved again by the table as it
+  is and by a candidate (`EvidencePreview.candidates/0`: legislation.gov.uk
+  over the law's text, where they differ, for the attributes it names), and the winners that move, by
+  attribute and source; `--diff FILE` writes every move. Read-only.
 
       mix lat.evidence_check --family "OH&S: Occupational" --strata
       mix lat.evidence_check --family F --gate [--all]
+      mix lat.evidence_check --family F --preview operation-level,date,extent [--diff FILE]
       mix lat.evidence_check --family F --stratum A --sample FILE --n 50 --seed N [--skip 50]
       mix lat.evidence_check --family F --stratum D --sample FILE --per 10 --seed N
   """
@@ -28,6 +33,8 @@ defmodule Mix.Tasks.Lat.EvidenceCheck do
   alias SertantaiLegal.Scraper.Amendment.Store, as: Rules
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.{
+    Evidence,
+    EvidencePreview,
     EvidenceSample,
     EvidenceStrata,
     Store
@@ -60,7 +67,9 @@ defmodule Mix.Tasks.Lat.EvidenceCheck do
           n: :integer,
           per: :integer,
           seed: :integer,
-          skip: :integer
+          skip: :integer,
+          preview: :string,
+          diff: :string
         ]
       )
 
@@ -85,6 +94,7 @@ defmodule Mix.Tasks.Lat.EvidenceCheck do
     step = if opts[:gate], do: gate(by_law, all, opts[:all])
 
     if path = opts[:sample], do: sample(path, opts, classified, stratum)
+    if names = opts[:preview], do: preview(by_law, String.split(names, ","), opts)
     step
   end
 
@@ -151,6 +161,73 @@ defmodule Mix.Tasks.Lat.EvidenceCheck do
     )
 
     Step.new("Evidence", gate.pass?, length(gate.failing))
+  end
+
+  # each candidate against the table as it is, the stored claims resolved
+  # again in memory (the markup facts not loaded: `shows_text` reads false;
+  # the stored values the rerun misses are counted as its residual)
+  defp preview(by_law, names, opts) do
+    base =
+      for {law, changes} <- by_law, into: %{}, do: {law, resolve_all(changes, extents(law))}
+
+    residual = by_law |> Map.values() |> List.flatten() |> EvidencePreview.diff(all_of(base))
+
+    Mix.shell().info(
+      "\npreview: the stored values the rerun does not reproduce: #{inspect(residual)}"
+    )
+
+    diffs =
+      for name <- names, into: %{} do
+        attributes =
+          Map.get(EvidencePreview.candidates(), name) || Mix.raise("no candidate #{name}")
+
+        rules = EvidencePreview.feed_first(Evidence.rules(), attributes)
+        {name, candidate_moves(name, by_law, base, rules)}
+      end
+
+    if path = opts[:diff], do: File.write!(path, Jason.encode!(diffs, pretty: true))
+  end
+
+  defp candidate_moves(name, by_law, base, rules) do
+    items =
+      for {law, changes} <- by_law,
+          item <- EvidencePreview.changed(base[law], resolve_all(changes, extents(law), rules)),
+          do: Map.put(item, :law, law)
+
+    Mix.shell().info("\ncandidate #{name}: #{length(items)} moves")
+
+    for {{a, from, to}, n} <-
+          items
+          |> Enum.frequencies_by(&{&1.attribute, &1.from, &1.to})
+          |> Enum.sort_by(fn {k, n} -> {-n, k} end) do
+      changed =
+        Enum.count(items, &({&1.attribute, &1.from, &1.to} == {a, from, to} and &1.was != &1.now))
+
+      Mix.shell().info(
+        "  #{pad(n)}  #{a} #{from || "none"} -> #{to || "none"} (#{changed} take another value)"
+      )
+    end
+
+    Enum.map(items, &Map.new(&1, fn {k, v} -> {k, encode(v)} end))
+  end
+
+  defp encode(%Date{} = d), do: Date.to_iso8601(d)
+  defp encode(v) when is_atom(v) or is_binary(v) or is_number(v), do: v
+  defp encode(v), do: inspect(v)
+
+  defp all_of(base), do: base |> Map.values() |> List.flatten()
+
+  defp resolve_all(changes, extents, rules \\ Evidence.rules()),
+    do: Enum.map(changes, &Evidence.resolve(&1, Map.get(extents, &1.target), %{}, rules))
+
+  defp extents(law) do
+    %{rows: rows} =
+      Repo.query!(
+        "SELECT section_id, extent_code FROM legal_articles WHERE law_name = $1 AND section_id IS NOT NULL",
+        [law]
+      )
+
+    Map.new(rows, fn [id, ext] -> {String.replace_prefix(id, law <> ":", ""), ext} end)
   end
 
   defp report_gaps(changes) do

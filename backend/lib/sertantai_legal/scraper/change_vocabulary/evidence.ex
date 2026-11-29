@@ -145,6 +145,10 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
     commenced_by: [{:commencement, :commenced_by}, {:feed, :commenced_by}]
   ]
 
+  # what bounds where a change applies: the amending provision's extent
+  # (primary: its Act's extent clause, `bound/3`)
+  @bound [{:law_text, :extent}]
+
   @doc "The tier of a claim source: `:primary` (the legal text) or `:derived`."
   @spec tier(atom()) :: :primary | :derived | nil
   def tier(source), do: Map.get(@tiers, source)
@@ -157,16 +161,31 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
   @spec table() :: keyword()
   def table, do: @table
 
+  @typedoc """
+  What `resolve/4` decides by: the table, the bound's sources in order, and
+  `overrides`: per attribute, legislation.gov.uk's entries that override
+  the law's text where they give another value (RULES
+  `amending-legislation-gov-uk-first-where-it-speaks`); where they agree
+  the law's text stays the winner, and its tier.
+  """
+  @type rules :: %{table: keyword(), bound: [{atom(), atom()}], overrides: %{atom() => [tuple()]}}
+
+  @doc "The rules the build resolves by: the table and the bound's sources."
+  @spec rules() :: rules()
+  def rules, do: %{table: @table, bound: @bound, overrides: %{}}
+
   @doc """
   The change with each attribute chosen; `extent` is the provision's
-  extent, `facts` the provision's markup facts (`shows_text`).
+  extent, `facts` the provision's markup facts (`shows_text`), `rules` the
+  table and the bound (`rules/0`; a candidate in `EvidencePreview`).
   """
-  @spec resolve(Change.t(), String.t() | nil, map()) :: Change.t()
-  def resolve(%Change{} = c, extent, facts \\ %{}) do
+  @spec resolve(Change.t(), String.t() | nil, map(), rules()) :: Change.t()
+  def resolve(%Change{} = c, extent, facts \\ %{}, rules \\ rules()) do
     chosen =
-      @table
+      rules.table
       |> Map.new(fn {attribute, order} -> {attribute, first(c, order, extent, facts)} end)
-      |> bound(c, extent)
+      |> override(c, rules.overrides, extent, facts)
+      |> bound(first(c, rules.bound, extent, facts), extent)
       |> partial_with_date()
 
     value = &elem(chosen[&1], 0)
@@ -216,24 +235,38 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Evidence do
   # where the change applies: extent is not application (an E+W provision
   # may apply in W only), so a stated territory is cut to it; with none
   # stated, the extent is the territory when narrower than the provision
-  defp bound(chosen, c, provision_extent) do
-    case {Change.value(c, :law_text, :extent), chosen.territory} do
+  defp bound(chosen, {ext, by}, provision_extent) do
+    case {ext, chosen.territory} do
       {nil, _} ->
         chosen
 
       {ext, {nil, _}} ->
         if Territory.covers?(ext, provision_extent),
           do: chosen,
-          else: %{chosen | territory: {ext, :law_text}}
+          else: %{chosen | territory: {ext, by}}
 
       {ext, {t, source}} ->
         case Territory.subtract(t, Territory.subtract(t, ext) || "") do
           # disjoint: kept as stated; the conflict is reported
           nil -> chosen
           ^t -> %{chosen | territory: {t, source}}
-          cut -> %{chosen | territory: {cut, :law_text}}
+          cut -> %{chosen | territory: {cut, by}}
         end
     end
+  end
+
+  # legislation.gov.uk's value over the law's text where it gives another;
+  # where they agree, or it gives none, the table's winner stays
+  defp override(chosen, c, overrides, extent, facts) do
+    Enum.reduce(overrides, chosen, fn {attribute, entries}, acc ->
+      with {v, source} <- acc[attribute],
+           :primary <- tier(source),
+           {other, by} when other not in [nil, v] <- first(c, entries, extent, facts) do
+        %{acc | attribute => {other, by}}
+      else
+        _ -> acc
+      end
+    end)
   end
 
   # partial is the date's: a date from the law (its commencement, its own
