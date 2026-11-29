@@ -18,7 +18,10 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.Partner do
      none (the feed's "amended": HSWA s.52(1)), or both name the same
      amending provision (the markup's Addition for a repeal: HSWA s.84(5),
      Jason 2026-10-28);
-  4. several left: **the exact operation** (NISR 2015/339 reg.34(2)(b):
+  4. several left: **the exact amending provision**, the one event naming
+     the record's own (WSI 2013/755 Sch.2 para.265(2)(a) beside two
+     effects naming para.265(2); Waste, Water and Climate: Merge,
+     Decision 4); then **the exact operation** (NISR 2015/339 reg.34(2)(b):
      "add" and "substitute");
   5. several left: **a body effect over a heading effect**, unless the
      record is itself a heading change (SI 2019/696 Sch.12 para 21(a)).
@@ -65,6 +68,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.Partner do
       # (the family waived for one amending provision, its own still first:
       # HSWA s.53(1), round 3)
       |> narrow(&(Merge.family(operation(main(&1))) == Merge.family(operation(orphan))))
+      # (the one event naming the record's own amending provision exactly
+      # before those naming one around it: WSI 2013/755 Sch.2 para.265(2)(a)
+      # on WRA s.15(1), beside para.265(2) twice; Waste, Water and Climate:
+      # Merge, Decision 4)
+      |> narrow(&exact?(orphan, &1))
       |> narrow(&(plain(operation(main(&1))) == plain(operation(orphan))))
       |> narrow(&agrees?(orphan, main(&1)))
       |> narrow(&(Enum.any?(&1, fn c -> heading?(c) end) == heading?(orphan)))
@@ -200,6 +208,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Merge.Partner do
   defp written?(orphan, placements) do
     {refs, named} = {refs(orphan), written(placements)}
     refs != [] and named != [] and related?(refs, named)
+  end
+
+  defp exact?(orphan, placements) do
+    names = MapSet.new(affecting(placements), &canonical/1)
+    Enum.any?(refs(orphan), &MapSet.member?(names, canonical(&1)))
   end
 
   defp family?(orphan, placements) do

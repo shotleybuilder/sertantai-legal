@@ -201,11 +201,32 @@ defmodule Mix.Tasks.Lat.MergeCheck do
 
     File.write!(path, Jason.encode!(groups, pretty: true))
     Mix.shell().info("review: #{length(groups)} groups -> #{path}")
+    proposals(groups, Path.rootname(path) <> ".names.json")
     splits(by_law)
 
     Map.new(groups, fn g ->
       {{g.cause, g.by}, MergeReview.summary(Enum.map(g.changes, & &1.checks))}
     end)
+  end
+
+  # each group's proposed name by shape (`MergeReview.propose/3`), a dry run
+  # for `merges.json` (sorted keys); the groups left are listed to read
+  defp proposals(groups, path) do
+    {named, left} =
+      groups
+      |> Enum.map(fn g ->
+        {g, MergeReview.propose(g.cause, g.by, Enum.map(g.changes, & &1.checks))}
+      end)
+      |> Enum.split_with(&(elem(&1, 1) != nil))
+
+    names = Map.new(named, fn {g, {:known, name}} -> {"#{g.cause} @ #{g.by}", name} end)
+    File.write!(path, Jason.encode!(Jason.OrderedObject.new(Enum.sort(names)), pretty: true))
+
+    Mix.shell().info(
+      "proposed names (dry run): #{map_size(names)} groups -> #{path}; #{length(left)} groups to read"
+    )
+
+    for {g, nil} <- left, do: Mix.shell().info("  to read: #{pad(g.reach)}  #{g.cause} @ #{g.by}")
   end
 
   # the invisible-split scan: law-text-only changes beside a feed effect

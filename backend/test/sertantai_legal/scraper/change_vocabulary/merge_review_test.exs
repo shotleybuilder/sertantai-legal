@@ -93,6 +93,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReviewTest do
 
     assert cause == "unjoined"
     assert checks.partners == 1
+    assert checks.naming == 0
   end
 
   describe "the invisible-split scan (Fire and OH&S: Merge lesson)" do
@@ -146,5 +147,87 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReviewTest do
     summary = MergeReview.summary([MergeReview.checks(entry, changes)])
     assert summary =~ "named 1/1"
     assert summary =~ "one operation family 1/1"
+  end
+
+  describe "a group's proposed name, by shape (dry run)" do
+    @named %{
+      named: true,
+      one_family: true,
+      cites_law: nil,
+      dates_agree: true,
+      placed_related: false,
+      partners: 0,
+      naming: 0,
+      dropped: false
+    }
+
+    test "a lent group whose every change names the feed's own amending provision, one family, dates not apart" do
+      assert {:known, name} =
+               MergeReview.propose(
+                 "a joined event lent to a provision its effect doesn't name",
+                 "UK_x",
+                 [@named, @named]
+               )
+
+      assert name =~ "by design"
+    end
+
+    test "a lent group with the feed naming nothing or a date apart is named for the shapes it holds" do
+      assert {:known, name} =
+               MergeReview.propose(
+                 "a joined event lent to a provision its effect doesn't name",
+                 "UK_x",
+                 [
+                   @named,
+                   %{@named | named: nil},
+                   %{@named | dates_agree: false}
+                 ]
+               )
+
+      assert name =~ "naming no amending provision" and name =~ "Commencement reader's"
+      refute name =~ "dropped row"
+    end
+
+    test "one change failing its class's shape leaves the group to read" do
+      assert MergeReview.propose(
+               "a joined event lent to a provision its effect doesn't name",
+               "UK_x",
+               [
+                 @named,
+                 %{@named | named: false}
+               ]
+             ) == nil
+    end
+
+    test "a group of a cause with no rule is left to read" do
+      assert MergeReview.propose("candidate", "UK_x", [@named]) == nil
+    end
+
+    test "unjoined or markup alone with nothing beside it to join stands alone; with a partner it is read" do
+      alone = %{@named | named: nil, partners: 0}
+      assert {:known, _} = MergeReview.propose("unjoined", "UK_x", [alone])
+      assert {:known, _} = MergeReview.propose("markup alone", "UK_x", [alone])
+
+      assert MergeReview.propose("unjoined", "UK_x", [alone, %{alone | partners: 1, naming: 1}]) ==
+               nil
+    end
+
+    test "unjoined beside feed effects: none naming its amending provision, other events; two or more, kept apart by design; one, read" do
+      beside = %{@named | named: nil, partners: 1}
+      assert {:known, other} = MergeReview.propose("unjoined", "UK_x", [%{beside | naming: 0}])
+      assert other =~ "other amending provisions"
+      assert {:known, several} = MergeReview.propose("unjoined", "UK_x", [%{beside | naming: 2}])
+      assert several =~ "several"
+      assert MergeReview.propose("unjoined", "UK_x", [%{beside | naming: 1}]) == nil
+    end
+
+    test "markup alone by the Water Act 2003 is its read-as modification's editorial text" do
+      assert {:known, name} =
+               MergeReview.propose("markup alone", "UK_ukpga_2003_37", [
+                 %{@named | cites_law: true}
+               ])
+
+      assert name =~ "s.36(2)"
+    end
   end
 end

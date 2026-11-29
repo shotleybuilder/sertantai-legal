@@ -28,6 +28,7 @@ defmodule Mix.Tasks.Lat.Vocabulary do
       mix lat.vocabulary --build --laws A,B
       mix lat.vocabulary --build --family "OH&S: Occupational / Personal Safety"
       mix lat.vocabulary --build --stale   # what lat.stale lists, stage by stage (#194)
+      mix lat.vocabulary --build --stale --family F   # the same, kept to the family's laws
       mix lat.vocabulary --check --family "OH&S: Occupational"   # build, conflict counts, golden from the store, every step's gate (mix lat.gates) — one app start
       mix lat.vocabulary --check --family F --no-gates           # the same without the gates (a fix round; the label gate folds the family)
       mix lat.vocabulary --conflicts --law UK_ukpga_1990_8 [--all]
@@ -229,13 +230,14 @@ defmodule Mix.Tasks.Lat.Vocabulary do
 
   # the stages in order (#194): the changes, then the labels read afresh
   defp build_stale(opts) do
-    laws = StaleStages.stale_changes()
+    scope = in_scope(opts[:family])
+    laws = Enum.filter(StaleStages.stale_changes(), scope)
     Mix.shell().info("changes stage: #{length(laws)} built laws stale")
     if laws != [], do: build_laws(laws, opts)
 
     by_action =
       Enum.group_by(
-        StaleStages.stale_labels(),
+        Enum.filter(StaleStages.stale_labels(), &scope.(elem(&1, 0))),
         &StaleStages.label_action(elem(&1, 1)),
         &elem(&1, 0)
       )
@@ -250,6 +252,15 @@ defmodule Mix.Tasks.Lat.Vocabulary do
 
     label_run(refold, &LabelRefresh.refold/1, opts)
     label_run(refresh, &LabelRefresh.run/1, opts)
+  end
+
+  # `--family F`: both stages kept to the family's laws (a step's rebuild
+  # leaves the other families' stale laws to their own steps)
+  defp in_scope(nil), do: fn _law -> true end
+
+  defp in_scope(family) do
+    laws = MapSet.new(Scope.family_laws(family))
+    &MapSet.member?(laws, &1)
   end
 
   defp label_run([], _f, _opts), do: :ok

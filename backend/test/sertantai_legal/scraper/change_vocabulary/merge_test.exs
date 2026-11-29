@@ -365,4 +365,59 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeTest do
                Enum.filter(changes, &("#{@sub}#dropped" in &1.aliases))
     end
   end
+
+  describe "one feed effect naming the record's own amending provision (Waste, Water and Climate: Merge, Decision 4)" do
+    # WSI 2013/755 Sch.2 para.265(2)(a) on WRA 1991 s.15(1): five feed effects
+    # by the law on s.15(1), two naming para.265(2), one each (a), (b), (c)
+    @wsi "UK_wsi_2013_755"
+
+    defp fed(key, op, affecting),
+      do:
+        set(key, "s.15(1)", [
+          {:feed, :operation, op},
+          {:feed, :level, :words},
+          {:feed, :by, @wsi},
+          {:feed, :date, ~D[2013-04-01]},
+          {:feed, :affecting, [affecting]}
+        ])
+
+    defp law_text(element, op),
+      do:
+        set("#{@wsi}:#{element}", "s.15(1)", [
+          {:law_text, :operation, op},
+          {:law_text, :level, :words},
+          {:law_text, :by, @wsi},
+          {:commencement, :date, ~D[2013-04-01]}
+        ])
+
+    defp five(record),
+      do:
+        Merge.merge([
+          fed("key-1818", :substituted, "sch.2.para.265(2)"),
+          fed("key-f6fb", :inserted, "sch.2.para.265(2)"),
+          fed("key-1836", :inserted, "sch.2.para.265(2)(a)"),
+          fed("key-b821", :substituted, "sch.2.para.265(2)(b)"),
+          fed("key-6193", :inserted, "sch.2.para.265(2)(c)"),
+          record
+        ])
+
+    test "the one effect naming para.265(2)(a) exactly is the record's partner" do
+      changes = five(law_text("schedule-2-paragraph-265-2-a", :inserted))
+
+      assert %{key: "key-1836"} =
+               Enum.find(changes, &("#{@wsi}:schedule-2-paragraph-265-2-a" in &1.aliases))
+    end
+
+    test "two effects naming it exactly stay several: the record stays apart" do
+      changes =
+        Merge.merge([
+          fed("key-d612", :substituted, "sch.7.para.68(2)"),
+          fed("key-239d", :substituted, "sch.7.para.68(2)"),
+          law_text("schedule-7-paragraph-68-2", :substituted)
+        ])
+
+      assert %{key: "#{@wsi}:schedule-7-paragraph-68-2"} =
+               Enum.find(changes, &("#{@wsi}:schedule-7-paragraph-68-2" in &1.aliases))
+    end
+  end
 end

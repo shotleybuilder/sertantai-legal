@@ -18,7 +18,12 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
     above or below it (nil: no placement);
   - `partners`: other changes by the same amending law, of the same
     operation family, on the provision or one above or below it, stated by
-    another source: a split's tell-tale where the cause is a split risk.
+    another source: a split's tell-tale where the cause is a split risk;
+  - `naming`: of the feed's effects beside it by the same law, those whose
+    affecting provisions name the law text's own amending provision (two
+    or more: the partner rule keeps it apart by design, no snowball);
+  - `dropped`: it holds a row's ending its substitution's quote no longer
+    makes (`#dropped`), which carries the substitution's event on its row.
 
   Pure; `mix lat.merge_check --gate --dump FILE` writes the groups.
   """
@@ -33,7 +38,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
           cites_law: boolean() | nil,
           dates_agree: boolean() | nil,
           placed_related: boolean() | nil,
-          partners: non_neg_integer()
+          partners: non_neg_integer(),
+          naming: non_neg_integer(),
+          dropped: boolean()
         }
 
   @doc "One gate entry's shape checks, against the amended law's changes."
@@ -45,7 +52,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
       cites_law: nil,
       dates_agree: nil,
       placed_related: nil,
-      partners: 0
+      partners: 0,
+      naming: 0,
+      dropped: false
     }
 
   def checks(%{change: c, by: by}, changes) do
@@ -55,7 +64,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
       cites_law: cites_law(c, by),
       dates_agree: dates_agree(c),
       placed_related: placed_related(c),
-      partners: Enum.count(changes, &partner?(c, &1, by))
+      partners: Enum.count(changes, &partner?(c, &1, by)),
+      naming: naming(c, changes, by),
+      dropped: Enum.any?(c.aliases, &String.ends_with?(&1, "#dropped"))
     }
   end
 
@@ -155,6 +166,127 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
       else: :to_read
   end
 
+  @review "backend/data/reports/merge/wwc-gate-review-1.md"
+
+  @doc """
+  A group's proposed name (a dry run for `merges.json`, never written by
+  itself): `{:known, name}` when every change of the group passes its
+  cause's shape rule (Waste, Water and Climate: Merge, review 1), else nil
+  — the group is read by hand.
+  """
+  @spec propose(String.t(), String.t(), [checks()]) :: {:known, String.t()} | nil
+  def propose(cause, by, checks) do
+    with nil <- strict(rule(cause, by), checks), do: qualified(cause, checks)
+  end
+
+  defp strict(nil, _checks), do: nil
+
+  defp strict({test, name}, checks),
+    do: if(checks != [] and Enum.all?(checks, test), do: {:known, "known: #{name} (#{@review})"})
+
+  # a joined event every change of which is one event by shape, its name
+  # saying which of the review's shapes the group holds: the feed naming
+  # nothing (the Feed reader's bare "Sch.", parked), dates apart (the
+  # Commencement reader's), a dropped row's ending carrying its substitution
+  defp qualified(cause, checks)
+       when cause in [
+              "a joined event lent to a provision its effect doesn't name",
+              "operation differs"
+            ] do
+    if checks != [] and Enum.all?(checks, &one_event?(&1, cause)) do
+      shapes =
+        [
+          {Enum.any?(checks, &(&1.named == nil)),
+           "the feed's effect naming no amending provision, joined by its law and place (where a bare 'Sch.' is dropped, the Feed reader's parked feed-affecting-bare-schedule-dropped)"},
+          {Enum.any?(checks, &(&1.named == :related)),
+           "the law's text naming one within the feed's amending provision"},
+          {Enum.any?(checks, &(&1.dates_agree == false)),
+           "dates apart: the date is the Commencement reader's"},
+          {Enum.any?(checks, & &1.dropped),
+           "a dropped row's ending carrying its substitution's event on its own row (Decision 3)"}
+        ]
+        |> Enum.filter(&elem(&1, 0))
+        |> Enum.map_join("; ", &elem(&1, 1))
+
+      {:known,
+       "known: one event each by shape, the rest naming the feed's own amending provision; #{shapes} (#{@review})"}
+    end
+  end
+
+  defp qualified(_cause, _checks), do: nil
+
+  defp one_event?(c, "operation differs"), do: c.named != false and c.placed_related != false
+  defp one_event?(c, _lent), do: c.named != false and (c.one_family or c.dropped)
+
+  @modification "Water Act 2003 s.36(2) is a read-as modification ('each reference to the Director General … is to have effect as a reference to the Water Services Regulation Authority'), recorded by the feed as modified on the Act; legislation.gov.uk then edited the words throughout (M_F_ markup): one event each, nothing to join; whether the editorial text opens a version is the Markup reader's and the Label fold's (rule 9, raised)"
+
+  defp rule("markup alone", "UK_ukpga_2003_37"), do: {&(&1.cites_law != false), @modification}
+
+  defp rule("markup alone beside its joined twin", "UK_ukpga_2003_37"),
+    do: {&(&1.cites_law != false), @modification}
+
+  defp rule("a joined event lent to a provision its effect doesn't name", _),
+    do:
+      {&(&1.named == true and &1.one_family and &1.dates_agree != false),
+       "one instruction making several provisions, the law's text naming the feed effect's own amending provision, one operation family, the dates not apart: its other places take the event (by design, Merge joined_instruction; checked by shape)"}
+
+  defp rule("operation differs", _),
+    do:
+      {&(&1.named in [true, :related] and &1.placed_related != false),
+       "one event, the law's text naming the feed's amending provision (or one within it) and placed where the feed places it; the operation is the Amending-law reader's and Evidence's (checked by shape)"}
+
+  defp rule("legacy markup id", _),
+    do:
+      {&(&1.cites_law != false),
+       "a legacy or EU consolidation markup id joined to legislation.gov.uk's feed effect by the same law on its own provision, its note citing the law: one event (checked by shape)"}
+
+  defp rule("operations differ in legislation.gov.uk: " <> _, _),
+    do:
+      {&(&1.named != false),
+       "legislation.gov.uk's feed and markup name one effect id with unlike operations (its own record): one event; the value is Evidence's (checked by shape)"}
+
+  defp rule("several markup records", _),
+    do:
+      {&(&1.cites_law == true and &1.one_family),
+       "several markup elements of one event (notes citing the same law and amending provision) in one change: one event (checked by shape)"}
+
+  defp rule("related amending provision", _),
+    do:
+      {&(&1.named == :related and &1.one_family),
+       "one event; the feed names a part of the amending provision the law's text names (a Schedule's Part, a paragraph's sub-paragraph), or the whole of it: related, one operation family (checked by shape)"}
+
+  defp rule("related amending provision, dates differ", _),
+    do:
+      {&(&1.named == :related and &1.one_family),
+       "one event (the feed naming a part of the law text's amending provision, one operation family); the date is the Commencement reader's (checked by shape)"}
+
+  defp rule("legislation.gov.uk names no amending provision", _),
+    do:
+      {&(&1.named == nil and &1.one_family and &1.placed_related != false),
+       "the feed's effect names no amending provision; the law's text by the same law on the same provision, one operation family: one event (checked by shape)"}
+
+  defp rule("two law-text records", _),
+    do:
+      {&(&1.named == true and &1.one_family),
+       "the law's text states one change twice (its operative provision and its repeals Schedule), the feed's effect naming both: one event (checked by shape)"}
+
+  defp rule("spread: joined across provisions", _),
+    do:
+      {fn _ -> true end,
+       "one amending provision (a repeals table or Schedule, an insertion of several provisions) under one key across the provisions it names: by design"}
+
+  defp rule("unjoined", _),
+    do:
+      {&(&1.partners == 0 or &1.naming != 1),
+       "nothing to join: nothing beside it by its law of its operation family stated by another source; or the feed's effects beside it name other amending provisions (other events); or several name its own, kept apart by design (the partner rule: no snowball) (checked by shape)"}
+
+  defp rule("markup alone", _),
+    do:
+      {&(&1.partners == 0),
+       "markup only: legislation.gov.uk's feed holds no effect for it and nothing beside it, by its law on a related provision of its operation family, is stated by another source: nothing to join (checked by shape)"}
+
+  defp rule(_cause, _by), do: nil
+
   defp twin?(c, d, refs) do
     d.key != c.key and :feed in MergeStrata.sources(d) and by_of(d) == by_of(c) and
       related?(d.target, c.target) and
@@ -223,6 +355,22 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MergeReview do
     case for(p <- Change.values(c, :feed, :placed), is_binary(p), p != "*", do: p) do
       [] -> nil
       placed -> Enum.any?(placed, &related?(&1, c.target))
+    end
+  end
+
+  defp naming(c, changes, by) do
+    case law_text_refs(c) do
+      [] ->
+        0
+
+      refs ->
+        Enum.count(changes, fn d ->
+          beside?(c, d, by) and :feed in MergeStrata.sources(d) and
+            Enum.any?(
+              Compound.expand(List.flatten(Change.values(d, :feed, :affecting))),
+              &(&1 in refs)
+            )
+        end)
     end
   end
 
