@@ -41,6 +41,7 @@ The next round takes the QQ legal register's families not already covered (Jason
   2. ✅ `2026-11-27-amending-law-reader-amending-schedules.md`: amending laws' own Schedules read, 396 laws' Schedules fetched, six classes fixed (closed 2026-11-27)
   3. ✅ `2026-11-27-amending-law-reader-yield.md`: a rule for 84.8% of the feed's text changes on held laws (from 81.1%), ten fix batches (closed partial 2026-11-28)
 - ✅ Merge (step 7): `2026-11-29-waste-water-and-climate-merge.md` (closed partial 2026-11-29, `bf782c17`, not pushed; the five merge gates PASS, 426 groups named, golden 27/27, tests green; the feed's commencement date first unless proven wrong (#200), the exact amending provision decides; the step close fails only on other steps' checks: Sources 19 (#206), Extent reader 9 (#207), checked rows 52, stale labels 565)
+  - ✅ `2026-11-29-merge-retrospective.md`: how the step ran and a code review of its Merge code; ten actions (seven code, three procedure) in #210 (`step:merge`) (closed 2026-11-29)
 - ⬜ Evidence (step 8)
 
 ## Dependencies
