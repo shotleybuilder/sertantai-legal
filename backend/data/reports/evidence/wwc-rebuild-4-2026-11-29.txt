@@ -1,0 +1,25 @@
+=== Waste, Water and Climate 20:50:19
+changes stage: 565 built laws stale
+built 565 laws in 250.8 s (4 workers), 0 failed
+labels stage: 0 switched laws to fold again, 0 to refresh, 0 needing a re-parse (mix lat.reparse)
+=== Fire and OH&S 20:54:55
+changes stage: 139 built laws stale
+built 139 laws in 44.5 s (4 workers), 0 failed
+labels stage: 139 switched laws to fold again, 0 to refresh, 0 needing a re-parse (mix lat.reparse)
+  139 labels in 127.3 s; 0 failed
+=== ENVIRONMENTAL PROTECTION 20:58:19
+changes stage: 122 built laws stale
+built 122 laws in 138.8 s (4 workers), 0 failed
+labels stage: 122 switched laws to fold again, 0 to refresh, 0 needing a re-parse (mix lat.reparse)
+  122 labels in 267.2 s; 0 failed
+=== Maritime Safety 21:05:29
+changes stage: 117 built laws stale
+built 117 laws in 28.5 s (4 workers), 0 failed
+labels stage: 117 switched laws to fold again, 0 to refresh, 0 needing a re-parse (mix lat.reparse)
+  117 labels in 112.0 s; 0 failed
+=== OH&S: Occupational / Personal Safety 21:08:17
+changes stage: 149 built laws stale
+built 149 laws in 45.6 s (4 workers), 0 failed
+labels stage: 149 switched laws to fold again, 0 to refresh, 0 needing a re-parse (mix lat.reparse)
+  149 labels in 50.6 s; 0 failed
+end 21:10:28

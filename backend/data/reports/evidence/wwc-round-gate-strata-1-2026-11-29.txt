@@ -1,0 +1,839 @@
+565 laws; 138915 changes; in a stratum: 23587
+
+strata:
+  V  value conflicts (primary vs legislation.gov.uk): 1365
+  D  markup vs feed, no primary claim: 304
+  A  agreeing, several sources: 21918
+
+V conflicts (attribute primary/derived):
+  766  operation law_text/feed
+  196  operation law_text/markup
+  143  date commencement/feed
+  136  level law_text/feed
+  98  commenced_by commencement/feed
+  81  partial commencement/feed
+  65  level law_text/markup
+  11  territory law_text/markup
+  10  level commencement/markup
+
+D patterns (attribute markup/feed, chosen operation):
+  109  operation repealed/repealed_in_part repealed_in_part
+  35  level words/provision inserted
+  35  operation inserted/substituted substituted
+  33  operation inserted/renumbered renumbered
+  24  by cited/affecting inserted
+  15  operation substituted/inserted inserted
+  13  by cited/affecting substituted
+  11  level words/provision substituted
+  8  operation inserted/renumbered; level provision/words renumbered
+  5  operation inserted/repealed_in_part repealed_in_part
+  4  operation inserted/renumbered; level words/provision renumbered
+  2  level words/provision repealed
+  1  by cited/affecting repealed
+  1  level provision/words substituted
+  1  operation inserted/renumbered; by cited/affecting renumbered
+  1  operation inserted/repealed repealed
+  1  operation inserted/substituted; level words/provision substituted
+  1  operation substituted/inserted; level words/provision inserted
+  1  operation substituted/renumbered renumbered
+  1  operation substituted/renumbered; level provision/words renumbered
+  1  operation substituted/repealed repealed
+  1  territory W/E; by cited/affecting substituted
+
+A attributes several sources claim:
+  20574  level
+  20331  operation
+  16320  by
+  16006  date
+  4966  partial
+  1839  commenced_by
+  1017  territory
+
+winning source per attribute, all changes:
+  137999  retained none
+  129967  saved none
+  129244  territory none
+  120510  commenced_by commencement
+  118420  date commencement
+  102060  partial commencement
+  101705  level commencement
+  101705  operation commencement
+  97781  by none
+  23090  by feed
+  19175  partial none
+  17697  date feed
+  17680  partial feed
+  16551  by law_text
+  16410  level law_text
+  16299  operation law_text
+  15902  commenced_by none
+  14628  operation feed
+  12233  level feed
+  8591  saved feed
+  5071  operation none
+  4769  territory feed
+  4192  level markup
+  4018  level none
+  3873  territory law_text
+  2797  date none
+  2503  commenced_by feed
+  1136  by markup
+  855  operation markup
+  559  retained markup
+  467  territory markup
+  205  territory law
+  1  date law_text
+
+evidence decisions by cause (test/fixtures/evidence/evidence.json): 510 groups; known 279, unreviewed 231
+    491  operation: law_text inserted against feed substituted
+    174  operation: law_text inserted against markup substituted
+    143  date: commencement against feed
+    120  operation: law_text substituted against feed inserted
+    109  operation: markup repealed against feed repealed_in_part
+     98  commenced_by: commencement against feed
+     98  operation: law_text repealed against feed repealed_in_part
+     89  level: law_text provision against feed words
+     81  partial: commencement against feed
+     54  level: markup words against feed provision
+     47  level: law_text words against feed provision
+     46  operation: markup inserted against feed renumbered
+     40  by: markup against feed
+     36  operation: markup inserted against feed substituted
+     31  operation: law_text repealed against feed substituted
+     21  level: law_text provision against markup words
+     16  operation: markup substituted against feed inserted
+     12  operation: law_text repealed against markup inserted
+     11  operation: law_text repealed against feed inserted
+     10  level: markup provision against feed words
+      8  operation: law_text substituted against feed repealed
+      8  operation: law_text repealed against markup substituted
+      8  level: law_text words against markup provision
+      8  territory: law_text against markup
+      7  level: commencement provision against markup words
+      5  operation: markup inserted against feed repealed_in_part
+      3  operation: law_text substituted against feed renumbered
+      2  operation: law_text inserted against feed repealed
+      2  operation: markup substituted against feed renumbered
+      1  operation: markup inserted against feed repealed
+      1  operation: law_text inserted against feed renumbered
+      1  operation: markup substituted against feed repealed
+      1  operation: law_text substituted against feed repealed_in_part
+      1  territory: markup against feed
+
+not named (widest reach first): 231
+    106  operation: markup repealed against feed repealed_in_part @ UK_uksi_2021_511  [no status]
+           UK_uksi_2012_3038 pt.1
+           UK_uksi_2012_3038 pt.10
+           UK_uksi_2012_3038 pt.11
+           UK_uksi_2012_3038 pt.2
+     55  date: commencement against feed @ UK_nia_2016_7  [no status]
+           UK_nisi_2006_3336 reg.159
+           UK_nisi_2006_3336 reg.159(2)
+           UK_nisi_2006_3336 reg.159(2)
+           UK_nisi_2006_3336 reg.159(4)(a)
+     36  partial: commencement against feed @ UK_nisr_2007_194  [no status]
+           UK_nisi_2006_3336 reg.10
+           UK_nisi_2006_3336 reg.11
+           UK_nisi_2006_3336 reg.12
+           UK_nisi_2006_3336 reg.253
+     35  partial: commencement against feed @ UK_uksi_2012_2079  [no status]
+           UK_uksi_2012_2079 reg.51
+           UK_uksi_2012_2079 reg.52
+           UK_uksi_2012_2079 reg.53
+           UK_uksi_2012_2079 reg.54
+     34  operation: law_text inserted against feed substituted @ UK_ukpga_2003_37  [no status]
+           UK_ukpga_1991_56 s.103(3)(a)
+           UK_ukpga_1991_56 s.103(3)(b)
+           UK_ukpga_1991_56 s.104(1)(b)
+           UK_ukpga_1991_56 s.158(7)(b)(i)
+     30  operation: law_text substituted against feed inserted @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.110B
+           UK_ukpga_1991_56 s.110C
+           UK_ukpga_1991_56 s.110D
+           UK_ukpga_1991_56 s.110E
+     22  level: law_text provision against feed words @ UK_uksi_2019_583  [no status]
+           UK_eur_2009_1005 art.Article 10(7)
+           UK_eur_2009_1005 art.Article 10(8)
+           UK_eur_2009_1005 art.Article 13(2)
+           UK_eur_2009_1005 art.Article 19
+     19  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_2022_31  [no status]
+           UK_ukpga_1991_56 s.87(3A)
+           UK_ukpga_1991_56 s.87(7A)
+           UK_ukpga_1991_56 s.87(7B)
+           UK_ukpga_1991_56 s.87A(3A)
+     18  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.100
+           UK_ukpga_1991_56 s.100A
+           UK_ukpga_1991_56 s.104(3)
+           UK_ukpga_1991_56 s.104(4)
+     17  level: law_text words against feed provision @ UK_ukpga_1995_25  [no status]
+           UK_ukpga_1974_40 s.56(1)
+           UK_ukpga_1974_40 s.56(1)
+           UK_ukpga_1974_40 s.7(4)
+           UK_ukpga_1991_56 s.219(1)
+     17  commenced_by: commencement against feed @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.110K
+           UK_ukpga_1991_56 s.110L
+           UK_ukpga_1991_56 s.110M
+           UK_ukpga_1991_56 s.110N
+     17  date: commencement against feed @ UK_uksi_1996_2019  [no status]
+           UK_uksi_1996_972 reg.1(4)
+           UK_uksi_1996_972 reg.1(4)(a)
+           UK_uksi_1996_972 reg.1(4)(b)
+           UK_uksi_1996_972 reg.1(4)(b)
+     16  commenced_by: commencement against feed @ UK_asp_2013_5  [no status]
+           UK_asp_2005_3 s.14(2)
+           UK_asp_2005_3 s.14(2)(a)
+           UK_asp_2005_3 s.14(2A)
+           UK_asp_2005_3 s.14(3)
+     15  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_1990_43  [no status]
+           UK_ukpga_1974_40 s.10
+           UK_ukpga_1974_40 s.14
+           UK_ukpga_1974_40 s.16
+           UK_ukpga_1974_40 s.17
+     13  commenced_by: commencement against feed @ UK_ukpga_2010_29  [no status]
+           UK_ukpga_1991_56 s.23(2B)
+           UK_ukpga_1991_56 s.23(2C)
+           UK_ukpga_1991_56 s.23(2D)
+           UK_ukpga_1991_56 s.23(2E)
+     12  level: law_text provision against feed words @ UK_uksi_2019_916  [no status]
+           UK_eur_2018_2067 art.Article 1
+           UK_eur_2018_2067 art.Article 22(1)
+           UK_eur_2018_2067 art.Article 22(1)
+           UK_eur_2018_2067 art.Article 22(3)
+     11  by: markup against feed @ UK_uksi_2019_583  [no status]
+           UK_eur_2009_1005 art.Article 3(3A)
+           UK_eur_2009_1005 art.Article 3(3B)
+           UK_eur_2009_1005 art.Article 3(3C)
+           UK_eur_2009_1005 art.Article 3(3D)
+     10  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_1994_39  [no status]
+           UK_ukpga_1980_45 s.16(3)
+           UK_ukpga_1980_45 s.16(8)
+           UK_ukpga_1980_45 s.33(11)
+           UK_ukpga_1980_45 s.33(6)(b)
+     10  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_2010_29  [no status]
+           UK_ukpga_1975_23 s.1(1)
+           UK_ukpga_1975_23 s.1(2)
+           UK_ukpga_1975_23 s.1(3)
+           UK_ukpga_1975_23 s.21(2)
+     10  operation: law_text substituted against feed inserted @ UK_uksi_2019_1340  [no status]
+           UK_eur_2019_1021 art.Article 7(10)
+           UK_eur_2019_1021 art.Article 7(11)
+           UK_eur_2019_1021 art.Article 7(12)
+           UK_eur_2019_1021 art.Article 7(13)
+     10  operation: law_text inserted against feed substituted @ UK_uksi_2019_590  [no status]
+           UK_eur_2006_1013 art.Article 1(2)(a)
+           UK_eur_2006_1013 art.Article 1(2)(d)
+           UK_eur_2006_1013 art.Article 11(1)(g)(i)
+           UK_eur_2006_1013 art.Article 11(1)(g)(ii)
+     10  operation: law_text inserted against feed substituted @ UK_wsi_2013_755  [no status]
+           UK_ukpga_1975_23 s.10(3A)(a)
+           UK_ukpga_1975_23 s.13(5)
+           UK_ukpga_1991_56 s.110A(6)(b)
+           UK_ukpga_1991_56 s.37A(9)(a)
+      9  operation: law_text substituted against feed inserted @ UK_nisr_2018_206  [no status]
+           UK_nisr_2015_425 reg.2(3)
+           UK_nisr_2015_425 reg.3(2)(c)
+           UK_nisr_2015_425 reg.3(2)(d)
+           UK_nisr_2015_425 reg.3(2)(e)
+      9  operation: law_text substituted against feed inserted @ UK_ukpga_2003_37  [no status]
+           UK_ukpga_1991_56 s.106(4)
+           UK_ukpga_1991_56 s.206(3)(j)
+           UK_ukpga_1991_56 s.27(1)
+           UK_ukpga_1991_56 s.87A
+      9  level: law_text provision against feed words @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.17B
+           UK_ukpga_1991_56 s.17G
+           UK_ukpga_1991_56 s.17I
+           UK_ukpga_1991_56 s.17J
+      9  operation: law_text substituted against feed inserted @ UK_uksi_2020_1358  [no status]
+           UK_eur_2019_1021 art.Article 7(10)
+           UK_eur_2019_1021 art.Article 7(11)
+           UK_eur_2019_1021 art.Article 7(12)
+           UK_eur_2019_1021 art.Article 7(13)
+      8  by: markup against feed @ UK_uksi_2020_1616  [no status]
+           UK_uksi_2015_310 reg.1(2)
+           UK_uksi_2015_310 reg.28(1)
+           UK_uksi_2015_310 reg.28(1)
+           UK_uksi_2015_310 reg.5
+      7  operation: law_text substituted against feed inserted @ UK_asp_2005_3  [no status]
+           UK_asp_2002_3 s.29A
+           UK_asp_2002_3 s.29B
+           UK_asp_2002_3 s.29C
+           UK_asp_2002_3 s.29D
+      7  commenced_by: commencement against feed @ UK_nia_2016_13  [no status]
+           UK_nisi_1981_158 reg.17(3A)
+           UK_nisi_1981_158 reg.17(3B)
+           UK_nisi_1981_158 reg.17(3C)
+           UK_nisi_1981_158 reg.17(7)
+      7  date: commencement against feed @ UK_nia_2016_13  [no status]
+           UK_nisi_1981_158 reg.17(3A)
+           UK_nisi_1981_158 reg.17(3B)
+           UK_nisi_1981_158 reg.17(3C)
+           UK_nisi_1981_158 reg.17(7)
+      7  level: commencement provision against markup words @ UK_nisr_2003_489  [no status]
+           UK_nisi_1997_2778 reg.12(12)
+           UK_nisi_1997_2778 reg.31(2)
+           UK_nisi_1997_2778 reg.31(2)(b)
+           UK_nisi_1997_2778 reg.47(2)
+      7  commenced_by: commencement against feed @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1991_57 s.115(1)(a)
+           UK_ukpga_1991_57 s.115(1)(b)
+           UK_ukpga_1991_57 s.116(2)
+           UK_ukpga_1991_57 s.212(2)(a)
+      7  date: commencement against feed @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1991_57 s.115(1)(a)
+           UK_ukpga_1991_57 s.115(1)(b)
+           UK_ukpga_1991_57 s.116(2)
+           UK_ukpga_1991_57 s.212(2)(a)
+      7  territory: law_text against markup @ UK_wsi_2019_294  [no status]
+           UK_uksi_2013_2696 reg.2(1)
+           UK_uksi_2013_2696 reg.4(1)
+           UK_uksi_2013_2696 reg.4(1A)
+           UK_uksi_2013_2696 reg.4(2)
+      6  operation: law_text inserted against feed substituted @ UK_nisr_2011_127  [no status]
+           UK_nisi_1997_2778 reg.19(2)(b)
+           UK_nisi_1997_2778 reg.19(4)(a)
+           UK_nisi_1997_2778 reg.19(4)(b)
+           UK_nisi_1997_2778 reg.19(4)(c)
+      6  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_2012_7  [no status]
+           UK_ukpga_1991_56 s.87(10)
+           UK_ukpga_1991_56 s.87(8)
+           UK_ukpga_1991_56 s.87(9)
+           UK_ukpga_1991_56 s.87B(2)(b)
+      6  date: commencement against feed @ UK_uksi_2014_1771  [no status]
+           UK_uksi_2013_3113 reg.36(4)
+           UK_uksi_2013_3113 reg.38(2)(c)
+           UK_uksi_2013_3113 reg.38(2)(c)(i)
+           UK_uksi_2013_3113 reg.38(2)(c)(ii)
+      6  partial: commencement against feed @ UK_uksi_2024_1332  [no status]
+           UK_uksi_2024_1332 reg.2(1)
+           UK_uksi_2024_1332 reg.3
+           UK_uksi_2024_1332 reg.7(1)
+           UK_uksi_2024_1332 reg.7(2)
+      6  by: markup against feed @ UK_wsi_2019_414  [no status]
+           UK_mwa_2010_8 s.17(3)
+           UK_mwa_2010_8 s.17(4)
+           UK_mwa_2010_8 s.17(5)
+           UK_mwa_2010_8 s.17(6)
+      5  operation: law_text substituted against feed inserted @ UK_asp_2019_15  [no status]
+           UK_asp_2009_12 s.35A
+           UK_asp_2009_12 s.35B
+           UK_asp_2009_12 s.35C
+           UK_asp_2009_12 s.3A
+      5  date: commencement against feed @ UK_nisr_2011_127  [no status]
+           UK_nisr_1999_362 reg.1(2)
+           UK_nisr_1999_362 reg.2(1)
+           UK_nisr_1999_362 reg.2(1)(a)
+           UK_nisr_1999_362 reg.2(1)(b)
+      5  operation: markup inserted against feed repealed_in_part @ UK_ukpga_1995_21  [no status]
+           UK_ukpga_1971_60 s.29(2)
+           UK_ukpga_1971_60 s.30(1)
+           UK_ukpga_1971_60 s.5
+           UK_ukpga_1971_60 s.6(1)(a)
+      5  date: commencement against feed @ UK_uksi_2024_1366  [no status]
+           UK_uksi_2021_484 reg.10(1)(d)
+           UK_uksi_2021_484 reg.12(1)(b)(iv)
+           UK_uksi_2021_484 reg.12(1)(b)(v)
+           UK_uksi_2021_484 reg.12(1A)
+      5  date: commencement against feed @ UK_uksi_2025_100  [no status]
+           UK_eur_2019_1842 art.Article 2(3)
+           UK_eur_2019_1842 art.Article 2a
+           UK_eur_2019_1842 art.Article 5(4)
+           UK_eur_2019_1842 art.Article 6a(1)(a)
+      4  operation: law_text substituted against feed inserted @ UK_ukpga_2010_29  [no status]
+           UK_ukpga_1975_23 s.10(3)(a)
+           UK_ukpga_1991_56 s.76A
+           UK_ukpga_1991_56 s.76B
+           UK_ukpga_1991_56 s.76C
+      4  level: law_text provision against feed words @ UK_uksi_2019_277  [no status]
+           UK_eur_2013_1257 art.Article 15(4)
+           UK_eur_2013_1257 art.Article 2(1)
+           UK_eur_2013_1257 art.Article 5(8)
+           UK_eur_2013_1257 art.Article 9(1)
+      4  level: law_text provision against feed words @ UK_uksi_2019_473  [no status]
+           UK_eur_2006_1013 art.Article 37(2)
+           UK_eur_2006_1013 art.Article 37(2)
+           UK_eur_2006_166 art.Article 18
+           UK_eur_2006_166 art.Article 8(3)
+      4  level: law_text provision against feed words @ UK_uksi_2020_1557  [no status]
+           UK_eur_2019_1842 art.Article 3(1)
+           UK_eur_2019_1842 art.Article 3(2)
+           UK_eur_2019_1842 art.Article 3(3)
+           UK_eur_2019_1842 art.Article 3(4)
+      3  operation: markup repealed against feed repealed_in_part @ UK_ukpga_1990_43  [no status]
+           UK_ukpga_1974_40 s.28
+           UK_ukpga_1974_40 s.29
+           UK_ukpga_1974_40 s.30
+      3  date: commencement against feed @ UK_uksi_2001_2315  [no status]
+           UK_uksi_1989_317 reg.2(1)
+           UK_uksi_1989_317 reg.4(1)
+           UK_uksi_1989_317 reg.6
+      3  operation: law_text substituted against feed inserted @ UK_uksi_2018_374  [no status]
+           UK_uksi_2007_3072 reg.4(6A)
+           UK_uksi_2007_3072 reg.4(6B)
+           UK_uksi_2007_3072 reg.4(6C)
+      3  operation: law_text repealed against feed substituted @ UK_uksi_2019_583  [no status]
+           UK_eur_2014_517 art.Article 14(4)
+           UK_eur_2014_517 art.Article 21(2)
+           UK_eur_2014_517 art.Article 6(4)
+      3  operation: law_text substituted against feed inserted @ UK_uksi_2019_583  [no status]
+           UK_eur_2009_1005 art.Article 25A
+           UK_eur_2009_1005 art.Article 25B
+           UK_eur_2009_1005 art.Article 25D
+      3  level: law_text provision against feed words @ UK_uksi_2020_1418  [no status]
+           UK_eur_2019_631 art.Article 13(4)
+           UK_eur_2019_631 art.Article 18
+           UK_eur_2019_631 art.Article 5
+      3  level: law_text provision against feed words @ UK_uksi_2020_958  [no status]
+           UK_uksi_2012_1976 reg.12(2)(c)
+           UK_uksi_2012_1976 reg.12A(3)
+           UK_uksi_2012_1976 reg.12A(4)
+      3  level: law_text words against feed provision @ UK_wsi_2013_755  [no status]
+           UK_uksi_2011_988 reg.10(2)
+           UK_uksi_2011_988 reg.25
+           UK_uksi_2011_988 reg.28(1)
+      2  operation: law_text substituted against feed repealed @ UK_asp_2024_15  [no status]
+           UK_asp_2009_12 s.2C(3)
+           UK_asp_2009_12 s.3C(1)
+      2  level: law_text provision against markup words @ UK_nia_2011_23  [no status]
+           UK_ukpga_1996_37 s.1
+           UK_ukpga_1996_37 s.2(1)
+      2  operation: law_text inserted against feed substituted @ UK_nia_2011_5  [no status]
+           UK_nisi_1997_2778 reg.5A(2)
+           UK_nisi_1997_2778 reg.5B(2)(a)
+      2  operation: law_text substituted against feed inserted @ UK_nisi_2006_3336  [no status]
+           UK_nisi_1999_662 reg.7A
+           UK_nisi_1999_662 reg.7B
+      2  level: law_text provision against feed words @ UK_nisr_2015_14  [no status]
+           UK_nisi_1997_2778 reg.2(2)
+           UK_nisr_2013_160 reg.2(1)
+      2  level: markup provision against feed words @ UK_ssi_2022_76  [no status]
+           UK_ssi_2020_154 reg.30(2)(a)
+           UK_ssi_2020_154 reg.30(4)(g)(i)
+      2  operation: law_text substituted against feed inserted @ UK_ssi_2025_188  [no status]
+           UK_ssi_2020_154 reg.16A
+           UK_ssi_2020_154 reg.16B
+      2  level: law_text provision against markup words @ UK_ukpga_1982_43  [no status]
+           UK_ukpga_1974_40 s.22
+           UK_ukpga_1974_40 s.23
+      2  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_1998_41  [no status]
+           UK_ukpga_1991_56 s.17(1)
+           UK_ukpga_1991_56 s.17(2)
+      2  level: law_text provision against markup words @ UK_ukpga_2003_38  [no status]
+           UK_ukpga_1996_37 s.1
+           UK_ukpga_1996_37 s.2(1)
+      2  commenced_by: commencement against feed @ UK_ukpga_2023_28  [no status]
+           UK_uksi_2018_129 reg.10
+           UK_uksi_2018_129 reg.9
+      2  date: commencement against feed @ UK_ukpga_2023_28  [no status]
+           UK_uksi_2018_129 reg.10
+           UK_uksi_2018_129 reg.9
+      2  commenced_by: commencement against feed @ UK_ukpga_2023_55  [no status]
+           UK_uksi_2011_988 reg.16(3)
+           UK_uksi_2011_988 reg.16(3)(ba)
+      2  date: commencement against feed @ UK_ukpga_2023_55  [no status]
+           UK_uksi_2011_988 reg.16(3)
+           UK_uksi_2011_988 reg.16(3)(ba)
+      2  operation: law_text substituted against feed renumbered @ UK_uksi_1994_1386  [no status]
+           UK_uksi_1990_161 reg.6(2)
+           UK_uksi_1990_161 reg.7(2)
+      2  operation: law_text repealed against feed substituted @ UK_uksi_2008_770  [no status]
+           UK_uksi_1996_1527 reg.34(1)(h)
+           UK_uksi_1996_1527 reg.34(1)(j)
+      2  operation: markup substituted against feed inserted @ UK_uksi_2010_675  [no status]
+           UK_ukpga_1991_57 s.191B(6A)
+           UK_ukpga_1991_57 s.191B(6B)
+      2  level: law_text provision against feed words @ UK_uksi_2011_2937  [no status]
+           UK_uksi_2007_3072 reg.21(7)
+           UK_uksi_2007_3072 reg.21(7)
+      2  level: law_text provision against feed words @ UK_uksi_2011_556  [no status]
+           UK_wsi_2005_1806 reg.5(1)
+           UK_wsi_2005_1806 reg.5(1)
+      2  operation: law_text inserted against feed substituted @ UK_uksi_2013_139  [no status]
+           UK_uksi_2012_2079 reg.2(1)
+           UK_uksi_2012_2079 reg.59(1)(b)(i)
+      2  operation: law_text substituted against feed inserted @ UK_uksi_2014_861  [no status]
+           UK_uksi_2007_1711 reg.50A
+           UK_uksi_2007_1711 reg.50B
+      2  level: law_text provision against feed words @ UK_uksi_2016_696  [no status]
+           UK_wsi_2005_1806 reg.5(3)(ch)
+           UK_wsi_2005_1806 reg.5(3)(d)
+      2  level: law_text provision against feed words @ UK_uksi_2019_1340  [no status]
+           UK_eur_2019_1021 art.Article 1
+           UK_eur_2019_1021 art.Article 4(2)
+      2  level: law_text provision against markup words @ UK_uksi_2019_539  [no status]
+           UK_uksi_2010_2617 reg.2(2)
+           UK_uksi_2010_2617 reg.7(2)
+      2  operation: law_text substituted against feed repealed @ UK_uksi_2019_583  [no status]
+           UK_eur_2014_517 art.Article 14(4)
+           UK_eur_2014_517 art.Article 6(4)
+      2  level: law_text provision against feed words @ UK_uksi_2019_590  [no status]
+           UK_eur_2006_1013 art.Article 11(3)
+           UK_eur_2006_1013 art.Article 41(2)
+      2  operation: law_text repealed against feed substituted @ UK_uksi_2019_696  [no status]
+           UK_uksi_2001_1701 reg.17(2)(a)
+           UK_uksi_2001_1701 reg.17(2)(b)
+      2  operation: law_text substituted against feed repealed @ UK_uksi_2019_93  [no status]
+           UK_nisi_2006_3336 reg.29(3)(c)
+           UK_ukpga_1991_56 s.31(3)(c)
+      2  level: law_text provision against feed words @ UK_uksi_2020_1358  [no status]
+           UK_eur_2019_1021 art.Article 1
+           UK_eur_2019_1021 art.Article 4(2)
+      2  level: law_text provision against feed words @ UK_uksi_2020_1402  [no status]
+           UK_eur_2019_1242 art.Article 10
+           UK_eur_2019_1242 art.Article 13(4)
+      2  date: commencement against feed @ UK_uksi_2021_624  [no status]
+           UK_eur_2006_166 art.Article 18
+           UK_eur_2006_166 art.Article 8(3)
+      2  operation: law_text substituted against feed inserted @ UK_uksi_2023_1394  [no status]
+           UK_eur_2011_725 art.Article 12(2)
+           UK_eur_2014_427 art.Article 12(2)
+      2  level: law_text words against feed provision @ UK_uksi_2023_331  [no status]
+           UK_uksi_2008_2095 reg.4
+           UK_uksi_2008_2095 reg.5
+      2  operation: law_text repealed against feed repealed_in_part @ UK_uksi_2025_1129  [no status]
+           UK_uksi_2013_1675 reg.15A(2)
+           UK_uksi_2013_1675 reg.20
+      2  partial: commencement against feed @ UK_wsi_2004_1488  [no status]
+           UK_ukpga_2003_33 s.19
+           UK_ukpga_2003_33 s.35(c)
+      2  operation: law_text inserted against markup substituted @ UK_wsi_2013_755  [no status]
+           UK_ukpga_1975_23 s.10(3A)(a)
+           UK_ukpga_1991_56 s.37A(9A)
+      2  by: markup against feed @ UK_wsi_2018_1216  [no status]
+           UK_uksi_1994_2841 reg.2
+           UK_uksi_1994_2841 reg.2(1)
+      1  level: markup provision against feed words @ UK_asp_2019_15  [no status]
+           UK_asp_2009_12 s.97(1)(a)
+      1  operation: markup substituted against feed inserted @ UK_asp_2019_15  [no status]
+           UK_asp_2009_12 h.35
+      1  level: markup provision against feed words @ UK_asp_2024_15  [no status]
+           UK_asp_2009_12 s.35(5)(a)
+      1  operation: markup substituted against feed inserted @ UK_asp_2024_15  [no status]
+           UK_asp_2009_12 s.33(2ZA)
+      1  operation: markup substituted against feed inserted @ UK_eudr_2018_851  [no status]
+           UK_eudr_2008_98 art.Article 2(2)(e)
+      1  operation: markup substituted against feed inserted @ UK_eur_2013_1088  [no status]
+           UK_eur_2009_1005 art.Article 18(3)(i)
+      1  operation: markup substituted against feed inserted @ UK_eur_2014_660  [no status]
+           UK_eur_2006_1013 art.Article 2(35)(g)(iii)
+      1  operation: law_text substituted against feed inserted @ UK_nia_2011_23  [no status]
+           UK_nisi_1994_1896 reg.6(6A)
+      1  operation: law_text substituted against feed inserted @ UK_nia_2011_5  [no status]
+           UK_nisi_1997_2778 reg.28B
+      1  operation: law_text inserted against feed substituted @ UK_nisi_2006_3336  [no status]
+           UK_nisi_1999_662 reg.38A
+      1  level: law_text words against feed provision @ UK_nisi_2007_611  [no status]
+           UK_nisi_1997_2778 reg.38(4)(c)
+      1  operation: law_text substituted against feed inserted @ UK_nisi_2007_611  [no status]
+           UK_nisi_1997_2778 reg.42A
+      1  level: law_text words against feed provision @ UK_nisr_2004_297  [no status]
+           UK_nisr_2003_496 reg.10(2)
+      1  operation: markup substituted against feed inserted @ UK_nisr_2006_34  [no status]
+           UK_nisi_1973_69 reg.2(2B)
+      1  operation: law_text substituted against feed inserted @ UK_nisr_2007_258  [no status]
+           UK_nisr_2003_493 reg.9(1)(n)
+      1  operation: law_text repealed against markup inserted @ UK_nisr_2011_127  [no status]
+           UK_nisr_2003_493 reg.16(1)(f)(ii)
+      1  operation: law_text substituted against feed inserted @ UK_nisr_2011_127  [no status]
+           UK_nisr_2003_493 reg.1(3)
+      1  operation: law_text inserted against markup substituted @ UK_nisr_2017_81  [no status]
+           UK_nisr_2011_238 reg.2(1)
+      1  level: law_text words against feed provision @ UK_nisr_2018_200  [no status]
+           UK_nisr_2007_272 reg.2(3)
+      1  operation: markup substituted against feed repealed @ UK_nisr_2018_200  [no status]
+           UK_nisr_2003_493 reg.1(3)
+      1  operation: markup substituted against feed inserted @ UK_nisr_2018_206  [no status]
+           UK_nisr_2015_425 reg.3(2)(k)n1
+      1  level: law_text provision against feed words @ UK_nisr_2018_33  [no status]
+           UK_nisr_2013_160 reg.2(1)
+      1  level: law_text words against feed provision @ UK_nisr_2019_183  [no status]
+           UK_nisr_2019_81 reg.31(2)
+      1  level: law_text words against feed provision @ UK_ssi_2000_432  [no status]
+           UK_uksi_1993_1155 reg.2
+      1  operation: law_text substituted against feed repealed @ UK_ssi_2000_432  [no status]
+           UK_uksi_1993_1155 reg.2
+      1  operation: law_text inserted against feed repealed @ UK_ssi_2004_204  [no status]
+           UK_uksi_1996_972 reg.15A(5)
+      1  operation: markup substituted against feed inserted @ UK_ssi_2005_348  [no status]
+           UK_asp_2003_3 s.20(3)(da)
+      1  level: markup provision against feed words @ UK_ssi_2014_364  [no status]
+           UK_ukpga_1980_45 s.76FB(1)(a)
+      1  operation: law_text substituted against feed inserted @ UK_ssi_2017_112  [no status]
+           UK_ssi_2010_426 reg.14(1)
+      1  level: markup provision against feed words @ UK_ssi_2020_118  [no status]
+           UK_ssi_2014_161 reg.7(1)
+      1  operation: markup substituted against feed renumbered @ UK_ssi_2020_118  [no status]
+           UK_ssi_2014_161 reg.7(1)
+      1  operation: law_text substituted against feed inserted @ UK_ssi_2020_434  [no status]
+           UK_ssi_2000_95 reg.13(2)(c)(ib)
+      1  level: law_text provision against feed words @ UK_ssi_2025_165  [no status]
+           UK_ukpga_1968_47 s.38H
+      1  level: law_text provision against markup words @ UK_ssi_2025_165  [no status]
+           UK_uksi_2012_1715 reg.3(4)
+      1  level: law_text provision against feed words @ UK_ssi_2025_188  [no status]
+           UK_ssi_2020_154 reg.25(9)
+      1  level: law_text words against feed provision @ UK_ssi_2025_188  [no status]
+           UK_ssi_2020_154 reg.7(3)(d)
+      1  level: law_text words against feed provision @ UK_ukla_1994_15  [no status]
+           UK_ukpga_1991_56 s.97
+      1  operation: law_text substituted against feed inserted @ UK_ukla_1994_15  [no status]
+           UK_ukpga_1991_56 s.97
+      1  level: law_text words against markup provision @ UK_ukpga_1991_28  [no status]
+           UK_ukpga_1980_45 s.76K(1)
+      1  level: law_text words against feed provision @ UK_ukpga_1994_19  [no status]
+           UK_ukpga_1974_40 s.73(1)
+      1  operation: law_text inserted against feed substituted @ UK_ukpga_1994_39  [no status]
+           UK_ukpga_1980_45 s.23(1A)
+      1  level: law_text provision against markup words @ UK_ukpga_1995_25  [no status]
+           UK_ukpga_1991_57 s.73(1)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_1995_25  [no status]
+           UK_ukpga_1980_45 s.31(1)(b)
+      1  level: law_text words against markup provision @ UK_ukpga_2000_37  [no status]
+           UK_ukpga_1991_56 s.156(8)(b)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2000_37  [no status]
+           UK_ukpga_1991_56 s.156(8)(a)
+      1  commenced_by: commencement against feed @ UK_ukpga_2002_40  [no status]
+           UK_ukpga_1991_56 s.36(1)
+      1  date: commencement against feed @ UK_ukpga_2002_40  [no status]
+           UK_ukpga_1991_56 s.36(1)
+      1  level: law_text provision against feed words @ UK_ukpga_2003_37  [no status]
+           UK_ukpga_1991_56 s.96(3)(b)(i)
+      1  level: law_text provision against markup words @ UK_ukpga_2003_37  [no status]
+           UK_ukpga_1991_56 s.101B
+      1  operation: markup substituted against feed inserted @ UK_ukpga_2003_37  [no status]
+           UK_ukpga_1991_57 s.204(2)(j)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2003_38  [no status]
+           UK_ukpga_1996_37 s.9(4)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2005_16  [no status]
+           UK_ukpga_1989_14 s.5A
+      1  date: commencement against feed @ UK_ukpga_2006_16  [no status]
+           UK_ukpga_1991_59 s.66(1)
+      1  level: law_text provision against markup words @ UK_ukpga_2006_16  [no status]
+           UK_ukpga_1991_56 s.156(4)(c)(ii)
+      1  level: law_text words against feed provision @ UK_ukpga_2008_32  [no status]
+           UK_ukpga_2006_19 s.22(b)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1991_57 s.211(3)(a)
+      1  level: law_text provision against markup words @ UK_ukpga_2010_29  [no status]
+           UK_ukpga_1975_23 s.22C
+      1  level: law_text words against feed provision @ UK_ukpga_2010_29  [no status]
+           UK_ukpga_1991_56 s.167(1)
+      1  level: law_text provision against markup words @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.61(1ZA)
+      1  level: law_text words against markup provision @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.45(6A)
+      1  operation: markup substituted against feed inserted @ UK_ukpga_2014_21  [no status]
+           UK_ukpga_1991_56 s.17R(1)(c)
+      1  level: markup provision against feed words @ UK_ukpga_2015_20  [no status]
+           UK_ukpga_1993_11 s.21(5)
+      1  commenced_by: commencement against feed @ UK_ukpga_2021_30  [no status]
+           UK_ukpga_1991_56 s.213(1)
+      1  operation: law_text substituted against feed repealed @ UK_ukpga_2023_55  [no status]
+           UK_uksi_2011_988 reg.16(3)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2025_5  [no status]
+           UK_ukpga_1991_56 s.86(6)
+      1  level: law_text words against feed provision @ UK_uksi_1993_1154  [no status]
+           UK_uksi_1983_1182 reg.2
+      1  level: law_text words against feed provision @ UK_uksi_1994_1386  [no status]
+           UK_uksi_1990_161 reg.2(1)
+      1  operation: law_text repealed against feed inserted @ UK_uksi_1994_1386  [no status]
+           UK_uksi_1990_161 reg.2(1)
+      1  operation: law_text substituted against feed repealed_in_part @ UK_uksi_1994_1386  [no status]
+           UK_uksi_1990_161 reg.7(1)
+      1  level: law_text words against feed provision @ UK_uksi_1996_2019  [no status]
+           UK_uksi_1996_972 reg.1(4)
+      1  level: law_text words against feed provision @ UK_uksi_1998_1856  [no status]
+           UK_uksi_1992_575 reg.2(1)
+      1  operation: law_text inserted against feed substituted @ UK_uksi_2003_2096  [no status]
+           UK_uksi_1996_1527 reg.47(3)(a)
+      1  operation: markup substituted against feed renumbered @ UK_uksi_2003_604  [no status]
+           UK_uksi_2001_838 reg.46
+      1  date: commencement against feed @ UK_uksi_2004_769  [no status]
+           UK_uksi_1996_1527 reg.2(1)
+      1  level: law_text provision against feed words @ UK_uksi_2005_1716  [no status]
+           UK_uksi_2001_838 reg.51B(8)
+      1  level: law_text words against feed provision @ UK_uksi_2005_1716  [no status]
+           UK_uksi_2001_838 reg.51A(1)
+      1  operation: law_text inserted against feed renumbered @ UK_uksi_2005_1716  [no status]
+           UK_uksi_2001_838 reg.51A
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2005_1716  [no status]
+           UK_uksi_2001_838 reg.2(1)
+      1  operation: law_text substituted against feed renumbered @ UK_uksi_2005_1716  [no status]
+           UK_uksi_2001_838 reg.51A(1)
+      1  level: law_text words against feed provision @ UK_uksi_2005_2702  [no status]
+           UK_uksi_2002_3049 reg.2
+      1  by: markup against feed @ UK_uksi_2005_894  [no status]
+           UK_uksi_2000_1043 reg.11(3)(b)
+      1  territory: markup against feed @ UK_uksi_2005_894  [no status]
+           UK_uksi_2000_1043 reg.11(3)(b)
+      1  date: commencement against feed @ UK_uksi_2008_1482  [no status]
+           UK_uksi_1996_1527 reg.13(3)
+      1  partial: commencement against feed @ UK_uksi_2009_359  [no status]
+           UK_ukpga_2003_37 s.58(10)
+      1  territory: law_text against markup @ UK_uksi_2010_1159  [no status]
+           UK_uksi_2007_1711 reg.59A
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2010_1893  [no status]
+           UK_uksi_2005_1530 reg.9(4)
+      1  level: law_text words against markup provision @ UK_uksi_2011_2911  [no status]
+           UK_nisr_2010_151 reg.4
+      1  operation: law_text repealed against markup substituted @ UK_uksi_2011_2911  [no status]
+           UK_nisr_2010_151 reg.4
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2012_1139  [no status]
+           UK_uksi_2008_2164 reg.15(1)(b)
+      1  operation: law_text inserted against markup substituted @ UK_uksi_2012_2140  [no status]
+           UK_uksi_2005_1530 reg.4(4)
+      1  partial: commencement against feed @ UK_uksi_2015_1469  [no status]
+           UK_ukpga_2014_21 s.16(1)
+      1  level: law_text words against markup provision @ UK_uksi_2015_1936  [no status]
+           UK_uksi_2004_3202 reg.3(1)(e)
+      1  level: law_text words against markup provision @ UK_uksi_2015_1968  [no status]
+           UK_uksi_2013_3113 reg.59(2)(b)
+      1  level: law_text words against markup provision @ UK_uksi_2016_376  [no status]
+           UK_uksi_1996_1527 reg.33A(1)(g)
+      1  operation: markup substituted against feed inserted @ UK_uksi_2016_475  [no status]
+           UK_ukpga_1991_57 s.221(1)
+      1  level: law_text provision against feed words @ UK_uksi_2017_407  [no status]
+           UK_uksi_2003_3245 reg.5(3)(d)
+      1  operation: law_text repealed against feed repealed_in_part @ UK_uksi_2018_374  [no status]
+           UK_uksi_2007_3072 reg.22
+      1  level: law_text provision against feed words @ UK_uksi_2018_396  [no status]
+           UK_uksi_1996_1527 reg.2(1)
+      1  operation: law_text repealed against feed repealed_in_part @ UK_uksi_2018_396  [no status]
+           UK_uksi_1996_1527 reg.16(6)
+      1  operation: law_text repealed against feed substituted @ UK_uksi_2019_1340  [no status]
+           UK_eur_2019_1021 art.Article 12
+      1  level: law_text provision against feed words @ UK_uksi_2019_188  [no status]
+           UK_uksi_2009_890 reg.2(1A)
+      1  operation: law_text repealed against feed inserted @ UK_uksi_2019_188  [no status]
+           UK_uksi_2009_890 reg.2(1A)
+      1  level: law_text provision against markup words @ UK_uksi_2019_277  [no status]
+           UK_eur_2013_1257 art.Article 13(3)
+      1  level: law_text words against feed provision @ UK_uksi_2019_31  [no status]
+           UK_nisi_1973_69 reg.2(2)
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2019_473  [no status]
+           UK_eur_2006_1013 art.Article 26(4)
+      1  date: commencement against feed @ UK_uksi_2019_544  [no status]
+           UK_uksi_2010_2221 reg.6(3)(h)
+      1  level: markup provision against feed words @ UK_uksi_2019_558  [no status]
+           UK_uksi_2017_1047 reg.9(5)(a)
+      1  level: law_text words against feed provision @ UK_uksi_2019_584  [no status]
+           UK_nisr_2006_387 reg.49(4)(b)(ii)
+      1  level: law_text words against feed provision @ UK_uksi_2019_590  [no status]
+           UK_eur_2007_1418 art.Article 3
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2019_590  [no status]
+           UK_uksi_2007_1711 reg.29
+      1  operation: markup substituted against feed inserted @ UK_uksi_2019_590  [no status]
+           UK_eur_2006_1013 art.Article 37(1)(i)
+      1  level: law_text provision against markup words @ UK_uksi_2019_620  [no status]
+           UK_eudn_2003_33 art.Article A3
+      1  level: law_text provision against feed words @ UK_uksi_2019_846  [no status]
+           UK_eur_2018_956 art.Article 11(1)
+      1  level: law_text provision against feed words @ UK_uksi_2020_1369  [no status]
+           UK_uksi_2012_3038 reg.50(3)
+      1  by: markup against feed @ UK_uksi_2020_1402  [no status]
+           UK_eur_2018_956 art.Article 10(1)
+      1  operation: law_text repealed against feed substituted @ UK_uksi_2020_1418  [no status]
+           UK_eur_2019_631 art.Article 18
+      1  by: markup against feed @ UK_uksi_2020_1540  [no status]
+           UK_uksi_2009_890 reg.6(3)
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2020_1557  [no status]
+           UK_uksi_2020_1265 reg.36A
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2020_489  [no status]
+           UK_uksi_2000_1043 reg.13(2)(c)(ib)
+      1  level: law_text provision against markup words @ UK_uksi_2021_1420  [no status]
+           UK_uksi_2007_3072 reg.4(6C)
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2021_1420  [no status]
+           UK_uksi_2007_3072 reg.23(8A)
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2023_1226  [no status]
+           UK_uksi_2012_1976 reg.12A(4)(a)
+      1  operation: markup inserted against feed repealed @ UK_uksi_2023_1226  [no status]
+           UK_uksi_2012_1976 reg.12A(4)(aa)
+      1  level: law_text words against feed provision @ UK_uksi_2025_1073  [no status]
+           UK_uksi_2001_1701 reg.18(c)
+      1  level: law_text words against markup provision @ UK_uksi_2025_1073  [no status]
+           UK_uksi_2001_1701 reg.2(1)(a)
+      1  operation: law_text repealed against feed substituted @ UK_uksi_2025_1143  [no status]
+           UK_uksi_2024_174 reg.2(1)
+      1  operation: law_text repealed against markup substituted @ UK_uksi_2025_1143  [no status]
+           UK_uksi_2024_174 reg.2(1)
+      1  operation: law_text inserted against markup substituted @ UK_uksi_2025_1369  [no status]
+           UK_uksi_2024_1332 reg.105(1)(a)
+      1  operation: markup substituted against feed inserted @ UK_uksi_2025_662  [no status]
+           UK_uksi_2008_594 reg.17JA
+      1  operation: law_text repealed against feed inserted @ UK_uksi_2025_678  [no status]
+           UK_uksi_2023_1394 reg.116(2)(b)
+      1  level: law_text provision against feed words @ UK_uksi_2025_813  [no status]
+           UK_uksi_2012_2999 reg.7(5)
+      1  level: law_text provision against markup words @ UK_uksi_2025_813  [no status]
+           UK_uksi_2012_1976 reg.12(2)(c)
+      1  level: law_text words against feed provision @ UK_wsi_2009_47  [no status]
+           UK_wsi_2006_2629 reg.15(1)(d)
+      1  by: markup against feed @ UK_wsi_2010_1820  [no status]
+           UK_uksi_2000_1043 reg.13B
+      1  level: law_text provision against feed words @ UK_wsi_2013_755  [no status]
+           UK_ukpga_1975_23 s.13(5)
+      1  level: law_text provision against markup words @ UK_wsi_2013_755  [no status]
+           UK_ukpga_1975_23 s.10(3A)(a)
+      1  operation: law_text repealed against feed inserted @ UK_wsi_2013_755  [no status]
+           UK_uksi_1996_2971 reg.12(6)(aa)
+      1  operation: markup substituted against feed inserted @ UK_wsi_2019_247  [no status]
+           UK_wsi_2006_2629 reg.15(1)(aa)
+
+gaps, a value no source claims (attribute, sources the change holds):
+   3497  commenced_by  feed+law_text
+   1954  commenced_by  feed+law_text+markup
+   1001  commenced_by  feed
+    860  commenced_by  feed+law+law_text
+    447  commenced_by  feed+law+markup
+    386  commenced_by  commencement+law_text
+    327  commenced_by  feed+markup
+    314  date  feed
+    275  commenced_by  feed+law+law_text+markup
+    253  commenced_by  feed+law
+    248  date  feed+law_text
+    203  commenced_by  feed+law_text; amending law has no commencement rules
+    164  date  feed+law+law_text
+    141  commenced_by  commencement+feed+law_text+markup
+    115  commenced_by  commencement+feed+law+law_text
+    115  date  commencement+feed+law+law_text
+    107  commenced_by  feed+law+law_text+markup; amending law has no commencement rules
+    100  date  feed+markup
+     97  level  feed+law_text+markup
+     94  commenced_by  markup; amending law has no commencement rules
+     94  date  markup
+     86  commenced_by  feed+law+law_text; amending law has no commencement rules
+     85  commenced_by  feed+markup; amending law has no commencement rules
+     80  commenced_by  commencement+law_text+markup
+     80  commenced_by  feed; amending law has no commencement rules
+     79  commenced_by  commencement+feed+law_text
+     78  commenced_by  commencement+markup
+     78  commenced_by  law_text
+     78  date  law_text
+     62  commenced_by  commencement+feed+law+law_text+markup
+     62  date  commencement+feed+law+law_text+markup
+     58  by  markup
+     55  level  feed+markup
+     30  date  commencement+feed+law_text
+     28  date  commencement+feed+law_text+markup
+     14  commenced_by  feed+law_text+markup; amending law has no commencement rules
+      8  commenced_by  law_text+markup
+      8  date  law_text+markup
+      5  commenced_by  feed+law_text+markup+placement
+      5  level  feed+law+law_text+markup
+      4  date  feed+law_text+markup
+      2  date  feed+law+law_text+markup
+      1  by  feed+markup
+      1  commenced_by  feed+law+law_text+placement
+      1  commenced_by  feed+law_text+placement
+      1  commenced_by  feed+markup+placement
+      1  commenced_by  law_text; amending law has no commencement rules
+      1  date  feed+law+markup
+gaps by attribute (total; amending law has no commencement rules):
+  10319  commenced_by  (670)
+   1248  date  (0)
+    157  level  (0)
+     59  by  (0)
+
+FAIL (groups not named: 231)

@@ -1,0 +1,36 @@
+=== Waste, Water and Climate 17:53:51
+  [561/565] UK_eur_2009_596: 0 changes, 0 claims (0 s)
+  [562/565] UK_uksi_2021_1362: 0 changes, 0 claims (0 s)
+  [563/565] UK_nisr_2016_76: 0 changes, 0 claims (0 s)
+  [564/565] UK_eudr_2018_851: 0 changes, 0 claims (0 s)
+  [565/565] UK_eudr_2010_75: 2 changes, 8 claims (1 s)
+built 565 laws in 205.6 s (4 workers), 0 failed
+=== Fire and OH&S 17:57:18
+  [135/139] UK_eudr_1999_92: 1 changes, 9 claims (0 s)
+  [136/139] UK_ukpga_1998_33: 28 changes, 333 claims (2 s)
+  [137/139] UK_eudr_2014_34: 0 changes, 0 claims (0 s)
+  [138/139] UK_eudr_2014_28: 0 changes, 0 claims (1 s)
+  [139/139] UK_eudr_2013_30: 1 changes, 9 claims (1 s)
+built 139 laws in 42.9 s (4 workers), 0 failed
+=== ENVIRONMENTAL PROTECTION 17:58:04
+  [118/122] UK_eudr_2004_35: 6 changes, 57 claims (0 s)
+  [119/122] UK_eudr_2009_147: 4 changes, 49 claims (0 s)
+  [120/122] UK_eudr_2007_2: 3 changes, 37 claims (0 s)
+  [121/122] UK_eudr_2010_63: 9 changes, 107 claims (0 s)
+  [122/122] UK_ukpga_1990_43: 5296 changes, 58164 claims (142 s)
+built 122 laws in 142.3 s (4 workers), 0 failed
+=== Maritime Safety 18:00:28
+  [113/117] UK_uksi_1997_346: 20 changes, 144 claims (0 s)
+  [114/117] UK_uksi_2014_1361: 11 changes, 55 claims (0 s)
+  [115/117] UK_eur_2009_392: 33 changes, 578 claims (0 s)
+  [116/117] UK_uksi_1998_1258: 3 changes, 36 claims (0 s)
+  [117/117] UK_ukpga_1982_37: 19 changes, 262 claims (0 s)
+built 117 laws in 27.3 s (4 workers), 0 failed
+=== OH&S: Occupational / Personal Safety 18:00:57
+  [145/149] UK_eudr_1991_383: 3 changes, 28 claims (0 s)
+  [146/149] UK_uksi_2003_2563: 3 changes, 15 claims (0 s)
+  [147/149] UK_eudr_2009_161: 0 changes, 0 claims (0 s)
+  [148/149] UK_eudr_2009_104: 0 changes, 0 claims (0 s)
+  [149/149] UK_eudr_2013_35: 0 changes, 0 claims (0 s)
+built 149 laws in 56.2 s (2 workers), 0 failed
+end 18:01:56

@@ -1,0 +1,180 @@
+139 laws; 31685 changes; in a stratum: 4872
+
+strata:
+  V  value conflicts (primary vs legislation.gov.uk): 219
+  D  markup vs feed, no primary claim: 34
+  A  agreeing, several sources: 4619
+
+V conflicts (attribute primary/derived):
+  151  operation law_text/feed
+  89  operation law_text/markup
+  18  date commencement/feed
+  15  commenced_by commencement/feed
+  14  level law_text/markup
+  7  level law_text/feed
+
+D patterns (attribute markup/feed, chosen operation):
+  12  level words/provision inserted
+  5  operation substituted/renumbered; level words/provision renumbered
+  4  by cited/affecting inserted
+  3  operation substituted/inserted inserted
+  2  by cited/affecting substituted
+  2  operation inserted/substituted substituted
+  1  level provision/words substituted
+  1  operation inserted/renumbered renumbered
+  1  operation inserted/renumbered; level words/provision renumbered
+  1  operation inserted/substituted; level provision/words substituted
+  1  operation repealed/repealed_in_part repealed_in_part
+  1  operation substituted/renumbered renumbered
+
+A attributes several sources claim:
+  4476  level
+  4448  operation
+  3803  date
+  3111  by
+  1372  partial
+  472  commenced_by
+  117  territory
+
+winning source per attribute, all changes:
+  31615  retained none
+  29307  saved none
+  28277  commenced_by commencement
+  28196  territory none
+  27292  date commencement
+  23873  partial commencement
+  23866  level commencement
+  23866  operation commencement
+  22758  by none
+  5324  by feed
+  3963  partial none
+  3849  partial feed
+  3844  date feed
+  3533  operation feed
+  3398  by law_text
+  3389  level law_text
+  3378  operation law_text
+  3194  level feed
+  2831  commenced_by none
+  2371  saved feed
+  1815  territory law_text
+  1559  territory feed
+  861  operation none
+  668  level none
+  577  commenced_by feed
+  562  level markup
+  549  date none
+  199  by markup
+  90  territory markup
+  64  retained markup
+  41  operation markup
+  19  territory law
+  1  saved law_text
+
+evidence decisions by cause (test/fixtures/evidence/evidence.json): 87 groups; known 72, unreviewed 15
+    131  operation: law_text inserted against feed substituted
+     89  operation: law_text inserted against markup substituted
+     18  date: commencement against feed
+     18  level: markup words against feed provision
+     15  commenced_by: commencement against feed
+     10  level: law_text provision against markup words
+      8  operation: law_text repealed against feed repealed_in_part
+      6  by: markup against feed
+      6  operation: markup substituted against feed renumbered
+      4  level: law_text provision against feed words
+      4  level: law_text words against markup provision
+      4  operation: law_text repealed against feed substituted
+      3  level: law_text words against feed provision
+      3  operation: law_text substituted against feed inserted
+      3  operation: law_text substituted against feed repealed
+      3  operation: markup inserted against feed substituted
+      3  operation: markup substituted against feed inserted
+      2  level: markup provision against feed words
+      2  operation: law_text inserted against feed repealed_in_part
+      2  operation: markup inserted against feed renumbered
+      1  operation: markup repealed against feed repealed_in_part
+
+not named (widest reach first): 15
+      3  commenced_by: commencement against feed @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1998_17 s.24(2A)
+           UK_ukpga_1998_17 s.24(5)
+           UK_ukpga_1998_17 s.45
+      3  date: commencement against feed @ UK_ukpga_2009_23  [no status]
+           UK_ukpga_1998_17 s.24(2A)
+           UK_ukpga_1998_17 s.24(5)
+           UK_ukpga_1998_17 s.45
+      3  operation: law_text repealed against feed substituted @ UK_uksi_2013_1471  [no status]
+           UK_uksi_1996_551 reg.7(14)
+           UK_uksi_1996_913 reg.9(2)
+           UK_uksi_1999_2024 reg.40(3)
+      2  operation: law_text substituted against feed repealed @ UK_asc_2021_1  [no status]
+           UK_ukpga_2004_21 s.24(4)
+           UK_ukpga_2004_21 s.24(5)
+      1  operation: law_text substituted against feed inserted @ UK_asc_2021_1  [no status]
+           UK_ukpga_2004_21 s.4(6)(a)
+      1  commenced_by: commencement against feed @ UK_asp_2000_5  [no status]
+           UK_ukpga_1969_10 s.36(3)(b)(i)
+      1  date: commencement against feed @ UK_asp_2000_5  [no status]
+           UK_ukpga_1969_10 s.36(3)(b)(i)
+      1  date: commencement against feed @ UK_nisr_2003_152  [no status]
+           UK_nisr_1991_509 reg.29(a)
+      1  commenced_by: commencement against feed @ UK_ukpga_2003_44  [no status]
+           UK_ukpga_1883_3 s.6(3)
+      1  date: commencement against feed @ UK_ukpga_2003_44  [no status]
+           UK_ukpga_1883_3 s.6(3)
+      1  operation: law_text repealed against feed repealed_in_part @ UK_ukpga_2003_44  [no status]
+           UK_ukpga_1883_3 s.6(3)
+      1  operation: law_text substituted against feed inserted @ UK_ukpga_2011_20  [no status]
+           UK_ukpga_2004_21 s.60(4)
+      1  operation: law_text inserted against feed repealed_in_part @ UK_uksi_1996_973  [no status]
+           UK_ukpga_1962_58 s.37(2)(b)
+      1  operation: law_text substituted against feed repealed @ UK_uksi_2016_315  [no status]
+           UK_uksi_2014_1638 reg.45
+      1  operation: law_text substituted against feed inserted @ UK_uksi_2023_284  [no status]
+           UK_uksi_1996_551 reg.10A
+
+gaps, a value no source claims (attribute, sources the change holds):
+    630  commenced_by  feed+law_text
+    209  commenced_by  feed+law+law_text
+    185  commenced_by  feed+law_text+markup
+    120  commenced_by  feed+law+law_text+markup
+     88  commenced_by  feed
+     61  level  feed+law+law_text+markup
+     55  date  feed+law+law_text
+     46  date  feed
+     45  commenced_by  feed+markup
+     36  commenced_by  feed+law
+     30  commenced_by  commencement+law_text
+     20  commenced_by  feed; amending law has no commencement rules
+     16  date  feed+law_text
+     11  by  markup
+     11  commenced_by  markup; amending law has no commencement rules
+     11  date  markup
+      9  commenced_by  feed+law+markup
+      8  commenced_by  feed+law_text; amending law has no commencement rules
+      7  commenced_by  law_text
+      7  date  law_text
+      5  commenced_by  commencement+feed+law_text
+      5  commenced_by  commencement+feed+law_text+markup
+      5  date  feed+law+law_text+markup
+      5  level  feed+law_text+markup
+      4  commenced_by  commencement+law_text+markup
+      4  commenced_by  commencement+markup
+      3  date  feed+law
+      2  commenced_by  commencement+feed+law+law_text+markup
+      2  commenced_by  feed+law_text+placement
+      2  date  commencement+feed+law+law_text+markup
+      2  date  feed+law_text+markup
+      2  date  feed+markup
+      1  commenced_by  feed+law_text+markup; amending law has no commencement rules
+      1  commenced_by  law_text+markup
+      1  date  commencement+feed+law_text
+      1  date  law_text+markup
+      1  level  feed+markup
+gaps by attribute (total; amending law has no commencement rules):
+   1422  commenced_by  (40)
+    151  date  (0)
+     67  level  (0)
+     11  by  (0)
+
+FAIL (groups not named: 15)

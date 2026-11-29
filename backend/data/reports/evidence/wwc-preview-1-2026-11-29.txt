@@ -1,0 +1,70 @@
+=== Waste, Water and Climate
+preview: the stored values the rerun does not reproduce: %{{:level, :law_text, :law_text} => %{changes: 3, values_changed: 3}, {:level, :markup, :markup} => %{changes: 1, values_changed: 1}, {:territory, :law, :law_text} => %{changes: 5, values_changed: 1}}
+candidate operation: 405 moves
+    315  operation law_text -> feed (315 take another value)
+     90  operation law_text -> markup (90 take another value)
+candidate level: 239 moves
+    151  level law_text -> feed (151 take another value)
+     81  level law_text -> markup (81 take another value)
+      7  level commencement -> markup (7 take another value)
+candidate date-partial-commenced-by: 582 moves
+    242  date commencement -> feed (242 take another value)
+    242  partial none -> feed (99 take another value)
+     98  commenced_by commencement -> feed (98 take another value)
+candidate extent-application: 1 moves
+      1  territory law_text -> feed (1 take another value)
+=== Fire and OH&S
+preview: the stored values the rerun does not reproduce: %{{:territory, :law, :law_text} => %{changes: 4, values_changed: 0}}
+candidate operation: 116 moves
+     89  operation law_text -> markup (89 take another value)
+     27  operation law_text -> feed (27 take another value)
+candidate level: 27 moves
+     20  level law_text -> markup (20 take another value)
+      7  level law_text -> feed (7 take another value)
+candidate date-partial-commenced-by: 211 moves
+     93  date commencement -> feed (93 take another value)
+     93  partial none -> feed (76 take another value)
+     25  commenced_by commencement -> feed (25 take another value)
+candidate extent-application: 1 moves
+      1  territory law_text -> feed (0 take another value)
+=== ENVIRONMENTAL PROTECTION
+preview: the stored values the rerun does not reproduce: %{}
+candidate operation: 155 moves
+    149  operation law_text -> feed (149 take another value)
+      6  operation law_text -> markup (6 take another value)
+candidate level: 55 moves
+     34  level law_text -> feed (34 take another value)
+     21  level law_text -> markup (21 take another value)
+candidate date-partial-commenced-by: 131 moves
+     57  date commencement -> feed (57 take another value)
+     57  partial none -> feed (12 take another value)
+     17  commenced_by commencement -> feed (17 take another value)
+candidate extent-application: 15 moves
+     14  territory law_text -> feed (14 take another value)
+      1  territory law_text -> markup (1 take another value)
+=== Maritime Safety
+preview: the stored values the rerun does not reproduce: %{{:level, :law_text, :law_text} => %{changes: 1, values_changed: 1}}
+candidate operation: 37 moves
+     34  operation law_text -> feed (34 take another value)
+      3  operation law_text -> markup (3 take another value)
+candidate level: 14 moves
+     11  level law_text -> feed (11 take another value)
+      3  level law_text -> markup (3 take another value)
+candidate date-partial-commenced-by: 59 moves
+     28  date commencement -> feed (28 take another value)
+     28  partial none -> feed (22 take another value)
+      3  commenced_by commencement -> feed (3 take another value)
+candidate extent-application: 0 moves
+=== OH&S: Occupational / Personal Safety
+preview: the stored values the rerun does not reproduce: %{{:territory, :law, :law_text} => %{changes: 1, values_changed: 0}}
+candidate operation: 76 moves
+     66  operation law_text -> markup (66 take another value)
+     10  operation law_text -> feed (10 take another value)
+candidate level: 22 moves
+     15  level law_text -> feed (15 take another value)
+      7  level law_text -> markup (7 take another value)
+candidate date-partial-commenced-by: 44 moves
+     22  date commencement -> feed (22 take another value)
+     22  partial none -> feed (15 take another value)
+candidate extent-application: 3 moves
+      3  territory law_text -> feed (3 take another value)
