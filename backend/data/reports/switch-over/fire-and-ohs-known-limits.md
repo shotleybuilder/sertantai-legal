@@ -3,7 +3,7 @@
 These are the rows of the Fire and OH&S round that the switch keeps on their old label (`KnownLimits`, Jason 2026-11-02). Each row leaves the list when its owning step fixes the class. The bugs are parked in `.claude/sessions/lat-change-pipeline/2026-11-17-fire-and-ohs-switch-over.md`.
 
 - **Text gone, repeal not held** (167 rows, Decision 1 b, Jason 2026-11-17). The law's text shows the row gone, but no source we read holds its repeal for every territory. This class is above the triage size and named by Jason's decision. Its old labels say repealed today; their dates are the old path's and unchecked.
-- **The rule breaches below the triage size:** `no_made_period` (9), a Part or Chapter in force before its rows (13), and an amending law with no making date in the register (3).
+- **The rule breaches below the triage size:** `no_made_period` (9), a Part or Chapter in force before its rows (13; released 2026-11-30, fixed by Waste, Water and Climate: Label fold), and an amending law with no making date in the register (3).
 
 | Row | Amending law | Why | Owning step |
 |---|---|---|---|
@@ -183,19 +183,6 @@ These are the rows of the Fire and OH&S round that the switch keeps on their old
 | UK_asp_2012_8:s.122(4)(a) | SSI 2013/51 | made 2012-08-07, first period partly in force from 2012-08-08 (s.129(1)): no made period, an order commencing the row later reaching it (Label.Made.dated_otherwise?/3; RULES, Label forms below triage) | Label fold |
 | UK_asp_2012_8:s.122(4)(b) | SSI 2013/51 | made 2012-08-07, first period partly in force from 2012-08-08 (s.129(1)): no made period, an order commencing the row later reaching it (Label.Made.dated_otherwise?/3; RULES, Label forms below triage) | Label fold |
 | UK_asp_2012_8:s.123 | SSI 2013/51 | made 2012-08-07, first period partly in force from 2012-08-08 (s.129(1)): no made period, an order commencing the row later reaching it (Label.Made.dated_otherwise?/3; RULES, Label forms below triage) | Label fold |
-| UK_asc_2025_4:pt.2 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.1 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.2 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.3 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.4 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.5 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.2.ch.6 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.3 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.3.ch.1 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.3.ch.2 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.3.ch.3 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.3.ch.4 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
-| UK_asc_2025_4:pt.4 | – | a Part or Chapter row in force from the Act's start, undated, while every provision it holds is prospective (by order) | Label fold |
 | UK_ukpga_1962_58:s.40(2) | UK_ukpga_1984_12 | credited to the 1984 c.12 Act from 1962: the register dates that Act 2020-12-31 | Register |
 | UK_ukpga_1969_10:s.23(5) | UK_ukpga_1980_65 | credited to the 1980 c.65 Act from 1975: the register holds no making date for it | Register |
 | UK_ukpga_1971_61:s.10 | UK_ukpga_1982_23 | repealed from 1971 by the 1982 c.23 Act, which is not in the register | Register |

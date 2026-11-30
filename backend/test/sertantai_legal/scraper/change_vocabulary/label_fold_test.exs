@@ -232,6 +232,52 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelFoldTest do
            ] = fold("reg.20(2)", changes, %{start: ~D[1993-01-01], law: "UK_uksi_1992_3004"})
   end
 
+  test "a part commenced before its section's own full commencement: the section partly in force from then (Waste, Water and Climate: Label fold, Decision 4: NERC 2006 s.61)" do
+    order = "UK_uksi_2007_816"
+
+    changes = [
+      change("s.61", :commenced, ~D[2007-05-10], commenced_by: order),
+      change("s.61(1)", :commenced, ~D[2006-10-01],
+        partial: true,
+        commenced_by: "UK_uksi_2006_2541"
+      ),
+      change("s.61(1)", :commenced, ~D[2007-05-10], commenced_by: order),
+      change("s.61(2)", :commenced, ~D[2007-05-10], commenced_by: order)
+    ]
+
+    provision = %{start: ~D[2006-03-30], law: "UK_ukpga_2006_16"}
+
+    assert [
+             %{status: :prospective, valid_to: ~D[2006-10-01]},
+             %{status: :in_force_partial, valid_from: ~D[2006-10-01], valid_to: ~D[2007-05-10]},
+             %{status: :in_force, in_force_from: ~D[2007-05-10]}
+           ] = fold("s.61", changes, provision)
+
+    # the part's sibling keeps its own commencement
+    assert [%{status: :prospective}, %{status: :in_force, valid_from: ~D[2007-05-10]}] =
+             fold("s.61(2)", changes, provision)
+
+    # its own commencement for one territory: no partial period from its
+    # parts (ukpga 2003/33 s.10(2), commenced for S by SSI 2005/52)
+    territorial = [
+      change("s.61", :commenced, ~D[2007-05-10], commenced_by: order, territory: "S")
+      | tl(changes)
+    ]
+
+    refute Enum.any?(fold("s.61", territorial, provision), &(&1.valid_from == ~D[2006-10-01]))
+
+    # every part wholly in force that day: the sources disagree on the
+    # day, the provision is not partly in force (SI 2025/1218 reg.4, its
+    # paragraphs 2027-05-18 by its clause, reg.4 2027-05-19 by the feed)
+    all_parts = [
+      change("s.61", :commenced, ~D[2007-05-10], commenced_by: order),
+      change("s.61(1)", :commenced, ~D[2006-10-01], commenced_by: order),
+      change("s.61(2)", :commenced, ~D[2006-10-01], commenced_by: order)
+    ]
+
+    refute Enum.any?(fold("s.61", all_parts, provision), &(&1.status == :in_force_partial))
+  end
+
   test "a whole substitution fully in force ends a partial status (HSWA s.10, SI 2008/960)" do
     changes = [
       change("s.10", :commenced, ~D[1974-10-01], partial: true),

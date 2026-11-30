@@ -36,6 +36,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.Label do
   """
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.{LabelPeriods, LabelRules, MergeGate}
+  alias SertantaiLegal.Scraper.ChangeVocabulary.Label, as: Fold
+  alias SertantaiLegal.Scraper.{LatRef, Territory}
 
   # the shapes that are gaps: a start, or a change, no source dates
   @gaps [:undated_start, :undated_change]
@@ -117,7 +119,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.Label do
   defp ancestor_territory([first | _], r) do
     insertions =
       Enum.filter(r.reaching, &(whole_insertion?(&1) and &1.target != "*"))
-      |> Enum.sort_by(&(-length(SertantaiLegal.Scraper.LatRef.ancestors(&1.target))))
+      |> Enum.sort_by(&(-length(LatRef.ancestors(&1.target))))
 
     with [%{resolved: %{territory: nil}} = own | above] <- insertions,
          [t | _] <-
@@ -125,11 +127,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.Label do
              c <- above,
              c.target != own.target and is_binary(c.resolved.territory),
              Date.compare(c.resolved.date, first.valid_from) != :gt,
+             # an insertion for territories the row is not in never reached
+             # it (Decision 2: NISR 2017/90 reg.42, SI 2019/696's E+W+S Part 4)
+             not (is_binary(first.territory) and
+                    Territory.disjoint?(c.resolved.territory, first.territory)),
              do: c.resolved.territory
            ),
          true <-
            is_binary(first.territory) and
-             not SertantaiLegal.Scraper.Territory.covers?(t, first.territory) do
+             not Territory.covers?(t, first.territory) do
       [
         {"territory: an ancestor insertion's territory lost",
          "#{first.territory}, inserted for #{t}"}
@@ -144,14 +150,19 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.Label do
   defp container_start([], _r), do: []
 
   # a container's insertion reaches the row through `Label.containers/2`,
-  # not as a reaching change: the law's container insertions that day
+  # not as a reaching change: the insertions that day of a Part or Chapter
+  # holding the row (Waste, Water and Climate: Label fold, Decision 2: WIA
+  # Pt IV Ch 2A's insertion had counted for s.66E, in Pt III Ch 2A)
   defp container_start([first | _], r) do
+    holding = Map.get(r, :containers, [])
+
     on_start =
       r
       |> Map.get(:changes, [])
       |> Enum.filter(
         &(whole_insertion?(&1) and String.starts_with?(&1.target, @containers) and
-            &1.resolved.date == first.valid_from)
+            &1.resolved.date == first.valid_from and
+            Fold.holds?(holding, &1.target))
       )
 
     own_dates =

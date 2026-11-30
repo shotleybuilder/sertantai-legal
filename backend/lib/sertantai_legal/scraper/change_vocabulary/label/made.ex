@@ -16,28 +16,34 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label.Made do
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
   alias SertantaiLegal.Scraper.ChangeVocabulary.Label.Facts
+  alias SertantaiLegal.Scraper.LatRef
 
   @emptied %{in_force_from: nil, changed_by: nil, commenced_by: nil}
 
   @doc """
   `periods` with a prospective period from `provision.made` to the first
   period's start prepended, where the rule holds; else unchanged.
-  `born` is the day the provision begins (`Label.Start.start/2`).
+  `born` is the day the provision begins (`Label.Start.start/2`);
+  `changes`, the law's, give the parts behind a commencement through its
+  parts (`ChangeVocabulary.Parts`).
   """
-  @spec from([map()], map(), Date.t(), [Change.t()]) :: [map()]
-  def from([first | _] = periods, provision, born, reaching) do
+  @spec from([map()], map(), Date.t(), [Change.t()], [Change.t()]) :: [map()]
+  def from(periods, provision, born, reaching, changes \\ [])
+
+  def from([first | _] = periods, provision, born, reaching, changes) do
     made = Map.get(provision, :made)
+    self = Map.get(provision, :law)
 
     if made != nil and Map.get(provision, :start_dated, false) and born == provision.start and
          Date.compare(made, first.valid_from) == :lt and
-         not dated_otherwise?(reaching, Map.get(provision, :law), born) do
+         not dated_otherwise?(reaching, self, born, changes) do
       prepend(periods, made)
     else
       periods
     end
   end
 
-  def from([], _provision, _born, _reaching), do: []
+  def from([], _provision, _born, _reaching, _changes), do: []
 
   @doc """
   A law with no start held — commenced by an order (NISI 1997/1774, made
@@ -84,11 +90,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label.Made do
     ]
   end
 
-  defp dated_otherwise?(reaching, self, born) do
+  defp dated_otherwise?(reaching, self, born, changes) do
     Enum.any?(reaching, fn c ->
       case c.resolved.operation do
         :commenced ->
-          not own_clause?(c, self)
+          not own_clause?(c, self) and not own_parts?(c, self, changes)
 
         op when op in [:inserted, :added] ->
           c.resolved.level != :words and Date.compare(c.resolved.date, born) != :gt
@@ -98,6 +104,22 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label.Made do
       end
     end)
   end
+
+  # a commencement through its parts names no law of its own: it is its
+  # own law's clause when every part commenced that day is (Waste, Water
+  # and Climate: Label fold, Decision 3: SI 1992/3004 reg.10, its
+  # paragraphs commenced by reg.1(2) for new workplaces on 1993-01-01)
+  defp own_parts?(%{key: "parts:" <> _} = c, self, changes) do
+    parts =
+      for p <- changes,
+          p.resolved.operation == :commenced and p.resolved.date == c.resolved.date,
+          LatRef.ancestors(p.target) |> Enum.at(1) == c.target,
+          do: p
+
+    parts != [] and Enum.all?(parts, &own_clause?(&1, self))
+  end
+
+  defp own_parts?(_c, _self, _changes), do: false
 
   defp own_clause?(_c, nil), do: false
   # the law's own clause, never an order read into the same record; the

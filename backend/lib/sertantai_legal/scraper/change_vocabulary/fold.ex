@@ -54,11 +54,14 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
 
       {id, Label.fold(base, provision, changes)}
     end)
-    # a Part, Chapter or Title goes with its last child (Jason 2026-10-30)
-    |> Label.Containers.close(
-      Map.new(provisions, fn {id, p} -> {id, Map.get(p, :containers, []) -- [id]} end)
-    )
+    |> held_rows(Map.new(provisions, fn {id, p} -> {id, Map.get(p, :containers, []) -- [id]} end))
   end
+
+  # a Part, Chapter or Title is prospective while every row it holds is
+  # (Waste, Water and Climate: Label fold, Decision 4), and goes with its
+  # last child (Jason 2026-10-30)
+  defp held_rows(labels, containers),
+    do: labels |> Label.Containers.open(containers) |> Label.Containers.close(containers)
 
   # a law revoked provision by provision is revoked whole: asked only of
   # the law's every row, never of a few of them (golden's)

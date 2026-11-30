@@ -81,16 +81,48 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.LabelTest do
     part = %{own | target: "pt.VI", resolved: %{own.resolved | date: ~D[1997-07-17]}}
     # the Part's insertion reaches the row as its container (the law's changes)
     late =
-      Map.put(%{row("s.130B(4)", [p(~D[1997-07-17])]) | reaching: [own]}, :changes, [own, part])
+      Map.merge(%{row("s.130B(4)", [p(~D[1997-07-17])]) | reaching: [own]}, %{
+        changes: [own, part],
+        containers: ["pt.VI"]
+      })
 
     on_time =
-      Map.put(%{row("s.130B(5)", [p(~D[1997-03-19])]) | reaching: [own]}, :changes, [own, part])
+      Map.merge(%{row("s.130B(5)", [p(~D[1997-03-19])]) | reaching: [own]}, %{
+        changes: [own, part],
+        containers: ["pt.VI"]
+      })
 
-    new_part = Map.put(row("s.130F", [p(~D[1997-07-17])]), :changes, [part])
+    new_part =
+      Map.merge(row("s.130F", [p(~D[1997-07-17])]), %{changes: [part], containers: ["pt.VI"]})
 
     assert causes([late, on_time, new_part]) == [
              {"start: a container's insertion after its own", @law, "#{@law}:s.130B(4)"}
            ]
+  end
+
+  test "only a Part or Chapter holding the row counts as its container (Waste, Water and Climate: Label fold, Decision 2: WIA 1991 s.66E, in Pt III Ch 2A, against Pt IV Ch 2A's insertion)" do
+    own = ch("k", "s.66E", :inserted, ~D[2005-10-01])
+    other_part = ch("p", "pt.IV.ch.2A", :inserted, ~D[2015-09-01])
+    own_part = ch("q", "pt.3.ch.2A", :inserted, ~D[2015-09-01])
+
+    row = fn sid, changes ->
+      row(sid, [p(~D[2015-09-01])])
+      |> Map.merge(%{reaching: [own], changes: changes, containers: ["pt.III.ch.2A", "pt.III"]})
+    end
+
+    assert causes([row.("s.66E(1)", [own, other_part])]) == []
+
+    assert causes([row.("s.66E(2)", [own, own_part])]) == [
+             {"start: a container's insertion after its own", @law, "#{@law}:s.66E(2)"}
+           ]
+  end
+
+  test "an ancestor insertion for territories the row is not in is not lost (Waste, Water and Climate: Label fold, Decision 2: NISR 2017/90 reg.42(1A), SI 2019/696's E+W+S Part 4)" do
+    ancestor = ch("a", "reg.42", :inserted, ~D[2020-12-31], "E+W+S")
+    own = ch("b", "reg.42(1A)", :inserted, ~D[2023-08-10])
+    ni = Map.put(p(~D[2023-08-10]), :territory, "NI")
+
+    assert causes([%{row("reg.42(1A)(a)", [ni]) | reaching: [ancestor, own]}]) == []
   end
 
   defp ch(key, target, op, date, territory \\ nil),

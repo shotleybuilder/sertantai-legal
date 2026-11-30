@@ -124,4 +124,19 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelRulesTest do
              ]
            ) == [:saved_not_saved]
   end
+
+  test "a saved repeal for territories the row was never in is no saving of its repeal (Waste, Water and Climate: Label fold, Decision 2: SI 2001/1701 reg.2(1)(b)[NI])" do
+    gb_saved = %{
+      change(:repealed, ~D[2020-12-31], saved: true)
+      | resolved: %{change(:repealed, ~D[2020-12-31], saved: true).resolved | territory: "E+W+S"}
+    }
+
+    assert rules(
+             [
+               p(~D[2011-04-22], :in_force, to: ~D[2020-12-31], territory: "NI"),
+               p(~D[2020-12-31], :repealed, territory: "nowhere")
+             ],
+             [gb_saved]
+           ) == []
+  end
 end

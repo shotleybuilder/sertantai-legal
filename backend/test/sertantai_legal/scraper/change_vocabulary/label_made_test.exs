@@ -138,6 +138,23 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelMadeTest do
     assert Made.from([in_force(@start)], p, @start, [other]) == [in_force(@start)]
   end
 
+  test "commenced through its parts, each by its own law's clause: prospective from the making (Waste, Water and Climate: Label fold, Decision 3: SI 1992/3004 reg.10)" do
+    parts = commenced("parts:reg.18@1993-03-08", level: :words)
+    own_part = %{commenced("#{@law}:commencement:reg.18(1)@1993-03-08") | target: "reg.18(1)"}
+
+    order_part = %{
+      commenced("key-order", commenced_by: "UK_nisr_1993_99")
+      | target: "reg.18(2)"
+    }
+
+    assert [%{valid_from: @made, status: :prospective}, %{valid_from: @start}] =
+             Made.from([in_force(@start)], provision(), @start, [parts], [own_part, parts])
+
+    # a part commenced by another law's order dates it otherwise
+    assert Made.from([in_force(@start)], provision(), @start, [parts], [own_part, order_part]) ==
+             [in_force(@start)]
+  end
+
   describe "a law commenced by an order, no start held (S4)" do
     test "from its making, prospective, when a dated commencement follows; else unchanged" do
       p = %{

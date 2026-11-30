@@ -32,6 +32,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelRules do
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
   alias SertantaiLegal.Scraper.ChangeVocabulary.Label.{Stages, Start}
+  alias SertantaiLegal.Scraper.Territory
 
   @ip_completion ~D[2020-12-31]
 
@@ -138,11 +139,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelRules do
     for c <- reaching,
         c.resolved.saved == true and c.resolved.operation == :repealed and
           c.resolved.level == :provision and c.resolved.date != nil,
-        p = Enum.find(periods, &(&1.valid_from == c.resolved.date)),
-        p != nil and p.status == "repealed",
+        i = Enum.find_index(periods, &(&1.valid_from == c.resolved.date)),
+        i != nil and Enum.at(periods, i).status == "repealed",
+        saves_here?(c, if(i > 0, do: Enum.at(periods, i - 1))),
         uniq: true,
         do: {:saved_not_saved, "#{c.resolved.by} saves its repeal of #{c.resolved.date}"}
   end
+
+  # a saved repeal for territories the row was never in saves nothing of it
+  # (Waste, Water and Climate: Label fold, Decision 2: SI 2001/1701
+  # reg.2(1)(b)[NI], SI 2019/696's saved E+W+S repeal)
+  defp saves_here?(%{resolved: %{territory: t}}, %{territory: before})
+       when is_binary(t) and is_binary(before),
+       do: not Territory.disjoint?(t, before)
+
+  defp saves_here?(_c, _before), do: true
 
   defp uk_made?(law), do: not String.starts_with?(law, "UK_eu")
 end

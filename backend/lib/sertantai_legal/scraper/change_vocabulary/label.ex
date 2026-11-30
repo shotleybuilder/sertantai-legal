@@ -26,6 +26,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.Label.{
     Day,
+    EarlyPart,
     Existence,
     Facts,
     Made,
@@ -78,9 +79,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
 
     # a change brought in by stages: at its first, each later stage a
     # commencement (`Label.Stages`)
+    # partly in force from a part's earlier commencement (`Label.EarlyPart`)
     changes =
       changes
       |> Stages.unfold()
+      |> EarlyPart.add(base_id(id))
       |> within(containers)
       |> Undated.date_late_repeals(provision)
 
@@ -189,7 +192,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
     |> Enum.reverse()
     |> Enum.map(&Map.drop(&1, @private))
     # made, not yet in force (LR-39): only from the law's own start
-    |> Made.from(%{provision | start: start}, born, reaching)
+    |> Made.from(%{provision | start: start}, born, reaching, changes)
   end
 
   defp unreached_commencement?(c, born, own_law?, self),
@@ -256,6 +259,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
     held = Enum.map(containers, &part_arabic/1)
     Enum.map(changes, &if(part_arabic(&1.target) in held, do: %{&1 | target: "*"}, else: &1))
   end
+
+  @doc """
+  True when `target` is one of `containers` (`containers/2`), a Part
+  written either way ("pt.III.ch.2A" holds what "pt.3.ch.2A" names, never
+  "pt.IV.ch.2A").
+  """
+  @spec holds?([String.t()], String.t()) :: boolean()
+  def holds?(containers, target),
+    do: part_arabic(target) in Enum.map(containers, &part_arabic/1)
 
   # a Part written either way: "pt.I" is "pt.1" (both in the changes)
   @numerals ~w(I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX)
