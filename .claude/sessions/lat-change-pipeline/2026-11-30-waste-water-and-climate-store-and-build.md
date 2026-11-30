@@ -186,3 +186,18 @@ The stages are built in `readers/amending_commencement.ex` (`stages/1`), in the 
 ## 8. Close
 
 Docs changed: WORKFLOW §11 (the round's note) and the `store-build-check` history; no rule decided (RULES unchanged), no table or term changed. The Parking list's one item is the Commencement reader bug in the frontmatter.
+
+## Step report
+
+**Verdict: PASSED on its own pass rule; the step close fails only on the four inherited items.**
+
+| Pass rule | | Figure |
+|---|---|---|
+| Repeatable | ✅ | 565 digests identical across two builds |
+| Timed | ✅ | 175 s and 194 s for the round; accepted |
+| Not stale | ✅ | 0 of 1,261 built laws, 0 of 527 switched labels |
+| Gates | ⚠️ | 7 pass; Sources 27 and Extent reader 9 fail, already parked |
+| Golden | ✅ | 27/27 from the store and from inputs |
+| Hand check | ✅ | sample at seed 1131 identical twice; 3 of 3 right by SQL |
+| Parked items | ✅ | the stamp gap fixed; stage order passed to the Commencement reader |
+| No regression | ✅ | mix test clean after one test fixed; switched families' gates pass |
