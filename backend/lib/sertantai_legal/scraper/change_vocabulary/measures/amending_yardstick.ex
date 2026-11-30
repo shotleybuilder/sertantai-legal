@@ -15,6 +15,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.AmendingYardstick do
   """
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
+  alias SertantaiLegal.Scraper.ChangeVocabulary.Measures.Coverage
 
   @dir "data/reports/amending-reader/yardstick"
   @operation ~w(agree differ law_only gov_only)
@@ -32,16 +33,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.AmendingYardstick do
 
   @doc """
   A change's `{operation class, level class or nil}`; nil when it is no
-  text change (no operation, or a commencement).
+  text change by its chosen operation (`Coverage.text?/1`: a commencement,
+  an applied or modified change, or none), so the yardstick counts the
+  measures' text changes (Waste, Water and Climate: Measures).
   """
   @spec classify(Change.t()) :: {String.t(), String.t() | nil} | nil
   def classify(c) do
-    {law, gov} = {Change.value(c, :law_text, :operation), gov(c, :operation)}
-
-    case law || gov do
-      nil -> nil
-      :commenced -> nil
-      _ -> {operation(law, gov), level(Change.value(c, :law_text, :level), gov(c, :level))}
+    if Coverage.text?(c) do
+      {law, gov} = {Change.value(c, :law_text, :operation), gov(c, :operation)}
+      {operation(law, gov), level(Change.value(c, :law_text, :level), gov(c, :level))}
     end
   end
 

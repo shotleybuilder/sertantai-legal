@@ -4,12 +4,20 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.AmendingYardstickTest
   alias SertantaiLegal.Scraper.ChangeVocabulary.{Change, Claim}
   alias SertantaiLegal.Scraper.ChangeVocabulary.Measures.AmendingYardstick, as: Y
 
-  defp change(claims),
-    do: %Change{
+  # the chosen operation, as evidence picks it: the law's text first
+  defp change(claims) do
+    ops = for {s, :operation, v} <- claims, do: {s, v}
+
+    %Change{
       key: "k",
       target: "reg.1",
-      claims: for({s, a, v} <- claims, do: %Claim{source: s, attribute: a, value: v, ref: "k"})
+      claims: for({s, a, v} <- claims, do: %Claim{source: s, attribute: a, value: v, ref: "k"}),
+      resolved: %{
+        operation:
+          Keyword.get(ops, :law_text) || ops |> List.first() |> then(&(&1 && elem(&1, 1)))
+      }
     }
+  end
 
   test "a text change's operation, the law's text against legislation.gov.uk (the feed, else the markup)" do
     assert Y.classify(
@@ -48,6 +56,19 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Measures.AmendingYardstickTest
   test "a commencement or a change no source gives an operation is no text change" do
     assert Y.classify(change([{:feed, :operation, :commenced}])) == nil
     assert Y.classify(change([{:feed, :by, "UK_uksi_2020_1"}])) == nil
+  end
+
+  # Waste, Water and Climate: Measures: 55 law-text "applied" changes were
+  # counted as text changes, law only (26,823 against the measures' 26,768)
+  test "an applied or modified change is no text change (rule 9), as `Coverage.text?/1` counts" do
+    assert Y.classify(change([{:law_text, :operation, :applied}])) == nil
+    assert Y.classify(change([{:feed, :operation, :modified}])) == nil
+
+    r =
+      Y.record("F", ~U[2026-11-30 12:00:00Z], [change([{:law_text, :operation, :applied}])], %{})
+
+    assert r.text_changes == 0
+    assert r.operation["law_only"] == 0
   end
 
   test "the record counts every class over the text changes, and the gate's strata" do
