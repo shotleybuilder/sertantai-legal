@@ -47,6 +47,7 @@ All steps are read-only. Each `lat.label_check` run folds the whole family: abou
 2. **G, golden from inputs:** `mix lat.vocabulary --golden --workers 1` (about 5 minutes). Every provision must pass.
    Golden is fixed for a workflow pass: never grow it mid-workflow (Jason 2026-10-30). New provisions go in `golden_extended.exs` (`--golden --extended`) and gate the next pass from step 1.
 3. **New classes into code:** a fold class found in the gate's review or the session's reading becomes a gate check in `Gate.Label` (the made-period tier, the container start) and is fixed by reach (TDD); an upstream class is raised with its owning step and its group named `known:`. There is no resample.
+   **Read a fix's reach row by row** (Waste, Water and Climate, 2026-11-30): copy `data/cache/label-fold/` before the run, then diff every law's fold at HEAD against now (the fold cache's rows by `sid`), sort the moved rows by fix and read samples of each against the stored changes. Four faults were caught this way that the tests and the gates missed (a container judged by rows begun later, by its Chapters' own labels; an early part from a territorial commencement, from parts all in on one day).
 
 **Pass** (Decision 1, Maritime Safety: Label fold, 2026-11-06):
 - the gate prints PASS on the family, every group named `known:`;

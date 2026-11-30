@@ -125,6 +125,16 @@ A parent whose children are commenced one by one is partly in force from the fir
 - **Example:** European Union (Withdrawal) Act 2018 s.6 (golden).
 - **Serves:** `binds-on-date` · **Code:** `ChangeVocabulary.Parts` (source `:parts`, derived) · **Test:** golden · **Origin:** `cv-03-readers` (2026-10-21); `cv-s09-label-fold` (round 1)
 
+### `partly-in-from-a-part-ahead-of-its-own-day`
+A provision with a full commencement of its own is partly in force from the first commencement of a provision directly under it, where that comes earlier and some part is not yet wholly in force then. Not where its own commencement is for one territory (the territories say where it stands), nor where every part is wholly in force that day (the sources disagree on the day; it is not partly in).
+- **Example:** NERC 2006 s.61: s.61(1) partly from 2006-10-01, the section wholly from 2007-05-10 (SI 2007/816). Not: ukpga 2003/33 s.10(2), commenced for S by SSI 2005/52; SI 2025/1218 reg.4, its paragraphs 2027-05-18 by its clause and reg.4 2027-05-19 by the feed. 115 rows in about 40 laws moved, history only.
+- **Serves:** `binds-on-date` · **Code:** `Label.EarlyPart.add/2` (in `Label.fold/3`, after `Stages.unfold/1`; a `parts:` record as `ChangeVocabulary.Parts` makes) · **Test:** `label_fold_test` "a part commenced before its section's own full commencement" · **Origin:** Jason 2026-11-30, Waste, Water and Climate: Label fold, Decision 4
+
+### `container-prospective-while-its-rows-are`
+A Part, Chapter or Title row is prospective, in place of its in force periods, until the first day a row it holds is not prospective. Only rows that are not containers count, and only where each of them is there by the container's first in force day (a row begun later says nothing of before).
+- **Example:** asc 2025/4 Pt 2, Pt 3, their Chapters and Pt 4, in force from 2025-09-12 while every section waited for orders: now prospective. Not: NISR 2017/90 Pt 4, its regulations begun by the 2020 substitution. 59 container rows; 16 change today's status (asc 2025/4 13, anaw 2016/3 Pt 3, asp 2026/6 Pt 1, nia 2016/13 Pt 1), each holding only prospective rows.
+- **Serves:** `binds-on-date` · **Code:** `Label.Containers.open/2` (before `close/2`, `Fold`) · **Test:** `label_containers_test` "a Part or Chapter is prospective while every row it holds is" · **Origin:** Jason 2026-11-30, Waste, Water and Climate: Label fold, Decision 4
+
 ### `part-takes-no-date-while-a-provision-is-left`
 A Part or Chapter no rule names takes its date from its first provision to come in only while no provision in it is left to an order or partly in. Otherwise it takes no date, so the fold cannot carry a neighbour's day to a provision never brought in. A row no rule speaks to (the signature) holds nothing back; a cross-heading still takes its first provision's day (the fold does not carry a heading's date down).
 - **Example:** Health and Care Act 2022 Pt 5: s.132 in for making regulations on 28 May 2022, s.138 left to regulations; Pt 5 takes no date, and s.138(2)(a) reads prospective (golden). 83 Parts or Chapters in 27 laws lost a borrowed date.
@@ -1102,8 +1112,9 @@ A repeals table that names an enactment in a row of its own gives the rows under
 ### `made-before-start-is-prospective`
 A provision its own law commences exists from the law's making and is prospective until its start. This applies only where nothing else dates the provision. An amendment inserting words in it on the start day does not date it: only an insertion of the provision does.
 - **Example:** SI 2017/469 art.1(1) and art.11. Words inserted on the start day: SI 1993/3138 reg.81 by SI 1994/541.
-- **Serves:** `binds-on-date` · **Code:** `Label.Made.from/4`; `LabelRules` (`:no_made_period`) · **Test:** `label_made_test` (including "an insertion of words on the start day doesn't date the provision"); `label_rules_test` · **Origin:** LR-39; Jason 2026-10-31 ("add it"), `cv-06-switch-over`; the words case `maritime-safety-label-fold` (2026-11-06)
+- **Serves:** `binds-on-date` · **Code:** `Label.Made.from/5`; `LabelRules` (`:no_made_period`) · **Test:** `label_made_test` (including "an insertion of words on the start day doesn't date the provision"); `label_rules_test` · **Origin:** LR-39; Jason 2026-10-31 ("add it"), `cv-06-switch-over`; the words case `maritime-safety-label-fold` (2026-11-06)
 - **Own clause:** legislation.gov.uk's record of the law's own commencement (the law itself, no order) counts as its own clause and keeps the made period (WSI 2010/1821, SI 2025/1218: 232 rows; Jason 2026-11-11, Environmental Protection: Label fold, Decision 2; `Label.Made.own_clause?/2`).
+- **Through its parts:** a provision commenced through its parts (a `parts:` record, which names no law) keeps the made period when every part commenced that day is its own law's (SI 1992/3004 reg.27, NISR 2006/1 reg.6: 24 rows; Jason 2026-11-30, Waste, Water and Climate: Label fold, Decision 3 (a); `Label.Made.own_parts?/3`).
 
 ### `law-commenced-by-order-begins-at-making`
 A law with no start held but commenced by an order begins at its making, prospective, when a dated commencement follows. Otherwise its start stays unknown.

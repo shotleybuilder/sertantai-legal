@@ -601,7 +601,7 @@ Before this, OH&S used agents over V in full and D by pattern, and pooled A samp
 **The gate** (`--gate [--all]`, `ChangeVocabulary.Gate.Label`; Decision 1, Maritime Safety: Label fold, 2026-11-06). Every breach in the family's folded rows is grouped by rule and the row's law, `"<rule> @ <law>"`:
 - the label rules (`LabelRules`: before_amender, before_insertion, windsor_ni, no_made_period, saved_not_saved; legacy_unconfirmed listed apart);
 - the table's rules (`LabelPeriods.violations/1`);
-- the classes Maritime's agent pass found, as code: an empty field carrying a tier (`tier: empty field`), and a row started by a Part's or Chapter's insertion later than its own (`start: a container's insertion after its own`).
+- the classes Maritime's agent pass found, as code: an empty field carrying a tier (`tier: empty field`), and a row started by a Part's or Chapter's insertion later than its own (`start: a container's insertion after its own`; only a container holding the row, Waste, Water and Climate 2026-11-30).
 
 Each group is named in `test/fixtures/label/labels.json` (`known:`, `fix:` or `check:`); OH&S's file-listed rows (`KnownLimits`) stay apart. The gaps (undated starts and changes) and the S shapes are printed, a published figure. `--laws L1,L2` folds only the laws named (a pre-flight in seconds; the family fold takes 6–13 minutes).
 
@@ -638,6 +638,13 @@ Before this, OH&S used G, S and T by shape and R pooled to the 95% bound (2026-1
   - EP: partly in force 2,130 → 1,456 and repealed +2. Occupational: repealed and saved +14. Maritime: unchanged.
   - Gaps are unchanged: round undated start 2,447, undated change 311.
   - Upstream, parked with the Commencement reader: a stage qualified "in relation to" carried as not partial (2 rows).
+
+**Waste, Water and Climate (round, 2026-11-30).** The stored changes were as rebuilt at Evidence. The round's gate (565 laws, 108,897 rows) began with 14 groups not named (380 rows); Fire and OH&S had 1, Occupational 2, EP and Maritime 0. There was no agent pass.
+- **Named (Decision 1):** NI Orders whose commencement orders are not held (7 laws, 239 rows: a gap, parked with Sources); the Finance Acts' retrospective dates (3 laws, 15 rows: right in law); EU 2019/1842 (86 rows: the feed dates SI 2025/100's changes before the Order was made, parked with Evidence).
+- **The gate made exact (Decision 2):** the container check takes only a Part or Chapter holding the row; the ancestor-territory check skips an insertion disjoint from the row's territory; the saving check skips a saving outside the version's territory (32 rows, labels right).
+- **Fold fixes (Decisions 3 and 4), each test first:** a made period kept through a provision's parts (`Label.Made`); a provision partly in from a part ahead of its own day (`Label.EarlyPart`); a container prospective while its rows are (`Label.Containers.open/2`). Decision 3's existence half was withdrawn: the feed had dropped the record it rested on (SI 2009/1348 reg.20(5), to Switch-over).
+- **Caught by reading the reach (fold cache at HEAD against now), not the tests:** a container judged by rows begun later (NISR 2017/90 Pt 4); a provision commenced for one territory given a partial period from its parts (ukpga 2003/33 s.10(2)); parts all wholly in on one day read as partly in (SI 2025/1218 reg.4, NISI 2002/3153 Pt IV); a Part judged by its Chapters' own labels (asc 2025/4 Pt 2). Each is fixed with a test.
+- **Result:** the five gates PASS; golden 27/27; extended golden 43/50 (the same 7); checked rows the same 51 changed, each traced. 202 rows in 42 laws moved; today's status moved for 16 containers, each holding only prospective rows. asc 2025/4's 13 named limits released.
 **Skill.** `label-check`.
 
 ## 10. Measures
