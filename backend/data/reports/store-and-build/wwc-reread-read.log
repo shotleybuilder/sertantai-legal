@@ -1,0 +1,5 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.9 of 6 cores busy; max 4
+1325 laws read: 1 written (3 rules), 1324 unchanged (stamp only), 0 with no reading, 0 errors

@@ -102,3 +102,11 @@ Be rigorous and skeptical; WRONG needs evidence. Under 700 words.
   - The switched families' refold (2,239 rows) was held to Labels side by side (Decision 4 b).
   - Gates: the round's and Maritime's PASS; EP's and Occupational's new failures (5) parked.
   - Session `.claude/sessions/lat-change-pipeline/2026-11-16-fire-and-ohs-store-and-build.md`.
+- Waste, Water and Climate, a round (2026-11-30), with no agent pass.
+  - #212 fixed test first: `ModuleReach` followed only a file's last module. With every module followed, `id_field.ex` (the affecting law's name in `ChangesFeed`) was found missing from seven versions and stamped. That staled every build, the commencement reads and all 527 switched labels once.
+  - The stale readings were re-read by mode (about 14 min, no fetch). All 1,261 built laws were rebuilt (1,024 s, 2 workers). 87 digests moved: 86 from inputs the re-read moved, and one (UK_ukpga_1883_3) from a same-day stage order, which was re-parked with the Commencement reader. The stamp move itself altered no output.
+  - The switched labels' dry run showed 0 of about 98,000 rows differing. They were then refolded on Jason's go (527 laws, 423 s).
+  - Results: 565 digests identical across two builds (175 s and 194 s, 4 workers; accepted); `lat.stale --strict --switched` exit 0; golden 27/27 from the store and from inputs; sample at seed 1131 byte-identical twice, 3/3 by SQL.
+  - Gates: 7 pass; Sources (27) and the Extent reader (9) fail, both already parked.
+  - `mix test`: the new reach test timed out under the full suite's load. `source/1` queued on the file server, so each module's source is now worked out once per reach.
+  - Session `.claude/sessions/lat-change-pipeline/2026-11-30-waste-water-and-climate-store-and-build.md`.

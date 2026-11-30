@@ -1,0 +1,9 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.2 of 6 cores busy; max 4
+149 laws folded, 0 not; 18546 rows, 0 differ; periods 38997 → 38997
+today (old): %{"in_force" => 17038, "in_force_partial" => 65, "repealed" => 518, "repealed_saved" => 925}
+today (new): %{"in_force" => 17038, "in_force_partial" => 65, "repealed" => 518, "repealed_saved" => 925}
+per law: data/reports/change-vocabulary/dry-run-oh-s-occupational-personal-safety-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSOccupationa.tsv

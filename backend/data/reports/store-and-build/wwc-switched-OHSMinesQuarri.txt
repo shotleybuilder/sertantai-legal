@@ -1,0 +1,10 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] JWKS public key fetched successfully
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.8 of 6 cores busy; max 4
+12 laws folded, 0 not; 3803 rows, 0 differ; periods 6440 → 6440
+today (old): %{"in_force" => 2670, "prospective" => 762, "repealed" => 299, "repealed_saved" => 72}
+today (new): %{"in_force" => 2670, "prospective" => 762, "repealed" => 299, "repealed_saved" => 72}
+per law: data/reports/change-vocabulary/dry-run-oh-s-mines-quarries-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSMinesQuarri.tsv

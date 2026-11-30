@@ -1,0 +1,11 @@
+build-a-check exit 1 2730s
+digest-a exit 0 32s
+build-b exit 0 196s
+digest-b exit 0 34s
+cmp A B identical
+golden-inputs exit 0 275s
+sample-a exit 0 26s
+sample-b exit 0 26s
+cmp samples identical
+mix-test exit 2 306s
+done

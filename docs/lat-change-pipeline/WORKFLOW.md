@@ -758,6 +758,17 @@ Before this, OH&S used G, S and T by shape and R pooled to the 95% bound (2026-1
   - the hand sample at seed 1117 byte-identical, 3/3 checked by SQL;
   - the round's gates PASS, Maritime's PASS, and EP's and Occupational's new failures (5 groups) parked.
 
+**Waste, Water and Climate, a round (2026-11-30):**
+- **#212 fixed: a stamp covers every module in a file.** `ModuleReach` had followed only a file's last module, so the version-coverage tests were blind to the others. With the fix, `id_field.ex` (the affecting law's name in `ChangesFeed`) was found missing from seven versions and stamped.
+- **A stamp move is evidence in itself.** The move staled every build and the commencement reads once. After the re-read by mode (about 14 min) and the rebuild of all 1,261 built laws (about 17 min, 2 workers), every moved digest was explained: 86 by inputs the re-read moved, and one by a same-day stage order. That order is set by the Commencement reader (`stages/1`) and is parked there.
+- **A refold of switched labels goes through a dry run first.** `lat.label_switch --stored` showed 0 of about 98,000 rows differing, and then the 527 labels were refolded on Jason's go (7 min).
+- **The results:**
+  - 565 digests identical across builds A and B (175 s and 194 s, 4 workers; accepted);
+  - `lat.stale --strict --switched` exit 0;
+  - golden 27/27 from the store and from inputs;
+  - the sample at seed 1131 byte-identical, 3/3 checked by SQL;
+  - seven gates PASS; Sources (27) and the Extent reader (9) fail, both already parked.
+
 **Skill.** `store-build-check`.
 
 ## 12. Labels side by side

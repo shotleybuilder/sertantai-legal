@@ -1,0 +1,56 @@
+== OH&S: Occupational / Personal Safety exit 0 52s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.2 of 6 cores busy; max 4
+149 laws folded, 0 not; 18546 rows, 0 differ; periods 38997 → 38997
+today (old): %{"in_force" => 17038, "in_force_partial" => 65, "repealed" => 518, "repealed_saved" => 925}
+today (new): %{"in_force" => 17038, "in_force_partial" => 65, "repealed" => 518, "repealed_saved" => 925}
+per law: data/reports/change-vocabulary/dry-run-oh-s-occupational-personal-safety-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSOccupationa.tsv
+== TRANSPORT: Maritime Safety exit 0 191s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.6 of 6 cores busy; max 4
+117 laws folded, 0 not; 24285 rows, 0 differ; periods 47622 → 47622
+today (old): %{"in_force" => 23723, "in_force_partial" => 2, "prospective" => 57, "repealed" => 387, "repealed_saved" => 116}
+today (new): %{"in_force" => 23723, "in_force_partial" => 2, "prospective" => 57, "repealed" => 387, "repealed_saved" => 116}
+per law: data/reports/change-vocabulary/dry-run-transport-maritime-safety-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-TRANSPORTMarit.tsv
+== ENVIRONMENTAL PROTECTION exit 0 323s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.5 of 6 cores busy; max 4
+122 laws folded, 0 not; 34893 rows, 0 differ; periods 70614 → 70614
+today (old): %{"in_force" => 30065, "in_force_partial" => 2094, "prospective" => 1752, "repealed" => 683, "repealed_saved" => 299}
+today (new): %{"in_force" => 30065, "in_force_partial" => 2094, "prospective" => 1752, "repealed" => 683, "repealed_saved" => 299}
+per law: data/reports/change-vocabulary/dry-run-environmental-protection-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-ENVIRONMENTALP.tsv
+== FIRE exit 0 51s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.0 of 6 cores busy; max 4
+26 laws folded, 0 not; 6472 rows, 0 differ; periods 12902 → 12902
+today (old): %{"in_force" => 6310, "in_force_partial" => 92, "repealed" => 60, "repealed_saved" => 10}
+today (new): %{"in_force" => 6310, "in_force_partial" => 92, "repealed" => 60, "repealed_saved" => 10}
+per law: data/reports/change-vocabulary/dry-run-fire-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-FIRE.tsv
+== FIRE: Dangerous and Explosive Substances exit 0 47s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.0 of 6 cores busy; max 4
+38 laws folded, 0 not; 10667 rows, 0 differ; periods 20130 → 20130
+today (old): %{"in_force" => 10342, "in_force_partial" => 18, "repealed" => 171, "repealed_saved" => 136}
+today (new): %{"in_force" => 10342, "in_force_partial" => 18, "repealed" => 171, "repealed_saved" => 136}
+per law: data/reports/change-vocabulary/dry-run-fire-dangerous-and-explosive-substances-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-FIREDangerousa.tsv
+== OH&S: Gas & Electrical Safety exit 0 4s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.1 of 6 cores busy; max 4
+12 laws folded, 0 not; 2013 rows, 0 differ; periods 3606 → 3606
+today (old): %{"in_force" => 1998, "repealed" => 2, "repealed_saved" => 13}
+today (new): %{"in_force" => 1998, "repealed" => 2, "repealed_saved" => 13}
+per law: data/reports/change-vocabulary/dry-run-oh-s-gas-electrical-safety-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSGasElectric.tsv
+== OH&S: Mines & Quarries exit 0 8s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.8 of 6 cores busy; max 4
+12 laws folded, 0 not; 3803 rows, 0 differ; periods 6440 → 6440
+today (old): %{"in_force" => 2670, "prospective" => 762, "repealed" => 299, "repealed_saved" => 72}
+today (new): %{"in_force" => 2670, "prospective" => 762, "repealed" => 299, "repealed_saved" => 72}
+per law: data/reports/change-vocabulary/dry-run-oh-s-mines-quarries-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSMinesQuarri.tsv
+== OH&S: Offshore Safety exit 0 7s
+laws read 4 at once: 16.7 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 1.4 of 6 cores busy; max 4
+51 laws folded, 0 not; 3319 rows, 0 differ; periods 6766 → 6766
+today (old): %{"in_force" => 3194, "in_force_partial" => 3, "repealed" => 58, "repealed_saved" => 64}
+today (new): %{"in_force" => 3194, "in_force_partial" => 3, "repealed" => 58, "repealed_saved" => 64}
+per law: data/reports/change-vocabulary/dry-run-oh-s-offshore-safety-stored.csv
+0 moved rows: data/reports/store-and-build/wwc-switched-rows-OHSOffshoreSaf.tsv

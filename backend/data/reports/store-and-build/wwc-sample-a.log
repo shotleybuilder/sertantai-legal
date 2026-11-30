@@ -1,0 +1,13 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+parser 4cf7d6e7fbc2, labels 886d39f7abd3: 1117 stale laws (switched families: 0 of 527)
+  labels_version: 1117
+  parser_version: 552
+
+change register, code a018ade6a5a6: 0 of 1261 built laws stale (16 built with no changes)
+  laws holding LAT with no build: 383
+
+sample: 20 built, 10 unbuilt (seed 1131) → data/reports/store-and-build/wwc-stale-sample-a.json
+
+Waste, Water and Climate: 565 stale laws (LAT or labels 565, change register 0)

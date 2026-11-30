@@ -1,0 +1,5 @@
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+2127 amending laws held with no LAT
+2127 laws read: 0 written (0 rules), 2127 unchanged (stamp only), 0 with no reading, 0 errors

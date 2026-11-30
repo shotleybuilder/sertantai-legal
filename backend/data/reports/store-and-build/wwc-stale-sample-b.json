@@ -1,0 +1,1200 @@
+[
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 50,
+      "changes_digest": "52af5d0d7a40ac8b",
+      "claims": 659,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2025_367"
+        ],
+        "amendment_rules": "2026-11-28T12:05:30.898264",
+        "commencement_rules": "2026-11-23T06:48:06.377783",
+        "commencement_sources": [
+          "UK_uksi_2025_367"
+        ],
+        "extent_rules": "2026-11-26T06:45:27.625770",
+        "extents_unread": [],
+        "feed": "63c3cfe55d947328",
+        "lat_rows": "49b39bc0846f7b5e5f7310d7cda28556",
+        "law_text": "6f5e2b4b08d7ea21",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2020-08-11",
+        "treatment": "eu_entry_into_force"
+      }
+    },
+    "event_at": "2026-11-30T22:29:38.077026",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2025_367"
+      ],
+      "amendment_rules": "2026-11-28T12:05:30.898264",
+      "commencement_rules": "2026-11-23T06:48:06.377783",
+      "commencement_sources": [
+        "UK_uksi_2025_367"
+      ],
+      "extent_rules": "2026-11-26T06:45:27.625770",
+      "feed": "63c3cfe55d947328",
+      "lat_rows": "49b39bc0846f7b5e5f7310d7cda28556",
+      "law_text": "6f5e2b4b08d7ea21",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_eur_2020_1079",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 36,
+      "changes_digest": "f6886560ed05eb0c",
+      "claims": 180,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2011_1043"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:47:58.495638",
+        "commencement_sources": [
+          "UK_uksi_2011_1043"
+        ],
+        "extent_rules": "2026-10-26T23:02:49.132802",
+        "extents_unread": [],
+        "feed": "43f0ae0f07547a0b",
+        "lat_rows": "d0ae6d4f1b669ec312b7118adcf67fc9",
+        "law_text": "90e286f0003a8dfd",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2004-06-30",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:39.720941",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2011_1043"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:47:58.495638",
+      "commencement_sources": [
+        "UK_uksi_2011_1043"
+      ],
+      "extent_rules": "2026-10-26T23:02:49.132802",
+      "feed": "43f0ae0f07547a0b",
+      "lat_rows": "d0ae6d4f1b669ec312b7118adcf67fc9",
+      "law_text": "90e286f0003a8dfd",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_wsi_2004_1606",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 304,
+      "changes_digest": "2631a580fd704248",
+      "claims": 1715,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_ssi_2001_207",
+          "UK_uksi_1991_1333",
+          "UK_uksi_1992_575",
+          "UK_uksi_1996_3047"
+        ],
+        "amendment_rules": "2026-11-26T19:07:59.722080",
+        "commencement_rules": "2026-11-23T06:47:56.032606",
+        "commencement_sources": [
+          "UK_ssi_2001_207",
+          "UK_uksi_1991_1333",
+          "UK_uksi_1992_575",
+          "UK_uksi_1996_3047"
+        ],
+        "extent_rules": "2026-11-26T06:45:10.121607",
+        "extents_unread": [],
+        "feed": "f02b62b6c54f0499",
+        "lat_rows": "cb9f5670e4be0fbc5b843f28b962f185",
+        "law_text": "5e57677dc41ad779",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "1990-05-01",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:00.619421",
+    "inputs_now": {
+      "affecting": [
+        "UK_ssi_2001_207",
+        "UK_uksi_1991_1333",
+        "UK_uksi_1992_575",
+        "UK_uksi_1996_3047"
+      ],
+      "amendment_rules": "2026-11-26T19:07:59.722080",
+      "commencement_rules": "2026-11-23T06:47:56.032606",
+      "commencement_sources": [
+        "UK_ssi_2001_207",
+        "UK_uksi_1991_1333",
+        "UK_uksi_1992_575",
+        "UK_uksi_1996_3047"
+      ],
+      "extent_rules": "2026-11-26T06:45:10.121607",
+      "feed": "f02b62b6c54f0499",
+      "lat_rows": "cb9f5670e4be0fbc5b843f28b962f185",
+      "law_text": "5e57677dc41ad779",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_1990_119",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 134,
+      "changes_digest": "5da762d3fd6b35fc",
+      "claims": 1480,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_asp_2014_3",
+          "UK_asp_2019_9",
+          "UK_ssi_2013_163",
+          "UK_ssi_2013_342",
+          "UK_ssi_2016_14",
+          "UK_ssi_2016_327",
+          "UK_ssi_2017_347",
+          "UK_ssi_2025_165",
+          "UK_uksi_2017_524"
+        ],
+        "amendment_rules": "2026-11-28T12:04:39.339058",
+        "commencement_rules": "2026-11-23T21:13:36.724258",
+        "commencement_sources": [
+          "UK_asp_2014_3",
+          "UK_asp_2019_9",
+          "UK_ssi_2013_163",
+          "UK_ssi_2013_342",
+          "UK_ssi_2016_14",
+          "UK_ssi_2016_327",
+          "UK_ssi_2017_347",
+          "UK_ssi_2025_165",
+          "UK_uksi_2017_524"
+        ],
+        "extent_rules": "2026-11-26T06:45:04.127240",
+        "extents_unread": [],
+        "feed": "0d7444ac645a9f9f",
+        "lat_rows": "4a8b321a4ed885a7f82101ebf6d2daf8",
+        "law_text": "4b2d95a150e3e9f0",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2013-04-10",
+        "treatment": "clause_staged"
+      }
+    },
+    "event_at": "2026-11-30T22:29:24.041846",
+    "inputs_now": {
+      "affecting": [
+        "UK_asp_2014_3",
+        "UK_asp_2019_9",
+        "UK_ssi_2013_163",
+        "UK_ssi_2013_342",
+        "UK_ssi_2016_14",
+        "UK_ssi_2016_327",
+        "UK_ssi_2017_347",
+        "UK_ssi_2025_165",
+        "UK_uksi_2017_524"
+      ],
+      "amendment_rules": "2026-11-28T12:04:39.339058",
+      "commencement_rules": "2026-11-23T21:13:36.724258",
+      "commencement_sources": [
+        "UK_asp_2014_3",
+        "UK_asp_2019_9",
+        "UK_ssi_2013_163",
+        "UK_ssi_2013_342",
+        "UK_ssi_2016_14",
+        "UK_ssi_2016_327",
+        "UK_ssi_2017_347",
+        "UK_ssi_2025_165",
+        "UK_uksi_2017_524"
+      ],
+      "extent_rules": "2026-11-26T06:45:04.127240",
+      "feed": "0d7444ac645a9f9f",
+      "lat_rows": "4a8b321a4ed885a7f82101ebf6d2daf8",
+      "law_text": "4b2d95a150e3e9f0",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_asp_2013_5",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 20,
+      "changes_digest": "62d451328678c315",
+      "claims": 140,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2002_3043"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:47:56.744389",
+        "commencement_sources": [
+          "UK_uksi_2002_3043"
+        ],
+        "extent_rules": "2026-11-26T06:45:14.087926",
+        "extents_unread": [],
+        "feed": "5eb6e9e1371c3ad4",
+        "lat_rows": "15422727b8a7667b2e43ce1f02c47ae1",
+        "law_text": "110f3fb616ad53bc",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2000-04-06",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:43.420066",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2002_3043"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:47:56.744389",
+      "commencement_sources": [
+        "UK_uksi_2002_3043"
+      ],
+      "extent_rules": "2026-11-26T06:45:14.087926",
+      "feed": "5eb6e9e1371c3ad4",
+      "lat_rows": "15422727b8a7667b2e43ce1f02c47ae1",
+      "law_text": "110f3fb616ad53bc",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2000_928",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 180,
+      "changes_digest": "37a24cc95aaec157",
+      "claims": 1299,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2015_1902",
+          "UK_uksi_2019_558",
+          "UK_uksi_2022_383",
+          "UK_uksi_2025_373",
+          "UK_uksi_2025_82"
+        ],
+        "amendment_rules": "2026-11-26T19:08:42.791455",
+        "commencement_rules": "2026-11-23T06:48:06.479630",
+        "commencement_sources": [
+          "UK_uksi_2015_1902",
+          "UK_uksi_2019_558",
+          "UK_uksi_2022_383",
+          "UK_uksi_2025_373",
+          "UK_uksi_2025_82"
+        ],
+        "extent_rules": "2026-11-26T11:35:17.735990",
+        "extents_unread": [],
+        "feed": "74f837749e171219",
+        "lat_rows": "2c7a885360a0ca2b73dc1a77a854a528",
+        "law_text": "63a962b338a0fdd5",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2015-11-11",
+        "treatment": "clause_made_relative"
+      }
+    },
+    "event_at": "2026-11-30T22:29:17.686862",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2015_1902",
+        "UK_uksi_2019_558",
+        "UK_uksi_2022_383",
+        "UK_uksi_2025_373",
+        "UK_uksi_2025_82"
+      ],
+      "amendment_rules": "2026-11-26T19:08:42.791455",
+      "commencement_rules": "2026-11-23T06:48:06.479630",
+      "commencement_sources": [
+        "UK_uksi_2015_1902",
+        "UK_uksi_2019_558",
+        "UK_uksi_2022_383",
+        "UK_uksi_2025_373",
+        "UK_uksi_2025_82"
+      ],
+      "extent_rules": "2026-11-26T11:35:17.735990",
+      "feed": "74f837749e171219",
+      "lat_rows": "2c7a885360a0ca2b73dc1a77a854a528",
+      "law_text": "63a962b338a0fdd5",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2015_1902",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 6,
+      "changes_digest": "9fa87a9019826aa8",
+      "claims": 93,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_ssi_2009_214",
+          "UK_uksi_1993_2277",
+          "UK_uksi_2015_307"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:48:01.378635",
+        "commencement_sources": [
+          "UK_ssi_2009_214",
+          "UK_uksi_1993_2277",
+          "UK_uksi_2015_307"
+        ],
+        "extent_rules": "2026-11-26T06:45:23.627880",
+        "extents_unread": [],
+        "feed": "20473499b281a926",
+        "lat_rows": "3eeb7d382fdf61e7181bd4dcf1bd400a",
+        "law_text": "eba8c1d493aacb88",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "1993-10-18",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:45.610470",
+    "inputs_now": {
+      "affecting": [
+        "UK_ssi_2009_214",
+        "UK_uksi_1993_2277",
+        "UK_uksi_2015_307"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:48:01.378635",
+      "commencement_sources": [
+        "UK_ssi_2009_214",
+        "UK_uksi_1993_2277",
+        "UK_uksi_2015_307"
+      ],
+      "extent_rules": "2026-11-26T06:45:23.627880",
+      "feed": "20473499b281a926",
+      "lat_rows": "3eeb7d382fdf61e7181bd4dcf1bd400a",
+      "law_text": "eba8c1d493aacb88",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_1993_2277",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 85,
+      "changes_digest": "7018550082080096",
+      "claims": 565,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_nisr_2010_412",
+          "UK_nisr_2011_385",
+          "UK_nisr_2015_325"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:48:50.734977",
+        "commencement_sources": [
+          "UK_nisr_2010_412",
+          "UK_nisr_2011_385",
+          "UK_nisr_2015_325"
+        ],
+        "extent_rules": "2026-11-26T06:45:00.661401",
+        "extents_unread": [],
+        "feed": "f2375aa08f986737",
+        "lat_rows": "ff6ad6863fcb8a8b957d63640e20cace",
+        "law_text": "417fd1d8edb2e23c",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2011-03-20",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:30.756987",
+    "inputs_now": {
+      "affecting": [
+        "UK_nisr_2010_412",
+        "UK_nisr_2011_385",
+        "UK_nisr_2015_325"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:48:50.734977",
+      "commencement_sources": [
+        "UK_nisr_2010_412",
+        "UK_nisr_2011_385",
+        "UK_nisr_2015_325"
+      ],
+      "extent_rules": "2026-11-26T06:45:00.661401",
+      "feed": "f2375aa08f986737",
+      "lat_rows": "ff6ad6863fcb8a8b957d63640e20cace",
+      "law_text": "417fd1d8edb2e23c",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_nisr_2010_412",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 12,
+      "changes_digest": "4db97286683cea8e",
+      "claims": 60,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:45:44.075129",
+        "commencement_sources": [],
+        "extent_rules": null,
+        "extents_unread": [],
+        "feed": "b4bc8ea06042d2cd",
+        "lat_rows": "5a8b5b8b89e2d2d0d5005d15f36ad670",
+        "law_text": "33b629550b3085ae",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2006-04-01",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:44.590619",
+    "inputs_now": {
+      "affecting": [],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:45:44.075129",
+      "commencement_sources": [],
+      "extent_rules": null,
+      "feed": "b4bc8ea06042d2cd",
+      "lat_rows": "5a8b5b8b89e2d2d0d5005d15f36ad670",
+      "law_text": "33b629550b3085ae",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_ssi_2006_72",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 280,
+      "changes_digest": "1506cf87e6835760",
+      "claims": 4166,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_eur_2020_1203",
+          "UK_eur_2020_1204",
+          "UK_eur_2020_784",
+          "UK_ssi_2025_165",
+          "UK_uksi_2019_1340",
+          "UK_uksi_2020_1358",
+          "UK_uksi_2022_1293",
+          "UK_uksi_2023_1217",
+          "UK_uksi_2023_729",
+          "UK_uksi_2025_296",
+          "UK_uksi_2025_297",
+          "UK_uksi_2025_605",
+          "UK_uksi_2025_82"
+        ],
+        "amendment_rules": "2026-11-28T12:05:47.122860",
+        "commencement_rules": "2026-11-23T06:48:50.772203",
+        "commencement_sources": [
+          "UK_eur_2020_1203",
+          "UK_eur_2020_1204",
+          "UK_eur_2020_784",
+          "UK_ssi_2025_165",
+          "UK_uksi_2019_1340",
+          "UK_uksi_2020_1358",
+          "UK_uksi_2022_1293",
+          "UK_uksi_2023_1217",
+          "UK_uksi_2023_729",
+          "UK_uksi_2025_296",
+          "UK_uksi_2025_297",
+          "UK_uksi_2025_605",
+          "UK_uksi_2025_82"
+        ],
+        "extent_rules": "2026-11-26T06:45:27.710361",
+        "extents_unread": [],
+        "feed": "beae13c31024993e",
+        "lat_rows": "5d304b404dd777b0dff4ddd9e47a8a46",
+        "law_text": "bc13840662b99e70",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": null,
+        "treatment": "eu_publication_relative"
+      }
+    },
+    "event_at": "2026-11-30T22:29:04.243161",
+    "inputs_now": {
+      "affecting": [
+        "UK_eur_2020_1203",
+        "UK_eur_2020_1204",
+        "UK_eur_2020_784",
+        "UK_ssi_2025_165",
+        "UK_uksi_2019_1340",
+        "UK_uksi_2020_1358",
+        "UK_uksi_2022_1293",
+        "UK_uksi_2023_1217",
+        "UK_uksi_2023_729",
+        "UK_uksi_2025_296",
+        "UK_uksi_2025_297",
+        "UK_uksi_2025_605",
+        "UK_uksi_2025_82"
+      ],
+      "amendment_rules": "2026-11-28T12:05:47.122860",
+      "commencement_rules": "2026-11-23T06:48:50.772203",
+      "commencement_sources": [
+        "UK_eur_2020_1203",
+        "UK_eur_2020_1204",
+        "UK_eur_2020_784",
+        "UK_ssi_2025_165",
+        "UK_uksi_2019_1340",
+        "UK_uksi_2020_1358",
+        "UK_uksi_2022_1293",
+        "UK_uksi_2023_1217",
+        "UK_uksi_2023_729",
+        "UK_uksi_2025_296",
+        "UK_uksi_2025_297",
+        "UK_uksi_2025_605",
+        "UK_uksi_2025_82"
+      ],
+      "extent_rules": "2026-11-26T06:45:27.710361",
+      "feed": "beae13c31024993e",
+      "lat_rows": "5d304b404dd777b0dff4ddd9e47a8a46",
+      "law_text": "bc13840662b99e70",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_eur_2019_1021",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 265,
+      "changes_digest": "5c53b63d67ca1763",
+      "claims": 1768,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2016_1184",
+          "UK_uksi_2018_110",
+          "UK_uksi_2019_74",
+          "UK_uksi_2020_1313",
+          "UK_uksi_2025_82"
+        ],
+        "amendment_rules": "2026-11-28T12:05:21.319008",
+        "commencement_rules": "2026-11-23T06:48:06.479630",
+        "commencement_sources": [
+          "UK_uksi_2016_1184",
+          "UK_uksi_2018_110",
+          "UK_uksi_2019_74",
+          "UK_uksi_2020_1313",
+          "UK_uksi_2025_82"
+        ],
+        "extent_rules": "2026-11-26T11:35:17.865025",
+        "extents_unread": [],
+        "feed": "53f9a7a2fdd836ee",
+        "lat_rows": "744ee84c67ea5fa7141cf35ee47f6b06",
+        "law_text": "42ddd76361bcd27e",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2010-06-11",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:06.228781",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2016_1184",
+        "UK_uksi_2018_110",
+        "UK_uksi_2019_74",
+        "UK_uksi_2020_1313",
+        "UK_uksi_2025_82"
+      ],
+      "amendment_rules": "2026-11-28T12:05:21.319008",
+      "commencement_rules": "2026-11-23T06:48:06.479630",
+      "commencement_sources": [
+        "UK_uksi_2016_1184",
+        "UK_uksi_2018_110",
+        "UK_uksi_2019_74",
+        "UK_uksi_2020_1313",
+        "UK_uksi_2025_82"
+      ],
+      "extent_rules": "2026-11-26T11:35:17.865025",
+      "feed": "53f9a7a2fdd836ee",
+      "lat_rows": "744ee84c67ea5fa7141cf35ee47f6b06",
+      "law_text": "42ddd76361bcd27e",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2010_1001",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 44,
+      "changes_digest": "1ff23017ce224a3c",
+      "claims": 354,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_ssi_2018_391",
+          "UK_uksi_1999_901"
+        ],
+        "amendment_rules": "2026-11-26T19:08:00.264229",
+        "commencement_rules": "2026-11-23T06:47:36.839710",
+        "commencement_sources": [
+          "UK_ssi_2018_391",
+          "UK_uksi_1999_901"
+        ],
+        "extent_rules": "2026-10-26T10:09:33.656971",
+        "extents_unread": [],
+        "feed": "9657889a336be7e7",
+        "lat_rows": "bd27dd8c5f04da6523836ed2c9d648be",
+        "law_text": "b3450acda52da503",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "1993-06-30",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:39.060796",
+    "inputs_now": {
+      "affecting": [
+        "UK_ssi_2018_391",
+        "UK_uksi_1999_901"
+      ],
+      "amendment_rules": "2026-11-26T19:08:00.264229",
+      "commencement_rules": "2026-11-23T06:47:36.839710",
+      "commencement_sources": [
+        "UK_ssi_2018_391",
+        "UK_uksi_1999_901"
+      ],
+      "extent_rules": "2026-10-26T10:09:33.656971",
+      "feed": "9657889a336be7e7",
+      "lat_rows": "bd27dd8c5f04da6523836ed2c9d648be",
+      "law_text": "b3450acda52da503",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_1993_1446",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 32,
+      "changes_digest": "3f6ccdececf2e65d",
+      "claims": 395,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2015_969",
+          "UK_uksi_2022_576"
+        ],
+        "amendment_rules": "2026-11-28T12:03:48.528415",
+        "commencement_rules": "2026-11-23T06:48:05.485866",
+        "commencement_sources": [
+          "UK_uksi_2015_969",
+          "UK_uksi_2022_576"
+        ],
+        "extent_rules": "2026-11-28T12:03:51.756237",
+        "extents_unread": [],
+        "feed": "b9303bcd5f412f46",
+        "lat_rows": "bf4ed4ae37c9256fda88a44368fb19ff",
+        "law_text": "dce9fae5085c3a11",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2015-06-15",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:40.964208",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2015_969",
+        "UK_uksi_2022_576"
+      ],
+      "amendment_rules": "2026-11-28T12:03:48.528415",
+      "commencement_rules": "2026-11-23T06:48:05.485866",
+      "commencement_sources": [
+        "UK_uksi_2015_969",
+        "UK_uksi_2022_576"
+      ],
+      "extent_rules": "2026-11-28T12:03:51.756237",
+      "feed": "b9303bcd5f412f46",
+      "lat_rows": "bf4ed4ae37c9256fda88a44368fb19ff",
+      "law_text": "dce9fae5085c3a11",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2015_969",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 10,
+      "changes_digest": "c71823515b5e8f16",
+      "claims": 50,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:45:43.998206",
+        "commencement_sources": [],
+        "extent_rules": null,
+        "extents_unread": [],
+        "feed": "2e8fe730eaa6bce6",
+        "lat_rows": "308d385b305ae50e771408e577a117af",
+        "law_text": "777cb162d3b0ce67",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2000-08-01",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:44.870484",
+    "inputs_now": {
+      "affecting": [],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:45:43.998206",
+      "commencement_sources": [],
+      "extent_rules": null,
+      "feed": "2e8fe730eaa6bce6",
+      "lat_rows": "308d385b305ae50e771408e577a117af",
+      "law_text": "777cb162d3b0ce67",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_ssi_2000_237",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 81,
+      "changes_digest": "7a6182c4dcb8a5b5",
+      "claims": 498,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_asp_2002_3",
+          "UK_ssi_1999_133",
+          "UK_ssi_2002_118",
+          "UK_ukpga_2002_41",
+          "UK_uksi_1999_3440",
+          "UK_uksi_2003_1"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:49:16.582960",
+        "commencement_sources": [
+          "UK_asp_2002_3",
+          "UK_ssi_1999_133",
+          "UK_ssi_2002_118",
+          "UK_ukpga_2002_41",
+          "UK_uksi_1999_3440",
+          "UK_uksi_2003_1"
+        ],
+        "extent_rules": "2026-11-28T11:57:36.939530",
+        "extents_unread": [],
+        "feed": "f078fac8e9afb433",
+        "lat_rows": "74b6dad3b515a7343fe673941fdd1654",
+        "law_text": "c9486817d9eb0fbd",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "1999-06-30",
+        "treatment": "clause_staged"
+      }
+    },
+    "event_at": "2026-11-30T22:29:31.599054",
+    "inputs_now": {
+      "affecting": [
+        "UK_asp_2002_3",
+        "UK_ssi_1999_133",
+        "UK_ssi_2002_118",
+        "UK_ukpga_2002_41",
+        "UK_uksi_1999_3440",
+        "UK_uksi_2003_1"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:49:16.582960",
+      "commencement_sources": [
+        "UK_asp_2002_3",
+        "UK_ssi_1999_133",
+        "UK_ssi_2002_118",
+        "UK_ukpga_2002_41",
+        "UK_uksi_1999_3440",
+        "UK_uksi_2003_1"
+      ],
+      "extent_rules": "2026-11-28T11:57:36.939530",
+      "feed": "f078fac8e9afb433",
+      "lat_rows": "74b6dad3b515a7343fe673941fdd1654",
+      "law_text": "c9486817d9eb0fbd",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_ukpga_1999_9",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 22,
+      "changes_digest": "65cafc0dda4dd8e0",
+      "claims": 110,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_uksi_2005_415",
+          "UK_uksi_2006_743"
+        ],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:45:45.211712",
+        "commencement_sources": [
+          "UK_uksi_2005_415",
+          "UK_uksi_2006_743"
+        ],
+        "extent_rules": "2026-11-26T06:45:16.443420",
+        "extents_unread": [],
+        "feed": "c9c8a4ffe51402c7",
+        "lat_rows": "c428cf25f01104d4df0955957546ce59",
+        "law_text": "3fe24ec8e993d964",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2004-04-01",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:43.132634",
+    "inputs_now": {
+      "affecting": [
+        "UK_uksi_2005_415",
+        "UK_uksi_2006_743"
+      ],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:45:45.211712",
+      "commencement_sources": [
+        "UK_uksi_2005_415",
+        "UK_uksi_2006_743"
+      ],
+      "extent_rules": "2026-11-26T06:45:16.443420",
+      "feed": "c9c8a4ffe51402c7",
+      "lat_rows": "c428cf25f01104d4df0955957546ce59",
+      "law_text": "3fe24ec8e993d964",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2004_639",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 16,
+      "changes_digest": "cf61e842f2e1a12b",
+      "claims": 80,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:45:44.943094",
+        "commencement_sources": [],
+        "extent_rules": null,
+        "extents_unread": [],
+        "feed": "0b18028d20d2bbb1",
+        "lat_rows": "c0efcf50b5fa632b5289c20e0fc0a138",
+        "law_text": "e052e5f32ba1ae14",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "1993-05-19",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:43.930175",
+    "inputs_now": {
+      "affecting": [],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:45:44.943094",
+      "commencement_sources": [],
+      "extent_rules": null,
+      "feed": "0b18028d20d2bbb1",
+      "lat_rows": "c0efcf50b5fa632b5289c20e0fc0a138",
+      "law_text": "e052e5f32ba1ae14",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_1993_1154",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 311,
+      "changes_digest": "238db6d9e1f88aae",
+      "claims": 1923,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_ukpga_2023_52",
+          "UK_uksi_2011_2305",
+          "UK_uksi_2019_544",
+          "UK_uksi_2025_412"
+        ],
+        "amendment_rules": "2026-11-26T19:08:14.642228",
+        "commencement_rules": "2026-11-23T06:51:13.473729",
+        "commencement_sources": [
+          "UK_ukpga_2023_52",
+          "UK_uksi_2011_2305",
+          "UK_uksi_2019_544",
+          "UK_uksi_2025_412"
+        ],
+        "extent_rules": "2026-11-26T11:35:19.539523",
+        "extents_unread": [],
+        "feed": "dc012b7f4724f0c6",
+        "lat_rows": "253fe06f1597ec9dd586daa32f38fccc",
+        "law_text": "219eacde2f9025ef",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2011-09-16",
+        "treatment": "clause_made_relative"
+      }
+    },
+    "event_at": "2026-11-30T22:28:59.949321",
+    "inputs_now": {
+      "affecting": [
+        "UK_ukpga_2023_52",
+        "UK_uksi_2011_2305",
+        "UK_uksi_2019_544",
+        "UK_uksi_2025_412"
+      ],
+      "amendment_rules": "2026-11-26T19:08:14.642228",
+      "commencement_rules": "2026-11-23T06:51:13.473729",
+      "commencement_sources": [
+        "UK_ukpga_2023_52",
+        "UK_uksi_2011_2305",
+        "UK_uksi_2019_544",
+        "UK_uksi_2025_412"
+      ],
+      "extent_rules": "2026-11-26T11:35:19.539523",
+      "feed": "dc012b7f4724f0c6",
+      "lat_rows": "253fe06f1597ec9dd586daa32f38fccc",
+      "law_text": "219eacde2f9025ef",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_uksi_2011_2305",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 278,
+      "changes_digest": "ce6781f5a7c8fdba",
+      "claims": 1983,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [
+          "UK_ssi_2011_457",
+          "UK_ssi_2021_354",
+          "UK_ssi_2021_383",
+          "UK_ukpga_2023_52",
+          "UK_uksi_2016_912"
+        ],
+        "amendment_rules": "2026-11-28T12:05:31.288304",
+        "commencement_rules": "2026-11-23T06:51:13.473729",
+        "commencement_sources": [
+          "UK_ssi_2011_457",
+          "UK_ssi_2021_354",
+          "UK_ssi_2021_383",
+          "UK_ukpga_2023_52",
+          "UK_uksi_2016_912"
+        ],
+        "extent_rules": "2026-11-26T06:45:04.519019",
+        "extents_unread": [],
+        "feed": "d9ec3a853e94561f",
+        "lat_rows": "d6aa159b599633c9a5e4ae0298afcf94",
+        "law_text": "4178108e464de5bc",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2011-04-01",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:04.604885",
+    "inputs_now": {
+      "affecting": [
+        "UK_ssi_2011_457",
+        "UK_ssi_2021_354",
+        "UK_ssi_2021_383",
+        "UK_ukpga_2023_52",
+        "UK_uksi_2016_912"
+      ],
+      "amendment_rules": "2026-11-28T12:05:31.288304",
+      "commencement_rules": "2026-11-23T06:51:13.473729",
+      "commencement_sources": [
+        "UK_ssi_2011_457",
+        "UK_ssi_2021_354",
+        "UK_ssi_2021_383",
+        "UK_ukpga_2023_52",
+        "UK_uksi_2016_912"
+      ],
+      "extent_rules": "2026-11-26T06:45:04.519019",
+      "feed": "d9ec3a853e94561f",
+      "lat_rows": "d6aa159b599633c9a5e4ae0298afcf94",
+      "law_text": "4178108e464de5bc",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_ssi_2011_24",
+    "verdict": []
+  },
+  {
+    "built": true,
+    "current_code_version": "a018ade6a5a6",
+    "event": {
+      "changes": 21,
+      "changes_digest": "5a52d161d165ce6a",
+      "claims": 105,
+      "code_version": "a018ade6a5a6",
+      "inputs": {
+        "affecting": [],
+        "amendment_rules": null,
+        "commencement_rules": "2026-11-23T06:45:45.937686",
+        "commencement_sources": [],
+        "extent_rules": null,
+        "extents_unread": [],
+        "feed": "bdd827108e322244",
+        "lat_rows": "a156ff5d5ce35d598b8aa23a73067aab",
+        "law_text": "b8d557d075a4a0d8",
+        "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+      },
+      "start": {
+        "date": "2024-04-06",
+        "treatment": "lrt_metadata"
+      }
+    },
+    "event_at": "2026-11-30T22:29:43.340295",
+    "inputs_now": {
+      "affecting": [],
+      "amendment_rules": null,
+      "commencement_rules": "2026-11-23T06:45:45.937686",
+      "commencement_sources": [],
+      "extent_rules": null,
+      "feed": "bdd827108e322244",
+      "lat_rows": "a156ff5d5ce35d598b8aa23a73067aab",
+      "law_text": "b8d557d075a4a0d8",
+      "legislation_gov_uk_errors": "4309bcba566dde47811c47fa17eda8251761909a39934d3ae48cb5fb2f90cb14"
+    },
+    "law": "UK_wsi_2023_1289",
+    "verdict": []
+  },
+  {
+    "built": false,
+    "law": "UK_ukpga_2003_40",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_ukpga_1972_66",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_ukpga_1982_16",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_uksi_1998_1833",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_ukpga_2022_31",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_uksi_2026_389",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_ssi_2025_239",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_ukpga_1996_8",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_wsi_2014_3303",
+    "verdict": [
+      "no_build"
+    ]
+  },
+  {
+    "built": false,
+    "law": "UK_uksi_2026_15",
+    "verdict": [
+      "no_build"
+    ]
+  }
+]
