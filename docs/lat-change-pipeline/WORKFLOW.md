@@ -681,6 +681,11 @@ Before this, OH&S used G, S and T by shape and R pooled to the 95% bound (2026-1
 - Every moved figure was dated from the later steps' saved step-close logs.
 - The register gained three rows (Sources' register differences, the checked rows, the stored changes). No code changed.
 
+**Waste, Water and Climate (2026-11-30):**
+- No agent pass. No gate moved unseen: the two failing today (Sources 19, Extent reader 9) were parked at the Amending-law reader and printed by every step close since.
+- One measure fault fixed test first: the amending yardstick counted 55 `applied` changes as text changes. It now counts the measures' text changes (`Coverage.text?/1`).
+- A draws pass rewrites the amending and extent yardstick records, so the yardsticks `lat.measures` prints are the last pass's. The register gained those three yardsticks.
+
 **Skill.** `measures-check`.
 
 ## 11. Store and build
