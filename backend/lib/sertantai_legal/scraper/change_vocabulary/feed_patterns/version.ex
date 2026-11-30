@@ -82,6 +82,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.FeedPatterns.Version do
       lib/sertantai_legal/scraper/law_start/eu_words.ex
       lib/sertantai_legal/scraper/law_start/schedule_table.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
+      lib/sertantai_legal/scraper/id_field.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/feed_cache.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/feed_version.ex
       lib/sertantai_legal/scraper/note_pointer.ex

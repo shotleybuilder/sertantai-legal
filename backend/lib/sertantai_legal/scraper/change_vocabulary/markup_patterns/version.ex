@@ -83,6 +83,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MarkupPatterns.Version do
       lib/sertantai_legal/scraper/law_start/eu_words.ex
       lib/sertantai_legal/scraper/law_start/schedule_table.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
+      lib/sertantai_legal/scraper/id_field.ex
       lib/sertantai_legal/scraper/note_pointer.ex
       lib/sertantai_legal/scraper/provision_text.ex
       lib/sertantai_legal/scraper/territory.ex

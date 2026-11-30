@@ -85,6 +85,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
       lib/sertantai_legal/scraper/provision_text.ex
       lib/sertantai_legal/scraper/lat_parser/xml.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
+      lib/sertantai_legal/scraper/id_field.ex
     ),
     # what no build reaches (`StageSplitTest`): the old collector and
     # dater (`OldPathFenceTest`), the readers' checks and catalogues, the read passes that store readings (stamped by their own

@@ -10,7 +10,7 @@ defmodule SertantaiLegal.ModuleReach do
   @spec reach([String.t()], [String.t()]) :: MapSet.t(String.t())
   def reach(files, stop \\ []) do
     {:ok, mods} = :application.get_key(:sertantai_legal, :modules)
-    by_file = Map.new(mods, &{source(&1), &1})
+    by_file = Enum.group_by(mods, &source/1)
     # plain maps as sets inside the walk: a MapSet carried through the
     # recursion trips Dialyzer's opaque-type check (call_without_opaque)
     known = Map.new(mods, &{&1, true})
@@ -25,9 +25,11 @@ defmodule SertantaiLegal.ModuleReach do
   defp walk([], seen, _by_file, _ctx), do: seen
 
   defp walk([f | rest], seen, by_file, {mods, stop} = ctx) do
+    # a file is followed through every module it defines (#212)
     case {Map.has_key?(seen, f) or f in stop, by_file[f]} do
-      {false, mod} when mod != nil ->
-        walk(refs(mod, mods) ++ rest, Map.put(seen, f, true), by_file, ctx)
+      {false, file_mods} when file_mods != nil ->
+        refs = Enum.flat_map(file_mods, &refs(&1, mods))
+        walk(refs ++ rest, Map.put(seen, f, true), by_file, ctx)
 
       _ ->
         walk(rest, seen, by_file, ctx)

@@ -71,6 +71,7 @@ defmodule SertantaiLegal.Scraper.Commencement.ReadVersion.Clause do
       lib/sertantai_legal/scraper/law_start/that_day.ex
       lib/sertantai_legal/scraper/law_start/that_provision.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
+      lib/sertantai_legal/scraper/id_field.ex
       lib/sertantai_legal/scraper/territory.ex
     )
 end

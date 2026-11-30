@@ -13,5 +13,6 @@ defmodule SertantaiLegal.Scraper.Commencement.ReadVersion.Effects do
       lib/sertantai_legal/scraper/commencement/effects.ex
       lib/sertantai_legal/scraper/commencement/rule.ex
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
+      lib/sertantai_legal/scraper/id_field.ex
     )
 end
