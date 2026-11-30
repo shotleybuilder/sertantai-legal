@@ -44,6 +44,7 @@ The next round takes the QQ legal register's families not already covered (Jason
   - ✅ `2026-11-29-merge-retrospective.md`: how the step ran and a code review of its Merge code; ten actions (seven code, three procedure) in #210 (`step:merge`) (closed 2026-11-29)
 - ✅ Evidence (step 8): `2026-11-29-waste-water-and-climate-evidence.md` (closed partial 2026-11-29, not pushed; legislation.gov.uk over the law where they differ (#203, #202, #200), the amending law's extent a ceiling; five Evidence gates and Merge's PASS, golden 27/27; the step close fails only on Sources 19, Extent reader 9, checked rows 51, stale labels 565)
 - ✅ Label fold (step 9): `2026-11-30-waste-water-and-climate-label-fold.md` (closed partial 2026-11-30, not pushed; a made period through parts, an early part, a container prospective while its rows are, the gate's checks exact, 11 names; five Label fold gates PASS, golden 27/27; the switched families refolded, 109 rows; the step close fails only on Sources 19, Extent reader 9, checked rows 51, stale labels 565)
+- ✅ Measures (step 10): `2026-11-30-waste-water-and-climate-measures.md` (closed partial 2026-11-30, not pushed; audit: every figure the same or moved with a dated cause, Making laws' 1,531 a hand total for 1,530; the amending yardstick fixed (55 applied changes were text changes); draws replicate at seed 1130; golden 27/27; the step close fails only on Sources 27 (8 by the calendar), Extent reader 9, checked rows 51, stale labels 565)
 
 ## Dependencies
 
