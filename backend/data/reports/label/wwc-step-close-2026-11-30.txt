@@ -1,0 +1,1226 @@
+Running as unit: run-p128254-i12707012.scope; invocation ID: 762fde4be31b49ae98681d2e72f7255c
+
+── Sources (mix lat.sources) ──
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+565 laws in scope
+
+needed against held, by category:
+  own: 565 — held 565
+  feed: 547 — held 547
+  territory: 1149 — absent 2, held 1147
+  introduction: 724 — absent 2, held 720, not_fetched 2
+  enabling_parent: 86 — held 86
+  dates: 523 — absent 192, held 331
+  backlog: 953 — absent 328, held 608, not_fetched 13, stale 4
+  royal_assent: 2 — held 2
+  needed, all categories: 4549
+
+failures: 19
+  not_fetched  backlog  UK_uksi_2019_473 :schedules  (for UK_eur_2006_1013)
+  not_fetched  backlog  UK_uksi_2018_1407 :schedules  (for UK_eur_2006_166)
+  not_fetched  backlog  UK_uksi_2019_583 :schedules  (for UK_eur_2007_1497)
+  not_fetched  backlog  UK_uksi_2019_550 :schedules  (for UK_eur_2011_725)
+  not_fetched  backlog  UK_uksi_2019_846 :schedules  (for UK_eur_2018_956)
+  not_fetched  backlog  UK_uksi_2020_1418 :schedules  (for UK_eur_2019_631)
+  not_fetched  backlog  UK_uksi_2021_898 :schedules  (for UK_eur_2019_631)
+  stale  backlog  UK_ukpga_1996_23 :feed  (for UK_nisi_1973_69)
+  not_fetched  backlog  UK_asp_2000_5 :feed  (for UK_ukpga_1980_45)
+  not_fetched  backlog  UK_asp_2012_5 :feed  (for UK_ukpga_1983_35)
+  not_fetched  backlog  UK_asp_2012_5 :orders  (for UK_ukpga_1983_35)
+  not_fetched  introduction  UK_uksi_1999_416 :introduction  (for UK_ukpga_1991_56)
+  stale  backlog  UK_ukpga_2013_22 :feed  (for UK_ukpga_1991_56)
+  stale  backlog  UK_uksi_2014_954 :body  (for UK_ukpga_1991_56)
+  not_fetched  backlog  UK_uksi_2014_954 :schedules  (for UK_ukpga_1991_56)
+  stale  backlog  UK_uksi_1996_973 :schedules  (for UK_ukpga_1991_57)
+  not_fetched  introduction  UK_uksi_1997_2971 :introduction  (for UK_ukpga_1991_59)
+  not_fetched  backlog  UK_ukpga_2017_4 :feed  (for UK_ukpga_2010_29)
+  not_fetched  backlog  UK_ukpga_2017_4 :orders  (for UK_ukpga_2010_29)
+
+feeds differing from the register's change statistics: 0
+
+FAIL
+
+── Feed reader (mix lat.feed_check) ──
+2201 family laws; 565 hold LAT rows (in scope), 1636 don't
+31135 effects in 565 laws:
+  20264  placed
+  8185  schedule_not_parsed
+  1025  not_in_text
+  736  not_a_provision
+  397  placed_versions
+  234  whole_law
+  217  row_missing
+  68  placed_by_markup
+  9  placed_ancestor
+
+our faults: 0
+
+finer form not held (parse tell-tales): 10
+  not_found: 9  (gone from the text, or not there: a candidate only)
+    UK_eur_2006_1013 art.Article 50(4TR)  ("Art. 50 .4TR")
+    UK_eur_2006_1013 art.Article 50(4QQ)  ("Art. 50 .4QQ")
+    UK_eur_2006_1013 art.Article 50(4BI)  ("Art. 50 .4BI")
+    UK_eur_2006_1013 art.Article 50(4SX)  ("Art. 50 .4SX")
+    UK_eur_2006_1013 art.Article 50(2BI)  ("Art. 50 .2BI")
+    UK_eur_2006_1013 art.Article 50(4QT)  ("Art. 50 .4QT")
+    UK_eur_2006_1013 art.Article 60(2BI)  ("Art. 60 .2BI")
+    UK_eur_2011_725 art.Article 4(2)(iv)  ("Art. 4 para. 2 Point (iv)")
+    UK_eur_2013_1257 art.Article 21(2)  ("Art. 21 para. 2")
+  no_ids: 1  (the text numbers items with no id; the parse made no row, #184)
+    UK_eur_2006_1013 art.Article 2(35BI)  ("Art. 2 .35BI")
+
+PASS (placement)
+
+── Markup reader (mix lat.markup_check) ──
+
+11640 changes (change elements) in 267 laws:
+  11131  placed
+  361  placed_versions
+  128  outside_lat_scope
+  13  placed_ancestor
+  5  whole_law
+  2  eu_section_not_held
+our faults: 0
+
+7132 note placements (an effect placed by its note ref only) in 282 laws:
+  6964  placed
+  78  outside_lat_scope
+  60  placed_versions
+  25  outside_provisions
+  5  placed_ancestor
+our faults: 0
+
+markup keys against the feed (changes; a count for CV-S07):
+  8211  in_feed
+  3072  legacy
+  357  not_in_feed
+
+PASS (placement)
+
+── Commencement reader (mix lat.commencement_check) ──
+
+109705 rows in 565 laws — own commencement:
+  97614  dated (530 laws)
+  5465  by_order (37 laws)
+  1763  eu_publication_relative (13 laws)
+  1682  eu_directive (7 laws)
+  1638  staged (31 laws)
+  938  by_order_partly (16 laws)
+  439  no_clause (1 laws)
+  58  staged_start_only (2 laws)
+  54  partial_only (2 laws)
+  49  unread (3 laws)
+  5  not_a_provision (5 laws)
+  (left to orders, by_order + by_order_partly: 6403)
+
+against the law's own feed (a yardstick):
+  61260  own_only
+  36265  agree
+  9482  neither
+  1027  differ
+  690  feed_error
+  683  feed_only
+  298  feed_partial_only
+  differ: UK_asp_2005_3 (1 rows) e.g. s.34(2A) own 2005-03-17 feed {~D[2017-01-01], ~D[2017-01-01]}
+  differ: UK_nisi_2006_3336 (137 rows) e.g. reg.13(1)(a) own 2007-04-01 feed {~D[2007-03-22], ~D[2007-03-22]}
+  differ: UK_nisr_2011_127 (9 rows) e.g. reg.28 own 2011-04-08 feed {~D[2014-01-01], ~D[2014-01-01]}
+  differ: UK_ukpga_1978_3 (22 rows) e.g. s.2A own 1978-04-23 feed {~D[2006-04-06], ~D[2007-03-15]}
+  differ: UK_ukpga_1980_45 (2 rows) e.g. s.38(9) own 1980-08-01 feed {~D[2013-12-21], ~D[2013-12-21]}
+  differ: UK_ukpga_1989_14 (43 rows) e.g. s.5B own 1989-07-06 feed {~D[2006-04-06], ~D[2007-03-15]}
+  differ: UK_ukpga_1989_15 (1 rows) e.g. s.174(3)(lo)n1 own 1989-07-07 feed {~D[2003-12-29], ~D[2003-12-29]}
+  differ: UK_ukpga_1991_56 (630 rows) e.g. s.2(2A)(e) own 1991-12-01 feed {~D[2015-12-18], ~D[2015-12-18]}
+  differ: UK_uksi_2008_594 (158 rows) e.g. reg.17IA own 2008-04-01 feed {~D[2025-10-01], ~D[2025-10-01]}
+  differ: UK_uksi_2012_3038 (3 rows) e.g. reg.15(A1) own 2013-01-01 feed {~D[2021-01-01], ~D[2021-01-01]}
+
+proven feed errors (test/fixtures/commencement_check/feed_errors.json): 690 rows
+  UK_asp_2009_6 s.79(2)(h) feed {~D[2010-12-24], ~D[2010-12-24]}: date, proved by UK_ssi_2010_401 art.4(b)
+  UK_nisr_2002_331 reg.29(4) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(4)(a) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(4)(b) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(4)(b)(i) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(4)(b)(ii) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(5) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(5)(a) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(5)(b) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.29(5)(c) feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(4)
+  UK_nisr_2002_331 reg.32 feed {~D[2002-11-28], ~D[2002-11-28]}: date, proved by UK_nisr_2002_331 reg.1(5)
+  UK_nisr_2008_231 reg.8 feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(1) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(2) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(2)(a) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(2)(b) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(2)(c) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(3) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.8(4) feed {~D[2008-06-30], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_nisr_2008_231 reg.11(1)(a) feed {~D[2015-03-24], ~D[2015-03-24]}: date, proved by UK_nisr_2008_231 reg.1(4)
+  UK_ssi_2020_154 reg.4 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(3)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(3)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(3)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.4(3)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(2)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(2)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(2)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(2)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3A) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3A)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3A)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3B) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3B)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3B)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3C) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3D) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3E) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(3F) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(4) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(4)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(4)(a)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(4)(a)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.5(4)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(2)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(2)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(2)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(2)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.18(4) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19 feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(1) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2)(d) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(2)(e) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(3) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(3)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(3)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(4) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(4)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(4)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(4)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(5) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(5)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.19(5)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20 feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(1) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(1)(i) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(1)(ii) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(1)(iii) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(2) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(2)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(2)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(2)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(3) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(3)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(3)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(d) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(e) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(f) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(g) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(4)(h) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.20(5) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21 feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(1) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(2) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(3) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(3)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(3)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(4) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(4)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(4)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(4)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(5) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(6) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(7) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(8) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(8)(a) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(8)(b) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(8)(c) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(8)(d) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.21(9) feed {~D[2025-07-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(2)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(2)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(b)(iii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(d) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(e) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(f) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(g) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(g)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(g)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(ga) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(h) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(j) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(k) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(4)(l) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(5) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(5)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(5)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(5)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(5)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(6) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(6)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(6)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(7) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(7)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(7)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(8) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(9) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(10) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(11) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.30(12) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(za) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(zb) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(d) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(e) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(f) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(g) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(h) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(1)(j) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(ca) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(d) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(e) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(e)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(e)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(e)(iii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(e)(iv) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(f) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(g) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(2)(h) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(4) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(5) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(5A) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(6) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(d) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(e) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7)(f) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(7A) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8A) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8A)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8A)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8B) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(8C) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9A) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9B) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9B)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9B)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(9C) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(10) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(11) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(12) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(13) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(14) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(15) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(15)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(15)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(16) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(16)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(16)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(16)(b)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(16)(b)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17)(a)(i) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17)(a)(ii) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.31(17)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32 feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(1) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(1)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(1)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(1)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(2) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(2)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(2)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(2)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(3) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(3)(a) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(3)(b) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ssi_2020_154 reg.32(3)(c) feed {~D[2025-10-01], ~D[2025-10-01]}: date, proved by UK_ssi_2020_154 reg.1(5)
+  UK_ukpga_1999_24 s.6(1) feed {~D[2015-04-01], nil}: no_record, proved by UK_uksi_2000_800 art.2
+  UK_ukpga_2003_37 s.100(2)(b) feed {~D[2005-10-01], nil}: no_record, proved by UK_uksi_2007_1021 art.2(c)
+  UK_ukpga_2003_37 s.100(2)(b)(iv) feed {~D[2004-04-01], nil}: no_record, proved by UK_uksi_2007_1021 art.2(c)
+  UK_ukpga_2003_37 s.100(2)(b)(v) feed {~D[2005-12-01], nil}: no_record, proved by UK_uksi_2007_1021 art.2(c)
+  UK_ukpga_2014_21 s.10(1) feed {~D[2015-12-18], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(2) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(2)(a) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(2)(b) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(2)(c) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(3) feed {~D[2015-12-18], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.10(4) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(1) feed {~D[2015-12-18], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(2) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(2)(a) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(2)(b) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(2)(c) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(3) feed {~D[2015-12-18], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(4) feed {~D[2017-10-01], ~D[2019-04-01]}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.11(5) feed {~D[2019-04-01], nil}: date, proved by UK_wsi_2019_706 art.2
+  UK_ukpga_2014_21 s.16(1) feed {~D[2015-11-01], ~D[2015-11-01]}: place, proved by UK_ukpga_2014_21 sch.12 (s.94(6))
+  UK_ukpga_2014_21 s.16(2) feed {~D[2015-07-15], ~D[2015-11-01]}: place, proved by UK_ukpga_2014_21 sch.12 (s.94(6))
+  UK_ukpga_2014_21 s.34(1) feed {~D[2016-09-01], nil}: no_record, proved by UK_ukpga_2014_21 s.94(2)(i)
+  UK_ukpga_2014_21 s.56 feed {~D[2015-01-01], nil}: no_record, proved by UK_ukpga_2014_21 s.94(2)(s)
+  UK_uksi_2012_2079 reg.51 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1)(c)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(1)(c)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(2)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(2)(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3)(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(3)(e) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.52(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(e) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.53(f) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.54 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.54(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.54(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.55 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.55(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.55(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.55(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.55(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.56 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.56(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.56(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.57 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.57(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.57(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.57(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.58 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.58(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.58(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(1)(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(1)(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.59(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.60 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.60(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.60(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.60(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.60(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.61 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.62 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.62(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.62(a)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.62(a)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.62(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.63(e) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3)(c)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(3)(c)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(4)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(4)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(4)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.64(5) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.65(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(4)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(4)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(5) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(5)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.66(5)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(2)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.67(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(2)(a)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(2)(a)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(3)(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.68(3)(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.69 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.70 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.71 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.71(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.71(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(b)(iii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(1)(b)(iv) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(2)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(2)(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.72(5) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.73 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.73(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.73(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.73(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.74(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.75 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.75(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.75(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.75(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.76 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.76(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.76(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.77 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(1)(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(1)(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(2)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(2)(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(4)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(4)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(4)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5)(d) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(5)(e) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.78(6) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.79 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.80 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.80(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.80(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.81(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1)(a)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1)(a)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1)(a)(iii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(2)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(2)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(2)(c) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.82(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.83 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.83(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.83(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.83(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.83(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(1)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(1)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(3) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(3)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(3)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(4) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(4)(a) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(4)(b) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(4)(b)(i) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.84(4)(b)(ii) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.85 feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.85(1) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.85(2) feed {~D[2012-10-01], ~D[2012-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(4)(b)
+  UK_uksi_2012_2079 reg.86 feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(1) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(1)(a) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(1)(b) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(1)(c) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(2) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(2)(a) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(2)(b) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(2)(c) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.86(3) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87 feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(1) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(1)(a) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(1)(b) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(2) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(3) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(4) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(4)(a) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(4)(a)(i) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(4)(a)(ii) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(4)(b) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2012_2079 reg.87(5) feed {~D[2021-10-01], ~D[2021-10-01]}: date, proved by UK_uksi_2012_2079 reg.1(5)
+  UK_uksi_2020_1095 reg.2 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(a)(i) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(a)(ii) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(a)(iii) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(a)(iv) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.2(2)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.3 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(3)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(3)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.4(5) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.6 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.6(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.6(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.6(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.7 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.7(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.7(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.8 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.8(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.8(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.9 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.9(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(3)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(3)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.10(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.12 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.12(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.12(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.13 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.14 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.14(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.14(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.14(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.15 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(2)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(2)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(2)(c) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.16(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1)(c) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1)(d) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(1)(e) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(3)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(3)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(5) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(5)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(5)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(6) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(6)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.17(6)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.18 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.18(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.18(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(1)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(1)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(c) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(d) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(e) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(2)(f) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(3)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.19(3)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.20 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.20(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.20(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.20(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.21 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.21(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.21(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.21(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.21(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.22 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.22(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.22(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.22(2)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.22(2)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23(3)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.23(3)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.24 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25 feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(1) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(1)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(1)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(2) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(3) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(4) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(4)(a) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(4)(b) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(4)(c) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(4)(d) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2020_1095 reg.25(5) feed {~D[2020-10-08], ~D[2020-10-08]}: date, proved by UK_uksi_2020_1095 reg.1(2)(b)
+  UK_uksi_2024_1332 reg.3 feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(1) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(2) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(3) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(3)(a) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(3)(b) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(3)(c) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(a) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(b) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(c) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(c)(i) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(c)(ii) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(c)(iii) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(d) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(e) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(e)(i) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.3(4)(e)(ii) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(a) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(b) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(b)(i) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(b)(ii) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(c) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(c)(i) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(1)(c)(ii) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(2) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(2)(a) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(2)(b) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(2)(c) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(3) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+  UK_uksi_2024_1332 reg.7(4) feed {~D[2024-12-12], ~D[2024-12-12]}: date, proved by UK_uksi_2024_1332 reg.1(3)(b)
+
+differences from the feed by cause (two-way gate): 20 groups
+  the check's laws by feed coverage: the feed holds 151, silent 414 (before 2002: 32 / 142; 2002 on: 119 / 272)
+  647 rows, 29 laws: inserted | feed_only | ours undated: appointed [known: the feed alone dates the insertion (it holds every effect from 2002); the inserting law's commencement is unread or unheld here, so the feed's date stands (Settle 1, Decision 16, Jason 2026-11-22)]
+      UK_anaw_2017_3 s.60(8) own {nil, nil} feed {~D[2018-05-25], ~D[2018-05-25]}
+      UK_asp_2002_3 s.28(3)(a) own {nil, nil} feed {~D[2011-08-15], ~D[2011-08-15]}
+      UK_asp_2005_3 s.11A own {nil, nil} feed {~D[2011-08-15], ~D[2011-08-15]}
+  418 rows, 81 laws: inserted | feed_only | ours undated: no_amending_law [known: the feed alone dates the insertion (it holds every effect from 2002); the inserting law's commencement is unread or unheld here, so the feed's date stands (Settle 1, Decision 16, Jason 2026-11-22)]
+      UK_anaw_2017_3 s.29(1)(a)(i) own {nil, nil} feed {~D[2018-10-11], ~D[2018-10-11]}
+      UK_asp_2002_3 s.67(4)(a) own {nil, nil} feed {~D[2017-04-01], ~D[2017-04-01]}
+      UK_asp_2005_3 s.14(2)(b) own {nil, nil} feed {~D[2013-06-10], ~D[2013-06-10]}
+  384 rows, 2 laws: feed_only | own by_order_partly by by_order | feed full [by law]
+      @ UK_nisi_2006_3336 383 rows [known: the pattern table-row-long-exception is held only where the feed holds the commencement (1 laws), so the feed is the date (RULES `feed-differences-are-patterns-by-feed-coverage`; Jason 2026-11-24, Decision 1 (a)): NISR 2007/194 Sch.1 Pt II, its rows' long exceptions read as the whole item partly, or swallowing the rest of the list; the order is post-2002 and the feed dates them]
+      @ UK_ukpga_2003_37 1 rows [known: the pattern application-with-exception is held only where the feed holds the commencement (1 laws), so the feed is the date (RULES `feed-differences-are-patterns-by-feed-coverage`; Jason 2026-11-24, Decision 1 (a)): s.58(10) by SI 2009/359 art.1(2), "applies in relation to England only except article 2(d) which extends to Scotland only"]
+      UK_nisi_2006_3336 reg.3 own {~D[2007-04-01], nil} feed {~D[2007-04-01], ~D[2007-04-01]}
+      UK_ukpga_2003_37 s.58(10) own {~D[2009-02-25], nil} feed {~D[2009-02-25], ~D[2009-02-25]}
+  297 rows, 21 laws: inserted | feed_only | ours undated: not_reached [known: the feed alone dates the insertion (it holds every effect from 2002); the inserting law's commencement is unread or unheld here, so the feed's date stands (Settle 1, Decision 16, Jason 2026-11-22)]
+      UK_asp_2002_3 s.70(1) own {nil, nil} feed {~D[2023-04-01], ~D[2023-04-01]}
+feed difference groups with no status: 0 (all groups: data/reports/commencement-reader/feed-differences-waste-water-and-climate-2026-11-30.txt)
+the feed yardstick's figures → data/reports/commencement-reader/yardstick/waste-water-and-climate.json (`mix lat.measures --family F`)
+
+6264 changes no other source dates (2632 text changes) — the gap-filler:
+  1575  dated via feed  (text changes 395, of them not in a Schedule or annex 363)
+  1330  undated: appointed  (text changes 1060, of them not in a Schedule or annex 992)
+  989  undated: no_amending_law  (text changes 63, of them not in a Schedule or annex 63)
+  813  dated via note  (text changes 492, of them not in a Schedule or annex 492)
+  523  undated: a_commencement  (text changes 0, of them not in a Schedule or annex 0)
+  431  undated: no_pointer  (text changes 375, of them not in a Schedule or annex 292)
+  361  undated: rules_not_held  (text changes 44, of them not in a Schedule or annex 36)
+  174  undated: not_reached  (text changes 147, of them not in a Schedule or annex 135)
+  43  undated: unread  (text changes 34, of them not in a Schedule or annex 30)
+  20  undated: no_text_rules  (text changes 20, of them not in a Schedule or annex 20)
+  5  undated: provisions_disagree  (text changes 2, of them not in a Schedule or annex 2)
+  undated: a_commencement: by ? ×357, UK_anaw_2017_3 ×130, UK_asc_2024_2 ×31, UK_ukpga_2025_5 ×4, UK_mwa_2010_8 ×1
+  undated: appointed: by UK_ukpga_1994_39 ×307, ? ×255, UK_ukpga_2014_21 ×165, UK_ukpga_1995_25 ×163, UK_ukpga_1990_43 ×46, UK_ukpga_2003_37 ×43
+  undated: no_amending_law: by ? ×989
+  undated: no_pointer: by UK_eudr_2018_851 ×100, UK_eudr_2013_38 ×48, UK_uksi_1991_1333 ×41, UK_eur_2014_660 ×30, UK_eur_2019_888 ×28, UK_asp_2014_3 ×20
+  undated: no_text_rules: by ? ×20
+  undated: not_reached: by ? ×89, UK_ukpga_1992_43 ×24, UK_ukpga_1980_65 ×20, UK_anaw_2016_3 ×17, UK_ukpga_2004_21 ×7, UK_wsi_2012_65 ×7
+  undated: provisions_disagree: by UK_ukpga_1994_39 ×4, UK_ukpga_2003_37 ×1
+  undated: rules_not_held: by UK_ukpga_1996_61 ×87, UK_uksi_2019_123 ×19, ? ×17, UK_uksi_1998_1649 ×13, UK_uksi_1999_672 ×13, UK_uksi_1996_367 ×12
+  undated: unread: by ? ×29, UK_ukpga_1994_21 ×11, UK_ukpga_1987_26 ×3
+
+leftovers reaching the family (words of a commencement statement no rule uses):
+  10  known
+gate report: data/reports/commencement-reader/gate-waste-water-and-climate-2026-11-30.txt
+
+PASS (rows: our faults 0; leftovers not named: 0; stale feed errors: 0)
+
+── Extent reader (mix lat.extent_check) ──
+565 family laws with LAT; 26768 text changes by 1166 amending laws
+laws read 4 at once: 24.1 GB available (6.0 kept), ~1.8 GB a law; 0.9 of 6 cores busy; max 4
+
+1166 amending laws — extent basis:
+    530  powers
+    265  clause
+     97  lists
+     77  stated
+     56  application
+     53  competence
+     50  none: type_not_read
+     34  none: no_powers
+      2  none: no_clause
+      2  none: not_held
+
+our faults (stored extent_rules against the reading now): 0
+
+the laws' own extent sentences left unread (catalogue classes, counted): 146 laws
+    131  unread:not_read
+    100  unread:provision_extent
+     73  unread:provision_application
+     40  unread:in_clause
+     11  unread:other_provision
+      7  unread:list
+      1  unread:list_partial
+
+extent sentences the catalogue misses (the sweep, CV-S05a): 258 in 126 laws; 0 in a form the reader is to read
+     95  noise:other
+     54  noise:instruction
+     37  noise:commencement
+     27  noise:outside_uk
+     26  noise:procedure
+      9  noise:cases
+      7  count:qualified
+      3  noise:modification
+
+26768 text changes — territory from:
+  17702  bound:law
+   5964  none:same
+    783  none:law_no_powers
+    652  territory:law
+    410  none:unread_statement
+    400  none:law_type_not_read
+    385  none:same_or_not_named
+    206  none:competence_only
+    106  territory:feed
+     59  none:no_amending_law
+     57  territory:markup
+     30  none:not_named
+      5  none:law_not_held
+      5  none:provision_not_named
+      4  none:law_no_clause
+
+grouped (CV-S05's table):
+  18354   68.6%  law_text
+   6349   23.7%  follows_enactment
+    163    0.6%  feed_or_markup
+    400    1.5%  law_type_not_read
+    783    2.9%  no_powers
+    410    1.5%  unread_statement
+    206    0.8%  competence_only
+     59    0.2%  no_amending_law
+      4    0.0%  no_clause
+     40    0.1%  other
+
+text changes with no bound, by cause (test/fixtures/extent_patterns/withheld.json): known 301, unreviewed 9
+not named (widest reach first): 9
+     17  none:law_no_powers @ UK_uksi_2019_583  [no status]
+           introduction not held
+      6  none:law_no_powers @ UK_uksi_2007_2903  [no status]
+           no powers clause read in its introduction
+      3  none:unread_statement @ UK_ukpga_2013_22  [no status]
+           s.27: Paragraphs 9A, 9C and 10, as amended by the preceding provisions of this section, extend to Scotland and Northern Ireland (as well as to England and Wales). (unread:other_provision)
+           s.27: Accordingly, in section 111(1) of the Courts Act 2003 (subject to subsections (2) and (3), Act extends to England and Wales only) after “(3)” insert “ and to section 27(13) of the Crime and Cour
+           s.61: Subsection (15) applies to section 43 only so far as the provisions amended extend to England and Wales or apply in relation to service offences. (unread:in_clause)
+           sch.24.para.1: The relevant NCA provisions do not extend to Northern Ireland. (unread:not_read)
+      3  none:law_no_powers @ UK_uksi_1999_416  [no status]
+           introduction not held
+      2  none:law_no_powers @ UK_uksi_1997_2971  [no status]
+           introduction not held
+      2  none:same_or_not_named @ UK_uksi_2017_524  [no status]
+      2  none:same_or_not_named @ UK_uksi_2023_1267  [no status]
+      1  none:same_or_not_named @ UK_ukpga_2003_43  [no status]
+           sch.11: National Health Service (Amendment) Act 1949 (c. 93)11 The National Health Service (Amendment) Act 1949 (which is spent in relation to England and Wales) shall cease to have effect.2 This para
+           sch.14.pt.4: Part 4 Dental and medical services Note: The repeals in this Part of this Schedule to the following enactments extend to England and Wales only— the National Health Service (Amendment) Ac
+      1  none:law_no_powers @ UK_uksi_2009_1890  [no status]
+           no powers clause read in its introduction
+
+FAIL (amending laws: our faults 0; sweep misses 0; no-bound causes not named: 9)
+Extent against the feed (the check of 2026-11-30 13:53:44.031304Z, after the last build):
+    13266   49.6%  agree
+     2578    9.6%  law_wider
+      138    0.5%  law_narrower
+        0    0.0%  overlap
+        2    0.0%  disjoint
+     1413    5.3%  feed_only
+     2310    8.6%  law_only
+     7061   26.4%  neither
+  no bound from the law: 1294 where the feed speaks (known), 6957 where it is silent (the gate's)
+  recorded: data/reports/extent-reader/yardstick/waste-water-and-climate.json
+
+── Amending-law reader (mix lat.amending_check) ──
+565 laws; changes the law's text states: 16551 %{"both" => 14542, "law_text_only" => 2009}
+
+D and L changes by cause (test/fixtures/amendment_patterns/disagreements.json): 813 groups; known 813
+   1130  quote-new-number
+    329  quote-dropped-number
+    283  law text only: substituted words
+    223  no operation from legislation.gov.uk: substituted words
+    128  unjoined
+    119  operation substituted/inserted
+    110  level provision/words
+    107  law text only: repealed provision
+    107  law text only: repealed words
+    102  law text only: inserted words
+     98  operation repealed/repealed_in_part
+     77  law text only: inserted provision
+     68  no operation from legislation.gov.uk: inserted words
+     55  law text only: applied provision
+     55  level words/provision
+     54  law text only: substituted provision
+     16  operation inserted/substituted
+      9  operation repealed/substituted
+      7  operation substituted/repealed
+      3  no operation from legislation.gov.uk: inserted provision
+      3  operation repealed/inserted
+      2  no operation from legislation.gov.uk: repealed provision
+      2  operation substituted/renumbered
+      1  no operation from legislation.gov.uk: repealed words
+      1  operation inserted/renumbered
+      1  operation inserted/repealed
+      1  operation substituted/repealed_in_part
+
+not named (widest reach first): 0
+
+PASS (groups not named: 0)
+
+── Merge (mix lat.merge_check) ──
+565 laws; text changes in a stratum: 17373
+
+merge decisions by cause (test/fixtures/merge/merges.json): 1771 groups; known 1771
+  12016  same amending provision, same operation
+   2169  same effect id
+    777  operation differs
+    722  markup alone
+    636  a joined event lent to a provision its effect doesn't name
+    517  several markup records of one effect
+    199  legislation.gov.uk names no amending provision
+    186  same amending provision, same operation, dates differ
+    154  unjoined
+    153  legacy markup id
+    153  spread: legislation.gov.uk's own effect
+    109  operations differ in legislation.gov.uk: repealed/repealed_in_part
+     92  candidate
+     90  markup alone beside its joined twin
+     85  related amending provision
+     84  two law-text records the feed names together
+     82  several markup records
+     46  operations differ in legislation.gov.uk: inserted/renumbered
+     28  legacy note names the feed's amending provision
+     27  two law-text records
+     22  spread: joined across provisions
+      5  operations differ in legislation.gov.uk: inserted/repealed_in_part
+      2  operations differ in legislation.gov.uk: inserted/repealed
+      2  operations differ in legislation.gov.uk: renumbered/substituted
+      2  related amending provision, dates differ
+      1  law-text copy apart from its joined event
+      1  operations differ in legislation.gov.uk: repealed/substituted
+      1  same effect id, dates differ
+
+not named (widest reach first): 0
+
+PASS (groups not named: 0)
+
+── Evidence (mix lat.evidence_check) ──
+565 laws; 138915 changes; in a stratum: 23587
+
+evidence decisions by cause (test/fixtures/evidence/evidence.json): 506 groups; known 506
+    491  operation: law_text inserted against feed substituted
+    174  operation: law_text inserted against markup substituted
+    143  date: commencement against feed
+    120  operation: law_text substituted against feed inserted
+    109  operation: markup repealed against feed repealed_in_part
+     98  operation: law_text repealed against feed repealed_in_part
+     89  level: law_text provision against feed words
+     81  partial: commencement against feed
+     54  level: markup words against feed provision
+     47  level: law_text words against feed provision
+     46  operation: markup inserted against feed renumbered
+     43  commenced_by: commencement against feed
+     40  by: markup against feed
+     36  operation: markup inserted against feed substituted
+     31  operation: law_text repealed against feed substituted
+     21  level: law_text provision against markup words
+     16  operation: markup substituted against feed inserted
+     12  operation: law_text repealed against markup inserted
+     11  operation: law_text repealed against feed inserted
+     10  level: markup provision against feed words
+      8  operation: law_text substituted against feed repealed
+      8  operation: law_text repealed against markup substituted
+      8  level: law_text words against markup provision
+      8  territory: law_text against markup
+      7  level: commencement provision against markup words
+      5  operation: markup inserted against feed repealed_in_part
+      3  operation: law_text substituted against feed renumbered
+      2  operation: law_text inserted against feed repealed
+      2  operation: markup substituted against feed renumbered
+      1  operation: markup inserted against feed repealed
+      1  operation: law_text inserted against feed renumbered
+      1  operation: markup substituted against feed repealed
+      1  operation: law_text substituted against feed repealed_in_part
+      1  territory: markup against feed
+
+not named (widest reach first): 0
+
+gaps, a value no source claims (attribute, sources the change holds):
+   3497  commenced_by  feed+law_text
+   1954  commenced_by  feed+law_text+markup
+   1001  commenced_by  feed
+    860  commenced_by  feed+law+law_text
+    447  commenced_by  feed+law+markup
+    386  commenced_by  commencement+law_text
+    327  commenced_by  feed+markup
+    314  date  feed
+    275  commenced_by  feed+law+law_text+markup
+    253  commenced_by  feed+law
+    248  date  feed+law_text
+    203  commenced_by  feed+law_text; amending law has no commencement rules
+    164  date  feed+law+law_text
+    141  commenced_by  commencement+feed+law_text+markup
+    115  commenced_by  commencement+feed+law+law_text
+    115  date  commencement+feed+law+law_text
+    107  commenced_by  feed+law+law_text+markup; amending law has no commencement rules
+    100  date  feed+markup
+     97  level  feed+law_text+markup
+     94  commenced_by  markup; amending law has no commencement rules
+     94  date  markup
+     86  commenced_by  feed+law+law_text; amending law has no commencement rules
+     85  commenced_by  feed+markup; amending law has no commencement rules
+     80  commenced_by  commencement+law_text+markup
+     80  commenced_by  feed; amending law has no commencement rules
+     79  commenced_by  commencement+feed+law_text
+     78  commenced_by  commencement+markup
+     78  commenced_by  law_text
+     78  date  law_text
+     62  commenced_by  commencement+feed+law+law_text+markup
+     62  date  commencement+feed+law+law_text+markup
+     58  by  markup
+     55  level  feed+markup
+     30  date  commencement+feed+law_text
+     28  date  commencement+feed+law_text+markup
+     14  commenced_by  feed+law_text+markup; amending law has no commencement rules
+      8  commenced_by  law_text+markup
+      8  date  law_text+markup
+      5  commenced_by  feed+law_text+markup+placement
+      5  level  feed+law+law_text+markup
+      4  date  feed+law_text+markup
+      2  date  feed+law+law_text+markup
+      1  by  feed+markup
+      1  commenced_by  feed+law+law_text+placement
+      1  commenced_by  feed+law_text+placement
+      1  commenced_by  feed+markup+placement
+      1  commenced_by  law_text; amending law has no commencement rules
+      1  date  feed+law+markup
+gaps by attribute (total; amending law has no commencement rules):
+  10319  commenced_by  (670)
+   1248  date  (0)
+    157  level  (0)
+     59  by  (0)
+
+PASS (groups not named: 0)
+
+── Label fold (mix lat.label_check) ──
+laws read 4 at once: 21.4 GB available (6.0 kept), ~1.8 GB a law; 1.2 of 6 cores busy; max 4
+565 laws folded; 108897 rows; not folded: []
+
+label breaches by rule (test/fixtures/label/labels.json): 24 groups; known 24
+
+not named (widest reach first): 0
+
+gaps, a value no source gives (rows):
+   7087  undated_change
+   7435  undated_start
+
+PASS (groups not named: 0)
+
+── Checked rows (mix lat.label_checked) ──
+744 checked rows: %{known: 47, match: 645, changed: 51, upstream: 1}
+NOT PASSED
+
+── Stale laws (mix lat.stale) ──
+parser 4cf7d6e7fbc2, labels 5bb033e1330b: 1117 stale laws (switched families: 0 of 527)
+  labels_version: 1117
+  parser_version: 552
+
+change register, code f2a33ce76513: 169 of 1261 built laws stale (16 built with no changes)
+  code_version: 169
+  law_text: 7
+  amendment_rules: 70
+  commencement_rules: 2
+  extent_rules: 64
+  legislation_gov_uk_errors: 169
+  commencement_reader: 146  (fix: mix lat.commencement (the mode that wrote them), then build)
+  extent_reader: 99  (fix: mix lat.reread --family F, or mix lat.amending --extents --stale (laws on old code, or not read: their text held, no extent_rules), then build)
+    the extent readings behind it: 919 amending laws on old reader code, 108 not read (`mix lat.amending --extents --stale`)
+  amending_reader: 64  (fix: mix lat.reread --family F, or mix lat.amending --read --stale [--family F] (amending laws not read, on old reader code or other text, or not read for the law), then build)
+    the amending laws behind it: 4 not read, 288 on old reader code or other text, 0 not read for a built law (`mix lat.amending --read --stale`)
+  laws holding LAT with no build: 383
+
+Waste, Water and Climate: 565 stale laws (LAT or labels 565, change register 0)
+
+Label fold's close, Waste, Water and Climate:
+  FAIL  Sources (19 failing; owned by the Sources step)
+  PASS  Feed reader
+  PASS  Markup reader
+  PASS  Commencement reader
+  FAIL  Extent reader (9 failing; owned by the Extent reader step)
+  PASS  Amending-law reader
+  PASS  Merge
+  PASS  Evidence
+  PASS  Label fold
+  FAIL  Checked rows (51 failing; parked with the step whose change moved them (traced with --list))
+  FAIL  Stale laws (565 failing; fix by the reasons above: re-parse (LAT parser), re-read (the reader), rebuild (Store and build))
+
+lat-change-pipeline/2026-11-30-waste-water-and-climate-label-fold.md
+Bugs by owner:
+  This step, fixed (6):
+    - section-not-partial-from-its-subsections
+    - container-in-force-before-its-rows
+    - partial-only-repeal-folded-as-whole
+    - revival-after-territorial-ending
+    - parts-commencement-drops-made-period
+    - gate-checks-inexact
+  This step, left open (1):
+    - devolved-insertion-reaches-other-version (8 rows, kept as named limits (the old label is better))
+  Passed to other steps (5):
+    - Commencement reader: clause-exception-not-reaching-lower-rows (181 changes in 1 law)
+    - Evidence: feed-date-before-amender-made (86 rows, 14 changes store-wide)
+    - Sources: ni-order-commencement-orders-not-held (7 laws, 239 rows (named known: a gap))
+    - Switch-over: checked-row-against-parts-rule (1 checked row)
+    - Switch-over: checked-row-source-dropped (2 checked rows)
+  Inherited from other steps (4):
+    - Sources (19 failing)
+    - Extent reader (9 failing)
+    - Checked rows (51 failing)
+    - Stale laws (565 failing)
+
+FAIL (step close)
+exit 1

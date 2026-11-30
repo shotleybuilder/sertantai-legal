@@ -1,0 +1,75 @@
+=== occupational 12:50:19
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+laws read 4 at once: 25.0 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.8 of 6 cores busy; max 4
+149 laws folded; 20371 rows; not folded: []
+
+S shapes (rows):
+  15745  prospective
+  3512  text_change
+  3421  ancestor
+  2271  undated_start
+  1693  repealed
+  1238  territory_narrowed
+  917  partial
+  787  version
+  377  undated_change
+  374  several_laws
+  71  parts
+  12  in_force_for
+  1  renumbered
+
+T differences from today (rows):
+  1825  no_today
+  1640  in_force_from+territory
+  748  changed_by
+  672  history
+  28  status+in_force_from
+  21  in_force_from
+  5  status
+  4  changed_by+territory
+  2  status+in_force_from+territory
+  1  in_force_from+changed_by+territory
+
+current status (rows):
+  18612  in_force
+  1183  repealed_saved
+  507  repealed
+  69  in_force_partial
+
+timeline rows: 39008 periods, 0 breaking the table's rules
+  by rule:
+
+side by side (rows): 20371 = 15425 agree + 2449 differ today + 672 differ only in history + 1825 no stored timeline
+
+gaps, a value no source gives (rows):
+  2271  undated_start
+  377  undated_change
+
+label breaches by rule (test/fixtures/label/labels.json): 5 groups; known 5
+
+every group (widest reach first): 5
+     20  legacy_unconfirmed @ UK_ukpga_1974_37  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1974_37:s.28(10)[E+W]: inserted 1988-03-15 by UK_ukpga_1988_4, period from 1974-07-31
+           UK_ukpga_1974_37:s.28(10)[NI]: inserted 1988-03-15 by UK_ukpga_1988_4, period from 1974-07-31
+           UK_ukpga_1974_37:s.28(10)[S]: inserted 1988-03-15 by UK_ukpga_1988_4, period from 1974-07-31
+           UK_ukpga_1974_37:s.30(1): inserted 1975-11-12 by UK_ukpga_1975_71, period from 1974-07-31
+           UK_ukpga_1974_37:s.30(2): inserted 1975-11-12 by UK_ukpga_1975_71, period from 1974-07-31
+           UK_ukpga_1974_37:s.30(3)(a): inserted 1975-11-12 by UK_ukpga_1975_71, period from 1974-07-31
+      2  legacy_unconfirmed @ UK_nisi_1997_1774  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_nisi_1997_1774:reg.7(3)(a): inserted 2000-11-23 by UK_ukpga_2000_32, period from 1997-07-22
+           UK_nisi_1997_1774:reg.7(3)(aa): inserted 2000-11-23 by UK_ukpga_2000_32, period from 1997-07-22
+      1  legacy_unconfirmed @ UK_apni_1957_25  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_apni_1957_25:s.4(8): inserted 2001-05-11 by UK_ukpga_2001_10, period from 1957-12-12
+      1  legacy_unconfirmed @ UK_ukpga_1961_34  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1961_34:s.182(9): inserted 1975-01-01 by UK_uksi_1974_1941, period from 1961-06-22
+      1  legacy_unconfirmed @ UK_ukpga_1963_41  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1963_41:s.4(4): inserted 1975-01-01 by UK_uksi_1974_1943, period from 1963-07-31
+
+gaps, a value no source gives (rows):
+    377  undated_change
+   2271  undated_start
+
+PASS (groups not named: 0)
+exit 0 12:51:14

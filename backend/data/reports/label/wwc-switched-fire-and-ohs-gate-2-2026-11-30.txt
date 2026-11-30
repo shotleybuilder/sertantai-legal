@@ -1,0 +1,106 @@
+=== fire 12:40:13
+[warning] [ActorDictionary] Zenoh unavailable ({:exit, "{:noproc, {GenServer, :call, [SertantaiLegal.Zenoh.Session, :session_id, 5000]}}"}), loading snapshot
+[info] [ActorDictionary] Loaded 228 actors from snapshot
+[debug] [ActorDictionary] Zenoh not running, subscription deferred
+laws read 4 at once: 25.0 GB available under the cgroup's limit (6.0 kept), ~1.8 GB a law; 0.3 of 6 cores busy; max 4
+139 laws folded; 27206 rows; not folded: []
+
+S shapes (rows):
+  19570  prospective
+  5081  text_change
+  3540  ancestor
+  2422  undated_start
+  1222  partial
+  1054  undated_change
+  1027  version
+  975  territory_narrowed
+  721  repealed
+  663  in_force_for
+  237  applied
+  164  several_laws
+  14  renumbered
+  5  parts
+
+T differences from today (rows):
+  2918  changed_by
+  932  no_today
+  694  in_force_from+territory
+  280  history
+  102  status
+  36  status+in_force_from
+  33  in_force_from
+  13  territory
+  11  status+in_force_from+changed_by
+  9  status+in_force_from+territory
+  6  status+territory
+  1  changed_by+territory
+  1  in_force_from+changed_by
+  1  status+changed_by+territory
+
+current status (rows):
+  25621  in_force
+  751  prospective
+  425  repealed
+  296  repealed_saved
+  113  in_force_partial
+
+timeline rows: 49888 periods, 0 breaking the table's rules
+  by rule:
+
+side by side (rows): 27206 = 22169 agree + 3825 differ today + 280 differ only in history + 932 no stored timeline
+
+gaps, a value no source gives (rows):
+  2422  undated_start
+  1054  undated_change
+
+label breaches by rule (test/fixtures/label/labels.json): 7 groups; known 7
+
+every group (widest reach first): 7
+     19  legacy_unconfirmed @ UK_ukpga_1962_58  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1962_58:s.12(5)(a): inserted 1999-04-03 by UK_uksi_1999_742, period from 1962-08-01
+           UK_ukpga_1962_58:s.12(5)(b): inserted 1999-04-03 by UK_uksi_1999_742, period from 1962-08-01
+           UK_ukpga_1962_58:s.12(5): inserted 1999-04-03 by UK_uksi_1999_742, period from 1962-08-01
+           UK_ukpga_1962_58:s.12(5A): inserted 1999-04-03 by UK_uksi_1999_742, period from 1962-08-01
+           UK_ukpga_1962_58:s.16(1): inserted 1991-10-21 by UK_ukpga_1991_22, period from 1962-08-01
+           UK_ukpga_1962_58:s.16(2)(a): inserted 1991-10-21 by UK_ukpga_1991_22, period from 1962-08-01
+     15  legacy_unconfirmed @ UK_ukpga_1954_70  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1954_70:s.152(1)(d): inserted 1975-01-01 by UK_uksi_1974_2013, period from 1954-11-25
+           UK_ukpga_1954_70:s.152(4)(c): inserted 1975-01-01 by UK_uksi_1974_2013, period from 1954-11-25
+           UK_ukpga_1954_70:s.156(c): inserted 1975-01-01 by UK_uksi_1974_2013, period from 1954-11-25
+           UK_ukpga_1954_70:s.157(d): inserted 1975-01-01 by UK_uksi_1974_2013, period from 1954-11-25
+           UK_ukpga_1954_70:s.182(3)(a): inserted 1993-10-01 by UK_uksi_1993_1897, period from 1954-11-25
+           UK_ukpga_1954_70:s.80(a): inserted 1993-10-01 by UK_uksi_1993_1897, period from 1954-11-25
+     13  legacy_unconfirmed @ UK_ukpga_1875_17  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1875_17:s.115: inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+           UK_ukpga_1875_17:s.34(1): inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+           UK_ukpga_1875_17:s.34(10): inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+           UK_ukpga_1875_17:s.34(11): inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+           UK_ukpga_1875_17:s.34(2): inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+           UK_ukpga_1875_17:s.34(3): inserted 1987-06-01 by UK_uksi_1987_37, period from 1875-06-14
+      8  no_made_period @ UK_asp_2012_8  [known: the made period (2012-08-07 to 2012-08-08) is dropped where an order commencing the row after its start reaches it (Label.Made.dated_otherwise?/3): ss.101, 113, 117, 122 are partly in force from 2012-08-08 by the Act's own s.129(1), wholly from 2013-04-01 by SSI 2013/51, and those periods are right; 9 rows in 1 law, below the triage size (Fire and OH&S: Label fold, Decision 1 a)]
+           UK_asp_2012_8:s.101: made 2012-08-07, first period in_force_partial from 2012-08-08
+           UK_asp_2012_8:s.122: made 2012-08-07, first period in_force_partial from 2012-08-08
+           UK_asp_2012_8:s.2(1): made 2012-08-07, first period in_force_partial from 2012-08-08
+           UK_asp_2012_8:s.2: made 2012-08-07, first period in_force_partial from 2012-08-08
+           UK_asp_2012_8:s.40: made 2012-08-07, first period in_force_partial from 2012-08-08
+           UK_asp_2012_8:s.84(2): made 2012-08-07, first period in_force_partial from 2012-08-08
+      6  legacy_unconfirmed @ UK_ukpga_1883_3  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1883_3:s.2: inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+           UK_ukpga_1883_3:s.3(1)(a): inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+           UK_ukpga_1883_3:s.3(1)(b): inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+           UK_ukpga_1883_3:s.3(1): inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+           UK_ukpga_1883_3:s.3(2): inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+           UK_ukpga_1883_3:s.3: inserted 1975-08-07 by UK_ukpga_1975_59, period from 1883-04-10
+      3  legacy_unconfirmed @ UK_nisi_1992_1728  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_nisi_1992_1728:reg.3(3)(b): inserted 1998-06-11 by UK_ukpga_1998_17, period from 1992-07-15
+           UK_nisi_1992_1728:reg.3(4A): inserted 1998-06-11 by UK_ukpga_1998_17, period from 1992-07-15
+           UK_nisi_1992_1728:reg.3(5)(d): inserted 1998-06-11 by UK_ukpga_1998_17, period from 1992-07-15
+      1  legacy_unconfirmed @ UK_ukpga_1969_10  [known: by design, listed apart (LabelRules.informational/0): a period before an insertion only legacy markup claims, which the fold doesn't trust (RULES.md legacy-markup-alone-never-moves-it)]
+           UK_ukpga_1969_10:s.28: inserted 1991-07-01 by UK_uksi_1991_724, period from 1969-03-27
+
+gaps, a value no source gives (rows):
+   1054  undated_change
+   2422  undated_start
+
+PASS (groups not named: 0)
+exit 0 12:41:33

@@ -1,0 +1,192 @@
+💙 FIRE|in_force|6310
+💙 FIRE|in_force_partial|92
+💙 FIRE|repealed|60
+💙 FIRE|repealed_saved|10
+💙 FIRE: Dangerous and Explosive Substances|in_force|10342
+💙 FIRE: Dangerous and Explosive Substances|in_force_partial|18
+💙 FIRE: Dangerous and Explosive Substances|repealed|171
+💙 FIRE: Dangerous and Explosive Substances|repealed_saved|136
+💙 FOOD|in_force|1473
+💙 FOOD|repealed|31
+💙 FOOD|repealed_saved|10
+💙 HEALTH: Coronavirus|in_force|957
+💙 HEALTH: Coronavirus|prospective|9
+💙 HEALTH: Coronavirus|repealed|39
+💙 HEALTH: Coronavirus|repealed_saved|57
+💙 HEALTH: Drug & Medicine Safety|in_force|1932
+💙 HEALTH: Drug & Medicine Safety|prospective|13
+💙 HEALTH: Drug & Medicine Safety|repealed|74
+💙 HEALTH: Public|in_force|8547
+💙 HEALTH: Public|in_force_partial|140
+💙 HEALTH: Public|prospective|329
+💙 HEALTH: Public|repealed|273
+💙 HEALTH: Public|repealed_saved|151
+💙 OH&S: Gas & Electrical Safety|in_force|1998
+💙 OH&S: Gas & Electrical Safety|repealed|2
+💙 OH&S: Gas & Electrical Safety|repealed_saved|13
+💙 OH&S: Mines & Quarries|in_force|2681
+💙 OH&S: Mines & Quarries|prospective|751
+💙 OH&S: Mines & Quarries|repealed|299
+💙 OH&S: Mines & Quarries|repealed_saved|72
+💙 OH&S: Occupational / Personal Safety|in_force|16781
+💙 OH&S: Occupational / Personal Safety|in_force_partial|65
+💙 OH&S: Occupational / Personal Safety|repealed|518
+💙 OH&S: Occupational / Personal Safety|repealed_saved|1182
+💙 OH&S: Offshore Safety|in_force|3194
+💙 OH&S: Offshore Safety|in_force_partial|3
+💙 OH&S: Offshore Safety|repealed|58
+💙 OH&S: Offshore Safety|repealed_saved|64
+💙 PUBLIC|in_force|3696
+💙 PUBLIC|in_force_partial|151
+💙 PUBLIC|prospective|348
+💙 PUBLIC|repealed|62
+💙 PUBLIC|repealed_saved|44
+💙 PUBLIC: Building Safety|in_force|16583
+💙 PUBLIC: Building Safety|in_force_partial|145
+💙 PUBLIC: Building Safety|prospective|2119
+💙 PUBLIC: Building Safety|repealed|187
+💙 PUBLIC: Building Safety|repealed_saved|85
+💙 PUBLIC: Consumer / Product Safety|in_force|17537
+💙 PUBLIC: Consumer / Product Safety|in_force_partial|118
+💙 PUBLIC: Consumer / Product Safety|prospective|391
+💙 PUBLIC: Consumer / Product Safety|repealed|108
+💙 PUBLIC: Consumer / Product Safety|repealed_saved|168
+💙 PUBLIC: Data|in_force|8846
+💙 PUBLIC: Data|in_force_partial|131
+💙 PUBLIC: Data|prospective|86
+💙 PUBLIC: Data|repealed|91
+💙 PUBLIC: Data|repealed_saved|58
+💙 TRANSPORT: Air Safety|in_force|9497
+💙 TRANSPORT: Air Safety|prospective|4
+💙 TRANSPORT: Air Safety|repealed|106
+💙 TRANSPORT: Air Safety|repealed_saved|87
+💙 TRANSPORT: Maritime Safety|in_force|23723
+💙 TRANSPORT: Maritime Safety|in_force_partial|2
+💙 TRANSPORT: Maritime Safety|prospective|57
+💙 TRANSPORT: Maritime Safety|repealed|387
+💙 TRANSPORT: Maritime Safety|repealed_saved|116
+💙 TRANSPORT: Rail Safety|in_force|4907
+💙 TRANSPORT: Rail Safety|in_force_partial|10
+💙 TRANSPORT: Rail Safety|prospective|1
+💙 TRANSPORT: Rail Safety|repealed|71
+💙 TRANSPORT: Rail Safety|repealed_saved|4
+💙 TRANSPORT: Road Safety|in_force|11424
+💙 TRANSPORT: Road Safety|in_force_partial|217
+💙 TRANSPORT: Road Safety|prospective|227
+💙 TRANSPORT: Road Safety|repealed|281
+💙 TRANSPORT: Road Safety|repealed_saved|158
+💚 AGRICULTURE|in_force|260
+💚 AGRICULTURE|repealed|45
+💚 AGRICULTURE|repealed_saved|4
+💚 AGRICULTURE: Pesticides|in_force|266
+💚 AGRICULTURE: Pesticides|repealed|16
+💚 AIR QUALITY|in_force|3900
+💚 AIR QUALITY|prospective|12
+💚 AIR QUALITY|repealed|85
+💚 AIR QUALITY|repealed_saved|1
+💚 ANIMALS & ANIMAL HEALTH|in_force|782
+💚 ANIMALS & ANIMAL HEALTH|repealed|10
+💚 ANIMALS & ANIMAL HEALTH|repealed_saved|32
+💚 BUILDINGS|in_force|1431
+💚 BUILDINGS|in_force_partial|64
+💚 BUILDINGS|repealed|29
+💚 BUILDINGS|repealed_saved|16
+💚 CLIMATE CHANGE|in_force|18691
+💚 CLIMATE CHANGE|in_force_partial|215
+💚 CLIMATE CHANGE|prospective|39
+💚 CLIMATE CHANGE|repealed|1120
+💚 CLIMATE CHANGE|repealed_saved|1299
+💚 ENERGY|in_force|29917
+💚 ENERGY|in_force_partial|211
+💚 ENERGY|prospective|105
+💚 ENERGY|repealed|372
+💚 ENERGY|repealed_saved|80
+💚 ENVIRONMENTAL PROTECTION|in_force|31846
+💚 ENVIRONMENTAL PROTECTION|in_force_partial|1702
+💚 ENVIRONMENTAL PROTECTION|prospective|363
+💚 ENVIRONMENTAL PROTECTION|repealed|683
+💚 ENVIRONMENTAL PROTECTION|repealed_saved|299
+💚 FISHERIES & FISHING|in_force|1992
+💚 FISHERIES & FISHING|repealed|365
+💚 FISHERIES & FISHING|repealed_saved|10
+💚 GMOs|in_force|662
+💚 GMOs|in_force_partial|381
+💚 GMOs|repealed|13
+💚 HISTORIC ENVIRONMENT|in_force|2685
+💚 HISTORIC ENVIRONMENT|prospective|11
+💚 HISTORIC ENVIRONMENT|repealed|2
+💚 MARINE & RIVERINE|in_force|9082
+💚 MARINE & RIVERINE|in_force_partial|1
+💚 MARINE & RIVERINE|repealed|20
+💚 MARINE & RIVERINE|repealed_saved|24
+💚 NOISE|in_force|2220
+💚 NOISE|repealed|21
+💚 NOISE|repealed_saved|4
+💚 NUCLEAR & RADIOLOGICAL|in_force|3948
+💚 NUCLEAR & RADIOLOGICAL|in_force_partial|5
+💚 NUCLEAR & RADIOLOGICAL|prospective|4
+💚 NUCLEAR & RADIOLOGICAL|repealed|52
+💚 NUCLEAR & RADIOLOGICAL|repealed_saved|9
+💚 OIL & GAS - OFFSHORE - PETROLEUM|in_force|296
+💚 OIL & GAS - OFFSHORE - PETROLEUM|repealed|1
+💚 PLANNING & INFRASTRUCTURE|in_force|10205
+💚 PLANNING & INFRASTRUCTURE|in_force_partial|72
+💚 PLANNING & INFRASTRUCTURE|prospective|402
+💚 PLANNING & INFRASTRUCTURE|repealed|138
+💚 PLANNING & INFRASTRUCTURE|repealed_saved|68
+💚 PLANT HEALTH|in_force|1530
+💚 PLANT HEALTH|in_force_partial|1
+💚 PLANT HEALTH|repealed|93
+💚 PLANT HEALTH|repealed_saved|16
+💚 POLLUTION|in_force|6846
+💚 POLLUTION|in_force_partial|24
+💚 POLLUTION|prospective|67
+💚 POLLUTION|repealed|397
+💚 POLLUTION|repealed_saved|34
+💚 TOWN & COUNTRY PLANNING|in_force|24291
+💚 TOWN & COUNTRY PLANNING|in_force_partial|737
+💚 TOWN & COUNTRY PLANNING|repealed|448
+💚 TOWN & COUNTRY PLANNING|repealed_saved|781
+💚 TRANSPORT|in_force|148
+💚 TRANSPORT|repealed|16
+💚 TRANSPORT: Aviation|in_force|155
+💚 TRANSPORT: Harbours & Shipping|in_force|28
+💚 TRANSPORT: Harbours & Shipping|repealed|1
+💚 TRANSPORT: Railways & Rail Transport|in_force|511
+💚 TRANSPORT: Railways & Rail Transport|repealed|13
+💚 TRANSPORT: Roads & Vehicles|in_force|2146
+💚 TRANSPORT: Roads & Vehicles|repealed|155
+💚 TRANSPORT: Roads & Vehicles|repealed_saved|9
+💚 TREES: Forestry & Timber|in_force|750
+💚 TREES: Forestry & Timber|repealed|55
+💚 TREES: Forestry & Timber|repealed_saved|4
+💚 WASTE|in_force|20608
+💚 WASTE|in_force_partial|9
+💚 WASTE|prospective|400
+💚 WASTE|repealed|389
+💚 WASTE|repealed_saved|40
+💚 WATER & WASTEWATER|in_force|39632
+💚 WATER & WASTEWATER|in_force_partial|742
+💚 WATER & WASTEWATER|prospective|217
+💚 WATER & WASTEWATER|repealed|967
+💚 WATER & WASTEWATER|repealed_saved|113
+💚 WILDLIFE & COUNTRYSIDE|in_force|10773
+💚 WILDLIFE & COUNTRYSIDE|in_force_partial|9
+💚 WILDLIFE & COUNTRYSIDE|prospective|32
+💚 WILDLIFE & COUNTRYSIDE|repealed|128
+💚 WILDLIFE & COUNTRYSIDE|repealed_saved|82
+💜 HR: Employment|in_force|11140
+💜 HR: Employment|in_force_partial|496
+💜 HR: Employment|prospective|163
+💜 HR: Employment|repealed|192
+💜 HR: Employment|repealed_saved|112
+💜 HR: Insurance / Compensation / Wages / Benefits|in_force|133
+💜 HR: Insurance / Compensation / Wages / Benefits|repealed|29
+💜 HR: Working Time|in_force|658
+💜 HR: Working Time|repealed|10
+💜 HR: Working Time|repealed_saved|7
+|in_force|17591
+|in_force_partial|255
+|prospective|255
+|repealed|504
+|repealed_saved|256
