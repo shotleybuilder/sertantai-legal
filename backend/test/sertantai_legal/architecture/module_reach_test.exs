@@ -10,10 +10,11 @@ defmodule SertantaiLegal.ModuleReachTest do
   test "every module in a file is followed, not only the last" do
     {:ok, mods} = :application.get_key(:sertantai_legal, :modules)
     known = MapSet.new(mods)
+    cwd = File.cwd!()
 
     by_file =
       mods
-      |> Enum.group_by(&ModuleReach.source/1)
+      |> Enum.group_by(&ModuleReach.source(&1, cwd))
       |> Enum.filter(fn {f, ms} -> String.starts_with?(f, "lib/") and length(ms) > 1 end)
 
     assert by_file != []
@@ -22,19 +23,19 @@ defmodule SertantaiLegal.ModuleReachTest do
       for {file, ms} <- by_file,
           reach = ModuleReach.reach([file]),
           m <- ms,
-          f <- direct_files(m, known),
+          f <- direct_files(m, known, cwd),
           not MapSet.member?(reach, f),
           do: {file, inspect(m), f}
 
     assert missed == []
   end
 
-  defp direct_files(mod, known) do
+  defp direct_files(mod, known, cwd) do
     {:ok, {_, [atoms: atoms]}} = :beam_lib.chunks(:code.which(mod), [:atoms])
 
     for {_, a} <- atoms,
         MapSet.member?(known, a),
-        f = ModuleReach.source(a),
+        f = ModuleReach.source(a, cwd),
         String.starts_with?(f, "lib/"),
         uniq: true,
         do: f
