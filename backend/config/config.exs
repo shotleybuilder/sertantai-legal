@@ -12,6 +12,11 @@ config :sertantai_legal,
   ash_domains: [SertantaiLegal.Api],
   generators: [timestamp_type: :utc_datetime]
 
+# Ash 3.38 requires the string length count be named. :mixed keeps the
+# behaviour legal had before the upgrade (graphemes in Elixir, the data
+# layer's own count in atomic updates), so the upgrade changes no validation.
+config :ash, default_string_length_count: :mixed
+
 # The families whose labels come from the change vocabulary (CV-06,
 # `ChangeVocabulary.LabelSwitch`): every other law keeps the change
 # register's. Set when a family's switch-over is applied, with Jason's

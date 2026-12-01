@@ -37,7 +37,7 @@ defmodule SertantaiLegal.MixProject do
       {:usage_rules, "~> 0.1", only: [:dev]},
       {:tidewave, "~> 0.6", only: [:dev]},
       {:yaml_elixir, "~> 2.11"},
-      {:phoenix, "~> 1.7.21"},
+      {:phoenix, "~> 1.8.17"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.14"},
       {:postgrex, ">= 0.0.0"},
@@ -53,8 +53,8 @@ defmodule SertantaiLegal.MixProject do
       {:oban, "~> 2.18"},
 
       # Ash Framework
-      {:ash, "~> 3.0"},
-      {:ash_postgres, "~> 2.0"},
+      {:ash, "~> 3.38"},
+      {:ash_postgres, "~> 2.16"},
       {:ash_phoenix, "~> 2.0"},
       {:ash_json_api, "~> 1.0"},
 
@@ -62,7 +62,7 @@ defmodule SertantaiLegal.MixProject do
       {:picosat_elixir, "~> 0.2"},
 
       # JWT validation
-      {:jose, "~> 1.11"},
+      {:jose, "~> 1.11.13"},
 
       # CSV parsing (for data import scripts)
       {:nimble_csv, "~> 1.2"},
@@ -83,7 +83,7 @@ defmodule SertantaiLegal.MixProject do
       {:rustler, "~> 0.38", optional: true, override: true},
 
       # Scraper dependencies
-      {:req, "~> 0.5"},
+      {:req, "~> 0.7.5"},
       {:floki, "~> 0.36"},
       {:sweet_xml, "~> 0.7"},
 
