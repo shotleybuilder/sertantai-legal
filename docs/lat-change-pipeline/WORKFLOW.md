@@ -903,7 +903,7 @@ There is no agent check: the conversion is a fixed mapping under unit tests (`la
 
 ## How a step is run
 
-This is the process drawn up in the retrospective after OH&S (2026-11-03). The `session-start` command (step session) and each check skill carry it.
+This is the process drawn up in the retrospective after OH&S (2026-11-03). The "Step session" and "Step close" in `.claude/session-profile.md` (read by `/sertantai:session-start` and `/sertantai:session-close`) and each check skill carry it.
 
 **1. Plan mode first.** Before any work, the step is planned in plan mode and Jason approves the plan. The plan states:
 - the **aim**, in one sentence tied to [AIMS.md](AIMS.md);
@@ -998,13 +998,13 @@ Session files: `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>
   - bugs owned outside the pipeline (Register, fractalaw, Definitions, LAT parser, the old label path) go to their own sessions.
 - **The agent check** (Decision 4): one read-only pass over 50 seeded switched rows (seed 1202), its findings parked by owner for round 4.
 
-**Models per part** (Claude Model Plan, 2026-11-13, Decisions 1–4; this replaces the Label-fold-only pilot). Opus 5.5 is the session: the plan, Jason's decisions, the pass/fail verdict and the small fixes. The other parts go to named agents in `.claude/agents/`, each with its model fixed in its file:
+**Models per part** (Claude Model Plan, 2026-11-13, Decisions 1–4; this replaces the Label-fold-only pilot). Opus 5.5 is the session: the plan, Jason's decisions, the pass/fail verdict and the small fixes. The other parts go to named agents, each with its model fixed in its file: legal's own in `.claude/agents/`, the fleet's shared ones from the hub's devkit plugin (`sertantai:*`, since 2026-12-01, #205):
 
 | Part | Agent (model) | Steps |
 |---|---|---|
 | A misread's cause, its test and its fix | `fixer` (Fable) | Commencement reader, Amending-law reader, Feed reader, Extent reader, Label fold |
-| A long run's output summarised (gate, dump, preview, step close, pre-flight) | `summariser` (Haiku) | every step |
-| Paperwork: todos, the meta row, bug entries, the index, commits by path (never a push) | `clerk` (Sonnet) | every step |
+| A long run's output summarised (gate, dump, preview, step close, pre-flight) | `sertantai:summariser` (Haiku) | every step |
+| Large paperwork from dictation (never git: the session commits by path and rebuilds the index, Jason 2026-12-01) | `sertantai:clerk` (Sonnet) | when a doc is long |
 | A plan or document reviewed | `reviewer` (Fable) | when a review is asked for |
 
 These five steps hold 66 of the pipeline's 83 open bugs (2026-11-13) and EP's riskiest fixes by reach. The other nine steps fix what they find in the session.

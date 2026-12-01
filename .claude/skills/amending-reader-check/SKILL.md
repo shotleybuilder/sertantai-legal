@@ -6,7 +6,7 @@ description: The LAT Change Pipeline's amending-law reader acceptance check for 
 > **LAT Change Pipeline — step: Amending-law reader.** Where it sits, its inputs, outputs and pass rule: `docs/lat-change-pipeline/WORKFLOW.md`. Terms and former codes (CV-…): `docs/lat-change-pipeline/GLOSSARY.md`.
 >
 > **Process (retrospective, 2026-11-03):**
-> - Plan the step in plan mode first, with its pass rule fixed and golden frozen (`session-start`, step session).
+> - Plan the step in plan mode first, with its pass rule fixed and golden frozen (`/sertantai:session-start`, the profile's Step session).
 > - The check is code first: table rules, checked-row fixtures, pattern catalogues, golden from inputs.
 > - **No agent QA or testing in a step** (Jason 2026-11-13). The pass is code alone: gates, catalogues, checked rows, golden from inputs. Whether an agent helps a family's final QA is decided at its retrospective. Any agent prompt below is history only; never run it in a step.
 > - Bugs in another step's code are raised with `bug-raise` and parked, never fixed here.
@@ -69,7 +69,7 @@ Every step is a tested task; no scratch scripts. Ask Jason before the runs that 
 
 **Settle: one write after the last reader commit.** `mix lat.reread --family "F" --run --tag T` again (restore point first), golden from inputs (`--golden --workers 1`) at **every** Settle, then the gate again: name any new group, and read the switched families' gates (a shared reader edit reaches them; rebuild them in the same write). No reader commit after the last write: any edit under `ReaderVersion` stales every amending law again.
 
-**Check and close.** `mix lat.step_close --family "F" --step "Amending-law reader"` (session-close, step 6b).
+**Check and close.** `mix lat.step_close --family "F" --step "Amending-law reader"` (`/sertantai:session-close`, the profile's Step close).
 
 **Pass** (Decision 1, Jason 2026-11-06, Maritime Safety: Amending-law reader; by coverage, 2026-11-26):
 - the read pass is current (`lat.stale --family F` shows no `:amending_reader`);

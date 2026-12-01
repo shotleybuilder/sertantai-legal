@@ -2,7 +2,7 @@
 
 For an implementation plan, or a session's Todo plus its build notes, before building starts.
 
-**Session docs grow as work goes** (`session-start.md`: lean at creation). So for a session, check the Todo as a whole only for scope and order. Hold each item to the full standard before that item is built: its design section, files and done check must exist by then. Items not yet reached that are only named are not findings.
+**Session docs grow as work goes** (`.claude/sessions/README.md`: lean at creation). So for a session, check the Todo as a whole only for scope and order. Hold each item to the full standard before that item is built: its design section, files and done check must exist by then. Items not yet reached that are only named are not findings.
 
 ## Rule
 

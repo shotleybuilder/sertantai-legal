@@ -6,7 +6,7 @@ description: The LAT Change Pipeline's measures for one family. It prints every 
 > **LAT Change Pipeline — step: Measures.** Where it sits, its inputs, outputs and pass rule: `docs/lat-change-pipeline/WORKFLOW.md`. Terms and former codes (CV-…): `docs/lat-change-pipeline/GLOSSARY.md`.
 >
 > **Process (retrospective, 2026-11-03):**
-> - Plan the step in plan mode first, with its pass rule fixed and golden frozen (`session-start`, step session).
+> - Plan the step in plan mode first, with its pass rule fixed and golden frozen (`/sertantai:session-start`, the profile's Step session).
 > - The check is code first: table rules, checked-row fixtures, pattern catalogues, golden from inputs.
 > - **No agent QA or testing in a step** (Jason 2026-11-13). The pass is code alone: gates, catalogues, checked rows, golden from inputs. Whether an agent helps a family's final QA is decided at its retrospective. Any agent prompt below is history only; never run it in a step.
 > - Bugs in another step's code are raised with `bug-raise` and parked, never fixed here.

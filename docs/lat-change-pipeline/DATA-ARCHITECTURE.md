@@ -243,7 +243,7 @@ For scale: the whole public schema is 7,743 MB; the snapshots are two thirds of 
 
 1. **One schema.** Every in-DB copy goes into a schema named `restore` (`restore.<tag>__<table>`), never into `public`. Code that makes copies (`LatReparse` and the live tasks) takes the schema from one helper.
 2. **A registry.** A table `restore.points`, with one row per copy: `tag`, `copy`, `source`, `rows`, `taken_at`, `session`, `nas_path`, `dropped_at` (migration 20261111150000). The helper writes it. `nas-backup.sh --tables --tag` does not yet write a row.
-3. **NAS first, then drop.** At session close, each in-DB copy the session made is dumped to the NAS restore point folder (if not already) and dropped. The `session-close` skill lists the session's open points.
+3. **NAS first, then drop.** At session close, each in-DB copy the session made is dumped to the NAS restore point folder (if not already) and dropped. The `/sertantai:session-close` step lists the session's open points.
 4. **One-off clean-up**, with Jason's go: dump the 208 tables, `r6b`, `rp9` and `law_change_snapshots` (compliance's, wrongly included: see the correction above) to the NAS, verify checksums, drop them. Frees about 5.4 GB.
 5. **NAS retention.** Restore points older than 90 days and not named in an open session are moved to `archive/`.
 

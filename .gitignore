@@ -67,3 +67,5 @@ rel/
 !.claude/commands/
 !.claude/review-standards/
 !.claude/agents/
+!.claude/settings.json
+!.claude/session-profile.md

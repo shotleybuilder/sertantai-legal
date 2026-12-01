@@ -59,7 +59,7 @@ Determine the session type from arguments:
 - If `$ARGUMENTS` contains "fix" → **Fix path** (stages 2, 3f-7f)
 - Otherwise → **Investigation path** (stages 1-9)
 
-Open a session using `/session-start`:
+Open a session using `/sertantai:session-start`:
 - Investigation: `definition-investigation-{family}-{date}`
 - Fix: `definition-fixes-{module}-{date}`
 
@@ -176,7 +176,7 @@ For each new bug discovered:
 
 ### Stage 9: CLOSE
 
-1. Close session using `/session-close`
+1. Close session using `/sertantai:session-close`
 2. Rebuild SQLite index:
    ```bash
    /usr/bin/python3 /var/home/jason/Desktop/sertantai-legal/scripts/maintenance/session_index.py \
@@ -271,5 +271,5 @@ These are enforced throughout — not suggestions:
 - [Definition Resolve](/definition-resolve) — Link cross-references (stage 4)
 - [Definition Diagnose](/definition-diagnose) — Classify failures (stage 6)
 - [Definition Bugs](/definition-bugs) — Bug backlog management (stage 2, 8)
-- [Session Start](/session-start) — Open a session (stage 0)
-- [Session Close](/session-close) — Close a session (stage 9)
+- `/sertantai:session-start` — Open a session (stage 0)
+- `/sertantai:session-close` — Close a session (stage 9)
