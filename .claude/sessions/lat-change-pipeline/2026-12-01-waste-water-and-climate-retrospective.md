@@ -7,7 +7,7 @@ outcome: success
 family: 'Waste, Water and Climate (round)'
 parent: lat-change-pipeline/2026-11-17-second-qq-round-meta.md
 summary: >
-  The second QQ round (six families, 565 laws) took 15 days against a 36-day check line, but open bugs rose 107 to 140
+  The second QQ round (six families, 565 laws) took 15 days where a production round must run in hours (Jason 2026-12-01), and open bugs rose 107 to 140
   (91 closed, 74 new parked); half the time went into two readers' fix loops and a fifth into groundwork between steps.
   Decided: Sources as a sweep, staleness narrowed in devkit before round 4, round 4 as one round of the 31 remaining
   families made faster; the owed agent check found the round's largest open class (9,513 rows with no territory).
@@ -31,6 +31,9 @@ metrics:
   golden_extended: { pass: 43, of: 50 }
   agent_check: { rows: 50, ok: 43, wrong: 6, confirmed: 4, plausible: 1, by_design: 2, gap: 1 }
 lessons:
+  - title: A check line written by the process is not the target
+    detail: 'The meta set 6 days a family and the retrospective reported 15 against 36 as met. Jason: there was never 36 days allowed; a round must run in hours when production-fit. Measure against the target, and split machine time from session time.'
+    tag: tooling
   - title: A rule in the docs but not in the close's code is dropped, again
     detail: 'RULES sources-fetch-failures-swept-each-step (2026-11-14) said the next step fetches; six closes called Sources 19-27 inherited because lat.step_close prints "owned by the Sources step" and no plan template names the sweep. The Fire and OH&S retrospective had the same lesson for the extended golden.'
     tag: tooling
@@ -94,7 +97,7 @@ The second QQ round is switched: six families, 565 laws, 2026-11-17 to 12-01 (15
 
 ## Todo
 
-- ✅ Measure each step: days, plan changes, agent tokens, commits; the round against Fire and OH&S and the meta's check line (36 days; open bugs below 119); the meta's missing step rows filled
+- ✅ Measure each step: days, plan changes, agent tokens, commits; the round against Fire and OH&S and the target of a round in hours (the meta's check line, 36 days; open bugs below 119); the meta's missing step rows filled
 - ✅ Bug status four ways by owning step (new closed, new parked, existing fixed, existing parked); full lists to `backend/data/reports/retrospective/waste-water-and-climate-bugs.md`
 - ✅ Where the time went: step days against the readiness and split sessions between steps, long runs, waits, refolds
 - ✅ Sources: what went wrong in the round (19 → 27 failing, #206), and what round 4 changes
@@ -123,7 +126,9 @@ The second QQ round is switched: six families, 565 laws, 2026-11-17 to 12-01 (15
 | Fixer (Fable) | 5.1M, 24 calls | about 3.9M, 39 calls (the Markup reader's only partly recorded), Feed to Commencement reader only; from 11-21 the session made every fix (Fable last resort) |
 | Extended golden | 41/50 | 43/50 (2 fixed by the Commencement reader; 7 parked with owners) |
 
-**The check line** (meta): days **met** (15 against 36). Open bugs **missed**: 107 → 140 (section 2). The six late steps ran at 2–3 a day (Merge to Switch-over in 3 days).
+**Against the target: missed by far.** A round must run in hours once in production (Jason 2026-12-01); the meta's check line of 6 days a family (36) was never a standard and is withdrawn. Open bugs also **missed**: 107 → 140 (section 2).
+
+**Machine time against session time.** The Switch-over's runs alone were about 3 hours (apply 54 min, refold 23, `--stored` 63, step close 20, golden and tests 10); each earlier step close was another 20 min. The rest of the 15 days was session work: fix loops, decisions, groundwork. In production there is no fix loop, so the round's time is its runs, and those scale with the laws: at this round's rate per law, round 4's apply alone would take about 10 hours and `--stored` about 12. Hours needs both: every step running unattended (production hardening) and the runs themselves made faster (#191). The six late steps ran at 2–3 a day (Merge to Switch-over in 3 days).
 
 ## 2. Bug status
 
@@ -246,7 +251,7 @@ One read-only pass (Sonnet, 119k tokens, 4 min) over 50 seeded switched rows (se
 
 ## Docs changed
 
-- WORKFLOW: "After the second QQ round" (the check line measured; Sources as a sweep; staleness before round 4; round 4's shape; the agent check).
+- WORKFLOW: "After the second QQ round" (the target measured: a round in hours; Sources as a sweep; staleness before round 4; round 4's shape; the agent check).
 - RULES `sources-fetch-failures-swept-each-step`: from round 4, step 1's wider fetch and each reader's sweep before its close; a fetch-only failure is the closing step's own.
 - No DATA-ARCHITECTURE or GLOSSARY change: no table, flow or term is new.
 - New PENDING session: `2026-12-01-round-four-sources-and-staleness.md` (Decisions 1 and 2's code, and #206's fetch).
