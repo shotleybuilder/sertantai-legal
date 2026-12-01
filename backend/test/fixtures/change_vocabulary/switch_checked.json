@@ -7591,7 +7591,7 @@
     {
       "cause": "today: in_force_from new earlier (commenced [law])",
       "law": "UK_nisr_2006_1",
-      "note": "reg.1 6.4.2006, music/entertainment 6.4.2008; ship-crew 2011 stage is reg.6(4)'s (container, C9)",
+      "note": "reg.1(b): regulation 6(4) shall not come into operation for the master and crew of a seagoing ship until 6 April 2011, so reg.6 is wholly in force only from 2011-04-06 (commenced-through-its-parts). Decision 2 a, Waste, Water and Climate: Switch-over (Jason 2026-12-01) (was: reg.1 6.4.2006, music/entertainment 6.4.2008; ship-crew 2011 stage is reg.6(4)'s (container, C9))",
       "periods": [
         {
           "changed_by": null,
@@ -7607,14 +7607,14 @@
           "status": "in_force_partial",
           "territory": "NI",
           "valid_from": "2006-04-06",
-          "valid_to": "2008-04-06"
+          "valid_to": "2011-04-06"
         },
         {
           "changed_by": null,
-          "in_force_from": "2008-04-06",
+          "in_force_from": "2011-04-06",
           "status": "in_force",
           "territory": "NI",
-          "valid_from": "2008-04-06",
+          "valid_from": "2011-04-06",
           "valid_to": null
         }
       ],
@@ -19989,24 +19989,8 @@
     {
       "cause": "history: start earlier",
       "law": "UK_uksi_2009_1348",
-      "note": "the feed records SI 2011/1885 revoking reg.20(5)(a),(b): a made reg.20(5) existed (Jason 2026-11-01: accept) (was to fix: no source shows a made reg.20(5); 2009-11 existence rests on the Dropped repeal of (5)(b) (row 5); should begin 2011-10-24)",
+      "note": "SI 2011/1885 reg.8 substitutes reg.20 whole and its quote makes a (5) with no items; the feed record of SI 2011/1885 revoking reg.20(5)(a),(b) is gone, the store's #dropped rows are no evidence (Label.Existence), and SI 2009/1348's made text is not held: the quote alone is evidence it is new (Jason 2026-10-30). Decision 2 a, Waste, Water and Climate: Switch-over (Jason 2026-12-01) (was: the feed records SI 2011/1885 revoking reg.20(5)(a),(b): a made reg.20(5) existed (Jason 2026-11-01: accept) (was to fix: no source shows a made reg.20(5); 2009-11 existence rests on the Dropped repeal of (5)(b) (row 5); should begin 2011-10-24))",
       "periods": [
-        {
-          "changed_by": null,
-          "in_force_from": null,
-          "status": "prospective",
-          "territory": "E+W+S",
-          "valid_from": "2009-05-27",
-          "valid_to": "2009-07-01"
-        },
-        {
-          "changed_by": null,
-          "in_force_from": "2009-07-01",
-          "status": "in_force",
-          "territory": "E+W+S",
-          "valid_from": "2009-07-01",
-          "valid_to": "2011-10-24"
-        },
         {
           "changed_by": "UK_uksi_2011_1885",
           "in_force_from": "2011-10-24",
@@ -20031,32 +20015,8 @@
     {
       "cause": "history: start earlier",
       "law": "UK_uksi_2009_1348",
-      "note": "the feed records SI 2011/1885 revoking reg.20(5)(a),(b): a made reg.20(5) existed (Jason 2026-11-01: accept) (was to fix: 2011 reg.20(5) quote has no items; (b) made by 2020/1111; 2009-11 existence rests only on Dropped repeal of today's row)",
+      "note": "SI 2011/1885 reg.8 substitutes reg.20 whole and its quote makes a (5) with no items; the feed record of SI 2011/1885 revoking reg.20(5)(a),(b) is gone, the store's #dropped rows are no evidence (Label.Existence), and SI 2009/1348's made text is not held: the quote alone is evidence it is new (Jason 2026-10-30). Decision 2 a, Waste, Water and Climate: Switch-over (Jason 2026-12-01) (was: the feed records SI 2011/1885 revoking reg.20(5)(a),(b): a made reg.20(5) existed (Jason 2026-11-01: accept) (was to fix: 2011 reg.20(5) quote has no items; (b) made by 2020/1111; 2009-11 existence rests only on Dropped repeal of today's row))",
       "periods": [
-        {
-          "changed_by": null,
-          "in_force_from": null,
-          "status": "prospective",
-          "territory": "E+W+S",
-          "valid_from": "2009-05-27",
-          "valid_to": "2009-07-01"
-        },
-        {
-          "changed_by": null,
-          "in_force_from": "2009-07-01",
-          "status": "in_force",
-          "territory": "E+W+S",
-          "valid_from": "2009-07-01",
-          "valid_to": "2011-10-24"
-        },
-        {
-          "changed_by": "UK_uksi_2011_1885",
-          "in_force_from": "2011-10-24",
-          "status": "repealed",
-          "territory": null,
-          "valid_from": "2011-10-24",
-          "valid_to": "2020-12-31"
-        },
         {
           "changed_by": "UK_uksi_2020_1111",
           "in_force_from": "2020-12-31",
