@@ -118,3 +118,20 @@ if config_env() == :prod do
     IO.puts("[warning] AUTH_URL not set — JWT auth will be unavailable")
   end
 end
+
+if config_env() == :prod do
+  # Error tracking (GlitchTip). Compose passes SENTRY_DSN=${...:-}, which is ""
+  # when no DSN is set, and Sentry rejects "". Sentry also reads SENTRY_DSN
+  # itself, so the image's CMD unsets an empty one. Dormant until legal is
+  # deployed with a DSN (Jason 2026-12-01, #211).
+  sentry_dsn =
+    case System.get_env("SENTRY_DSN") do
+      nil -> nil
+      "" -> nil
+      dsn -> dsn
+    end
+
+  config :sentry,
+    dsn: sentry_dsn,
+    environment_name: System.get_env("SENTRY_ENVIRONMENT") || "production"
+end

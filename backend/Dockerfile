@@ -76,4 +76,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
     CMD wget --no-verbose --tries=1 --spider http://localhost:4000/health || exit 1
 
 # Start script: run migrations then start server
-CMD ["/bin/bash", "-c", "/app/bin/sertantai_legal eval 'SertantaiLegal.Release.migrate()' && /app/bin/sertantai_legal start"]
+# Compose passes SENTRY_DSN="" when none is set, and Sentry rejects it: unset an empty one.
+CMD ["/bin/bash", "-c", "[ -n \"${SENTRY_DSN:-}\" ] || unset SENTRY_DSN; /app/bin/sertantai_legal eval 'SertantaiLegal.Release.migrate()' && /app/bin/sertantai_legal start"]

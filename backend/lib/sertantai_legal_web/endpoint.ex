@@ -36,6 +36,11 @@ defmodule SertantaiLegalWeb.Endpoint do
     json_decoder: Phoenix.json_library()
   )
 
+  # Error reports: a fresh context per request (Bandit reuses a process across
+  # keep-alive requests), then scrubbed request data (Sertantai.ErrorTracking).
+  plug(:clear_error_context)
+  plug(Sentry.PlugContext, Sertantai.ErrorTracking.plug_context_opts())
+
   plug(Plug.MethodOverride)
   plug(Plug.Head)
 
@@ -68,4 +73,9 @@ defmodule SertantaiLegalWeb.Endpoint do
   )
 
   plug(SertantaiLegalWeb.Router)
+
+  defp clear_error_context(conn, _opts) do
+    Sentry.Context.clear_all()
+    conn
+  end
 end

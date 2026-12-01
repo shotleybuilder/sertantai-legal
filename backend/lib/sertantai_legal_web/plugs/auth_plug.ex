@@ -41,6 +41,10 @@ defmodule SertantaiLegalWeb.AuthPlug do
     with {:ok, token} <- extract_token(conn),
          {:ok, claims} <- verify_token(token),
          {:ok, user_id} <- extract_user_id(claims) do
+      # Error reports carry the user and org IDs only, never the email.
+      Sentry.Context.set_user_context(%{id: user_id})
+      Sentry.Context.set_tags_context(%{organization_id: claims["org_id"]})
+
       conn
       |> assign(:current_user_id, user_id)
       |> assign(:organization_id, claims["org_id"])

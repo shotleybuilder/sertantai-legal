@@ -87,6 +87,10 @@ defmodule SertantaiLegal.MixProject do
       {:floki, "~> 0.36"},
       {:sweet_xml, "~> 0.7"},
 
+      # Error tracking to GlitchTip (hub devkit errors/; dormant until SENTRY_DSN is set)
+      {:sentry, "~> 13.5"},
+      {:bypass, "~> 2.1", only: :test},
+
       # Dev/Test Tools
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},

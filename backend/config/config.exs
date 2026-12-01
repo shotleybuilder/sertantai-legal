@@ -64,6 +64,14 @@ config :sertantai_legal, Oban,
     {Oban.Plugins.Lifeline, rescue_after: :timer.minutes(30)}
   ]
 
+# Error tracking (GlitchTip, Sentry-compatible; hub devkit errors/). Nothing is
+# sent without a DSN (runtime.exs, prod only). Every report's text loses email-
+# and JWT-shaped strings before it leaves (fleet master Sertantai.ErrorTracking).
+config :sentry,
+  release: Mix.Project.config()[:version],
+  before_send: {Sertantai.ErrorTracking, :before_send},
+  integrations: [oban: [capture_errors: true]]
+
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 

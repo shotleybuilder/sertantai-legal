@@ -27,6 +27,9 @@ config :logger, level: :warning
 # Initialize plugs at runtime for faster test compilation
 config :phoenix, :plug_init_mode, :runtime
 
+# Never report errors from tests, even if SENTRY_DSN is set in the shell.
+config :sentry, dsn: nil, test_mode: true
+
 # Enable test mode for HTTP client mocking
 config :sertantai_legal, test_mode: true
 
