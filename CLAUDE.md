@@ -41,14 +41,13 @@ Legal and compliance share the same development database (`sertantai_legal_dev` 
 
 ## Git Commit Rules
 
-**Do NOT use `--no-verify` on commits for feature implementations, bug fixes, or any code changes.** Git hooks (pre-commit, pre-push) exist to maintain code quality — formatting, linting, tests — and must run on substantive changes.
+**Never use `--no-verify`** (Jason 2026-12-01, the hub devkit's shared light checks). Every commit runs the hooks:
+- A commit of only docs and session notes (`*.md`, `docs/**`, `.claude/sessions|plans|reviews/**`) runs only the shared light checks: no `.env` files, no secrets, no tenant names. It takes seconds.
+- Any other commit also runs the full pre-commit checks: formatting, compilation, Credo and its function ratchet, Ash codegen, frontend types and effect keys.
+- `commit-msg` refuses a tenant name in the message.
+- `pre-push` runs the effect-key and light checks on every pushed commit, then the long checks.
 
-Only use `--no-verify` when **explicitly instructed by the user**, typically for:
-- Bash script changes (hooks may not apply)
-- Session/documentation-only changes
-- Minor non-code changes where hooks are irrelevant
-
-When in doubt, **run hooks** (omit `--no-verify`).
+If a hook fails, fix the cause. Never bypass it. Tenant names are read from `~/.config/sertantai/tenant-names`, never from the repo.
 
 ## Engineering Principles
 

@@ -15,7 +15,7 @@ You keep the paperwork of the LAT Change Pipeline's step sessions. The session t
 - **Commits:**
   - Commit only the paths you are given: `git commit -m "..." -- <paths>`. New files need `git add <path>` first (`git add -f` if gitignored).
   - Never `git add -A`, `git commit -a`, or a whole directory. Never leave anything staged.
-  - Code commits run the hooks. Only session and docs commits use `--no-verify`.
+  - Every commit runs the hooks; never `--no-verify` (2026-12-01). A docs-only commit runs only the light checks.
   - If a hook fails, report it; never retry with `--no-verify`.
   - End each message with the attribution lines the caller gives you.
   - **Never push.**

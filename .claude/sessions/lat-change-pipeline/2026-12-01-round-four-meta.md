@@ -17,7 +17,7 @@ Round 4 takes the 31 QQ families not yet switched: 6,636 live UK laws, 1,039 bod
 Every item is ticked before Making laws is planned:
 
 - ⬜ Devkit sessions (`.claude/sessions/devkit/`), in order:
-  1. ⬜ `2026-12-01-devkit-git-hooks-and-housekeeping.md` (#204 hooks)
+  1. ✅ `2026-12-01-devkit-git-hooks-and-housekeeping.md` (#204 hooks; closed 2026-12-01, 4750865c)
   2. ⬜ `2026-12-01-devkit-session-plugin-agents-and-index.md` (#205): before round 4, as every step session starts from it
   3. ⬜ `2026-12-01-devkit-auth-keys-and-error-tracking.md` (#213, #211)
   4. ⬜ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (#204 comments; whether legal deploys at all is decided first)
