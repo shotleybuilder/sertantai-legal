@@ -9,9 +9,13 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.KnownLimits do
   (`switch-over/environmental-protection-known-limits.md`, 2026-11-12), and
   Fire and OH&S's (`switch-over/fire-and-ohs-known-limits.md`, 2026-11-17:
   its breaches, and the rows whose text is gone but whose repeal no source
-  holds, Decision 1 b). The rules
+  holds, Decision 1 b), and Waste, Water and Climate's
+  (`switch-over/waste-water-and-climate-known-limits.md`, 2026-12-01: NI
+  Orders with no commencement order held, Decision 3 a; text gone with no
+  repeal held, Decision 5 a). The rules
   check lists them apart; the writer keeps their old label (Jason
-  2026-11-02). Each file is a markdown table, a row's section_id first.
+  2026-11-02). Each file is a markdown table, a row's section_id first (an
+  EU row's id holds a space: "art.Article 5(4)").
 
   Reads the files; writes nothing.
   """
@@ -22,6 +26,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.KnownLimits do
     data/reports/switch-over/maritime-safety-known-limits.md
     data/reports/switch-over/environmental-protection-known-limits.md
     data/reports/switch-over/fire-and-ohs-known-limits.md
+    data/reports/switch-over/waste-water-and-climate-known-limits.md
   )
 
   @doc "The files listing them."
@@ -41,5 +46,5 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.KnownLimits do
   @doc "The section_ids a known-limits table lists (its rows' first cell)."
   @spec parse(String.t()) :: [String.t()]
   def parse(text),
-    do: for([_, sid] <- Regex.scan(~r/^\| (UK_[^ |]+) \|/m, text), do: sid)
+    do: for([_, sid] <- Regex.scan(~r/^\| (UK_[^|]+?) \|/m, text), do: sid)
 end

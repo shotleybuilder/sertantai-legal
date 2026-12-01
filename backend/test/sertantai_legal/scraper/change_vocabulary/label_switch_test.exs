@@ -50,6 +50,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSwitchTest do
     assert KnownLimits.parse(text) == ["UK_ukpga_1974_37:s.34(6)"]
   end
 
+  # Waste, Water and Climate: Switch-over — an EU row's id holds a space
+  test "the known-limit tables' rows: an EU row whose id holds a space" do
+    text = """
+    | Row | Amending law | Why |
+    |---|---|---|
+    | UK_eur_2019_1842:art.Article 5(4) | UK_uksi_2025_100 | text gone |
+    | UK_ukpga_1945_42:s.1 | – | text gone |
+    """
+
+    assert KnownLimits.parse(text) == [
+             "UK_eur_2019_1842:art.Article 5(4)",
+             "UK_ukpga_1945_42:s.1"
+           ]
+  end
+
   test "no family switched: none is" do
     assert LabelSwitch.families() == []
   end
