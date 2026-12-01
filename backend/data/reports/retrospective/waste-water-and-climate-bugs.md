@@ -1,0 +1,246 @@
+# Waste, Water and Climate: bugs four ways
+
+A bug counts once, under its latest status, matched by class slug or pattern. The round is the sessions opened 2026-11-17 to 2026-12-01, the Fire and OH&S closes and the Credo hook session excepted.
+
+## New closed (50)
+
+- **Amending-law reader** (fixed): "In each of the provisions listed in sub-paragraph (3)— (a) for … substitute …" over a list of provisions in another sub-paragraph gives no rule (SI 2
+- **Amending-law reader** (fixed): A Schedule title's capital "Etc." ended the title match, so the Schedule named no law (1975 c.71 Sch.15, "Amendments of the Health and Safety at Work 
+- **Amending-law reader** (fixed): A condition on another law being in force (", if paragraphs 4 and 5 of Schedule 11 to LURA 2023 are in force,") named that law, not the Schedule title
+- **Amending-law reader** (fixed): A defined short title ("CEMA 1979 is amended as follows") is not resolved, so the rules go to another law the provision names (2023 c.30 s.339–340: Fi
+- **Amending-law reader** (fixed): A law named only in an aside caption ("(which amends the Land Drainage Act 1991)", "(which implies … section 101 of the Local Government Act 1972 etc)
+- **Amending-law reader** (fixed): A lead's brackets lost: "Regulation 36(3) … is amended as follows." then "In sub-paragraph (a)" read reg.36(a), no row (SI 2018/139 reg.5(2); 2013 c.2
+- **Amending-law reader** (fixed): A pointer naming a Schedule paragraph inside a Part found no amending provision: Locator dropped the Part, so Part-numbered Schedules (schedule-29-par
+- **Amending-law reader** (fixed): An EU Article's bare paragraph lost under a lead or in a second clause ('In paragraph 2a' read as Article 50; SI 2021/543 reg.3(3)(b)'s second change 
+- **Amending-law reader** (fixed): An EU paragraph with its point ('In paragraph 5(a)—') read as the point alone, Article 10(a) (SI 2019/453 reg.63(4))
+- **Amending-law reader** (fixed): An amendments table ("Provision | Amendment", a law column, "Title | Extent of amendment") read no rule (SI 2013/1644 Sch.1, 229 changes; SI 2008/960 
+- **Amending-law reader** (fixed): An inserted definition holding an as-if list is read as 12 rules; the right reading is one, words inserted in reg.5(1) (SI 2019/414 reg.8(4)(b))
+- **Amending-law reader** (fixed): An unnumbered or Part-numbered Schedule's sub-paragraphs were their own top provision, so read with no lead and no law named (SI 2019/734 Sch. para.58
+- **Amending-law reader** (fixed): One provision read for two or more EU laws: an EU law's title names other laws, taken as laws amended (e.g. SI 2019/720 Sch.2 CLP paragraphs also on R
+- **Amending-law reader** (fixed): Pointer/Locator name a Schedule paragraph inside a Part without its Part
+- **Amending-law reader** (fixed): Settle classes: a lettered Article lost its letter (Omit Article 58a read as 58); an inserted EU Article's title number unread (Article 37A); a table 
+- **Amending-law reader** (fixed): Words in an EU Article's paragraph the rows don't hold were dropped (Regulation 2019/631 rows hold no paragraphs: SI 2020/1418 reg.3(8)(a)(i))
+- **Commencement reader** (fixed): Extended golden: a Welsh commencing SI is named as a UK SI (Road Traffic Regulation Act 1984 s.1A(b) and s.1(6B): commenced by UK_wsi_2005_423, got UK
+- **Commencement reader** (fixed): Extended golden: a commencement that brings a section in only in part reads it wholly in force (Offices, Shops and Railway Premises Act 1963 s.76 and 
+- **Commencement reader** (fixed): Shared amending-law document readers (amending_law/text.ex, doc.ex) sit in 5–8 reader versions, so an amendment-only reading change stales commencemen
+- **Evidence** (open): An amendment's date: where the commencement and the feed differ, Evidence picks the commencement
+- **Evidence** (fixed): Evidence takes the law's text first for operation and level where legislation.gov.uk speaks; RULES amending-legislation-gov-uk-first-where-it-speaks n
+- **Extent reader** (fixed): The extent catalogue's fixture is behind the store: it read 4,239 laws on 2026-11-15, the store now holds 5,807 — a cold run shows 23 new patterns and
+- **Extent reader** (fixed): The round's 126 laws built at Waste, Water and Climate: Sources are stale for the Extent reader (their amending laws' extent reads predate the build),
+- **Label fold** (fixed): A provision commenced through its parts loses its made period: the synthetic parts record names no law, so Label.Made reads it as another law's commen
+- **Label fold** (fixed): CLP Art.37(7)-(9) ended in GB by SI 2019/720's 1-5 substitution (2020-12-31) are not revived by SI 2026/484's later E+W+S substitution of Article 37 (
+- **Label fold** (fixed): The gate's container, ancestor-territory and saving checks counted a Part not holding the row, a disjoint ancestor insertion and a saving outside the 
+- **Markup reader** (fixed): A change in an EU Section's heading counted as our fault (group_row_missing) though no EU law holds Section rows
+- **Markup reader** (fixed): A compound SectionRef (legislation.gov.uk's 'section-86-2-c-5-8', siblings joined) is carried as one ref s.86(2)(c)(5)(8), not split (2003 c.1 s.446R;
+- **Markup reader** (fixed): A copied note (legislation.gov.uk adds n1 to the Citation's id but not to its pieces' CitationRef) is read from its words, so its unmarked commencemen
+- **Markup reader** (fixed): A feed range, or markup nesting, reaches rows inserted later by other laws (SI 2009/1348 'reg. 19A-19F' also on 19AA …; OLA 1984 s.1(6A)-(6C) also on 
+- **Markup reader** (fixed): A legacy note pairing two territories with two instruments, on an element with no Extent, cites only the first instrument (EPA 1990 s.6(6A)/(6B): E.W.
+- **Markup reader** (fixed): A legacy note's amending piece in plain text, not a CitationSubRef ('arts. 1(1) {8}', SSI 2006/367 on asp 2005/5 s.24A), so the markup holds only the 
+- **Markup reader** (fixed): A note with no operative marks lists its '(with s. 111)' savings piece as an amending provision (1990 c.10 s.31(3); 2001 c.2 s.220)
+- **Markup reader** (fixed): A note with no structured pointers took its first Citation as the amending law, though it sat in the note's date bracket ('(1.1.2024 immediately after
+- **Markup reader** (fixed): A note's words run on from the amending law into another instrument's articles, read as the amending law's (1954 c.70 s.182(1); 1956 c.52 s.16A)
+- **Markup reader** (fixed): A substitution for one territory with the old words kept for another carries the kept text's territory (Childcare Act 2006 s.101(1)(a): substituted (W
+- **Markup reader** (fixed): A substitution's Repeal whose SubstitutionRef names another change's Addition (a legislation.gov.uk error) groups that Addition under the wrong key, a
+- **Markup reader** (fixed): NoteCitation takes a non-amending Citation as the note's amending law: a date bracket not opening with a date ('(in force at 1.5.1994 …'), a bracket n
+- **Markup reader** (fixed): The shared Ref.from_clml names no EU Annex piece or Appendix ('annex-section-2.2.1', 'appendix-A'); the feed reader names them itself (FeedAnnex)
+- **Markup reader** (fixed): legislation.gov.uk copies another change's ChangeId with a letter added ('key-…-1788518391375w') while the change's note is a different effect, so the
+- **Measures** (fixed): The amending yardstick counted law-text applied changes as text changes, law only (55 in the round: 26,823 text changes against the measures' 26,768)
+- **Merge** (fixed): A dropped row's ending (#dropped) joined the feed effect of its parent's substitution, so the substitution stood apart (asp 2019/15 s.18 on asp 2009/1
+- **Merge** (fixed): Exactly one feed effect beside a law-text record names its own amending provision, yet several partners kept it apart (WSI 2013/755 Sch.2 para.265(2)(
+- **Merge** (fixed): On a law the feed covers, the Commencement reader's differing commencement stood beside the feed's record and the label took the Reader's date (#200; 
+- **Sources** (open): Extended golden: a repeal by a later consolidation is not held, so the row stays in force (e.g. Factories Act 1937 c.67 s.108(1)(a), repealed by the F
+- **Store and build** (fixed): A read stamp's file list (commencement/read_version/*.ex, Extent.ReadVersion, Amendment.ReaderVersion) fed ChangeVocabulary.Version and FoldVersion, s
+- **Store and build** (fixed): ModuleReach follows only a file's last module, so code stamps miss files their code reaches and the coverage tests can't see it (e.g. evidence.ex: Ver
+- **Store and build** (fixed): The build's :amending_reader counted the feed's amending laws on every change but a commencement (modifications, 'applied'), which the read pass never
+- **Switch-over** (fixed): A checked row holds a parent wholly in force before its last part commences, against commenced-through-its-parts (NISR 2006/1 reg.6: checked in force 
+- **Switch-over** (fixed): A checked row's expectation rests on a feed record legislation.gov.uk has since dropped (SI 2009/1348 reg.20(5), (5)(b): the accepted made reg.20(5) r
+
+## New parked (74)
+
+- **Amending-law reader** (open): A substitution's quote re-listing numbers the provision already holds is read as inserting them; the feed (substituted) is right and now wins (e.g. EP
+- **Amending-law reader** (open): A tax Act's undefined short names ("ICTA", "FA 2006" in 2009 c.10, "FA 2008" in 2013 c.29) name no law
+- **Amending-law reader** (open): An amendments table headed "Column 1 Title | Column 2 Reference | Column 3 Extent of amendment" gives no rule (NISR 2016/146 Sch.6 on NISR 1993/37, NI
+- **Amending-law reader** (open): Round groups of 10–33 unmet changes not yet probed at the yield close: "q;" (33), "for q substitute q ;" (26), Schedule modifications to regulations (
+- **Commencement reader** (open): "come into force on [date]— (a) to enable …" stages read as full, and "for all other purposes" as partial — inverted (SI 2017/701 reg.1(2)-(6))
+- **Commencement reader** (open): A Parts list's sub-provision exceptions dropped (1963 c.33 s.94(2): "other than sections 17(6), 48(2), 62(4), 66, 69, and 70" excepts only ss.66 and 6
+- **Commencement reader** (open): A dash-ended item under regulation 15 leaves its rows not reached (SI 2007/605 reg.15, on stored rules too)
+- **Commencement reader** (open): A law's own commencement read as bringing provisions in partly where legislation.gov.uk's feed says complete on the same day (e.g. SI 2012/2079 reg.51
+- **Commencement reader** (open): A list opening "This regulation, …" reads as the whole law: `Clause.general?` takes the case-insensitive "Regulation" for the instrument (SI 2018/1251
+- **Commencement reader** (open): A tie to a tied law is left one hop behind by one re-read in law order (SI 2020/1460 reg.1(3) to SI 2020/852 reg.2(1): dated only by the next cycle)
+- **Commencement reader** (open): Acts' amending provisions read as starting at Royal Assent (2006 c.36, 2015 c.15; 2011 c.8 reads right)
+- **Commencement reader** (open): Amending laws holding no stored rules though their own clause reads (WSI 2001/1506 reg.1(2), SI 2002/424 reg.1(1); fresh read +1 each), so their chang
+- **Commencement reader** (open): An NI Order's paragraphs take the Order's one-month date where its art.1(3) leaves their Part to order (NISI 2002/3153 Part IV, arts.28-33: paragraphs
+- **Commencement reader** (open): An SI's own expiry ('shall cease to have effect on …') is carried by no source where its feed holds no expiry effect (SI 2001/1623, SI 2001/1478); SI 
+- **Commencement reader** (open): An amending change dated from the amending law, not the order commencing it (NISI 1997/1774 reg.7(3) by 2005 c.15 Sch.17: 2005-04-07, not 1.4.2006 by 
+- **Commencement reader** (open): Commencement.HeldAmenders counts nil-op changes as amenders to read
+- **Commencement reader** (open): Commencement.HeldAmenders counts the amenders of every stored change, so its not-held list holds laws whose changes have no operation, which no label 
+- **Commencement reader** (open): NISI 1999/662's alternative days ('whichever') are left unread
+- **Commencement reader** (open): OSRPA 1963's commencements by SI 1964/191 now read partial with no commencing law, so 32 checked rows lose 'in force 1964 by SI 1964/191' (in_force_pa
+- **Commencement reader** (open): On a law the feed covers, the Reader's commencement where the feed is silent on the row and its holders, on a day apart from the law's start (14,593 r
+- **Commencement reader** (open): REACH (eur 2006/1907) Title 15A rows gain a UK period from 2020-12-18 by SI 2020/1577 before the GB period of 2020-12-31: the amendment to an earlier 
+- **Commencement reader** (open): The law's date for an amending provision differs from the feed's (2003 c.39 Sch.8 para.56 on 1883 c.3 s.6(1) undated: appointed; 2017 c.3 s.12(2) on S
+- **Commencement reader** (open): The shared namer drops nested schedule ids (schedule-N-part-P-paragraph-M named sch.N.pt.P)
+- **Commencement reader** (open): Two stages of one commencement on the same day come out in the stored rules' order, so a re-write of the same rules can swap which stage carries 'in r
+- **Evidence** (open): legislation.gov.uk's feed dates an amending Order's changes before the Order was made, and the feed-first rule lets that date win (EU 2019/1842 by SI 
+- **Extent reader** (open): "except in so far as it extends to Northern Ireland" on a repeal: its territory not read (repeal labelled everywhere) [re-homed from the Amending-law 
+- **Extent reader** (open): 1980 c.65's other Part statements left withheld: s.92 (dots before the words), s.101 (except so far as they repeal), s.125 (only sections … of the Par
+- **Extent reader** (open): An Act stating extent lists only ("the following … extend to Northern Ireland", "… do not extend to Scotland") and no default gives its other provisio
+- **Extent reader** (open): Extended golden: an instrument's application clause (Great Britain) is not applied, so a plain row reads E+W+S+NI (SI 2015/51 reg.33)
+- **Extent reader** (open): No-bound extent groups not named for amending laws first read in this step (9 groups: SI 2019/583 law_no_powers 18 changes, introduction not held; 201
+- **Extent reader** (open): The extent preview counts a repeated unread row (same items, another source provision) as added, which the write drops: 3 laws show as changing every 
+- **Feed reader** (open): A change to a Table held as its own row is placed whole on the provision, not on the table row (SI 2008/2095 regs 4-6; SI 1986/1078 reg. 61)
+- **Feed reader** (open): Feed effects with Type='' (EPA 1990 s.6(6A)/(6B) insertions by SI 2000/1973 and SSI 2000/323) carry no operation
+- **Feed reader** (open): FeedAffecting.ref/1 (the single affecting ref behind commenced_by) still joins attached sibling numbers ('s. 52(8)(9)' as s.52(8)(9))
+- **Feed reader** (open): Other trailing tails read whole: 'Item N', 'Step N', 'Certificate', 'Column', 'entry N'; 1992 c.53 'Sch. 1 Pt. 1 Table para. N' reads the Part whole
+- **Feed reader** (open): The feed reader drops a bare 'Sch.' from an effect's affecting provisions ('art. 14(2)(b) Sch.' read as reg.14(2)(b); 'Sch.' alone as nothing), so a r
+- **Feed reader** (open): The feed reader nests '(d)(i)(l)' and '(b)(iii)(c)' where the amending laws' ids show siblings or a climb back
+- **LAT parser** (open): EU Articles held without their paragraph rows, so a whole paragraph's change has no row (Regulation 2019/631 Arts 4, 6-8, 10, 15; 1272/2008 Art 42; 20
+- **LAT parser** (open): EU REACH-style points the feed names have no LAT row (EU 2006/1013 Art 50 '.4TR', '.4QQ', '.4BI', Art 60 '.2BI'; Art 2 '.35BI' numbered with no id, #1
+- **LAT parser** (open): Not-making laws that hold LAT rows: 18 in Waste, Water and Climate (21 read not making by text, less SI 2011/1017, SSI 2016/93 and SI 2012/811, whose 
+- **LAT parser** (open): REACH Article 3's definition rows hold no CLML id (136 of 1,322 rows), so the vocabulary's held set lacks them and a words change read right on 3(11),
+- **LAT parser** (open): SI 1996/1527 Part X Chapter II has the id 'part-X-chapter' (no number), row pt.X.ch.755, so the feed's 'Pt. 10 Ch. 2 heading' reads not in text
+- **LAT parser** (open): Territory check: a child row is live where its parent is excluded (child_live_where_parent_excluded), 18 rows in 5 laws of Waste, Water and Climate, u
+- **LAT parser** (open): The LAT parser makes no rows for EU Sections (a Section inside a Title or Chapter), so a change in a Section's own heading has nowhere to sit (EU 2006
+- **Label fold** (open): A provision beside a part commenced through its parts skips the law's partial stage: NISR 2006/1 reg.6(1), (2), (5), (6), (7) read prospective until 2
+- **Label fold** (open): Extended golden: a row's first period before a 2015 substitution is missing (SI 1981/917 reg.8(2): got only 2015-04-06 on; the 1993 modification draft
+- **Label fold** (open): Extended golden: an ancestor's substitution, dated by the amending law, does not reach the row, and the row has no extent (SI 1989/462 reg.7(2): expec
+- **Label fold** (open): Extended golden: an inserter revoked before it took effect is still named among the amenders (SI 2013/1471 reg.15(5)(b): got by SI 2017/238 and SI 201
+- **Label fold** (open): The law as a whole's commencement label, as a read-through of its provisions' labels on the date picked, is held nowhere (SI 2015/776 reads partly in 
+- **Making laws** (open): A Welsh SI held twice, as uksi and as wsi, each with its own LAT rows (UK_uksi_2017_544 and UK_wsi_2017_544, 465 rows each), so an amending law's rule
+- **Markup reader** (open): A '(c)(i)' SectionRef is read nested though about 3% are sibling letters (95 of 2,904 checked against the amending laws' ids)
+- **Markup reader** (open): A SectionRef joining a section to a regulation ('regulation-10-section-36', 'reg. 10 S. 36') is carried whole as reg.10(section)(36)
+- **Markup reader** (open): A half-copied note (Citation id ends 'n', one piece still under the old id) has that piece's operative mark unread (1992 c.4 s.39C)
+- **Markup reader** (open): A legacy note's affecting provision 'Sch. Pt. IV {para. 4(2)(e)}' is read as Sch. Pt. IV, dropping the braced paragraph, so it never meets the feed's 
+- **Markup reader** (open): An unmarked note list mixing marked-up pieces with pieces written only in words reads the marked ones only (1984 c.60 s.63(6) 'ss. 4(7)')
+- **Markup reader** (open): NoteLaw.law reads a law named in words only for S.I., S.S.I., S.R. and '1989 (c. 15)', not '1995 c. 25', 'asp 3' or a bare Act title, so a note whose 
+- **Markup reader** (open): The markup catalogue's totals.too_large depends on the held set an --accept starts from (425 in the fixture, 398 on a re-run with identical patterns a
+- **Markup reader** (open): legislation.gov.uk edits the words after a read-as modification (Water Act 2003 s.36(2) on the Water Industry Act 1991: M_F_ substitutions throughout)
+- **Merge** (open): A 'substituted for' law that removes and inserts the same number (2003 c.21 s.105C/D; 1992 c.12 s.211(2A)), and class E's removals that repeat the fee
+- **Merge** (open): A law-text record whose one exact-named feed effect the partner rule chooses on the stored changes is left apart in the build's join order (e.g. NISR 
+- **Merge** (open): A legacy change under a note pairing two territories with two instruments, its elements stating no Extent, can be only one of the feed's two effects; 
+- **Merge** (open): A markup change whose ChangeId is a stale effect id (in neither the feed nor any note) while its own note is the feed's effect is keyed under an id th
+- **Merge** (open): Merge.Compound expands only the feed's last two groups of a joined ref
+- **Merge** (open): On a feed-covered law, the Reader's differing commencement and the feed's record stay separate changes, so the label takes the Reader's date against t
+- **Register** (open): An amending Act held in the register with no made or enactment date, so a period it counts from its passing cannot be dated (Housing (Scotland) Act 19
+- **Register** (open): LiveStatus calls a law wholly revoked from one territory's revocation when the law's own regions are unknown (law_regions nil): SI 2008/2164 (UK exten
+- **Sources** (open): 2010 c.4's Schedules are not in the CLML store (only its body), so its Sch.1 gives no rule (186 changes)
+- **Sources** (open): A held copy with no newer validity date counts as fresh only for 30 days from its fetch, so the Sources gate flips by the calendar with nothing change
+- **Sources** (open): Amending laws first read in this step lack Schedules, feeds or introductions in the store (19: SI 2019/583 Schedules for EU 2007/1497, asp 2012/5 feed
+- **Sources** (open): An amending law's Schedules are needed only on the feed's backlog (Sources.needs/2, :backlog), so 14,003 Schedule-made text changes on held laws' bodi
+- **Sources** (open): NI Orders commenced by orders none of which is held: no law start, each row begins at its first dated change with no made period (NISI 1999/662, 1997/
+- **Sources** (open): Regulation (EC) 1013/2006's amending SI 2019/473 Schedules not fetched (backlog), newly needed after the merge's joins
+- **Sources** (open): Repealing schedules held only as PDF (6 laws) or in forms not read (27 rows): their rows hold no repeal [re-homed from the Amending-law reader, 2026-1
+- **Sources** (open): The store holds a document legislation.gov.uk served for another path under the path asked (the Welsh SI 2005/423, 2006/1279, 2002/2024 under uksi/)
+
+## Existing fixed (41)
+
+- **Amending-law reader** (fixed): "except in so far as it extends to Northern Ireland" on a repeal: its territory not read (repeal labelled everywhere)
+- **Amending-law reader** (fixed): 'Part IV (drainage works) of the 1999 Regulations is revoked' stored as a repeal of the whole law (SSI 2017/114 reg.50(1) on SSI 1999/1)
+- **Amending-law reader** (fixed): A quote restating its regulation's number ('For regulation 3(1) there shall be substituted— 3 (1) …') read as reg.3(3)(1) (NISR 2007/165; EP-K6 NISR 2
+- **Amending-law reader** (fixed): A row whose text is gone in the law ('[Repealed]' or dots only) has no held repeal for every territory it covers, so the new label reads in force (Min
+- **Amending-law reader** (fixed): A whole-law rule ('*', NISR 2012/179 reg.33(1) revoking NISR 2007/31) makes no change: the law text's claims never reach the 40 provisions the feed's 
+- **Amending-law reader** (fixed): Amending reader coverage: no rules at all for SI 2015/1682, SI 1999/2024, SI 2015/1637; no claim for whole-instrument revocations, 'in regulations 4 t
+- **Amending-law reader** (fixed): AmendingLaw.Pointer.parse word parsing drops the item before '(with', unnumbered 'Sch. para. N', adds '(with …)'/other laws' provisions, splits deep r
+- **Amending-law reader** (moved): Amendment reader reads an amending provision but yields no rule for the amended law (7,448 golden-law changes; 3,531 where the amending law has no rul
+- **Amending-law reader** (fixed): Amendment reader's Pointer/Locator name a Schedule paragraph inside a Part without its Part (sch.N.para.M), while Order.ref and RefList use the triple
+- **Amending-law reader** (fixed): An Act's title is cut at the first year inside it, as Orders.act_title/2 did (SI 2015/1637 matched as the Deregulation Act 2015)
+- **Amending-law reader** (fixed): An amended law's title printed with no space before its year ('Regulations (Northern Ireland)1995') is not resolved, so the instruction's changes are 
+- **Amending-law reader** (fixed): An amending provision's list items read twice, under the paragraph's id and again under the numbered list's (SI 2013/3113 reg.94(2): regulation-94-2-a
+- **Amending-law reader** (fixed): EP amending gate, 1 group not named after the rebuild: operation repealed/repealed_in_part @ 1999 c.28 (EA 1995 s.42(3)(b)(ii), Sch.6)
+- **Amending-law reader** (fixed): EU law gets no change from its amending SIs' own text: rules name art.N, rows art.Article N, so all drop as misreads; and a quoted Article's numbered 
+- **Amending-law reader** (fixed): Items with no verb of their own under 'The following provisions are repealed—' give no rule (2011 c.20 s.47(a), s.109(1)(a); asp 2015/13 s.1(2)(a)); t
+- **Amending-law reader** (fixed): Pointer.refs_in reads the same affecting text as the feed in ReadPass, PatternSource and Primary; how it reads a range is unchecked
+- **Amending-law reader** (fixed): Schedules of amending laws are held but not read for their insertions: SI 2019/720 Sch 2's substituted CLP articles make new numbers that get no inser
+- **Commencement reader** (fixed): 'comes into force on X or, if later, Y' read as X (SI 2018/797 reg.1(2)(b): the 21st day after made, 18 Jul 2018, where 1 Oct 2018 is later; Petroleum
+- **Commencement reader** (fixed): A change by an amending law dated by the commencement source before that law was made (MSA 1995 s.284(4), s.85(3): the 1997 Act's change dated 1996-09
+- **Commencement reader** (fixed): A purpose-limited commencement date is taken as the change's whole start: SI 2006/1244 reg.1(4) brings MSA 1995's amendments in on 2006-07-15 only so 
+- **Commencement reader** (open): A territorial staged commencement of an amending provision is carried as one partial date, not as stages: the later territories' days are not held (EP
+- **Commencement reader** (fixed): SI 2020/852's Schedule paragraphs hang on a tied day, so 9 round changes are not reached
+- **Commencement reader** (open): Shared amending-law document readers (amending_law/text.ex, doc.ex) sit in 5–8 reader versions, so an amendment-only reading change stales commencemen
+- **Commencement reader** (fixed): Two Royal-Assent-relative own clauses not read: 2011 c.19 s.38(1) (the day follows the qualifier: 'comes into force, for the purposes of …, on the day
+- **Extent reader** (open): 'X is omitted (as it applies in relation to England and as it applies in relation to Wales)' read as England only (SI 2019/458 reg.3(3)(a)(i) on EA 19
+- **Feed reader** (fixed): 'Substituted for words / word / full stop / words in s. N' on new provisions still reads substituted; a Type naming none of its targets; a Type restat
+- **Feed reader** (fixed): A feed Type's letter range is ranked as text, so double letters ('(qq)', '(ii)') fall outside '(a)-(aaa)' and read as new numbers, inserted (SI 2015/4
+- **Feed reader** (fixed): Other trailing parts with a whole verb still read whole: 'Table', 'Form', 'Proviso', 'Note(s)', 'footnote'; Type 'title substituted' (1981 c.69 s.20)
+- **Feed reader** (fixed): Plural lists and bare continuations in a feed's affecting provisions ('arts. 2 4', 'regs. 3(1) 5(2)', a second range) stay start-only or unread
+- **Label fold** (fixed): A Part or Chapter row takes the law's start, in force and undated, while every provision it holds is prospective by order (asc 2025/4 Pt 2, Pt 3 and t
+- **Label fold** (fixed): A repeal commenced only in partial stages, none full, folds as removed from its first stage (EPA s.75(3) 2003-04-01; EA 1995 s.67(2) 2004-08-06; 2005 
+- **Label fold** (fixed): A section whose subsections commence apart takes no partial period from a partly commenced subsection (NERC 2006 s.61: s.61(1), (6) from 2006-10-01; E
+- **Markup reader** (open): A legacy note's plural citation with bracketed pieces ('by S.I. 1988/1729, regs. 1(1), 12(1)(a)') still read as its first piece only (reg.1(1), the co
+- **Register** (open): A Welsh title yields rules on both UK_uksi_2009_995 and UK_wsi_2009_995 (WSI 2015/1394 reg.2(6))
+- **Sources** (fixed): 40 of the round's amending laws are not held (92 changes); NISR 1993/452 has no body held; SI 1993/2406 not held
+- **Sources** (fixed): An Occupational amending SI's text is not held, so its changes have no bound (SI 2006/475, none:law_not_held, 2 changes)
+- **Sources** (fixed): Environmental Protection's sources gate after this step's rebuilds: EU 2019/1010's Schedules not fetched (for EU Directive 2010/63), SI 2018/369's Sch
+- **Sources** (fixed): The Water Industry (Scotland) Act 2002's commencement orders are not held, so its changes to EPA 1990 are undated (s.53(2), (4), (5), (5A)) or dated f
+- **Sources** (fixed): asp 2002/5's introduction states no Royal Assent date (empty DateText, no EnactmentDate)
+- **Store and build** (fixed): --family matches by substring: --family "OH&S" built four OH&S families (189 laws, 40 extra, 9,713 changes) in the Evidence rebuild
+- **Switch-over** (fixed): The shadow names a status or date cause's evidence by today's period start and a change's full date only, so a staged change (dated from its first sta
+
+## Existing parked (66)
+
+- **Commencement reader** (open): A commencement stage qualified 'in relation to' (for S) is carried as not partial, so the stages fold reads it as the full stage for that territory (M
+- **Commencement reader** (open): A list item limited by the Acts it amends or the section it repeals is read as the whole Schedule: GoWA 2006 s.161(3) 'the repeal by Schedule 12 of se
+- **Commencement reader** (open): A schedule's commencement not traced through its introducing regulation (NISR 2003/152 Sch.7 Pt II via reg.15(2)); 'This section has effect from' unre
+- **Commencement reader** (open): An amending law's insertion or repeal holds no date though its law's orders are read (EA 1995 s.57 inserting EPA Part IIA; EA 1995 Sch.24 repeals of E
+- **Commencement reader** (open): An amending law's start misread on changes legislation.gov.uk dates later: a purpose-limited start read as the whole start (SI 2006/1244 reg.1(4) 15 J
+- **Commencement reader** (open): An order's head 'so far as relating to Wales' read as a purpose, not a place (WSI 2012/887 reg.3)
+- **Commencement reader** (open): An order's limit mid-list reaches the items after it (SI 1994/571 Sch.10: para.3(1) 'for the purpose of …', and para.3(2) and (3) read limited too); '
+- **Commencement reader** (open): EU wording 'shall enter into force' is not commencement words for SentencePatterns (@cif reads come/came/coming/brought into force or operation only),
+- **Commencement reader** (open): Five own-clause forms left: CNEA 2005 s.108(2)(h) "other than the repeal to section 33 of that Act" read as the Act's own s.33; a provision left to an
+- **Commencement reader** (open): Leftovers' named-day dates hold only exit day and IP completion day, not "the principal appointed day"; Order.own_articles/2 keeps capital Article ref
+- **Commencement reader** (open): Part-scoped commencement rules written by orders are not written out as the Part's sections (PartScope runs only in AmendingRead): 63 rules in 19 laws
+- **Commencement reader** (open): Shared namer drops nested schedule ids (schedule-N-part-P-paragraph-M → sch.N.pt.P; unnumbered schedule-paragraph-1 → sch.paragraph)
+- **Commencement reader** (open): The cached order lists for the Scotland Act 2012 and the Scotland Act 2016 hold other Acts' orders (the Police and Fire Reform (Scotland) Act's SSIs 2
+- **Commencement reader** (open): The law's commencement date read for an amending provision is not the feed's, so the day rule keeps one event's records apart (2003 c.39 Sch.8 para.56
+- **Definitions** (open): Consolidated Act mismatch — 1974 Act not mapped to 1992 Consolidation Act
+- **Definitions** (open): Consolidated Act mismatch — child cites 'Trade Union and Labour Relations Act 1974' but LRT has the 1992 Consolidation Act
+- **Definitions** (open): Section-level definitions not parsed — terms defined in substantive sections (not interpretation section) absent from parent
+- **Definitions** (open): Substantive section definitions not parsed — terms defined outside interpretation sections absent from parent
+- **Definitions** (open): Welsh SI UK_wsi_2014_2303 has truncated definition text — empty quotes and bare parentheses produce 13 no_citation
+- **Docs** (open): docs/fitness/FITNESS-APPLICABILITY.md names SertantaiLegal.Fitness.ApplicabilityEvaluator, which no longer exists in legal (the evaluator lives in com
+- **Extent reader** (open): A Part's own extent beside its amendments' same extent can't be stored: an only list outranks same (LDEDCA 2009 s.147(1); 2015 c.7 s.56); SIs 2020/641
+- **Extent reader** (open): A Schedule paragraph excepted from a narrowing list's Chapter follows its introducing section into the list (Energy Act 2004 s.198(4)(a): Schedule 14 
+- **Extent reader** (open): LRRA 2006 s.34(3) "The repeals in the Schedule have the same extent …" stored as `same *`, not the Schedule
+- **Extent reader** (open): List sentences still read in part, counted unread:list_partial: 1974/44 s.131 (text glitches); 1975/21 s.463(1)(a) "(8) 189" (no comma) — 2013/24 s.10
+- **Extent reader** (open): Occupational extent gate, 1 cause not named after the rebuild: none:law_not_held @ SI 2006/475 (2 changes)
+- **Extent reader** (open): Powers parser gaps outside this round's reach: NI Order Articles are not read as powers (NISR 2007/31 now [] after its ECA designation was dropped); '
+- **Extent reader** (open): Seed 20-22 observations with no bound effect: 1987/43 s.5(5)-(7) row carries source_ref s.49 (words in s.5(8)); a change from the law's own text (key 
+- **Extent reader** (open): Target statements inside an exception or after a lead-in left unread (bound withheld): 1993/28 s.188(7), 2016/20 s.85(2), RSA 1993 Sch.6 Pt I note, 20
+- **Feed reader** (open): Feed-page reads for whole-store scans are slow: ChangesFeed.parse (SweetXml/xmerl) ~1.9 ms an effect, 99.8% of a 70 s scan
+- **LAT parser** (open): Amending provisions that insert a form, formula or image end 'insert—/substitute—' with nothing after: the inserted object isn't text
+- **LAT parser** (open): Six laws decided not making from their text still hold LAT rows (nisr_2012_177, ssi_2010_393, uksi_1974_2013, uksi_2006_1521, uksi_2023_284, uksi_2023
+- **LAT parser** (open): Two Part rows named 'pt....' and 'pt....#2' (SI 2003/3049 Pt. 3 and Pt. 4): the parse gives the rows no number
+- **LAT parser** (open): Two laws with LAT rows became revoked when their register statistics were re-scraped (SI 2002/1927 by SI 2004/1959 reg. 12; SI 2004/1959 by SI 2010/25
+- **LAT parser** (open): mix lat.reparse creates lat_reparse_<tag> snapshot tables in public even for laws with no rows (4 empty tables left from this step: lat_reparse_making
+- **Label fold** (open): A Scottish SI's insertion reaches the England and Wales version of a provision, whose period starts before it (EPA 1990 s.78G(7)(a)[E+W] inserted 2006
+- **Label fold** (open): EU directives (eudr) after IP completion day: no rule fits all. A directive's end depends on whether the Windsor Framework keeps it in NI (Jason 2026-
+- **Merge** (open): Markup lends a range's middle provisions the effect but never the '#made' key (CLP Art 2(39)-(42))
+- **Merge** (open): Merge leaves a primary change and its legislation.gov.uk twin apart (TCPA 1990: 335 of 548 primary-only text changes have a derived-only change by the
+- **Merge** (open): Partner.same_day? ignores the law text's commencement date, so a made record on the effect's day misjoins (Road Traffic Act 1988 s.131(A1)-(C1), s.125
+- **Old label path** (open): A range record ("ss. 78(4B)-(4D) omitted", anaw 2015/4, 2015) reaches provisions inserted inside the range later (s.78(4BA)-(4BB), 2017): the register
+- **Old label path** (open): A range record reaches provisions inserted inside the range after its date: anaw 2015/4 "s.78(4B)-(4D) omitted" (2015) lands on TCPA 1990 s.78(4BA)-(4
+- **Old label path** (open): A row commenced only through some of the children it is above (SI 2026/318 reg.11(1): (1)(a)-(b) from 2026-09-19, (c)-(i) from 2027-01-19) reads in fo
+- **Old label path** (open): Provenance mislabelled or missing for note-derived values: changed_by when affecting is nil and the effect kind from the note Type labelled effect; '[
+- **Old label path** (open): Register records land on the wrong provision (golden-set draft, to verify): nia 2021/8 recorded as revoking all of Coronavirus Act 2020 s.78 (it repea
+- **Register** (open): 114 of the register's 1,232 Act titles (uk_lrt.title_en) end in their year ("Public Bodies Act 2011"), where the rest hold the title alone, so a looku
+- **Register** (open): 402 Acts in uk_lrt hold no made or enactment date (e.g. anaw 2015/4, whose current CLML body has none; its enacted version's ukm:EnactmentDate is 2015
+- **Register** (open): A Welsh SI held under a UK SI name (UK_uksi_2009_995 for wsi/2009/995): the feed's record of its own commencement names the wsi law, so no made period
+- **Register** (open): An SI's powers under Acts the register does not hold go unread (SI 1970/1681: the Ministers of the Crown (Transfer of Functions) Act 1946 and the Mini
+- **Register** (open): An amending law with no making date in the register is credited before it existed (1971 c.61 s.10 repealed from 1971 by 1982 c.23, not in the register
+- **Register** (open): LRT live_description states a scheduled (future-dated) revocation as current: SI 2008/1597 'Revoked in NI' (SI 2026/867 from 2027-01-20)
+- **Register** (open): Laws marked live whose held text is all repealed ('. . .'), e.g. UK_uksi_2011_2601 (in force), UK_nisr_1989_321, UK_ukpga_1984_5, UK_uksi_2014_308
+- **Register** (open): One Welsh SI held twice in the register, under uksi and wsi names (UK_uksi_2009_995 and UK_wsi_2009_995 both in Environmental Protection, each with 25
+- **Register** (open): Suspicious live status: UK_ukpga_1949_97 (National Parks and Access to the Countryside Act 1949) and UK_ukpga_1949_74 (Coast Protection Act 1949) are 
+- **Register** (open): The family graph edges are not rebuilt after the Decision 6 refile of five laws
+- **Register** (open): The register stage's dry-run re-read of statistics (StagedParser :amended_by) refreshes the stored feeds and a re-scrape re-decides live status (persi
+- **Register** (open): The register's change statistics read one page of the changes feed (Amending @results_count 1000), so a law with more than 1,000 effects is undercount
+- **Register** (open): mix live.fetch_effects crashes encoding a range target as JSON (Jason.Encoder not implemented for Tuple: {"regulation-9-2A", "regulation-9-2C"}), so t
+- **Register** (open): uk_lrt.md_coming_into_force_date is sometimes an exception date or disagrees with the revised text (5 of 506 laws)
+- **Tooling** (open): The markup catalogue's full cold run took about 24–27 min (4,185 laws, 4 workers) where its per-law rate gives about 9 (400 laws: 50 s at #195's code,
+- **fractalaw** (open): 'construction' in the statutory-interpretation sense compiled as a material code (and into Not)
+- **fractalaw** (open): Fractalaw enriched revoked laws from stale hub LAT that legal no longer holds; 9 of the 11 #58 false→true flips are revoked (e.g. PPC 2000, Water Qual
+- **fractalaw** (open): Not node disapplies the law's own jurisdiction (e.g. scotland disapplies the Continuity (Scotland) Act)
+- **fractalaw** (open): TimeWindow end dates in the past (assent/commencement date taken as 'to')
+- **fractalaw** (open): Trees OR the law's own jurisdiction code with place-type codes in one territorial dimension, so an NI law matches any GB org with premises
+- **fractalaw** (open): Trees carry duplicate sibling nodes (same Match repeated under one Or)
+- **sertantai-compliance** (open): has_fitness is generated from fitness_entities, which fractalaw has not recomputed since July (law-level fitness summary fields are stale; confirmed b

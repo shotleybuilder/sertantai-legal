@@ -1,12 +1,17 @@
 ---
 session: 'LAT Change Pipeline: second QQ round — Meta Session'
 type: meta
-status: active
+status: closed
+closed: '2026-12-01'
+outcome: success
+summary: >
+  The second QQ round, Waste, Water and Climate: six families, 565 laws switched in 15 days (2026-11-17 to 12-01),
+  every step closed (seven partial on inherited checks); retrospective closed the same day.
 opened: '2026-11-17'
 family: 'Waste, Water and Climate (round)'
 ---
 
-# Session: LAT Change Pipeline: second QQ round — Meta Session (ACTIVE)
+# Session: LAT Change Pipeline: second QQ round — Meta Session (CLOSED)
 
 ## Problem
 
@@ -48,6 +53,7 @@ The next round takes the QQ legal register's families not already covered (Jason
 - ✅ Store and build (step 11): `2026-11-30-waste-water-and-climate-store-and-build.md` (closed partial 2026-11-30: 565 digests identical, build ~3 min accepted, 0 stale built laws or switched labels, golden 27/27 both ways, sample seed 1131 identical, 3/3 by SQL; #212 fixed; stage order parked with the Commencement reader; close fails only on Sources 27, Extent 9, checked rows 51, stale labels 565)
 - ✅ Labels side by side (step 12): `2026-12-01-waste-water-and-climate-labels-side-by-side.md` (closed partial 2026-12-01: 565 laws, 108,897 rows, 211,896 periods, 0 breaks; 42,995 agree, 40,991 differ today, 12,808 history only, 12,103 no stored timeline; two runs identical; golden 27/27; switched families 0 of 527 stale; close fails only on Sources 27, Extent 9, checked rows 51, stale labels 565)
 - ✅ Switch-over (step 13): `2026-12-01-waste-water-and-climate-switch-over.md` (closed partial 2026-12-01: six families switched, 565 laws written, 0 failed; 2,197 rows known limits (NI Orders 1,934, text gone 260, own clause 3); 340 rule-breach rows on the new label; 527 switched laws refolded; --stored 0 differing in nine families; 0 of 1,092 switched stale; golden 27/27; tests green; close fails only on Sources 27, Extent 9, checked rows 48). **The round is complete.**
+- ✅ Retrospective: `2026-12-01-waste-water-and-climate-retrospective.md` (closed 2026-12-01: 15 days against 36, open bugs 107 → 140; Decisions 1–4: Sources as a sweep, staleness narrowed before round 4, round 4 one round of the 31 families made faster, the agent check run: 9,513 rows with no territory found). Next: `2026-12-01-round-four-sources-and-staleness.md` and the devkit sessions, then round 4.
 
 ## Dependencies
 
@@ -129,6 +135,15 @@ As the first round (`2026-11-13-fire-and-ohs-meta.md`): one session a step, `<da
 | Feed reader | `2026-11-18-waste-water-and-climate-feed-reader.md` | 2026-11-18 | 2026-11-19 | 2 | yes: our faults 62 → 0, seed 67 repeatable, golden 41/50 the same 9; step close Stale laws 224 (parked at Sources) | Decision 2 (b) added two classes the plural-list fix uncovered (bracket tails, attached siblings) | 4 closed, 2 moved / 8 parked (Feed reader 3, Markup reader 2, Merge 1, LAT parser 2) | fixer ×7 (about 1.1M tokens, Fable) | df1727ac |
 | Markup reader | `2026-11-19-waste-water-and-climate-markup-reader.md` | 2026-11-19 | 2026-11-20 | 2 | yes: our faults 2 → 0, switched families 0, seed 67 repeatable, golden 41/50 the same 9; step close Stale laws 224 (parked at Sources) | Decision 3: fix, not known limits (Jason) — fixes 7–12 added for classes the first fixes uncovered; time box one day → two | 15 closed / 11 parked (Markup reader 5, Merge 3, Feed reader 2, LAT parser 1) | fixer ×12 + 2 revisions (fixes 10–12 about 0.9M tokens, Fable) | f4cb1c73 |
 | Commencement reader | `2026-11-20-waste-water-and-climate-commencement-reader.md` | 2026-11-20 | 2026-11-23 | 4 | yes: our faults 0, leftovers named, the new two-way feed gate all statused (690 proven feed errors), switched families PASS, golden 43/50 (7 the Label fold's); step close Sources 113 (Extent reader sweeps) and Stale laws 565 (other steps'; this reader 0) | suspended a day for the code review; resumed on the new loop; Decisions 1–21 | 7 earlier bugs closed / 10 parked (Commencement reader 9, Label fold 1), 2 passed (Register, Sources) | fixer ×20 (about 1.9M tokens, Fable) before Decision 3 | 3876fac6 |
+| Extent reader | `2026-11-26-waste-water-and-climate-extent-reader.md` | 2026-11-26 | 2026-11-26 | 1 | yes: causes 135 → 0 not named, bound by the law's text 40.9% → 68.4%, switched families PASS | none | 2 closed / 5 parked | 0 (the session's fixes) | see the session |
+| Amending-law reader | `2026-11-26-waste-water-and-climate-amending-law-reader.md` | 2026-11-26 | 2026-11-29 | 4 | partial: every gate PASS, 808 groups named, golden 27/27; close fails on other steps' checks | three named sessions inside it (EU naming, amending Schedules, yield) | 24 closed / 12 parked | 0 | 11db75af (pushed) |
+| Merge | `2026-11-29-waste-water-and-climate-merge.md` | 2026-11-29 | 2026-11-29 | 1 | partial: five gates PASS, 426 groups named; close fails on Sources 19, Extent 9, checked rows 52, stale labels 565 | none | 3 closed / 8 parked | 0 | c46fad9c |
+| Evidence | `2026-11-29-waste-water-and-climate-evidence.md` | 2026-11-29 | 2026-11-29 | 1 | partial: five gates PASS; close as Merge's, checked rows 51 | none | 2 closed / 3 parked | 0 | see the session |
+| Label fold | `2026-11-30-waste-water-and-climate-label-fold.md` | 2026-11-30 | 2026-11-30 | 1 | partial: five gates PASS, 11 names, extended golden 43/50 | none | 6 closed / 11 parked | 0 | see the session |
+| Measures | `2026-11-30-waste-water-and-climate-measures.md` | 2026-11-30 | 2026-11-30 | 1 | partial: every figure the same or moved with a cause; close Sources 27 (8 by the calendar) | none | 1 closed / 0 parked | 0 | see the session |
+| Store and build | `2026-11-30-waste-water-and-climate-store-and-build.md` | 2026-11-30 | 2026-11-30 | 1 | partial: 565 digests identical, 0 stale built | none | 4 closed / 1 parked | 0 | see the session |
+| Labels side by side | `2026-12-01-waste-water-and-climate-labels-side-by-side.md` | 2026-12-01 | 2026-12-01 | 1 | partial: 0 breaks, two runs identical | none | 0 / 0 | 0 | 1c5c883a (pushed) |
+| Switch-over | `2026-12-01-waste-water-and-climate-switch-over.md` | 2026-12-01 | 2026-12-01 | 1 | partial: 565 written, `--stored` 0 differing in nine families; close Sources 27, Extent 9, checked rows 48 | none | 3 closed / 1 parked | 0 | 565b91ef–8ae884af |
 
 ## Hashes rewritten before the push (2026-11-29)
 

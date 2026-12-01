@@ -985,6 +985,19 @@ Session files: `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>
 - **Batch fold-version edits before one write** (Decision 3). An edit to a fold-version file (`label.ex`, `label_source.ex`, `label_switch.ex`, `known_limits.ex`) makes every switched family's labels stale. So a step makes all such edits before its one apply, which writes the step's laws and refolds the switched families together. Splitting the versions is production hardening's first todo.
 - **A sweep that clears a parked fetch logs it fixed.** When the next step's Sources sweep clears a fetch failure, that step's session adds a `status: fixed` entry for the parked bug. Otherwise the index keeps it open (3 entries in this round).
 
+**After the second QQ round** (Waste, Water and Climate retrospective, Jason 2026-12-01):
+- **The check line, measured.** 15 days for six families (2.5 a family, against at most 6) and 565 laws switched. Open bugs rose from 107 to 140: the round closed 91 and parked 74 new. About 8 days went into the Commencement and Amending-law readers' fix loops and 3 into groundwork between steps; the last seven steps ran in 3 days. Lists: `backend/data/reports/retrospective/waste-water-and-climate-bugs.md`.
+- **Sources is a sweep** (Decision 1). Step 1 fetches every amending law's body, Schedules, feed and introduction the round's laws name, not only the feed's backlog. Every reader step's last todo before its close runs the Sources gate and fetches its new needs, inside the approved plan. A fetch-only Sources failure is the closing step's own, never "inherited" (RULES `sources-fetch-failures-swept-each-step`). Six closes in this round passed Sources 19–27 on because the rule lived only in the docs.
+- **Staleness before round 4** (Decision 2), in a devkit session: Sources copies fresh until legislation.gov.uk shows a change, not for 30 days; the Merge, Evidence, Label fold and build stamps narrowed to static reach, as the three readers' were; the shared amending-law readers out of the commencement and extent versions.
+- **Round 4 is one round of the 31 remaining QQ families** (Decision 3), about 6,600 live laws:
+  - groundwork is done in devkit before it, never mid-round;
+  - fixes are found once and batched, with one heavy check per batch;
+  - each step's plan closes its parked bugs (a fix, or a known limit Jason decides), time-boxed at 1 day, 2 for the hard readers;
+  - Merge to Switch-over runs as one session, with one plan and one close;
+  - Making laws measures the built size first: over about 2,000 built laws, the round splits in two there;
+  - bugs owned outside the pipeline (Register, fractalaw, Definitions, LAT parser, the old label path) go to their own sessions.
+- **The agent check** (Decision 4): one read-only pass over 50 seeded switched rows (seed 1202), its findings parked by owner for round 4.
+
 **Models per part** (Claude Model Plan, 2026-11-13, Decisions 1–4; this replaces the Label-fold-only pilot). Opus 5.5 is the session: the plan, Jason's decisions, the pass/fail verdict and the small fixes. The other parts go to named agents in `.claude/agents/`, each with its model fixed in its file:
 
 | Part | Agent (model) | Steps |
