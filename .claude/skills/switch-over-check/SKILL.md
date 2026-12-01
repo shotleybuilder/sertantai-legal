@@ -84,4 +84,11 @@ All are read-only until the apply. Ask Jason before the long runs, which take ab
   - **The apply:** 139 written, plus the switched families' refold (388); `--stored` shows 0 differing.
   - **The round applied in one run:** `--apply --family "Fire and OH&S"`.
   - Session: `.claude/sessions/lat-change-pipeline/2026-11-17-fire-and-ohs-switch-over.md`.
+- **Waste, Water and Climate** (a round of six families, 2026-12-01): no agent pass.
+  - **Fixed first:** the shadow names a staged change by any of its stages' dates, and a prospective row by the day it came into force.
+  - **Known limits:** 2,197 rows. 1,934 are NI Orders with no commencement order held. Whole classes of this size are named by a decision, never row by row.
+  - **Check the known-limits list loads every row:** `KnownLimits.sids()` against the file's row count. An EU id holding a space was dropped until the parse was fixed.
+  - **A known-limits edit refolds the switched families** (fold version): budget for the refold and for `--stored` on every switched family.
+  - **The apply:** 565 written; `--stored` shows 0 differing in all nine families.
+  - Session: `.claude/sessions/lat-change-pipeline/2026-12-01-waste-water-and-climate-switch-over.md`.
 

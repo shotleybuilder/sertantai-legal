@@ -881,6 +881,21 @@ There is no agent check: the conversion is a fixed mapping under unit tests (`la
   - **Known limits.** 192 rows in all, in `fire-and-ohs-known-limits.md`.
   - **The apply.** It wrote 139 of 139, plus a refold of the three switched families (388) for the fold-version edits. `--stored` shows 0 rows differing in all four, and `lat.stale --strict --switched` shows 0 of 527.
   - **Lesson.** Before trusting a "no repeal held" cause, scan the rows whose text is gone. The cause counts only rows that the old path repealed.
+- **On Waste, Water and Climate** (a round of six families, 565 laws and 108,897 rows, 2026-12-01):
+  - **The shadow's dates.** The parked `shadow-cause-dates-todays-period` was fixed first. The shadow now names a staged change by any of its stages' dates. A row that went from prospective to in force is named by the day it came into force: the row's start, or its commencement.
+  - **The checked rows.** The three parked rows took the fold's periods (Decision 2 a):
+    - SI 2009/1348 reg.20(5) and (5)(b): the feed record they rested on is gone.
+    - NISR 2006/1 reg.6: reg.1(b) brings reg.6(4) in for ship crews from 2011.
+  - **Known limits, 2,197 rows** (`waste-water-and-climate-known-limits.md`):
+    - NI Orders with no commencement order held, 1,934 rows (Decision 3 a). They keep their old labels.
+    - Rows whose text is gone but no repeal is held, 260 (Decision 5 a). These include 10 EU rows.
+    - 3 rows of an own clause not read.
+  - **Rule breaches named, not kept.** 340 rows switch on their new label (Decision 4 a):
+    - the NI Orders' made period, 239;
+    - EU 2019/1842 and the Finance Acts credited before their maker, 101.
+  - **A parse fault found by the known limits.** `KnownLimits.parse/1` dropped an EU row whose id holds a space (art.Article 5(4)). It was fixed test first.
+  - **The apply.** It wrote 565 of 565. The 527 switched laws were refolded with `--build --stale`, because `known_limits.ex` is in the fold version. `--stored` shows 0 rows differing in all nine families, and `lat.stale --strict --switched` shows 0 of 1,092.
+  - **With a VM up**, every fold runs one law at a time: the apply took 54 min, the refold 23 min and the nine `--stored` runs 63 min.
 
 **Skill.** `switch-over-check` (rewritten 2026-11-07 to the code-decided pass).
 
