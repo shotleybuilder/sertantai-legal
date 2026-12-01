@@ -1,30 +1,48 @@
 ---
 session: 'Devkit: auth keys and error tracking'
-status: pending
+type: feature
+status: active
 opened: '2026-12-01'
+plan: .claude/plans/devkit-auth-keys-and-error-tracking.md
 issues: [213, 211]
 ---
 
-# Session: Devkit: auth keys and error tracking (PENDING)
+# Session: Devkit: auth keys and error tracking (ACTIVE)
 
 ## Problem
 
-Two runtime fixes from the hub, for the backend's request path:
-- **The JWKS client (#213, auth's security audit, Finding 9).** `backend/lib/sertantai_legal/auth/jwks_client.ex` keeps only the first key and ignores the token's `kid`, so an auth key rotation signs users out. `auth_plug.ex` refetches on every bad signature with no floor, inside the GenServer.
-- **Error tracking (#211).** Legal has none. The fleet reports to GlitchTip from shared masters, pseudonymously (user id and org tag only).
-
-The drift check reads ERRORS MISSING.
+Two devkit briefs for the backend's request path. The JWKS client (#213) keeps only the first key and ignores the token's `kid`, so an auth key rotation signs users out; the auth plug refetches on every bad signature with no floor, inside the GenServer. Legal has no error tracking (#211; drift ERRORS MISSING).
+Plan: `.claude/plans/devkit-auth-keys-and-error-tracking.md` (from `~/.claude/plans/gleaming-doodling-matsumoto.md`), approved 2026-12-01. Scope (Jason 2026-12-01): both, wired but dormant: no GlitchTip project or stack DSN until the deploy session decides whether legal deploys.
 
 ## Todo
 
-- ⬜ #213, tests first: a map of all keys picked by `kid`; refetch only on an unknown kid, single-flight, with a floor (about 30 s), outside the GenServer call path; connect, receive and pool timeouts. Port enforcement's `jwks_client.ex` and SIF's `04255fd` tests (K5–K15). In tests: `test_mode: true` and a `Req.Test` stub, so the boot does not fetch over the network
-- ⬜ #211 backend: copy `devkit/errors/error_tracking.ex` and its test byte-identical; `Sentry.PlugContext` in `endpoint.ex` after a per-request `Sentry.Context.clear_all()`; `Sentry.LoggerHandler` in `start/2`; the Dockerfile CMD unsets an empty `SENTRY_DSN`
-- ⬜ #211 frontend: copy `index.ts` and its test; `npm install @sentry/svelte@^11`; `hooks.client.ts` calls `initErrorTracking()` and `captureError`; `__APP_VERSION__` in `vite.config.ts`
-- ⬜ `mix test`, `npm test`, Credo diff; the hooks run on each code commit
-- ⬜ Outside this repo, on Jason's go: the hub runs `devkit/errors/glitchtip.sh setup legal`; a sertantai-stack session passes `SENTRY_DSN=${SERTANTAI_LEGAL_SENTRY_DSN:-}`
-- ⬜ Proof: `devkit/drift.sh --repo legal` shows ERRORS PASS; close #213 and #211
+- ✅ Build: open the session doc; save the earlier Switch-over plan to `.claude/plans/waste-water-and-climate-switch-over.md`
+- ⬜ Build, test first: #213 JwksClient by kid and AuthPlug, ported from SIF with its tests; code commit
+- ⬜ Build: #211 backend: Sentry dep, master copies, config, endpoint, application, auth plug context, request test, Dockerfile CMD; code commit
+- ⬜ Build: #211 frontend: `@sentry/svelte@^11`, master copies, `hooks.client.ts`, `__APP_VERSION__`; code commit
+- ⬜ Test: full `mix test`, Credo diff, `npm run check`, `npm test`
+- ⬜ Verify: `drift.sh --repo legal` ERRORS PASS
+- ⬜ Close: session doc; close #213, comment #211 (wired, dormant until deployed), on Jason's go
+
+## Pass rule (fixed)
+
+1. JwksClient and AuthPlug tests pass: two held keys each verify by kid; an unknown kid refetches once, a second within the floor does not; no kid is refused; a bad signature does not refetch; the test-mode boot makes no network fetch.
+2. Error-tracking copies byte-identical to the masters, their tests pass; the request test shows user and org ids and no token, email or IP, and no carry-over between requests.
+3. Full `mix test`, `mix compile --warnings-as-errors`, `mix format --check-formatted`, `scripts/maintenance/credo-diff.sh`, `mix ash.codegen --check`.
+4. `npm run check` and `npm test`.
+5. `drift.sh --repo legal` ERRORS PASS; every column that passed still passes.
+6. The hooks pass on every code commit.
+
+**The stop:** `{:sentry, "~> 13.5"}` won't resolve without upgrading Phoenix, Plug or Req (#220's work), or the port needs a change outside this repo.
 
 ## Dependencies
 
-- ⬜ `2026-12-01-devkit-git-hooks-and-housekeeping.md` (hooks in place first)
-- Note: CLAUDE.md calls legal "local only, not deployed". The JWKS fix matters wherever the backend serves authenticated pages; error tracking pays only where it runs deployed. Confirm the scope with Jason at the plan
+- ✅ `2026-12-01-devkit-git-hooks-and-housekeeping.md`
+- ✅ `2026-12-01-devkit-session-plugin-agents-and-index.md`
+
+## Parking list
+
+## Agent use
+
+| Date | Agent | Model | Task | Tokens | Outcome |
+|---|---|---|---|---|---|
