@@ -17,12 +17,12 @@ Plan: `.claude/plans/devkit-deploy-and-versions.md` (from `~/.claude/plans/gleam
 ## Todo
 
 - ⬜ Build: resume the session doc with the decision and the split; the hub's `fleet.conf` `deploy=none` line (Jason's go) and drift DEPLOY reads `-`
-- ⬜ Build: retire `scripts/deployment/`, the `production-deployment` skill and the `deploy` command; repoint the references; the profile's "Not deployed" line; commit
-- ⬜ Build: toolchain — `.tool-versions`, the three workflows reading it, the four Dockerfiles; commit
-- ⬜ Build, test first: backend upgrades (phoenix, ash, ash_postgres, req, jose), `mix deps.update`; deprecations and Req 0.7 options (JwksClient to SIF's form); targeted tests, code commit
-- ⬜ Test: compile, format, Credo diff, `ash.codegen --check` (no migration), targeted tests; full suites in pre-push
-- ⬜ Verify: `drift.sh --repo legal` DEPLOY `-`, ERRORS PASS, VERSIONS only the npm floors left; `audit.sh --repo legal` only npm advisories
-- ⬜ Build: pending stub "Devkit: frontend SvelteKit 3 and audit" from #220's npm lines
+- ✅ Build: retire `scripts/deployment/`, the `production-deployment` skill and the `deploy` command; repoint the references; the profile's "Not deployed" line; commit (dff6a763)
+- ✅ Build: toolchain — `.tool-versions`, the three workflows reading it, the four Dockerfiles; commit (6e3e7ab1)
+- ✅ Build, test first: backend upgrades (phoenix, ash, ash_postgres, req, jose), `mix deps.update`; deprecations and Req 0.7 options (JwksClient to SIF's form); targeted tests, code commit (7fe84048; Ash functions v7 migration applied on Jason's go)
+- ✅ Test: compile, format, Credo diff, `ash.codegen --check` (no migration), targeted tests; full suites in pre-push
+- ✅ Verify: `drift.sh --repo legal` DEPLOY `-`, ERRORS PASS, VERSIONS only the npm floors left; `audit.sh --repo legal` only npm advisories (DEPLOY `-` waits on the hub line, todo 1)
+- ✅ Build: pending stub "Devkit: frontend SvelteKit 3 and audit" from #220's npm lines
 - ⬜ Close: session doc; #204 comment and close; #220 comment (backend half), left open; on Jason's go
 
 ## Pass rule (fixed)
@@ -43,7 +43,25 @@ Plan: `.claude/plans/devkit-deploy-and-versions.md` (from `~/.claude/plans/gleam
 
 ## Parking list
 
+- Devkit: index-master-update — the hub's `session_index.py` master changed (e34bf73, reads `.claude/versions` roadmaps); drift INDEX DRIFT. Copy byte-identical, check `--check` (a later devkit session; a hub brief is expected).
+- Devkit: roadmap — drift's new ROADMAP column (59fb50b) asks for `.claude/versions/vX.Y.md`; whether a not-deployed, unversioned app needs one is the hub's call (ask with the `fleet.conf` line).
+
 ## Agent use
 
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
+
+## Decision 1: Ash string length count (2026-12-01)
+
+Ash 3.38 refuses to compile without `default_string_length_count`. Chosen `:mixed` (enforcement's), which keeps legal's pre-upgrade validation; `:codepoints` (hub, compliance) would change `max_length` checks, which the plan's stop keeps out of an upgrade.
+
+## Decision 2: Ash functions v7 migration (Jason 2026-12-01: generate and apply)
+
+AshPostgres 2.16 generates `20261201213424_upgrade_ash_functions_v7_extensions_1.exs`: `ash_required` raises `'ash_error: %'` directly instead of through `ash_raise_error`, which raised the same text. No table changes; compliance (AshPostgres 2.13, v6, same DB) sees the same error. Applied with `mix ash_postgres.migrate` (nothing else pending). Rollback: recreate the v6 body (`IF value IS NULL THEN RETURN ash_raise_error(payload, value); END IF; RETURN value;`, plpgsql, STABLE, `SET search_path TO ''`).
+
+## Results
+
+- **Deploy retired (dff6a763):** `scripts/deployment/` (6 files), the `production-deployment` skill and `/deploy`; README's Deployment section now says not deployed; `lat-parse-session` 9a points migration parity at compliance's deploy; three skills' links dropped; the profile's Stack says not deployed. No live reference left (grep).
+- **Toolchain (6e3e7ab1):** `.tool-versions` identical to the master; the three workflows read it (`version-type: strict`, `node-version-file`), with `.tool-versions` added to the CI path triggers and the dialyzer key; `backend/Dockerfile` `elixir:1.20.5-otp-29-alpine` / `alpine:3.24` (the fleet's pair), `frontend/Dockerfile` `node:26-alpine`, both `Dockerfile.dev` likewise.
+- **Backend (7fe84048):** Phoenix 1.8.17, Ash 3.38.1, AshPostgres 2.16.0, Req 0.7.5, JOSE 1.11.13 (plus ecto_sql, postgrex, bandit, plug, finch, spark, igniter …). `mix compile --force --warnings-as-errors` clean (757 files), format clean, Credo diff no new issues, `ash.codegen --check` clean after Decision 2. Req 0.7: only the JwksClient used a deprecated option (`pool_timeout`), now under `finch:`. Targeted tests 323 passed, 2 skipped (auth, web, error tracking, the legislation.gov.uk client and scraper tests). `mix phx.server` boots on Bandit 1.15, `/health` and `/health/detailed` 200.
+- **Drift:** DEPLOY MISSING until the hub's `fleet.conf` line; ERRORS PASS; VERSIONS BEHIND:5, the npm floors only (the frontend session); INDEX DRIFT and ROADMAP MISSING are new hub columns (parking list). `audit.sh`: mix clean; npm 8 high or critical (the frontend session).
