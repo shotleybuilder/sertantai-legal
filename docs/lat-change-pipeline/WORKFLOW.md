@@ -954,7 +954,7 @@ Session files: `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>
 
 ## Running a new family
 
-1. **Prerequisites.** The golden set for the pass is frozen: the extended 50 from the second QQ round on (Fire and OH&S retrospective).
+1. **Prerequisites.** The golden set for the pass is frozen: the extended 50 from the second QQ round on (Fire and OH&S retrospective). Before round 4: `2026-12-01-round-four-sources-and-staleness.md` closed (#217, #218, #201, #206), and the round 4 meta's "Before the round" list all ticked.
 2. **Making laws**: every live law decided from its text; the making laws parsed into LAT (fetch and parse with Jason's go).
 3. **Sources** until the gate passes (fetches only with Jason's go).
 4. **Feed reader**, then **Markup reader**: catalogues first, then the gates.
@@ -967,7 +967,7 @@ Session files: `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>
 11. **Store and build**: two builds, digests compared, staleness, the sources gate re-run.
 12. **Labels side by side**: the new timeline beside the old (`--strata`), 0 rule breaks, the side-by-side totals and gaps saved as the switch-over's baseline.
 13. **Switch-over**: causes (a hand look at any cause with no evidence), rules to 0 outside named known limits, checked rows, golden; dry run → Jason → restore point → add the family to `:label_families` → `mix lat.label_switch --apply`; then the stored timeline compared with the switch's.
-14. **Retrospective and housekeeping** (Maritime Safety, 2026-11-07): compare the family against the last one from the meta session's step-status table; a full NAS snapshot (`./scripts/nas/nas-backup.sh --archive`, then `import-snapshot.sh --verify-only`); every open bug owned by a step, with the index rebuilt and no YAML warnings; stale sessions closed; the meta session closed.
+14. **Retrospective and housekeeping** (Maritime Safety, 2026-11-07): compare the family against the last one from the meta session's step-status table, and against the target of a round in hours, with machine time apart from session time (Waste, Water and Climate retrospective); one read-only agent pass over 50 seeded switched rows against the law's text, each confirmed class raised by owner (it found 9,513 rows with no territory that no code check had); a full NAS snapshot (`./scripts/nas/nas-backup.sh --archive`, then `import-snapshot.sh --verify-only`); every open bug owned by a step, with the index rebuilt and no YAML warnings; stale sessions closed; the meta session closed.
 
 **The order after Environmental Protection** (its retrospective, Jason 2026-11-12):
 1. the review tooling (`2026-11-10-amending-law-reader-review-tooling.md`);

@@ -90,10 +90,16 @@ A session that runs one step of the LAT Change Pipeline for one family (steps an
    - **Pass rule:** fixed now, and checked in code first (table rules, checked-row fixtures, catalogues, golden from inputs).
    - **Golden and fixtures:** frozen for the step.
    - **Out of scope:** above all, other steps' code.
-   - **Time box.**
+   - **Time box,** and the machine time: each long run's minutes, recorded in the session and the meta row apart from session time (Waste, Water and Climate retrospective, 2026-12-01: a round must run in hours once production-fit; measure against that, never against a check line the process wrote).
+   - **Round 4 (the final round) rules** (same retrospective, Decision 3):
+     - every parked item above is closed in the step: a fix, or a known limit Jason decides; none goes out of scope only for being parked;
+     - fixes are found once and batched, with one heavy check per batch, never one per fix;
+     - the time box is 1 day, or 2 for the hard readers (Commencement, Amending-law);
+     - groundwork (stamps, splits, procedures) found mid-round goes to the parking list for after the round, never a session between steps.
    - **Todos:** at most 8, each under one of the six phases: Measure, Find, Fix, Settle, Rebuild then fetch, Check and close (`docs/lat-change-pipeline/WORKFLOW.md`, "How a step is run").
 
    Jason approves it at ExitPlanMode. The todos go into the session as approved.
+   The todo before the close check is the **Sources sweep**: `mix lat.sources --family F` (the gate), and `--fetch` for any document not held or stale, inside the approved plan (RULES `sources-fetch-failures-swept-each-step`; the retrospective's Decision 1, after six closes passed Sources 19–27 on as "inherited").
    The last todo before the close is the step's close check, `mix lat.step_close --family F --step S` (`session-close`, step 6b).
 2. **Name, not code.** Title "<Family>: <Step name>" (e.g. "OH&S: Merge"); file `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>.md`. No codes in anything written for Jason.
 3. **Scope held.**

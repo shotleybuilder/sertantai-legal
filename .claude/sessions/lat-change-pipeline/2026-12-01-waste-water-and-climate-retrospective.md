@@ -49,6 +49,7 @@ lessons:
 bugs:
   - pattern: "Rows with no extent attribute get no territory in any period, though the law's extent is held (register geo_extent UK, text clause E+W+S+NI): 9,513 rows today in 175 laws (e.g. SI 2025/910 reg.22(f), SI 2025/100 reg.8(4))"
     category: law-extent-not-carried-to-unrestricted-rows
+    issue: 214
     module: amending_law/extent (row extent from the law's own extent clause)
     affected: 9513
     fix: "carry the law's held extent (its extent clause, then the register) to rows with no extent of their own; the Label fold's territory then follows; a table rule that today's in-force territory is never null"
@@ -56,6 +57,7 @@ bugs:
     status: open
   - pattern: "A commencement of a range read as commencing provisions inserted into the range later, and the fold does not clip periods before a provision's insertion (asp 2009/12 s.35C: in force 2009-10-31 by SSI 2009/341's sections 33 to 43, inserted 2020-03-23 by asp 2019/15); up to 3,692 provisions hold a commencement before their own whole insertion"
     category: commenced-before-insertion
+    issue: 215
     module: commencement (range expansion) and label (start at the latest whole insertion)
     affected: 3692
     fix: "a range commencement reaches only provisions existing on its date; the fold starts a row at its latest whole insertion (batch 3 rule) even when an earlier commencement names it; size the 3,692 for re-insertions first"
@@ -63,6 +65,7 @@ bugs:
     status: open
   - pattern: "A row whose words are inserted for specified purposes only reads in force, not partly in force (1991 c.59 s.45(7), Environment Act 2021 s.96(6)(c) by SI 2022/988, 2022-09-29)"
     category: partial-words-insertion-status
+    issue: 216
     module: label
     affected: 1
     fix: "state the rule: does a partial words insertion make the row in_force_partial; then fold to it"
@@ -70,6 +73,7 @@ bugs:
     status: open
   - pattern: "lat.step_close names a fetch-only Sources failure 'owned by the Sources step', so later steps park it as inherited against RULES sources-fetch-failures-swept-each-step"
     category: step-close-sources-owner
+    issue: 217
     module: mix lat.step_close (ChangeVocabulary.Gate.Steps)
     affected: 6 step closes
     fix: "name the closing step the owner of fetch-only Sources failures; add the sweep to the step-session plan template"
@@ -255,3 +259,7 @@ One read-only pass (Sonnet, 119k tokens, 4 min) over 50 seeded switched rows (se
 - RULES `sources-fetch-failures-swept-each-step`: from round 4, step 1's wider fetch and each reader's sweep before its close; a fetch-only failure is the closing step's own.
 - No DATA-ARCHITECTURE or GLOSSARY change: no table, flow or term is new.
 - New PENDING session: `2026-12-01-round-four-sources-and-staleness.md` (Decisions 1 and 2's code, and #206's fetch).
+
+## Action items (2026-12-01, after the close)
+
+Issues: #214 (no territory, Extent reader), #215 (range commencement before insertion), #216 (partial words insertion), #217 (the step close and the Sources sweep), #218 (stamps), #219 (a round in hours). Docs: `session-start` (machine time, the round 4 rules, the Sources sweep todo), `session-close` 6b (fetch-only Sources failures are the closing step's own), WORKFLOW (round 4 prerequisites, the retrospective's hours measure and agent pass). The round 4 meta (PENDING) holds the "Before the round" list.

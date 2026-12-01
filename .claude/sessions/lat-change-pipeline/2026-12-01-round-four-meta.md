@@ -1,0 +1,46 @@
+---
+session: 'LAT Change Pipeline: round 4 — Meta Session'
+type: meta
+status: pending
+opened: '2026-12-01'
+family: 'round 4 (the remaining QQ families)'
+---
+
+# Session: LAT Change Pipeline: round 4 — Meta Session (PENDING)
+
+## Problem
+
+Round 4 takes the 31 QQ families not yet switched: 6,636 live UK laws, 1,039 bodies held, 231 QQ laws, plus 50 QQ laws with no family (sizes: `2026-11-17-second-qq-round-meta.md`). It is the final round, and it closes the outstanding bugs. It must run far faster: the target is a round in hours once production-fit (Jason 2026-12-01). The Waste, Water and Climate round took 15 days. Decisions: `2026-12-01-waste-water-and-climate-retrospective.md`.
+
+## Before the round
+
+Every item is ticked before Making laws is planned:
+
+- ⬜ Jason's devkit sessions
+- ⬜ `2026-12-01-round-four-sources-and-staleness.md` closed:
+  - #217: Sources step 1 wider; the step close owns fetch-only failures;
+  - #201: freshness by upstream change;
+  - #218: stamps narrowed;
+  - #206: the WWC fetch, and the Extent reader's 9 re-checked
+- ⬜ #214: rows with no territory (9,513), with its table rule. It is the Extent reader's, and is fixed in round 4's Extent reader step unless Jason brings it forward
+- ⬜ #215 (range commencement before insertion) and #216 (partial words insertion) are in their steps' parked lists, and so are named in those plans
+- ⬜ #219 / #191: each long run profiled and given a target before the round. Round 4's apply at this round's rate would be about 10 h
+- ⬜ The round's name and its exact families in `ChangeVocabulary.Rounds`, with a test
+- ⬜ Making laws measures the built size first. Over about 2,000 built laws, the round splits in two there (Decision 3)
+
+## How this session runs
+
+As the second round, with the retrospective's changes:
+- **Sources as a sweep.** Each reader's last todo before its close is the Sources gate and its fetch; a fetch-only failure is never "inherited".
+- **Parked bugs.** Each step's plan closes its parked bugs (a fix, or a known limit Jason decides).
+- **Batched fixes.** Fixes are found once and batched, with one heavy check per batch.
+- **Time box.** 1 day a step, or 2 for the Commencement and Amending-law readers.
+- **No groundwork between steps.** Groundwork found mid-round is parked for after the round.
+- **Merge to Switch-over as one session,** with one plan and one close.
+- **The extended golden (50) gates.**
+- **The step-status table records machine minutes apart from session time,** against the target of hours.
+
+## Step status
+
+| Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
+|---|---|---|---|---|---|---|---|---|---|
