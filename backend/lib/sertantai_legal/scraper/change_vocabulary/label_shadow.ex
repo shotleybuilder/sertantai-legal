@@ -45,27 +45,50 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelShadow do
       {nil, nil} -> history(old, new)
       {nil, n} -> "today: old unknown, new #{n.status}"
       {o, nil} -> "today: new unknown, old #{o.status}"
-      {o, n} -> today(law, o, n, reaching) || history(old, new)
+      {o, n} -> today(law, {o, n}, new, reaching) || history(old, new)
     end
   end
 
-  defp today(law, o, n, reaching) do
+  defp today(law, {o, n}, new, reaching) do
     case fields(o, n) do
       [] -> nil
+      [:status | _] -> "today: " <> status(o, n, new, reaching)
       [field | _] -> "today: " <> why(field, law, o, n, reaching)
     end
   end
 
-  defp why(:status, _law, o, n, reaching) do
+  defp status(o, n, new, reaching) do
     evidence =
       cond do
         n.status in ~w(repealed repealed_saved) -> deciding(reaching, n.valid_from, @removals)
         o.status in ~w(repealed repealed_saved) and not removed?(reaching) -> "no repeal held"
-        o.status == "prospective" -> deciding(reaching, n.valid_from, [:commenced])
+        o.status == "prospective" -> came_into_force(new, n, reaching)
         true -> deciding(reaching, n.valid_from, nil)
       end
 
     "status #{o.status}→#{n.status} (#{evidence})"
+  end
+
+  # prospective→in force: the commencement on the day the row came into
+  # force (the first period of today's unbroken run out of prospective), not
+  # today's period start, which a later amendment opens; the row's own start
+  # when none is dated (Switch-over, shadow-cause-dates-todays-period)
+  defp came_into_force(new, n, reaching) do
+    from = entered(new, n)
+
+    case deciding(reaching, from, [:commenced]) do
+      "none dated" when from == hd(new).valid_from -> "the row's start"
+      evidence -> evidence
+    end
+  end
+
+  defp entered(new, n) do
+    new
+    |> Enum.take_while(&(Date.compare(&1.valid_from, n.valid_from) != :gt))
+    |> Enum.reverse()
+    |> Enum.take_while(&(&1.status != "prospective"))
+    |> List.last(n)
+    |> Map.fetch!(:valid_from)
   end
 
   defp why(:in_force_from, _law, o, n, reaching) do
@@ -123,13 +146,19 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelShadow do
 
   defp deciding(reaching, date, ops) do
     reaching
-    |> Enum.filter(&(&1.resolved.date == date and (ops == nil or &1.resolved.operation in ops)))
+    |> Enum.filter(&(dated?(&1.resolved, date) and (ops == nil or &1.resolved.operation in ops)))
     |> Enum.sort_by(&{&1.resolved.operation != :commenced, &1.key})
     |> case do
       [] -> "none dated"
       [c | _] -> "#{c.resolved.operation || "other"} [#{sources(c)}]"
     end
   end
+
+  # a change carries its date and each of its stages' (a staged change is
+  # dated from its first stage; Label.Stages unfolds the rest)
+  defp dated?(%{date: date}, date), do: true
+  defp dated?(%{stages: [_ | _] = stages}, date), do: Enum.any?(stages, &(&1.date == date))
+  defp dated?(_resolved, _date), do: false
 
   # the tier the change stands on: the law (its text, its own clause, an
   # order read) or legislation.gov.uk only (feed, markup)
