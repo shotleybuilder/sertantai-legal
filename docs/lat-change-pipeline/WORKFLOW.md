@@ -794,6 +794,11 @@ There is no agent check: the conversion is a fixed mapping under unit tests (`la
 - **On Fire and OH&S, a round** (2026-11-17), two runs identical, in seconds once the step close had filled the fold cache:
   - 50,151 periods, 0 breaks;
   - of 27,206 rows, 10,656 agree, 6,968 differ today, 8,225 differ only in history, and 1,357 have no stored timeline. History only is the largest class.
+- **On Waste, Water and Climate, a round** (2026-12-01): two runs identical, 14 s each with the step close's fold cache warm. There was no held refold: Store and build had already refolded the switched families, and `lat.stale --strict --switched` still exits 0.
+  - 565 laws, 211,896 periods, 0 breaks;
+  - of 108,897 rows, 42,995 agree, 40,991 differ today, 12,808 differ only in history, and 12,103 have no stored timeline (11%, the highest share so far);
+  - territory alone (9,274) and in force from alone (9,001) are the largest differences today, and status differs in 5,935 rows;
+  - the gaps are undated starts 7,435 and undated changes 7,087.
 
 **A switched family's held refold** (Fire and OH&S, the families held one reading behind since Store and build, Decision 4 b). Its labels are written here, once every moved row is explained:
 - `mix lat.label_switch --family F --stored --rows PATH` writes each moved provision (today's status each way, the fields that differ, both periods). `--laws` narrows to named laws.
