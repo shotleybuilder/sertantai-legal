@@ -662,14 +662,7 @@ Export delta and apply to production. See the `prod-data-sync` skill for detaile
 
 ### 9a. Pre-flight: Schema Parity
 
-If new columns were added (e.g., migrations), deploy the backend to production first so migrations run before the delta is applied.
-
-```bash
-# Build, push, deploy with --migrate
-./scripts/deployment/build-backend.sh
-# Push requires interactive GHCR auth — human runs: ! ./scripts/deployment/push-backend.sh
-./scripts/deployment/deploy-prod.sh --backend --migrate
-```
+If new columns were added (e.g., migrations), the production schema (`sertantai_compliance_prod`) must have them before the delta is applied. Legal is not deployed (2026-12-01), so the migration reaches production through sertantai-compliance's own deploy; check parity as the `prod-data-sync` skill describes.
 
 ### 9b. Export Delta
 
@@ -800,6 +793,5 @@ All stage gates passed. Summarise the session:
 - [LRT Scrape Session](../lrt-scrape-session/) — Prerequisite: ingest laws into uk_lrt before LAT parsing
 - [NAS Data Sync](../nas-data-sync/) — NAS mount config, export/import details
 - [Production Data Sync](../prod-data-sync/) — Delta export/apply, SSH pipeline, split-by-table, trigger management
-- [Production Deployment](../production-deployment/) — Build, push, deploy Docker images, run migrations
 - [Zenoh P2P Publishing](../zenoh-p2p-publishing/) — Zenoh mesh architecture and taxa queryables
 - [Enacted By QA](../enacted-by-qa/) — Complementary QA of enacted_by parser results

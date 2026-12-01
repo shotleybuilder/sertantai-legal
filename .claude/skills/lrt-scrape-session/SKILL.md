@@ -528,6 +528,5 @@ All stage gates passed. Summarise the session:
 
 - [NAS Data Sync](../nas-data-sync/) — NAS mount config, export/import details
 - [Production Data Sync](../prod-data-sync/) — Delta export/apply, SSH pipeline, trigger management
-- [Production Deployment](../production-deployment/) — Full deployment pipeline
 - [Enacted By QA](../enacted-by-qa/) — QA of enacted_by parser results (complementary)
 - [Amends Family QA](../amends-family-qa/) — Family classification QA via amends graph

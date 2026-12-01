@@ -21,7 +21,7 @@ Name the modules, mix tasks, tables, migrations and Svelte routes that are in, a
 
 ## Stack
 Read by the plugin's agents.
-- An Elixir/Phoenix/Ash backend (`backend/`): UK/AU legislation scraping, LAT parsing, definitions, the LAT Change Pipeline (`lib/sertantai_legal/change_vocabulary/`, `lat_*` mix tasks), Zenoh publishing to fractalaw. Local only, not deployed.
+- An Elixir/Phoenix/Ash backend (`backend/`): UK/AU legislation scraping, LAT parsing, definitions, the LAT Change Pipeline (`lib/sertantai_legal/change_vocabulary/`, `lat_*` mix tasks), Zenoh publishing to fractalaw. Local only, not deployed (Jason 2026-12-01: `deploy=none` in the hub's `devkit/fleet.conf`; no deploy scripts; reference data reaches production by the delta sync, the `prod-data-sync` skill).
 - A SvelteKit/TypeScript admin frontend (`frontend/`).
 - PostgreSQL in Docker (`docker-compose.dev.yml`), port 5436, database `sertantai_legal_dev`, shared with sertantai-compliance. `uk_lrt` and `lat` are views over partitioned `legal_register` and `legal_articles`.
 - Stored legislation.gov.uk XML: `backend/data/cache/clml/` (read offline; never re-fetch the corpus). Reports: `backend/data/reports/`.

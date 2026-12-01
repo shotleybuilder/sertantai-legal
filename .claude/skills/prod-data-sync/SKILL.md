@@ -283,4 +283,3 @@ gzip -c large_file.sql | ssh sertantai-hz "cat > ~/file.sql.gz"
 
 - **NAS Data Sync**: `.claude/skills/nas-data-sync/` -- dev database snapshot export/import via office NAS
 - **Docker Restart**: `.claude/skills/docker-restart/` -- safe container restart procedures
-- **Production Deployment**: `.claude/skills/production-deployment/` -- deploying app + running migrations

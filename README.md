@@ -222,27 +222,7 @@ npm run check             # TypeScript check
 
 ## Deployment
 
-### Production Checklist
-
-1. Add `sertantai_legal_prod` database to infrastructure init SQL
-2. Build Docker image: `./scripts/deployment/build-backend.sh`
-3. Push to GHCR: `./scripts/deployment/push-backend.sh`
-4. Add Nginx config for `legal.sertantai.com`
-5. Configure environment in infrastructure `.env`
-
-### Docker Compose (Infrastructure)
-
-```yaml
-sertantai-legal:
-  image: ghcr.io/shotleybuilder/sertantai-legal:${VERSION}
-  environment:
-    - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/sertantai_legal_prod
-    - SECRET_KEY_BASE=${SERTANTAI_LEGAL_SECRET_KEY_BASE}
-    - PHX_HOST=legal.sertantai.com
-    - SHARED_TOKEN_SECRET=${SHARED_TOKEN_SECRET}
-  networks:
-    - infra_network
-```
+Not deployed: legal is a local admin app (Jason, 2026-12-01; sertantai-stack removed its prod services on 2026-11-27). Its reference data reaches production through the delta sync to sertantai-compliance (the `prod-data-sync` skill). The fleet's drift check marks DEPLOY not applicable (`deploy=none` in the hub's `devkit/fleet.conf`).
 
 ## Related Projects
 
