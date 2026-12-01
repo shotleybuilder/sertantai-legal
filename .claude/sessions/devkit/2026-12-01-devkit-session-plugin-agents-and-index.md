@@ -1,11 +1,51 @@
 ---
 session: 'Devkit: session plugin, profile, agents and index'
-status: active
+type: ops
+status: closed
 opened: '2026-12-01'
-issues: [205]
+closed: '2026-12-01'
+issue: 205
+outcome: success
+summary: >
+  Legal adopted the hub devkit's session plugin: /sertantai:session-start and /sertantai:session-close read
+  legal's new .claude/session-profile.md, and the format moved to .claude/sessions/README.md. The local
+  commands, clerk and summariser were retired for the shared ones, and session_index.py is the hub's
+  master; drift PLUGIN, START, CLOSE, AGENTS and INDEX PASS, and #205 is closed.
+decisions:
+  - what: "Legal's committing clerk is retired for sertantai:clerk (Decision 1 a, Jason)"
+    why: "A second same-name agent is the drift #205 removes; commits by path are seconds of the session's time"
+    result: "The session commits and rebuilds the index; the clerk's legal rules moved to the profile's Secrets and Agent limits"
+  - what: "Legal's format goes in a new .claude/sessions/README.md, the step rules in the profile's Extras"
+    why: "The plugin reads 'the format' from a README legal did not have; the profile is injected into every start and close, so the step rules stay in view"
+    result: "Nothing from the retired commands lost"
+metrics:
+  index: { sessions: 596, bugs: 1232, open_bugs: 178, check_items_fixed: 10, docs_fixed: 9 }
+  drift: { plugin: PASS, start: PASS, close: PASS, agents: PASS, index: PASS }
+lessons:
+  - title: "A plugin installed mid-session is not loaded in that session"
+    detail: "/sertantai:session-close was unknown to the session that installed the plugin; this close was run by hand from the skill's text. Restart before first use."
+    tag: tooling
+  - title: "The shared session-start is user-only"
+    detail: "disable-model-invocation hides it from a model, so a fresh claude -p cannot list it; prove it by its profile injection, and by Jason's first live use."
+    tag: tooling
+artifacts:
+  - .claude/settings.json
+  - .claude/session-profile.md
+  - .claude/sessions/README.md
+  - scripts/maintenance/session_index.py
+  - scripts/maintenance/session-index.conf
+  - .gitignore
+  - CLAUDE.md
+  - docs/lat-change-pipeline/WORKFLOW.md
+  - docs/lat-change-pipeline/DATA-ARCHITECTURE.md
+depends_on:
+  - 2026-12-01-devkit-git-hooks-and-housekeeping.md
+enables:
+  - "Devkit: auth keys and error tracking (#213, #211)"
+  - "Round 4 step sessions via /sertantai:session-start"
 ---
 
-# Session: Devkit: session plugin, profile, agents and index (ACTIVE)
+# Session: Devkit: session plugin, profile, agents and index (CLOSED)
 
 ## Problem
 
@@ -24,7 +64,7 @@ The repos' session commands have drifted. The hub serves one shared `session-sta
 - ✅ Agents (decision for Jason): `summariser` moves to `sertantai:summariser`. `clerk`: ours commits and rebuilds the index, and the fleet's never touches git, so either move (the session commits, by path) or keep it as a local agent with the reason. `fixer` and `reviewer` are listed as local agents
 - ✅ Session index: copy the hub's master `session_index.py` byte-identical; `session-index.conf` with `max_lines=300`; run `--check` and fix its list (unquoted `: ` in artifacts and enables items, `depends_on` not a list, a closed session missing `closed` and `outcome`)
 - ✅ Proof: a fresh session's `/sertantai:session-start` shows the profile; the agent list shows `sertantai:*` with no plain copies of the five; `devkit/drift.sh --repo legal` shows PLUGIN, START, CLOSE, AGENTS and INDEX PASS
-- ⬜ Close #205 with the commits
+- ✅ Close #205 with the commits (closed 2026-12-01 with a comment naming them)
 
 ## Dependencies
 
@@ -56,3 +96,12 @@ The repos' session commands have drifted. The hub serves one shared `session-sta
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
 | 2026-12-01 | `claude -p` (fresh session) | Haiku | List the agents and session commands it sees | small | as above |
+
+
+## Outcome
+
+- PASS: `drift.sh --repo legal` PLUGIN, START, CLOSE, HOUSEKEEPING, INDEX and AGENTS (DEPLOY, ERRORS, VERSIONS belong to the next two devkit sessions).
+- PASS: `session_index.py --check` clean; old and new index identical on open bugs.
+- PASS: a fresh session lists the shared agents and no plain copies of the five.
+- #205 closed. No parking list. No plan file (a pending session resumed without re-planning), so none copied.
+- Docs changed: CLAUDE.md, WORKFLOW (models per part, the step process's home), DATA-ARCHITECTURE, the check skills, `.claude/sessions/README.md` (new), `.claude/session-profile.md` (new).
