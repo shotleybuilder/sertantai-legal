@@ -44,7 +44,8 @@ Plan: `.claude/plans/devkit-deploy-and-versions.md` (from `~/.claude/plans/gleam
 ## Parking list
 
 - Devkit: index-master-update — the hub's `session_index.py` master changed (e34bf73, reads `.claude/versions` roadmaps); drift INDEX DRIFT. Copy byte-identical, check `--check` (a later devkit session; a hub brief is expected).
-- Devkit: roadmap — drift's new ROADMAP column (59fb50b) asks for `.claude/versions/vX.Y.md`; whether a not-deployed, unversioned app needs one is the hub's call (ask with the `fleet.conf` line).
+- Devkit: roadmap — drift's new ROADMAP column (59fb50b) asks for `.claude/versions/vX.Y.md`; whether a not-deployed, unversioned app needs one is the hub's call (ask with the `fleet.conf` line). Done: `roadmap=none` with `deploy=none` (hub c854d05, Jason).
+- Devkit: streamline testing — the push of the upgrades was refused by one store-reading checked-row timeout (Water Industry Act 1991, 60 s); pre-push runs everything regardless of what changed. Pending session `devkit/2026-12-01-devkit-streamline-testing.md` (Jason 2026-12-01).
 
 ## Agent use
 
