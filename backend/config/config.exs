@@ -17,7 +17,8 @@ config :sertantai_legal,
 # register's. Set when a family's switch-over is applied, with Jason's
 # approval of its dry run (`mix lat.label_switch`). OH&S applied 2026-11-02
 # (Jason: "Apply"); Maritime Safety 2026-11-07 (Jason: "Apply"); Environmental
-# Protection 2026-11-12; the Fire and OH&S round's five 2026-11-17 (Jason: "Go"). A family is
+# Protection 2026-11-12; the Fire and OH&S round's five 2026-11-17 (Jason: "Go"); the Waste,
+# Water and Climate round's six 2026-12-01 (Jason: "Go"). A family is
 # matched by its exact name, the register's display marker dropped
 # (`LabelSwitch.family_in?/2`).
 config :sertantai_legal,
@@ -29,7 +30,13 @@ config :sertantai_legal,
     "FIRE: Dangerous and Explosive Substances",
     "OH&S: Gas & Electrical Safety",
     "OH&S: Mines & Quarries",
-    "OH&S: Offshore Safety"
+    "OH&S: Offshore Safety",
+    "WASTE",
+    "WATER & WASTEWATER",
+    "CLIMATE CHANGE",
+    "POLLUTION",
+    "AIR QUALITY",
+    "NOISE"
   ]
 
 # Configures the endpoint
