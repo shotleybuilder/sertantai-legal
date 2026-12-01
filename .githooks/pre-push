@@ -372,6 +372,10 @@ check_effect_keys() {
 
 # Main execution
 main() {
+    # git's ref lines arrive on stdin once: save them for every check that reads them
+    REFS=$(cat)
+    ROOT=$(git rev-parse --show-toplevel)
+
     print_header
     estimate_time
 
@@ -384,11 +388,15 @@ main() {
     echo ""
 
     # first, and fatal: no point running the long checks on a push GitHub will decline
-    if ! check_effect_keys; then
+    if ! check_effect_keys <<< "$REFS"; then
         echo ""
         print_error "Pre-push checks failed"
         exit 1
     fi
+    echo ""
+
+    # The shared light checks (sertantai-hub devkit) on the pushed commits and their messages
+    "$ROOT/.githooks/sertantai-light.sh" pre-push <<< "$REFS" || EXIT_CODE=1
     echo ""
 
     # Run all checks

@@ -430,6 +430,18 @@ main() {
         exit 0
     fi
 
+    # The shared light checks (sertantai-hub devkit): no .env files, secrets or tenant names
+    ROOT=$(git rev-parse --show-toplevel)
+    "$ROOT/.githooks/sertantai-light.sh" pre-commit || EXIT_CODE=1
+    echo ""
+
+    # The fleet's docs-only rule: a change of only docs and session notes runs only the light checks
+    mapfile -t FILES <<< "$STAGED_FILES"
+    if "$ROOT/.githooks/sertantai-light.sh" docs-only "${FILES[@]}"; then
+        [ $EXIT_CODE -eq 0 ] && print_success "Docs only: the light checks passed" || print_error "Pre-commit light checks failed"
+        exit $EXIT_CODE
+    fi
+
     print_info "Running pre-commit checks on staged files..."
     echo ""
 

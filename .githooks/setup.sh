@@ -21,8 +21,9 @@ git config core.hooksPath .githooks
 
 echo -e "${GREEN}✓ Git hooks installed successfully!${NC}"
 echo -e "${BLUE}Hooks are now active:${NC}"
-echo "  - pre-commit: Fast checks (formatting, compilation, credo)"
-echo "  - pre-push: Thorough checks (dialyzer, sobelow, tests)"
+echo "  - pre-commit: The shared light checks (no .env files, secrets, tenant names), then fast checks (formatting, compilation, credo); docs-only changes run the light checks alone"
+echo "  - pre-push: Thorough checks (dialyzer, sobelow, tests) and the shared light checks"
+echo "  - commit-msg: No tenant names in commit messages (shared light check)"
 echo ""
 echo "To bypass hooks:"
 echo "  git commit --no-verify"
