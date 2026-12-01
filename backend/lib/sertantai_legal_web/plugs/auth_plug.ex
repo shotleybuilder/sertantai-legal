@@ -3,7 +3,8 @@ defmodule SertantaiLegalWeb.AuthPlug do
   JWT validation plug for sertantai-legal.
 
   Validates EdDSA (Ed25519) Bearer tokens issued by sertantai-auth. The public
-  key is fetched from auth's JWKS endpoint and cached by `JwksClient`.
+  keys are fetched from auth's JWKS endpoint and cached by `JwksClient`,
+  keyed by `kid`.
 
   ## JWT Claims (from sertantai-auth)
 
@@ -61,44 +62,46 @@ defmodule SertantaiLegalWeb.AuthPlug do
     end
   end
 
+  # The key is picked by the token's `kid` (auth's contract C4; #213). An
+  # unknown kid makes JwksClient refetch once (bounded, single-flight), then
+  # fails closed; a bad signature never refetches.
   defp verify_token(token) do
-    case try_verify(token) do
-      {:ok, _claims} = ok ->
-        ok
-
-      {:error, "Invalid token signature"} ->
-        # Key may be stale after auth restart — refresh JWKS and retry once
-        case JwksClient.refresh_sync() do
-          {:ok, _jwk} -> try_verify(token)
-          {:error, _} -> {:error, "Invalid token signature"}
-        end
-
-      {:error, _reason} = err ->
-        err
-    end
-  end
-
-  defp try_verify(token) do
-    with {:ok, jwk} <- JwksClient.public_key() do
+    with {:ok, kid} <- kid(token),
+         {:ok, jwk} <- key_for(kid) do
       case JOSE.JWT.verify_strict(jwk, ["EdDSA"], token) do
-        {true, %JOSE.JWT{fields: claims}, _jws} ->
-          validate_claims(claims)
-
-        {false, _, _} ->
-          {:error, "Invalid token signature"}
+        {true, %JOSE.JWT{fields: claims}, _jws} -> validate_claims(claims)
+        {false, _, _} -> {:error, "Invalid token signature"}
       end
-    else
-      {:error, :no_key} ->
-        {:error, "Auth service unavailable (no signing key)"}
     end
   rescue
     _ -> {:error, "Malformed token"}
   end
 
+  defp kid(token) do
+    case JOSE.JWT.peek_protected(token) do
+      %JOSE.JWS{fields: %{"kid" => kid}} when is_binary(kid) and kid != "" -> {:ok, kid}
+      _ -> {:error, "Token missing kid"}
+    end
+  end
+
+  defp key_for(kid) do
+    case JwksClient.key_for(kid) do
+      {:ok, jwk} -> {:ok, jwk}
+      {:error, :unknown_kid} -> {:error, "Unknown signing key"}
+      {:error, _} -> {:error, "Auth service unavailable (no signing key)"}
+    end
+  end
+
+  # Auth signs its confirmation and magic-link tokens with the same key and
+  # marks them with `act`; no session token carries `purpose` (contract C7,
+  # checklist K14). Neither is a session.
   defp validate_claims(claims) do
     now = System.system_time(:second)
 
     cond do
+      Map.has_key?(claims, "act") or Map.has_key?(claims, "purpose") ->
+        {:error, "Not a session token"}
+
       not is_integer(claims["exp"]) ->
         {:error, "Token missing expiry"}
 

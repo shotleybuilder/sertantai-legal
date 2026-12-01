@@ -82,10 +82,13 @@ defmodule SertantaiLegal.AuthHelpers do
       }
       |> Map.merge(overrides)
 
-    jws = %{"alg" => "EdDSA"}
-    {_, token} = JOSE.JWT.sign(@test_private_key, jws, claims) |> JOSE.JWS.compact()
+    {_, token} = JOSE.JWT.sign(@test_private_key, header(), claims) |> JOSE.JWS.compact()
     token
   end
+
+  @doc "The protected header auth sets: EdDSA and the test key's kid (#213)."
+  def header,
+    do: %{"alg" => "EdDSA", "kid" => SertantaiLegal.Auth.JwksClient.kid_for(@test_public_key)}
 
   @doc """
   Builds an expired JWT token for testing expiry handling.

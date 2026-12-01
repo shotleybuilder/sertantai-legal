@@ -1,209 +1,236 @@
 defmodule SertantaiLegal.Auth.JwksClientTest do
+  @moduledoc """
+  The JWKS cache (auth's contract C4 and C5; checklist K7–K9, K37): keys by
+  kid, one bounded refetch on a miss, failures keep the keys held, one timer.
+  Each test runs its own instance against its own `Req.Test` stub, so the app's
+  cache is untouched. Ported from sertantai-sif (04255fd), itself from
+  sertantai-enforcement (#213).
+  """
+  # Not async: one case clears the app's auth_url.
   use ExUnit.Case, async: false
 
   alias SertantaiLegal.Auth.JwksClient
 
-  # Generate a test Ed25519 keypair for JWKS responses
-  @test_jwk JOSE.JWK.generate_key({:okp, :Ed25519})
-  @test_pub_jwk JOSE.JWK.to_public(@test_jwk)
-  @test_pub_map elem(JOSE.JWK.to_map(@test_pub_jwk), 1)
+  setup context do
+    stub = :"jwks_stub_#{context.test}"
+    name = :"jwks_client_#{context.test}"
 
-  setup do
-    # Reset key before each test
-    :ok = JwksClient.set_test_key(nil)
+    pid =
+      start_supervised!(
+        {JwksClient, name: name, auth_url: "http://auth.test", req_plug: {Req.Test, stub}}
+      )
 
-    on_exit(fn ->
-      Application.put_env(:sertantai_legal, :test_mode, true)
-      Req.Test.set_req_test_to_private()
-      JwksClient.set_test_key(nil)
+    # The owner must hold a stub before it can allow another process to use it.
+    Req.Test.stub(stub, fn conn -> Plug.Conn.send_resp(conn, 500, "") end)
+    Req.Test.allow(stub, self(), pid)
+
+    %{
+      stub: stub,
+      client: name,
+      key: JOSE.JWK.generate_key({:okp, :Ed25519}),
+      other: JOSE.JWK.generate_key({:okp, :Ed25519})
+    }
+  end
+
+  defp jwk_map(jwk) do
+    {_, map} = jwk |> JOSE.JWK.to_public() |> JOSE.JWK.to_map()
+    Map.merge(map, %{"kid" => JwksClient.kid_for(jwk), "use" => "sig"})
+  end
+
+  # Serves the given keys and reports each fetch to the test.
+  defp serve(stub, keys) do
+    test = self()
+
+    Req.Test.stub(stub, fn conn ->
+      send(test, :fetched)
+      Req.Test.json(conn, %{"keys" => Enum.map(keys, &jwk_map/1)})
     end)
-
-    :ok
   end
 
-  describe "set_test_key/1 (test mode)" do
-    test "sets a key directly without HTTP fetch" do
-      assert {:error, :no_key} = JwksClient.public_key()
+  defp fail(stub) do
+    test = self()
 
-      :ok = JwksClient.set_test_key(@test_pub_jwk)
-
-      assert {:ok, @test_pub_jwk} = JwksClient.public_key()
-    end
-
-    test "set key can verify a JWT signed with the corresponding private key" do
-      :ok = JwksClient.set_test_key(@test_pub_jwk)
-
-      claims = %{"sub" => "user?id=test-123", "exp" => System.system_time(:second) + 3600}
-      jws = %{"alg" => "EdDSA"}
-      {_, token} = JOSE.JWT.sign(@test_jwk, jws, claims) |> JOSE.JWS.compact()
-
-      {:ok, jwk} = JwksClient.public_key()
-
-      assert {true, %JOSE.JWT{fields: decoded}, _jws} =
-               JOSE.JWT.verify_strict(jwk, ["EdDSA"], token)
-
-      assert decoded["sub"] == "user?id=test-123"
-    end
+    Req.Test.stub(stub, fn conn ->
+      send(test, :fetched)
+      Plug.Conn.send_resp(conn, 503, "down")
+    end)
   end
 
-  describe "HTTP fetch (non-test mode)" do
-    setup do
-      # Use shared mode so the GenServer can access stubs from any process
-      Req.Test.set_req_test_to_shared()
-      Application.put_env(:sertantai_legal, :test_mode, false)
-      :ok
-    end
+  defp hold(client, key), do: :ok = JwksClient.set_test_key(JOSE.JWK.to_public(key), client)
 
-    test "fetches and caches the public key" do
-      stub_jwks_success()
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
+  test "a kid it holds is served with no fetch", %{stub: stub, client: client, key: key} do
+    serve(stub, [key])
+    hold(client, key)
 
-      assert {:ok, jwk} = JwksClient.public_key()
-      {_meta, pub_map} = JOSE.JWK.to_map(JOSE.JWK.to_public(jwk))
-      assert pub_map["kty"] == "OKP"
-      assert pub_map["crv"] == "Ed25519"
-    end
-
-    test "can verify a JWT signed with the corresponding private key" do
-      stub_jwks_success()
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
-
-      claims = %{"sub" => "user?id=test-123", "exp" => System.system_time(:second) + 3600}
-      jws = %{"alg" => "EdDSA"}
-      {_, token} = JOSE.JWT.sign(@test_jwk, jws, claims) |> JOSE.JWS.compact()
-
-      {:ok, jwk} = JwksClient.public_key()
-
-      assert {true, %JOSE.JWT{fields: decoded}, _jws} =
-               JOSE.JWT.verify_strict(jwk, ["EdDSA"], token)
-
-      assert decoded["sub"] == "user?id=test-123"
-    end
-
-    test "keeps nil key when auth returns error status" do
-      Req.Test.stub(JwksClient, fn conn ->
-        Plug.Conn.send_resp(conn, 503, "Service Unavailable")
-      end)
-
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
-
-      assert {:error, :no_key} = JwksClient.public_key()
-    end
-
-    test "keeps nil key when JWKS has no keys" do
-      Req.Test.stub(JwksClient, fn conn ->
-        conn
-        |> Plug.Conn.put_resp_content_type("application/json")
-        |> Plug.Conn.send_resp(200, Jason.encode!(%{"keys" => []}))
-      end)
-
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
-
-      assert {:error, :no_key} = JwksClient.public_key()
-    end
+    assert {:ok, _jwk} = JwksClient.key_for(JwksClient.kid_for(key), client)
+    refute_received :fetched
   end
 
-  describe "refresh/0" do
-    setup do
-      Req.Test.set_req_test_to_shared()
-      Application.put_env(:sertantai_legal, :test_mode, false)
-      :ok
-    end
+  test "two held keys are each served by their kid", %{client: client, key: key, other: other} do
+    :ok =
+      JwksClient.set_test_keys(
+        %{
+          JwksClient.kid_for(key) => JOSE.JWK.to_public(key),
+          JwksClient.kid_for(other) => JOSE.JWK.to_public(other)
+        },
+        client
+      )
 
-    test "re-fetches the key after initial failure" do
-      Req.Test.stub(JwksClient, fn conn ->
-        Plug.Conn.send_resp(conn, 503, "down")
-      end)
-
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
-      assert {:error, :no_key} = JwksClient.public_key()
-
-      # Now stub success and refresh
-      stub_jwks_success()
-      JwksClient.refresh()
-      Process.sleep(200)
-
-      assert {:ok, _jwk} = JwksClient.public_key()
-    end
+    assert {:ok, a} = JwksClient.key_for(JwksClient.kid_for(key), client)
+    assert {:ok, b} = JwksClient.key_for(JwksClient.kid_for(other), client)
+    assert JwksClient.kid_for(a) == JwksClient.kid_for(key)
+    assert JwksClient.kid_for(b) == JwksClient.kid_for(other)
   end
 
-  describe "refresh_sync/0" do
-    setup do
-      Req.Test.set_req_test_to_shared()
-      Application.put_env(:sertantai_legal, :test_mode, false)
-      :ok
-    end
+  test "rotation: a new kid is fetched once and found", %{
+    stub: stub,
+    client: client,
+    key: key,
+    other: other
+  } do
+    serve(stub, [key, other])
+    hold(client, key)
 
-    test "synchronously fetches and returns the new key" do
-      stub_jwks_success()
-      assert {:ok, jwk} = JwksClient.refresh_sync()
+    assert {:ok, _jwk} = JwksClient.key_for(JwksClient.kid_for(other), client)
+    assert_received :fetched
+    refute_received :fetched
 
-      {_, pub_map} = JOSE.JWK.to_map(JOSE.JWK.to_public(jwk))
-      assert pub_map["kty"] == "OKP"
-      assert pub_map["crv"] == "Ed25519"
-
-      # Key is also cached
-      assert {:ok, ^jwk} = JwksClient.public_key()
-    end
-
-    test "returns error when JWKS endpoint fails" do
-      Req.Test.stub(JwksClient, fn conn ->
-        Plug.Conn.send_resp(conn, 503, "Service Unavailable")
-      end)
-
-      assert {:error, _reason} = JwksClient.refresh_sync()
-    end
-
-    test "replaces a stale key with the new one" do
-      # Set an initial key
-      stub_jwks_success()
-      send(GenServer.whereis(JwksClient), :fetch)
-      Process.sleep(200)
-      {:ok, old_key} = JwksClient.public_key()
-
-      # Generate a different key and stub it
-      new_jwk = JOSE.JWK.generate_key({:okp, :Ed25519})
-      new_pub = JOSE.JWK.to_public(new_jwk)
-      {_, new_pub_map} = JOSE.JWK.to_map(new_pub)
-
-      Req.Test.stub(JwksClient, fn conn ->
-        jwks = %{
-          "keys" => [
-            Map.merge(new_pub_map, %{"use" => "sig", "kid" => "rotated-kid"})
-          ]
-        }
-
-        conn
-        |> Plug.Conn.put_resp_content_type("application/json")
-        |> Plug.Conn.send_resp(200, Jason.encode!(jwks))
-      end)
-
-      {:ok, refreshed_key} = JwksClient.refresh_sync()
-      # The key should have changed
-      assert refreshed_key != old_key
-      # And the cached key should be the new one
-      assert {:ok, ^refreshed_key} = JwksClient.public_key()
-    end
+    assert JwksClient.kids(client) ==
+             Enum.sort([JwksClient.kid_for(key), JwksClient.kid_for(other)])
   end
 
-  # Helpers
+  test "an unknown kid fetches once, then fails closed; a second within 60 s fetches nothing",
+       %{stub: stub, client: client, key: key} do
+    serve(stub, [key])
 
-  defp stub_jwks_success do
-    Req.Test.stub(JwksClient, fn conn ->
-      jwks = %{
+    assert {:error, :unknown_kid} = JwksClient.key_for("nope0001", client)
+    assert_received :fetched
+
+    assert {:error, :unknown_kid} = JwksClient.key_for("nope0002", client)
+    refute_received :fetched
+  end
+
+  test "a flood of unknown kids fetches once", %{stub: stub, client: client, key: key} do
+    serve(stub, [key])
+
+    for n <- 1..50, do: {:error, :unknown_kid} = JwksClient.key_for("flood#{n}", client)
+
+    assert_received :fetched
+    refute_received :fetched
+  end
+
+  test "with no keys and auth unreachable, lookups fail (closed)", %{
+    stub: stub,
+    client: client,
+    key: key
+  } do
+    fail(stub)
+
+    assert {:error, :no_keys} = JwksClient.key_for(JwksClient.kid_for(key), client)
+    assert_received :fetched
+  end
+
+  test "a failed refetch keeps the keys held", %{stub: stub, client: client, key: key} do
+    fail(stub)
+    hold(client, key)
+
+    assert {:error, :unknown_kid} = JwksClient.key_for("nope0001", client)
+    assert_received :fetched
+    assert {:ok, _jwk} = JwksClient.key_for(JwksClient.kid_for(key), client)
+  end
+
+  test "only Ed25519 signing keys with a kid are kept", %{
+    stub: stub,
+    client: client,
+    key: key,
+    other: other
+  } do
+    Req.Test.stub(stub, fn conn ->
+      Req.Test.json(conn, %{
         "keys" => [
-          Map.merge(@test_pub_map, %{"use" => "sig", "kid" => "test-kid"})
+          %{"kty" => "RSA", "kid" => "rsa00001", "n" => "x", "e" => "AQAB"},
+          Map.delete(jwk_map(other), "kid"),
+          jwk_map(key)
         ]
-      }
-
-      conn
-      |> Plug.Conn.put_resp_content_type("application/json")
-      |> Plug.Conn.send_resp(200, Jason.encode!(jwks))
+      })
     end)
+
+    assert {:ok, _jwk} = JwksClient.key_for(JwksClient.kid_for(key), client)
+    assert JwksClient.kids(client) == [JwksClient.kid_for(key)]
+  end
+
+  test "a refresh leaves exactly one timer", %{stub: stub, client: client, key: key} do
+    serve(stub, [key])
+
+    :ok = JwksClient.refresh(client)
+    first = :sys.get_state(client).timer
+    :ok = JwksClient.refresh(client)
+    second = :sys.get_state(client).timer
+
+    assert first != second
+    assert Process.read_timer(first) == false
+    assert is_integer(Process.read_timer(second))
+  end
+
+  test "a held kid is served while a slow fetch is in flight", %{
+    stub: stub,
+    client: client,
+    key: key
+  } do
+    hold(client, key)
+
+    Req.Test.stub(stub, fn conn ->
+      Process.sleep(1_000)
+      Plug.Conn.send_resp(conn, 503, "slow")
+    end)
+
+    refreshing = Task.async(fn -> JwksClient.refresh(client) end)
+    Process.sleep(50)
+
+    {micros, result} = :timer.tc(fn -> JwksClient.key_for(JwksClient.kid_for(key), client) end)
+    assert {:ok, _jwk} = result
+    assert micros < 200_000
+
+    Task.await(refreshing)
+  end
+
+  test "the kid is sertantai-auth's KeyManager.key_id/1", %{key: key} do
+    {_, %{"x" => x}} = key |> JOSE.JWK.to_public() |> JOSE.JWK.to_map()
+
+    expected =
+      :crypto.hash(:sha256, x) |> Base.url_encode64(padding: false) |> String.slice(0, 8)
+
+    assert JwksClient.kid_for(key) == expected
+  end
+
+  describe "legal's own cases" do
+    test "in test mode a started cache makes no fetch" do
+      stub = :jwks_stub_boot
+      test = self()
+
+      Req.Test.stub(stub, fn conn ->
+        send(test, :fetched)
+        Plug.Conn.send_resp(conn, 500, "")
+      end)
+
+      start_supervised!(
+        {JwksClient,
+         name: :jwks_client_boot, auth_url: "http://auth.test", req_plug: {Req.Test, stub}},
+        id: :boot
+      )
+
+      assert JwksClient.kids(:jwks_client_boot) == []
+      refute_received :fetched
+    end
+
+    test "with no auth_url (admin-only mode) a lookup fails closed and nothing is fetched" do
+      previous = Application.get_env(:sertantai_legal, :auth_url)
+      Application.delete_env(:sertantai_legal, :auth_url)
+      on_exit(fn -> Application.put_env(:sertantai_legal, :auth_url, previous) end)
+
+      start_supervised!({JwksClient, name: :jwks_client_no_url}, id: :no_url)
+
+      assert {:error, :no_keys} = JwksClient.key_for("abcd1234", :jwks_client_no_url)
+    end
   end
 end

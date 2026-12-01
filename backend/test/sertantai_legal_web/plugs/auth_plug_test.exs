@@ -129,158 +129,115 @@ defmodule SertantaiLegalWeb.AuthPlugTest do
     end
   end
 
-  describe "wrong signing key" do
-    setup do
-      # Stub JWKS so refresh_sync doesn't crash — returns the same test key,
-      # so token signed with a truly different key still fails after refresh
-      Req.Test.set_req_test_to_shared()
-      {_, pub_map} = JOSE.JWK.to_map(test_public_key())
-
-      Req.Test.stub(JwksClient, fn conn ->
-        jwks = %{"keys" => [Map.merge(pub_map, %{"use" => "sig", "kid" => "test-kid"})]}
-
-        conn
-        |> Plug.Conn.put_resp_content_type("application/json")
-        |> Plug.Conn.send_resp(200, Jason.encode!(jwks))
-      end)
-
-      on_exit(fn -> Req.Test.set_req_test_to_private() end)
-      :ok
+  describe "the key and algorithm (checklist K5–K7, #213)" do
+    defp sign_with(jwk, header, claims) do
+      {_, token} = jwk |> JOSE.JWT.sign(header, claims) |> JOSE.JWS.compact()
+      token
     end
 
-    test "returns 401 when signed with a different Ed25519 key", %{conn: conn} do
-      wrong_key = JOSE.JWK.generate_key({:okp, :Ed25519})
-      jws = %{"alg" => "EdDSA"}
-
-      claims = %{
+    defp session_claims do
+      %{
         "sub" => "user?id=#{Ecto.UUID.generate()}",
-        "exp" => System.system_time(:second) + 3600
+        "iss" => "AshAuthentication v4.12.0",
+        "exp" => System.system_time(:second) + 600,
+        "org_id" => Ecto.UUID.generate()
       }
+    end
 
-      {_, token} = JOSE.JWT.sign(wrong_key, jws, claims) |> JOSE.JWS.compact()
+    defp held_kid, do: JwksClient.kid_for(test_public_key())
 
-      conn =
-        conn
-        |> put_req_header("authorization", "Bearer #{token}")
-        |> AuthPlug.call([])
+    defp reason(conn), do: Jason.decode!(conn.resp_body)["reason"]
 
-      assert conn.halted
+    test "a token with no kid is refused", %{conn: conn} do
+      conn = call(conn, sign_with(test_private_key(), %{"alg" => "EdDSA"}, session_claims()))
       assert conn.status == 401
-      body = Jason.decode!(conn.resp_body)
-      assert body["reason"] =~ "Invalid token signature"
+      assert reason(conn) == "Token missing kid"
+    end
+
+    test "a token with an empty kid is refused", %{conn: conn} do
+      header = %{"alg" => "EdDSA", "kid" => ""}
+      assert call(conn, sign_with(test_private_key(), header, session_claims())).status == 401
+    end
+
+    test "alg none is refused", %{conn: conn} do
+      header =
+        Base.url_encode64(Jason.encode!(%{"alg" => "none", "kid" => held_kid()}), padding: false)
+
+      payload = Base.url_encode64(Jason.encode!(session_claims()), padding: false)
+
+      assert call(conn, header <> "." <> payload <> ".").status == 401
+    end
+
+    test "HS256 is refused", %{conn: conn} do
+      hmac = JOSE.JWK.from_oct("a shared secret of thirty-two bytes!")
+      header = %{"alg" => "HS256", "kid" => held_kid()}
+
+      assert call(conn, sign_with(hmac, header, session_claims())).status == 401
+    end
+
+    test "a held kid signed by another key is refused, with no refetch", %{conn: conn} do
+      other = JOSE.JWK.generate_key({:okp, :Ed25519})
+      header = %{"alg" => "EdDSA", "kid" => held_kid()}
+
+      conn = call(conn, sign_with(other, header, session_claims()))
+      assert conn.status == 401
+      assert reason(conn) == "Invalid token signature"
+      assert :sys.get_state(JwksClient).last_fetch == nil
+    end
+
+    test "an unknown kid is refused (fails closed)", %{conn: conn} do
+      other = JOSE.JWK.generate_key({:okp, :Ed25519})
+      header = %{"alg" => "EdDSA", "kid" => JwksClient.kid_for(other)}
+
+      conn = call(conn, sign_with(other, header, session_claims()))
+      assert conn.status == 401
+      assert reason(conn) == "Unknown signing key"
+    end
+
+    test "after a rotation, a token signed by either held key passes", %{conn: conn} do
+      other = JOSE.JWK.generate_key({:okp, :Ed25519})
+
+      :ok =
+        JwksClient.set_test_keys(%{
+          held_kid() => test_public_key(),
+          JwksClient.kid_for(other) => JOSE.JWK.to_public(other)
+        })
+
+      on_exit(fn -> JwksClient.set_test_key(test_public_key()) end)
+
+      old =
+        sign_with(test_private_key(), %{"alg" => "EdDSA", "kid" => held_kid()}, session_claims())
+
+      new =
+        sign_with(
+          other,
+          %{"alg" => "EdDSA", "kid" => JwksClient.kid_for(other)},
+          session_claims()
+        )
+
+      refute call(conn, old).halted
+      refute call(build_conn(), new).halted
     end
   end
 
-  describe "JWKS auto-refresh on key rotation" do
-    setup do
-      Req.Test.set_req_test_to_shared()
-
-      on_exit(fn ->
-        Req.Test.set_req_test_to_private()
-        # Restore the standard test key
-        JwksClient.set_test_key(test_public_key())
-      end)
-
-      :ok
-    end
-
-    test "recovers when auth restarts with a new keypair", %{conn: conn} do
-      # Simulate auth restart: generate a NEW keypair (the "rotated" key)
-      new_private = JOSE.JWK.generate_key({:okp, :Ed25519})
-      new_public = JOSE.JWK.to_public(new_private)
-      {_, new_pub_map} = JOSE.JWK.to_map(new_public)
-
-      # Sign a valid token with the NEW private key
-      now = System.system_time(:second)
-
-      claims = %{
-        "sub" => "user?id=#{Ecto.UUID.generate()}",
-        "org_id" => Ecto.UUID.generate(),
-        "role" => "owner",
-        "exp" => now + 3600,
-        "iat" => now,
-        "nbf" => now
-      }
-
-      {_, token} = JOSE.JWT.sign(new_private, %{"alg" => "EdDSA"}, claims) |> JOSE.JWS.compact()
-
-      # JwksClient still has the OLD test key cached (from setup_auth).
-      # First verify attempt will fail. Stub JWKS to return the NEW public key.
-      Req.Test.stub(JwksClient, fn conn ->
-        jwks = %{"keys" => [Map.merge(new_pub_map, %{"use" => "sig", "kid" => "rotated-kid"})]}
-
-        conn
-        |> Plug.Conn.put_resp_content_type("application/json")
-        |> Plug.Conn.send_resp(200, Jason.encode!(jwks))
-      end)
-
-      # AuthPlug should: fail verification → refresh_sync → get new key → retry → succeed
-      conn =
-        conn
-        |> put_req_header("authorization", "Bearer #{token}")
-        |> AuthPlug.call([])
-
-      refute conn.halted, "Expected auth to succeed after JWKS refresh, but got 401"
-      assert conn.assigns.current_user_id == claims["sub"] |> String.replace("user?id=", "")
-      assert conn.assigns.organization_id == claims["org_id"]
-      assert conn.assigns.user_role == "owner"
-    end
-
-    test "still rejects when refresh returns same key and token is truly invalid", %{conn: conn} do
-      # Token signed with a random key that doesn't match anything
-      wrong_key = JOSE.JWK.generate_key({:okp, :Ed25519})
-
-      claims = %{
-        "sub" => "user?id=#{Ecto.UUID.generate()}",
-        "exp" => System.system_time(:second) + 3600
-      }
-
-      {_, token} = JOSE.JWT.sign(wrong_key, %{"alg" => "EdDSA"}, claims) |> JOSE.JWS.compact()
-
-      # Stub JWKS to return the same old test key (no rotation happened)
-      {_, pub_map} = JOSE.JWK.to_map(test_public_key())
-
-      Req.Test.stub(JwksClient, fn conn ->
-        jwks = %{"keys" => [Map.merge(pub_map, %{"use" => "sig", "kid" => "test-kid"})]}
-
-        conn
-        |> Plug.Conn.put_resp_content_type("application/json")
-        |> Plug.Conn.send_resp(200, Jason.encode!(jwks))
-      end)
-
-      conn =
-        conn
-        |> put_req_header("authorization", "Bearer #{token}")
-        |> AuthPlug.call([])
-
-      assert conn.halted
+  describe "the claims (checklist K14)" do
+    test "a purpose claim is not a session", %{conn: conn} do
+      conn = call(conn, build_token(%{"purpose" => "confirm"}))
       assert conn.status == 401
+      assert Jason.decode!(conn.resp_body)["reason"] == "Not a session token"
     end
 
-    test "returns 401 when JWKS endpoint is unreachable during refresh", %{conn: conn} do
-      # Token signed with a different key
-      wrong_key = JOSE.JWK.generate_key({:okp, :Ed25519})
-
-      claims = %{
-        "sub" => "user?id=#{Ecto.UUID.generate()}",
-        "exp" => System.system_time(:second) + 3600
-      }
-
-      {_, token} = JOSE.JWT.sign(wrong_key, %{"alg" => "EdDSA"}, claims) |> JOSE.JWS.compact()
-
-      # Stub JWKS to return 503 (auth service down)
-      Req.Test.stub(JwksClient, fn conn ->
-        Plug.Conn.send_resp(conn, 503, "Service Unavailable")
-      end)
-
-      conn =
-        conn
-        |> put_req_header("authorization", "Bearer #{token}")
-        |> AuthPlug.call([])
-
-      assert conn.halted
+    test "an act claim (confirmation or magic link) is not a session", %{conn: conn} do
+      conn = call(conn, build_token(%{"act" => "confirm"}))
       assert conn.status == 401
+      assert Jason.decode!(conn.resp_body)["reason"] == "Not a session token"
     end
+  end
+
+  defp call(conn, token) do
+    conn
+    |> put_req_header("authorization", "Bearer #{token}")
+    |> AuthPlug.call([])
   end
 
   describe "missing claims" do
