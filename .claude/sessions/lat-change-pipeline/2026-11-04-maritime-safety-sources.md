@@ -36,7 +36,7 @@ lessons:
     tag: tooling
 artifacts:
   - backend/data/reports/sources/maritime-safety-0.txt … -7.txt
-  - docs/lat-change-pipeline/WORKFLOW.md (Sources: gate after one build)
+  - 'docs/lat-change-pipeline/WORKFLOW.md (Sources: gate after one build)'
 depends_on:
   - 2026-11-04-maritime-safety-making-laws.md
   - 2026-11-04-maritime-safety-meta.md

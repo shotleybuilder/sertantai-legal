@@ -2,7 +2,8 @@
 session: Application Scope Hand-off to Fractalaw
 status: pending
 opened: '2026-10-27'
-depends_on: archive/change-vocabulary/2026-10-27-cv-s05d-whole-reader-census.md
+depends_on:
+  - archive/change-vocabulary/2026-10-27-cv-s05d-whole-reader-census.md
 ---
 
 # Session: Application Scope Hand-off to Fractalaw (PENDING)

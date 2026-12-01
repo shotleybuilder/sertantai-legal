@@ -105,7 +105,7 @@ artifacts:
   - backend/test/fixtures/amending_law/ (ukpga_2000_27 body/schedules, ukpga_2002_40 schedules, uksi_2001_3266)
   - backend/data/code-reviews/2026-10-14-lr-08-amending-law-collector-design.md
   - backend/data/reports/lat-refactor/lr08_*.csv / .tsv (gitignored)
-  - data/cache/clml: 173 amending laws, 274 Schedules documents, 57 commencement orders (store only)
+  - 'data/cache/clml: 173 amending laws, 274 Schedules documents, 57 commencement orders (store only)'
 
 depends_on:
   - 2026-10-12-lr-20-no-facts-from-notes

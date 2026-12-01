@@ -100,7 +100,7 @@ depends_on:
   - 2026-11-30-waste-water-and-climate-measures.md
 
 enables:
-  - Waste, Water and Climate: Labels side by side (step 12)
+  - 'Waste, Water and Climate: Labels side by side (step 12)'
 ---
 
 # Session: Waste, Water and Climate: Store and build (CLOSED)

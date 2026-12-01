@@ -61,7 +61,7 @@ artifacts:
   - backend/lib/sertantai_legal/scraper/change_vocabulary/qualification.ex
   - backend/test/fixtures/feed_patterns/*.json
   - backend/data/reports/feed-reader/maritime-safety-0.txt, -1.txt, -2.txt, -sample-seed41.json
-  - docs/lat-change-pipeline/RULES.md (partial-commencement-is-partial: purposes include powers)
+  - 'docs/lat-change-pipeline/RULES.md (partial-commencement-is-partial: purposes include powers)'
 depends_on:
   - 2026-11-04-maritime-safety-sources.md
   - 2026-11-04-maritime-safety-meta.md

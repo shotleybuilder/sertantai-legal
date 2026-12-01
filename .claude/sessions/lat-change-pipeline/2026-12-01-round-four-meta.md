@@ -18,7 +18,7 @@ Every item is ticked before Making laws is planned:
 
 - ⬜ Devkit sessions (`.claude/sessions/devkit/`), in order:
   1. ✅ `2026-12-01-devkit-git-hooks-and-housekeeping.md` (#204 hooks; closed 2026-12-01, 4750865c)
-  2. ⬜ `2026-12-01-devkit-session-plugin-agents-and-index.md` (#205): before round 4, as every step session starts from it
+  2. ✅ `2026-12-01-devkit-session-plugin-agents-and-index.md` (#205; 75b5ce73): step sessions now start with `/sertantai:session-start`, the step rules in `.claude/session-profile.md`
   3. ⬜ `2026-12-01-devkit-auth-keys-and-error-tracking.md` (#213, #211)
   4. ⬜ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (#204 comments; whether legal deploys at all is decided first)
 - ⬜ `2026-12-01-round-four-sources-and-staleness.md` closed:

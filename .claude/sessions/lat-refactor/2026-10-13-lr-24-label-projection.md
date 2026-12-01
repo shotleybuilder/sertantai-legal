@@ -96,7 +96,7 @@ artifacts:
   - backend/lib/sertantai_legal/legal/lat_label_timeline.ex (Ash resource, EXCLUDE constraint)
   - backend/priv/repo/migrations/20261013163827_add_lat_label_timeline_extensions_1.exs, 20261013163828_add_lat_label_timeline.exs
   - backend/lib/mix/tasks/lat.timeline.ex (dry run, as-at-today diff, gaps CSV)
-  - backend/lib/sertantai_legal/scraper/change_facts.ex (kind/2: earlier-provision and modification verbs)
+  - 'backend/lib/sertantai_legal/scraper/change_facts.ex (kind/2: earlier-provision and modification verbs)'
   - backend/lib/sertantai_legal/repo.ex (btree_gist)
   - backend/test/sertantai_legal/scraper/label_projection_test.exs
   - backend/data/code-reviews/2026-10-13-lr-24-labels-as-query.md
@@ -108,7 +108,7 @@ depends_on:
   - 2026-10-13-lr-22-change-register
 
 enables:
-  - LR-26 territory per period (W1: the timeline's 'where')
+  - 'LR-26 territory per period (W1: the timeline''s ''where'')'
   - LR-25 switch-over (sync drops status/effective_from/changed_by, carries the timeline; fractalaw reads it; parse hook rebuilds per law)
   - LR-27 text-only effect refs (dates J5 rows)
   - compliance drill-down badge (when Jason says)

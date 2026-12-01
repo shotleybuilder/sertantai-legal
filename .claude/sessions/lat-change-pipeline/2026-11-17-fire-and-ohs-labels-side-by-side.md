@@ -87,7 +87,7 @@ artifacts:
   - backend/lib/sertantai_legal/scraper/commencement/order/last_item_limit.ex
   - backend/lib/sertantai_legal/scraper/commencement/review/order_limits.ex
   - backend/test/fixtures/order_patterns/expected.json
-  - backend/data/reports/labels-side-by-side/ (gitignored: strata, switched rows and groups, re-read, build, refold, step close)
+  - 'backend/data/reports/labels-side-by-side/ (gitignored: strata, switched rows and groups, re-read, build, refold, step close)'
   - docs/lat-change-pipeline/RULES.md
   - docs/lat-change-pipeline/WORKFLOW.md
 
