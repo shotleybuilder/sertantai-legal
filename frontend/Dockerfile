@@ -1,7 +1,7 @@
 ################################################################################
 # Builder Stage
 ################################################################################
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ RUN npm run build
 ################################################################################
 # Runner Stage
 ################################################################################
-FROM node:22-alpine
+FROM node:26-alpine
 
 # Install production dependencies for serving
 RUN npm install -g serve@14

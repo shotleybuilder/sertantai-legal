@@ -6,6 +6,7 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
+      - ".tool-versions"
   pull_request:
     branches: [main, develop]
     paths:
@@ -25,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
@@ -51,7 +52,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
@@ -74,7 +75,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
@@ -106,7 +107,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
@@ -132,7 +133,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
 
       - name: Run npm audit
         run: npm audit --audit-level=moderate

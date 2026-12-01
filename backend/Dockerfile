@@ -1,7 +1,7 @@
 ################################################################################
 # Builder Stage
 ################################################################################
-FROM elixir:1.18.4-alpine AS builder
+FROM elixir:1.20.5-otp-29-alpine AS builder
 
 # Install build dependencies
 RUN apk add --no-cache \
@@ -41,7 +41,7 @@ RUN mix release
 ################################################################################
 # Runner Stage
 ################################################################################
-FROM alpine:3.23
+FROM alpine:3.24
 
 # Install runtime dependencies
 RUN apk add --no-cache \
