@@ -15,6 +15,9 @@ defmodule SertantaiLegal.MixProject do
     ]
   end
 
+  # `mix test.store` runs in the test env, as `mix test` does
+  def cli, do: [preferred_envs: ["test.store": :test]]
+
   # Configuration for the OTP application.
   #
   # Type `mix help compile.app` for more information.
@@ -111,7 +114,9 @@ defmodule SertantaiLegal.MixProject do
       setup: ["deps.get", "ash.setup"],
       "ash.setup": ["ash_postgres.create", "ash.migrate", "run priv/repo/seeds.exs"],
       "ash.reset": ["ash_postgres.drop", "ash.setup"],
-      test: ["ash_postgres.create --quiet", "ash.migrate --quiet", "test"]
+      test: ["ash_postgres.create --quiet", "ash.migrate --quiet", "test"],
+      # the store-reading tests, out of the default run (test/test_helper.exs)
+      "test.store": ["test --only clml_store"]
     ]
   end
 
