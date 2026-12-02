@@ -1,15 +1,63 @@
 ---
 session: 'Devkit: frontend SvelteKit 3 and audit'
 type: feature
-status: active
+status: closed
 opened: '2026-12-01'
+closed: '2026-12-02'
 plan: .claude/plans/devkit-frontend-kit-3-and-audit.md
 issues: [220]
+outcome: success
+topics: [devkit]
+
+summary: >
+  Legal's frontend is at the fleet floors: SvelteKit 3.4, Vite 8.4, Svelte 5.59, TypeScript 6.0, vitest 5, Tailwind
+  through its Vite plugin, following the hub's ebf3271; Node pinned to the fleet's 26.14.0 (hub#44). npm audit went
+  from 8 high or critical to 0 and drift VERSIONS from BEHIND:5 to PASS; #220 closes.
+
+decisions:
+  - what: Follow the hub's ebf3271 for the Kit 3 move (config into sveltekit(), $lib alias kept, Tailwind via @tailwindcss/vite)
+    why: the same upgrade already proven in the fleet; one shape across repos
+    result: 13 files edited by hand, 21 rewrapped by prettier (whitespace only, verified)
+  - what: Drop svelte.config.js's node_modules onwarn filter rather than port it
+    why: vite-plugin-svelte 7 logs node_modules warnings only at debug level by default
+    result: same warnings shown (4, as before)
+  - what: Leave the 2 moderate advisories (postcss-selector-parser via @tailwindcss/typography)
+    why: build-time only; the only fix is npm audit fix --force, a downgrade (the plan's stop); the hub left the same
+    result: audit 0 high/critical, 2 moderate
+
+metrics:
+  npm_audit: { high_critical_before: 8, high_critical_after: 0, moderate_after: 2 }
+  frontend_tests: { before: 137, after: 137 }
+  lint_errors: { before: 1, after: 0 }
+  svelte_check: { errors: 0, warnings: 4 }
+  dev_modules_compiled: 62
+
+lessons:
+  - title: TypeScript 6 checks side-effect imports
+    detail: a CSS export imported for its side effect ('@shotleybuilder/svelte-gridlite-kit/styles') needs a shorthand ambient declaration, in a .d.ts with no exports (inside app.d.ts, which exports, it would be read as a module augmentation).
+    tag: tooling
+  - title: Prettier rewraps are verified by stripping whitespace, not by line diffs
+    detail: git diff -w still counts lines whose breaks moved; comparing each file with all whitespace removed showed only the hand-edited files changed in content.
+    tag: tooling
+
+artifacts:
+  - .tool-versions
+  - frontend/package.json
+  - frontend/package-lock.json
+  - frontend/vite.config.ts
+  - frontend/eslint.config.js
+  - frontend/src/hooks.client.ts
+  - frontend/src/vendor.d.ts
+  - frontend/src/test/mocks/app/env.ts
+
 depends_on:
   - 2026-12-01-devkit-deploy-baseline-and-versioning.md
+
+enables:
+  - "#220 closed; drift VERSIONS PASS for legal"
 ---
 
-# Session: Devkit: frontend SvelteKit 3 and audit (ACTIVE)
+# Session: Devkit: frontend SvelteKit 3 and audit (CLOSED)
 
 ## Problem
 
@@ -26,7 +74,7 @@ Plan: `.claude/plans/devkit-frontend-kit-3-and-audit.md`, approved 2026-12-02 (t
 - ✅ Build: `npm audit fix` for remaining advisories
 - ✅ Test: check, test:run, build, lint, format:check; commit the code
 - ✅ Verify: dev server on :5175 serves the admin pages against the backend; `drift.sh`, `audit.sh`
-- ⬜ Close: session doc; push and #220 closed with a comment, on Jason's go
+- ✅ Close: session doc; push and #220 closed with a comment, on Jason's go
 
 ## Pass rule (fixed)
 
@@ -55,4 +103,16 @@ Plan: `.claude/plans/devkit-frontend-kit-3-and-audit.md`, approved 2026-12-02 (t
 - **Checks:** `npm run check` 0 errors, 4 warnings (as before); 137 tests pass (as before); lint 0 errors (1 before), 27 warnings; format clean; build writes `build/index.html`.
 - **Dev:** backend :4003 `/health` 200; Vite :5175 serves `/`, `/admin`, `/admin/scrape`, `/admin/graph`, `/admin/lat`, `/admin/lrt`, `/admin/zenoh`, `/admin/sync`, `/auth/callback` (200) and compiles all 62 route and lib modules (200). No browser tool in this session: console errors left to Jason's look.
 - **Drift:** VERSIONS PASS (INDEX DRIFT is the pending index-master-update session). **Audit:** mix clean; npm 0 high/critical, 2 moderate (postcss-selector-parser via `@tailwindcss/typography`, build-time; the only fix is a `--force` downgrade, the plan's stop — left, as the hub did).
+
+## Outcome
+
+1. PASS — `npm run check` 0 errors (4 warnings, as before).
+2. PASS — 137 tests pass, the same count; assertions unchanged.
+3. PASS — `npm run build` writes `build/index.html`.
+4. PASS — lint 0 errors (1 before), format clean.
+5. PASS (in part) — dev :5175 serves the 9 admin routes (200) against the backend on :4003 and compiles all 62 modules; the browser console was not checked (no browser tool in the session).
+6. PASS — drift VERSIONS PASS; audit 0 high or critical.
+7. PASS — hooks on every commit, no `--no-verify`.
+
+Parking list: none. Docs: none needed — CLAUDE.md's frontend commands are unchanged and no doc named `svelte.config.js`, postcss or the old `$app` modules. Changelog: none — legal has no CHANGELOG (not deployed, `roadmap=none`); the change reaches no end user, other app or operator. Knowledge: none (the hub's devkit notes already describe the Kit 3 pattern).
 
