@@ -16,7 +16,7 @@ defmodule SertantaiLegal.MixProject do
   end
 
   # `mix test.store` runs in the test env, as `mix test` does
-  def cli, do: [preferred_envs: ["test.store": :test]]
+  def cli, do: [preferred_envs: ["test.store": :test, "test.frozen": :test]]
 
   # Configuration for the OTP application.
   #
@@ -116,7 +116,9 @@ defmodule SertantaiLegal.MixProject do
       "ash.reset": ["ash_postgres.drop", "ash.setup"],
       test: ["ash_postgres.create --quiet", "ash.migrate --quiet", "test"],
       # the store-reading tests, out of the default run (test/test_helper.exs)
-      "test.store": ["test --only clml_store"]
+      "test.store": ["test --only clml_store"],
+      # the frozen scoring runs reproduced byte for byte, likewise out
+      "test.frozen": ["test --only frozen_run"]
     ]
   end
 

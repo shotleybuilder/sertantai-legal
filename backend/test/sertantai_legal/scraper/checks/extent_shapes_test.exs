@@ -25,6 +25,9 @@ defmodule SertantaiLegal.Scraper.Checks.ExtentShapesTest do
   end
 
   describe "run-03, frozen" do
+    # a frozen run re-checked byte for byte: out of the default run, `mix test.frozen`
+    @describetag :frozen_run
+
     setup do
       sentences = fixture("sentences.tsv.gz")
       %{sentences: sentences, mined: Mine.run(sentences), hashes: hashes()}

@@ -42,6 +42,9 @@ defmodule SertantaiLegal.Scraper.Checks.ExtentCensusTest do
   end
 
   describe "run-07, frozen" do
+    # a frozen run re-checked byte for byte: out of the default run, `mix test.frozen`
+    @describetag :frozen_run
+
     setup do
       input = fixture("input.jsonl.gz")
       laws = input |> String.split("\n", trim: true) |> Enum.map(&Jason.decode!/1)
