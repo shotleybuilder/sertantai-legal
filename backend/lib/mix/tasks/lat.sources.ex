@@ -11,10 +11,11 @@ defmodule Mix.Tasks.Lat.Sources do
       mix lat.sources --laws UK_uksi_2010_404,UK_ukpga_1974_37
       mix lat.sources --family "OH&S: Occupational" --all   # every failure listed
       mix lat.sources --family "OH&S: Occupational" --fetch # then fetch only what failed (ask first)
+      mix lat.sources --family "OH&S: Occupational" --stamp # stamp copies fetched before stamps (#201)
 
   Statuses: `held` (fresh), `absent` (legislation.gov.uk has none: a stored
   404), `not_fetched`, `incomplete` (a feed missing pages), `stale` (older
-  than a version the register could know of: `Sources.stale?/4`). The
+  than the register's validity date, no clock: `Sources.stale?/2`, #201). The
   rules are `Sources`'; the facts are read by `Sources.Held`.
 
   A feed that differs from the register's statistics fails until it is
@@ -39,7 +40,7 @@ defmodule Mix.Tasks.Lat.Sources do
   def run(args) do
     {opts, _, _} =
       OptionParser.parse(args,
-        strict: [family: :string, laws: :string, all: :boolean, fetch: :boolean]
+        strict: [family: :string, laws: :string, all: :boolean, fetch: :boolean, stamp: :boolean]
       )
 
     Mix.Task.run("app.start")
@@ -57,6 +58,7 @@ defmodule Mix.Tasks.Lat.Sources do
       facts |> Enum.flat_map(&Sources.needs(&1, amending)) |> Enum.uniq_by(&{&1.law, &1.part})
 
     valid = Held.valid_dates(Enum.map(needs, & &1.law))
+    if opts[:stamp], do: stamp(needs, valid)
     statuses = Enum.map(needs, &{&1, Held.status(&1, valid)})
 
     # each feed counted as the register counts it
@@ -70,18 +72,18 @@ defmodule Mix.Tasks.Lat.Sources do
     report = Sources.report(statuses, comparisons, explained: explained())
     print(report, opts)
 
-    if opts[:fetch], do: fetch(report.failures)
+    if opts[:fetch], do: fetch(report.failures, valid)
     Sources.gate_step(report, opts[:family])
   end
 
   # --fetch: only the documents the check failed — a missing one fetched, a
   # stale one or an incomplete feed fetched again (CV-S01; asked for first)
-  defp fetch(failures) do
+  defp fetch(failures, valid) do
     Mix.shell().info("\nfetching #{length(failures)} documents the check failed …")
 
     results =
       for {f, i} <- Enum.with_index(failures, 1) do
-        r = fetch_one(f)
+        r = fetch_one(f, valid)
         if rem(i, 20) == 0, do: Mix.shell().info("  #{i}/#{length(failures)}")
         {f, r}
       end
@@ -91,6 +93,23 @@ defmodule Mix.Tasks.Lat.Sources do
 
     for {f, r} <- failed,
         do: Mix.shell().info("  #{f.law} #{inspect(f.part)}: #{inspect(r)}")
+  end
+
+  defp fetch_one(%{part: part} = f, _valid) when part in [:introduction, :orders, :feed],
+    do: fetch_one(f)
+
+  # a document: the register's validity date stamped on the copy (#201)
+  defp fetch_one(%{part: part, law: law, status: status}, valid) do
+    path = Sources.doc_path(law, part)
+    mode = if status == :stale, do: :refresh, else: :prefer
+
+    case Client.fetch_xml(path, store: mode, law_valid: Map.get(valid, law)) do
+      {:ok, _} -> :ok
+      {:ok, _, _} -> :ok
+      # a 404 is stored as missing: legislation.gov.uk has none
+      {:error, 404, _} -> :ok
+      other -> other
+    end
   end
 
   defp fetch_one(%{part: :introduction, law: law}) do
@@ -123,17 +142,20 @@ defmodule Mix.Tasks.Lat.Sources do
     end
   end
 
-  defp fetch_one(%{part: part, law: law, status: status}) do
-    path = Sources.doc_path(law, part)
-    mode = if status == :stale, do: :refresh, else: :prefer
+  # --stamp (#201): a register law's copy fetched before stamps, on or
+  # after the register's validity date, takes that date; writes meta files only
+  defp stamp(needs, valid) do
+    stamped =
+      for %{law: law, part: part} <- needs,
+          part not in [:introduction, :orders, :feed],
+          register_valid = Map.get(valid, law),
+          register_valid != nil,
+          path = Sources.doc_path(law, part),
+          {:ok, _, meta} <- [ClmlStore.get(path)],
+          Sources.stamp?(meta, register_valid),
+          do: ClmlStore.stamp(path, register_valid)
 
-    case Client.fetch_xml(path, store: mode) do
-      {:ok, _} -> :ok
-      {:ok, _, _} -> :ok
-      # a 404 is stored as missing: legislation.gov.uk has none
-      {:error, 404, _} -> :ok
-      other -> other
-    end
+    Mix.shell().info("stamped #{length(stamped)} copies with the register's validity date")
   end
 
   # the register's title, else the Act's own held text (dc:title): most

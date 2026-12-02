@@ -285,41 +285,47 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
     assert Sources.register_counts("UK_x", effects) == %{effects: 2, laws: 1}
   end
 
-  describe "stale: could the register know of a newer version than the copy we hold? (CV-S01, Jason: \"Apply the stale fix\")" do
-    @now ~U[2026-10-22 12:00:00Z]
+  # #201 (Jason 2026-11-19, 2026-12-02): no clock. A register law's copy is
+  # stale only when the register's validity date moves past what the copy
+  # was stamped with at fetch (or its own dct:valid); a document the
+  # register doesn't hold (amending laws, orders) is fresh while held, the
+  # monthly cycle refreshing it (12 Clean Air Act SIs went stale by the
+  # calendar between two runs of one step close)
+  describe "stale: has the register moved past the copy we hold? (#201, no clock)" do
+    defp copy(valid, stamp \\ nil),
+      do: %{dct_valid: valid, register_valid: stamp, fetched_at: ~U[2025-01-10 09:00:00Z]}
 
-    defp copy(valid, fetched), do: %{dct_valid: valid, fetched_at: fetched}
-
-    test "the register last updated before we fetched: whatever it knew was already published — fresh (NI SR 1997/193)" do
-      refute Sources.stale?(
-               copy(~D[1997-03-28], ~U[2026-10-22 09:00:00Z]),
-               ~D[1997-05-12],
-               ~N[2026-10-19 08:40:11],
-               @now
-             )
+    test "a register law stamped at fetch, then revised: stale" do
+      assert Sources.stale?(copy(nil, ~D[2024-06-01]), ~D[2025-06-01])
     end
 
-    test "the register updated since, and knows a later version than our copy: stale (a version published after our fetch)" do
-      assert Sources.stale?(
-               copy(~D[2025-01-01], ~U[2026-01-10 09:00:00Z]),
-               ~D[2025-06-01],
-               ~N[2026-09-30 10:00:00],
-               @now
-             )
+    test "a register law unrevised for a year (no dct:valid of its own, SI 1990/2226): fresh" do
+      refute Sources.stale?(copy(nil, ~D[2024-06-01]), ~D[2024-06-01])
     end
 
-    test "the register updated since, but our copy is as new: fresh" do
-      refute Sources.stale?(
-               copy(~D[2025-06-01], ~U[2026-01-10 09:00:00Z]),
-               ~D[2025-06-01],
-               ~N[2026-09-30 10:00:00],
-               @now
-             )
+    test "the register's date from the introduction, the copy's from the body: the stamp decides (NI SR 1997/193)" do
+      refute Sources.stale?(copy(~D[1997-03-28], ~D[1997-05-12]), ~D[1997-05-12])
+      assert Sources.stale?(copy(~D[1997-03-28]), ~D[1997-05-12])
     end
 
-    test "no dates to compare: fresh while fetched within 30 days" do
-      refute Sources.stale?(copy(nil, ~U[2026-10-01 09:00:00Z]), nil, nil, @now)
-      assert Sources.stale?(copy(nil, ~U[2026-08-01 09:00:00Z]), nil, nil, @now)
+    test "the copy's own dct:valid as new as the register's: fresh, stamped or not" do
+      refute Sources.stale?(copy(~D[2025-06-01]), ~D[2025-06-01])
+    end
+
+    test "a register law with neither date on the copy: stale (fetched before stamps, never backfilled)" do
+      assert Sources.stale?(copy(nil), ~D[2024-06-01])
+    end
+
+    test "a document the register doesn't hold, held a year or ten: fresh" do
+      refute Sources.stale?(copy(nil), nil)
+    end
+
+    test "stamp?: an unstamped register law's copy fetched on or after the register's date" do
+      assert Sources.stamp?(copy(nil), ~D[2025-01-10])
+      assert Sources.stamp?(copy(nil), ~D[2024-06-01])
+      refute Sources.stamp?(copy(nil), ~D[2025-01-11])
+      refute Sources.stamp?(copy(nil, ~D[2024-06-01]), ~D[2024-06-01])
+      refute Sources.stamp?(copy(nil), nil)
     end
   end
 
@@ -345,13 +351,18 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
       assert Sources.doc_path("UK_uksi_2008_1597", "/x/y") == "/x/y"
     end
 
-    test "document_status/3: held, stale, absent, not fetched" do
-      now = ~U[2026-11-03 12:00:00Z]
-      fresh = %{dct_valid: ~D[2026-10-01], fetched_at: ~U[2026-10-30 00:00:00Z]}
-      assert Sources.document_status({:ok, "xml", fresh}, {~D[2026-09-01], nil}, now) == :held
-      assert Sources.document_status({:ok, "xml", fresh}, {~D[2026-10-20], nil}, now) == :stale
-      assert Sources.document_status({:missing, %{}}, {nil, nil}, now) == :absent
-      assert Sources.document_status(:none, {nil, nil}, now) == :not_fetched
+    test "document_status/2: held, stale, absent, not fetched" do
+      fresh = %{
+        dct_valid: ~D[2026-10-01],
+        register_valid: nil,
+        fetched_at: ~U[2026-10-30 00:00:00Z]
+      }
+
+      assert Sources.document_status({:ok, "xml", fresh}, ~D[2026-09-01]) == :held
+      assert Sources.document_status({:ok, "xml", fresh}, ~D[2026-10-20]) == :stale
+      assert Sources.document_status({:ok, "xml", fresh}, nil) == :held
+      assert Sources.document_status({:missing, %{}}, nil) == :absent
+      assert Sources.document_status(:none, nil) == :not_fetched
     end
 
     # enabling-cache-empty-counts-held (Maritime Safety: Extent reader): an
@@ -438,16 +449,15 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
       refute Sources.clause?(clauses, "UK_uksi_2023_4")
     end
 
-    test "feed_status: fresh while recently fetched; else absent, not fetched or missing pages" do
-      now = ~U[2026-11-11 12:00:00Z]
-      page = fn fetched -> {:ok, "<feed/>", %{dct_valid: nil, fetched_at: fetched}} end
+    # a feed held a year is held: the register's change counts judge it (#201)
+    test "feed_status: held whatever its age; else absent, not fetched or missing pages" do
+      page = {:ok, "<feed/>", %{dct_valid: nil, fetched_at: ~U[2025-01-01 00:00:00Z]}}
 
-      assert Sources.feed_status({:ok, []}, page.(~U[2026-11-01 00:00:00Z]), now) == :held
-      assert Sources.feed_status({:ok, []}, page.(~U[2026-09-01 00:00:00Z]), now) == :stale
-      assert Sources.feed_status({:ok, []}, :none, now) == :held
-      assert Sources.feed_status({:error, "x"}, :none, now) == :not_fetched
-      assert Sources.feed_status({:error, "x"}, {:missing, %{}}, now) == :absent
-      assert Sources.feed_status({:error, "x"}, page.(now), now) == :incomplete
+      assert Sources.feed_status({:ok, []}, page) == :held
+      assert Sources.feed_status({:ok, []}, :none) == :held
+      assert Sources.feed_status({:error, "x"}, :none) == :not_fetched
+      assert Sources.feed_status({:error, "x"}, {:missing, %{}}) == :absent
+      assert Sources.feed_status({:error, "x"}, page) == :incomplete
     end
 
     test "register_stats: the register's change statistics, or nil when it holds none" do

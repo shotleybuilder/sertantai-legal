@@ -29,8 +29,8 @@ defmodule SertantaiLegal.Scraper.Sources.HeldDbTest do
     %{name: name}
   end
 
-  test "valid_dates: each law's validity date and update time", %{name: name} do
-    assert %{^name => {~D[2024-05-01], %NaiveDateTime{}}} = Held.valid_dates([name, name])
+  test "valid_dates: each law's validity date (#201: no update time)", %{name: name} do
+    assert %{^name => ~D[2024-05-01]} = Held.valid_dates([name, name])
     assert Held.valid_dates(["UK_ssi_2099_0"]) == %{}
   end
 

@@ -54,6 +54,7 @@ defmodule SertantaiLegal.Scraper.Sources do
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
   alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
   alias SertantaiLegal.Scraper.Commencement.ClmlRef
+  alias SertantaiLegal.Scraper.LegislationGovUk.ClmlStore
   alias SertantaiLegal.Scraper.{EffectKind, LatRef, LatScope}
 
   @act_types ~w(ukpga asp anaw asc nia apni)
@@ -188,36 +189,32 @@ defmodule SertantaiLegal.Scraper.Sources do
   defp act?(law), do: (String.split(law, "_") |> Enum.at(1)) in @act_types
 
   @doc """
-  Whether a held copy is stale: could the register know of a newer version
-  than the one we hold? (CV-S01; Jason: "Apply the stale fix".)
-
-  - The register's record of the law last updated before we fetched the
-    copy: whatever validity date it holds was already published when we
-    fetched, so the copy is at least as new — fresh. (The register's
-    validity date comes from the law's introduction, ours from the
-    document's body; they can differ, as for NI SR 1997/193.)
-  - Otherwise stale when the register's validity date is after the copy's
-    (legislation.gov.uk publishes a revised version after the date it's
-    valid from, so the fetch date alone can't decide).
-  - With no dates to compare: fresh while fetched within 30 days.
-
-  The register's update time moves for other reasons too: the rule can only
-  err towards stale.
+  Whether a held copy is stale: has the register moved past it? No clock
+  (#201; Jason 2026-11-19, 2026-12-02): a register law's copy is stale only
+  when the register's `md_dct_valid_date` is after both the copy's own
+  `dct:valid` and the register date stamped on it at fetch
+  (`ClmlStore.fresh?/2`). A document the register doesn't hold
+  (`register_valid` nil: most amending laws, orders) is fresh while held;
+  the monthly cycle refreshes it. The 30-day rule flipped the gate by the
+  calendar (12 Clean Air Act 1956 SIs, between two runs of one step close),
+  and the register's update time moved for unrelated writes.
   """
-  @spec stale?(map(), Date.t() | nil, NaiveDateTime.t() | nil, DateTime.t()) :: boolean()
-  def stale?(%{dct_valid: copy, fetched_at: fetched}, register_valid, register_updated, now) do
-    cond do
-      register_updated != nil and fetched != nil and
-          NaiveDateTime.compare(register_updated, DateTime.to_naive(fetched)) == :lt ->
-        false
+  @spec stale?(map(), Date.t() | nil) :: boolean()
+  def stale?(meta, register_valid), do: not ClmlStore.fresh?(meta, register_valid)
 
-      is_struct(copy, Date) and is_struct(register_valid, Date) ->
-        Date.compare(copy, register_valid) == :lt
+  @doc """
+  Whether a copy fetched before stamps can be stamped with the register's
+  date (`mix lat.sources --stamp`, #201): it holds none, and was fetched on
+  or after the register's validity date, so whatever that date names was
+  already published.
+  """
+  @spec stamp?(map(), Date.t() | nil) :: boolean()
+  def stamp?(_meta, nil), do: false
 
-      true ->
-        DateTime.diff(now, fetched, :day) > 30
-    end
-  end
+  def stamp?(meta, %Date{} = register_valid),
+    do:
+      Map.get(meta, :register_valid) == nil and
+        Date.compare(DateTime.to_date(meta.fetched_at), register_valid) != :lt
 
   @doc """
   A law's feed counted as the register counts it (`Amending`: the
@@ -379,13 +376,13 @@ defmodule SertantaiLegal.Scraper.Sources do
   held and fresh, stale against the register's `{valid date, updated}`,
   absent (a stored 404), or not fetched.
   """
-  @spec document_status(term(), {Date.t() | nil, NaiveDateTime.t() | nil}, DateTime.t()) ::
+  @spec document_status(term(), Date.t() | nil) ::
           status()
-  def document_status({:ok, _, meta}, {register_valid, register_updated}, now),
-    do: if(stale?(meta, register_valid, register_updated, now), do: :stale, else: :held)
+  def document_status({:ok, _, meta}, register_valid),
+    do: if(stale?(meta, register_valid), do: :stale, else: :held)
 
-  def document_status({:missing, _}, _register, _now), do: :absent
-  def document_status(:none, _register, _now), do: :not_fetched
+  def document_status({:missing, _}, _register_valid), do: :absent
+  def document_status(:none, _register_valid), do: :not_fetched
 
   @doc """
   An SI's introduction's status from its enabling cache
@@ -406,17 +403,15 @@ defmodule SertantaiLegal.Scraper.Sources do
   @doc """
   A feed's status from its fetch from the store (`ChangesFeed.fetch/4`,
   `store: :only`) and the store's answer for its first page: a feed carries
-  no valid date, so it is fresh while recently fetched (`stale?/4`); one
-  not read whole is absent (a stored 404), not fetched, or missing pages.
+  no valid date: a feed read whole is held whatever its age, the register's
+  change counts judging it (`report/3`, #201); one not read whole is absent
+  (a stored 404), not fetched, or missing pages.
   """
-  @spec feed_status({:ok, list()} | term(), term(), DateTime.t()) :: status()
-  def feed_status({:ok, _}, {:ok, _, meta}, now),
-    do: if(stale?(meta, nil, nil, now), do: :stale, else: :held)
-
-  def feed_status({:ok, _}, _page, _now), do: :held
-  def feed_status(_feed, :none, _now), do: :not_fetched
-  def feed_status(_feed, {:missing, _}, _now), do: :absent
-  def feed_status(_feed, _page, _now), do: :incomplete
+  @spec feed_status({:ok, list()} | term(), term()) :: status()
+  def feed_status({:ok, _}, _page), do: :held
+  def feed_status(_feed, :none), do: :not_fetched
+  def feed_status(_feed, {:missing, _}), do: :absent
+  def feed_status(_feed, _page), do: :incomplete
 
   @doc """
   An Act's commencing orders from its own feed's effects, each with the

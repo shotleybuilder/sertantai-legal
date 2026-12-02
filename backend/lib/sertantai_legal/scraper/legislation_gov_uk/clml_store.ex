@@ -8,14 +8,21 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
     body, fragments, introduction, contents) and changes-affected feed pages
     (`/changes/affected/<type>/<year>/<number>/data.feed?…&page=N`, stored as
     `…/data.feed.page-N`: the effects layer is measured offline, LR-03); never
-    other changes lists, `/new/` lists or search. A feed has no `dct:valid`,
-    so its freshness is its fetch age
+    other changes lists, `/new/` lists or search. A feed has no `dct:valid`:
+    the register's change counts judge it (`Sources.report/3`)
   - `put/3`, `put_missing/2`, `get/2` — gzipped document (or a 404 marker)
-    plus `<path>.meta.json` (`fetched_at`, `dct_valid`, `status`), written to
-    a temp file and renamed, so an interrupted write never leaves a partial copy
-  - `fresh?/3` — a stored copy is fresh when its `dct:valid` is at least the
+    plus `<path>.meta.json` (`fetched_at`, `dct_valid`, `status`, and
+    `register_valid`: the register's `md_dct_valid_date` when fetched, given
+    as `register_valid:`), written to a temp file and renamed, so an
+    interrupted write never leaves a partial copy; `stamp/3` adds
+    `register_valid` to a copy fetched before stamps
+  - `fresh?/2` — no clock (#201): a stored copy is fresh when its
+    `dct:valid`, or the register date stamped at fetch, is at least the
     law's latest known valid date (`legal_register.md_dct_valid_date`, kept
-    current by the LRT scrape); with no date, when fetched within 30 days
+    current by the LRT scrape); a law with no known date (not in the
+    register: most amending laws, orders) is fresh while held, the monthly
+    cycle refreshing it (the 30-day rule flipped the Sources gate by the
+    calendar with nothing changed upstream)
   - `dct_valid/1` — the latest `<dct:valid>` in a document (pure)
   - `law_docs/2`, `law_files/2` — a law's text as the readers read it: its
     body and its Schedules; scoped fragments (`section/44`, #166) only for
@@ -30,7 +37,6 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
   """
 
   @default_root Path.join(["data", "cache", "clml"])
-  @ttl_days 30
   @document ~r"^/(?!changes/|new/)[a-z]+/\d{4}/[^/?]+(?:/[^?]*)?/data\.xml$"
   @feed ~r"^/changes/affected/[a-z]+/\d{4}/[^/?]+/data\.feed(?:\?.*)?$"
 
@@ -39,7 +45,12 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
   @body_fragments ~w(section part chapter crossheading article regulation rule paragraph)
   @whole ~r"^/([a-z]+/\d{4}/[^/]+)/(body|schedules)/data\.xml$"
 
-  @type meta :: %{fetched_at: DateTime.t(), dct_valid: Date.t() | nil, status: String.t()}
+  @type meta :: %{
+          fetched_at: DateTime.t(),
+          dct_valid: Date.t() | nil,
+          register_valid: Date.t() | nil,
+          status: String.t()
+        }
 
   @doc "Whether a request path is a legislation document the store keeps."
   @spec cacheable?(String.t()) :: boolean()
@@ -50,7 +61,12 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
   def put(path, body, opts \\ []) do
     with_root(opts, :ok, fn root ->
       write!(file(root, path), :zlib.gzip(body))
-      write_meta!(root, path, %{"status" => "ok", "dct_valid" => date_string(dct_valid(body))})
+
+      write_meta!(root, path, %{
+        "status" => "ok",
+        "dct_valid" => date_string(dct_valid(body)),
+        "register_valid" => date_string(opts[:register_valid])
+      })
 
       case Regex.run(@whole, path) do
         [_, law, "body"] -> remove_fragments(law, @body_fragments, root: root)
@@ -182,7 +198,12 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
   def put_missing(path, opts \\ []) do
     with_root(opts, :ok, fn root ->
       File.rm(file(root, path))
-      write_meta!(root, path, %{"status" => "missing", "dct_valid" => nil})
+
+      write_meta!(root, path, %{
+        "status" => "missing",
+        "dct_valid" => nil,
+        "register_valid" => date_string(opts[:register_valid])
+      })
     end)
   end
 
@@ -210,16 +231,46 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
 
   @doc """
   Whether a stored copy can be used for a law whose latest known valid date
-  is `law_valid` (nil = unknown). `opts[:now]` for tests.
+  is `law_valid` (nil = unknown: fresh while held). No clock (#201).
   """
-  @spec fresh?(meta(), Date.t() | nil, keyword()) :: boolean()
-  def fresh?(meta, law_valid, opts \\ []) do
-    now = Keyword.get(opts, :now, DateTime.utc_now())
+  @spec fresh?(meta(), Date.t() | nil) :: boolean()
+  def fresh?(_meta, nil), do: true
 
-    case {meta.dct_valid, law_valid} do
-      {%Date{} = doc, %Date{} = law} -> Date.compare(doc, law) != :lt
-      _ -> DateTime.diff(now, meta.fetched_at, :day) <= @ttl_days
+  def fresh?(meta, %Date{} = law_valid) do
+    case known(meta) do
+      nil -> false
+      known -> Date.compare(known, law_valid) != :lt
     end
+  end
+
+  # the newest of the copy's own dct:valid and the register's date stamped at fetch
+  defp known(meta) do
+    [meta.dct_valid, Map.get(meta, :register_valid)]
+    |> Enum.filter(&is_struct(&1, Date))
+    |> Enum.max(Date, fn -> nil end)
+  end
+
+  @doc """
+  Stamp a stored copy with the register's validity date, keeping its
+  `fetched_at` (a copy fetched before stamps, #201). `:none` when not held.
+  """
+  @spec stamp(String.t(), Date.t(), keyword()) :: :ok | :none
+  def stamp(path, %Date{} = register_valid, opts \\ []) do
+    with_root(opts, :none, fn root ->
+      meta_file = file(root, path) <> ".meta.json"
+
+      case File.read(meta_file) do
+        {:ok, json} ->
+          json
+          |> Jason.decode!()
+          |> Map.put("register_valid", Date.to_iso8601(register_valid))
+          |> Jason.encode!()
+          |> then(&write!(meta_file, &1))
+
+        _ ->
+          :none
+      end
+    end)
   end
 
   @doc "The latest `<dct:valid>` date in a document, or nil."
@@ -282,7 +333,8 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStore do
     %{
       status: m["status"],
       fetched_at: fetched_at,
-      dct_valid: m["dct_valid"] && Date.from_iso8601!(m["dct_valid"])
+      dct_valid: m["dct_valid"] && Date.from_iso8601!(m["dct_valid"]),
+      register_valid: m["register_valid"] && Date.from_iso8601!(m["register_valid"])
     }
   end
 

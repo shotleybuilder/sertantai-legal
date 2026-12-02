@@ -107,17 +107,21 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.Client do
       {:prefer, {:ok, body, meta}} ->
         if ClmlStore.fresh?(meta, law_valid),
           do: {:ok, body},
-          else: fetch_and_store(path, store_opts)
+          else: fetch_and_store(path, stamped(store_opts, law_valid))
 
       {:prefer, {:missing, meta}} ->
         if ClmlStore.fresh?(meta, law_valid),
           do: {:error, 404, "Not found (local store): #{path}"},
-          else: fetch_and_store(path, store_opts)
+          else: fetch_and_store(path, stamped(store_opts, law_valid))
 
       _ ->
-        fetch_and_store(path, store_opts)
+        fetch_and_store(path, stamped(store_opts, law_valid))
     end
   end
+
+  # the register's validity date known at fetch, stamped on the copy (#201)
+  defp stamped(store_opts, nil), do: store_opts
+  defp stamped(store_opts, law_valid), do: Keyword.put(store_opts, :register_valid, law_valid)
 
   defp fetch_and_store(path, store_opts) do
     result = fetch_xml_live(path)

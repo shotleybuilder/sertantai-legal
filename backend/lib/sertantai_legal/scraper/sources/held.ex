@@ -81,15 +81,13 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
     |> List.first()
   end
 
-  @doc "Each law's register validity date and when its record last updated."
-  @spec valid_dates([String.t()]) :: %{
-          String.t() => {Date.t() | nil, NaiveDateTime.t() | nil}
-        }
+  @doc "Each law's register validity date (absent: not in the register)."
+  @spec valid_dates([String.t()]) :: %{String.t() => Date.t() | nil}
   def valid_dates(laws) do
-    Repo.query!("SELECT name, md_dct_valid_date, updated_at FROM uk_lrt WHERE name = ANY($1)", [
+    Repo.query!("SELECT name, md_dct_valid_date FROM uk_lrt WHERE name = ANY($1)", [
       Enum.uniq(laws)
     ]).rows
-    |> Map.new(fn [n, d, u] -> {n, {d, u}} end)
+    |> Map.new(fn [n, d] -> {n, d} end)
   end
 
   @doc "The register's change statistics for `law` (`Sources.register_stats/1`)."
@@ -113,14 +111,14 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
   def status(%{part: :feed, law: law}, _valid) do
     [_, type, year, number] = String.split(law, "_", parts: 4)
     page = ClmlStore.get(ChangesFeed.page_path(type, year, number, 1))
-    Sources.feed_status(feed(law), page, DateTime.utc_now())
+    Sources.feed_status(feed(law), page)
   end
 
   def status(%{part: part, law: law}, valid) do
     law
     |> Sources.doc_path(part)
     |> ClmlStore.get()
-    |> Sources.document_status(Map.get(valid, law, {nil, nil}), DateTime.utc_now())
+    |> Sources.document_status(Map.get(valid, law))
   end
 
   defp effects(law) do

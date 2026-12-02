@@ -89,24 +89,36 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.ClmlStoreTest do
     end
   end
 
-  describe "fresh?/3" do
-    @now ~U[2026-10-07 12:00:00Z]
+  describe "fresh?/2 (#201: no clock)" do
+    defp meta(valid, stamp \\ nil),
+      do: %{dct_valid: valid, register_valid: stamp, fetched_at: ~U[2020-01-01 00:00:00Z]}
 
-    test "fresh when the stored dct:valid is at least the law's latest known valid date" do
-      meta = %{dct_valid: ~D[2024-03-01], fetched_at: ~U[2025-01-01 00:00:00Z]}
-
-      assert ClmlStore.fresh?(meta, ~D[2024-03-01], now: @now)
-      assert ClmlStore.fresh?(meta, ~D[2023-12-31], now: @now)
-      refute ClmlStore.fresh?(meta, ~D[2024-06-01], now: @now)
+    test "fresh when the stored dct:valid, or the register's date stamped at fetch, is at least the law's" do
+      assert ClmlStore.fresh?(meta(~D[2024-03-01]), ~D[2024-03-01])
+      assert ClmlStore.fresh?(meta(~D[2024-03-01]), ~D[2023-12-31])
+      refute ClmlStore.fresh?(meta(~D[2024-03-01]), ~D[2024-06-01])
+      assert ClmlStore.fresh?(meta(nil, ~D[2024-06-01]), ~D[2024-06-01])
+      refute ClmlStore.fresh?(meta(nil), ~D[2024-06-01])
     end
 
-    test "with no date on the law (or the document), fresh within 30 days of fetching" do
-      recent = %{dct_valid: ~D[2024-03-01], fetched_at: ~U[2026-09-20 00:00:00Z]}
-      old = %{dct_valid: nil, fetched_at: ~U[2026-08-01 00:00:00Z]}
+    test "a law with no known date (not in the register): fresh however old" do
+      assert ClmlStore.fresh?(meta(nil), nil)
+    end
+  end
 
-      assert ClmlStore.fresh?(recent, nil, now: @now)
-      refute ClmlStore.fresh?(old, nil, now: @now)
-      refute ClmlStore.fresh?(old, ~D[2024-01-01], now: @now)
+  describe "the register's date stamped (#201)" do
+    test "put/3 stamps register_valid; stamp/3 adds it, keeping fetched_at", %{root: root} do
+      path = "/uksi/2010/1/body/data.xml"
+      :ok = ClmlStore.put(path, @xml, root: root, register_valid: ~D[2024-05-01])
+      assert {:ok, _, %{register_valid: ~D[2024-05-01]}} = ClmlStore.get(path, root: root)
+
+      other = "/uksi/2010/2/body/data.xml"
+      :ok = ClmlStore.put(other, @xml, root: root)
+      {:ok, _, %{register_valid: nil, fetched_at: at}} = ClmlStore.get(other, root: root)
+      :ok = ClmlStore.stamp(other, ~D[2024-05-01], root: root)
+
+      assert {:ok, _, %{register_valid: ~D[2024-05-01], fetched_at: ^at}} =
+               ClmlStore.get(other, root: root)
     end
   end
 
