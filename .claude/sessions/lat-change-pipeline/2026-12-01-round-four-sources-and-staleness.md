@@ -20,8 +20,8 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (Jas
 - ✅ Build: resume the session doc (active, with this plan, todos re-homed)
 - ✅ Build, test first: the step close owns fetch-only Sources failures (`Step` gains a kind; `lat.sources` sets it; `Step.line`, `StepBugs` and the tests that held the old wording) (#217)
 - ✅ Build, test first: `needs/2` widened (`:amending`: body, Schedules, introduction; the Act's feed); dry-run counts on Waste, Water and Climate (#217) — by evidence, Decision 3
-- ⬜ Build, test first: freshness without a clock: `register_valid` stamped at fetch, `stale?` and `feed_status` without age, the `--stamp` backfill (Jason's go: writes meta files) (#201)
-- ⬜ Build, test first: the `SourceVersion` code hash for the pipeline stamps, `KnownLimits` by glob; reach tests green (#218)
+- ✅ Build, test first: freshness without a clock: `register_valid` stamped at fetch, `stale?` and `feed_status` without age, the `--stamp` backfill (Jason's go: writes meta files) (#201)
+- ✅ Build, test first: the `SourceVersion` code hash for the pipeline stamps, `KnownLimits` by glob; reach tests green (#218)
 - ⬜ Verify: digests before; re-read, rebuild and refold under the new stamps (Jason's go, restore point of the tables they write); digests, refold count and `lat.stale` compared (#218)
 - ⬜ Build: the Waste, Water and Climate fetch (Jason's go), then the Sources gate and the Extent reader's gate re-run, the 9 recorded (#206)
 - ⬜ Close: RULES and WORKFLOW lines, parked bugs marked fixed, the round-4 meta's line ticked, issues closed, push (Jason's go)
@@ -48,6 +48,9 @@ In: `scraper/sources.ex`, `sources/held.ex`, `mix lat.sources`; `clml_store.ex` 
 
 ## Parking list
 
+- LAT parser: `parser-version-whole-mix-lock` — `ParserVersion` hashes the whole `mix.lock`, so the backend upgrade (7fe84048, 2026-12-01) staled 1,644 laws' parses with no parser change (last parse stamp 4cf7d6e7fbc2, 2026-11-18; now 7bfd55165131). Fix: `deps:` naming only the parser's dependencies (sweet_xml …); a re-parse or restamp decided with it. Not this session's (ParserVersion out of scope).
+- Switch-over: old-path labels `labels_version` 552 stale — `LabelVersion` lists five stamp files this session edited (`hash: :code`). Re-made when their families switch in round 4, as last round left the old-path labels to Switch-over.
+
 ## Agent use
 
 | Date | Agent | Model | Task | Tokens | Outcome |
@@ -69,3 +72,6 @@ In: `scraper/sources.ex`, `sources/held.ex`, `mix lat.sources`; `clml_store.ex` 
 ## Decision 3: needs by evidence (Jason 2026-12-02)
 
 **Question:** "every amending law's body, Schedules, introduction and feed" (the retrospective's wording) gave 1,515 documents to fetch for one family, about 11× that for round 4. **Aim:** `coverage-from-lgu` at a round in hours. **Chosen:** by evidence: every body; Schedules where a change is made by a Schedule or is on the backlog; an amending Act's feed; introductions only where read (an SI stating no extent, an Act with no Royal Assent held). RULES `sources-fetch-failures-swept-each-step` wording to match (close).
+- **Freshness (999f9737, #201):** `ClmlStore.fresh?/2` and `Sources.stale?/2` have no clock: a register law's copy is stale only when `md_dct_valid_date` is after both its `dct:valid` and `register_valid` (stamped at fetch by `Client.fetch_xml` from `law_valid`, and by `lat.sources --fetch`); a document the register doesn't hold is fresh while held; a feed read whole is held (the register's counts judge it). The register update-time test is gone. `mix lat.sources --stamp` backfills copies fetched on or after the register's date (meta files only; run on Jason's go).
+- **Stamps (b01f421c, #218):** `SourceVersion` `hash: :code` (`code/1`: quoted form without docs, specs, types, comments, layout, line metadata) on 16 pipeline stamps; ParserVersion, LabelVersion and the enabling cache's keep every byte. `KnownLimits.files/0` finds `switch-over/*-known-limits.md` at run time. Default suite 12,765 passed (118.7 s), architecture reach tests green.
+- **Stale after the stamp move** (`mix lat.stale`, 91 s): change register code 002db4d0582e, 1,261 of 1,261 built laws stale (code_version 1,261; commencement reader 1,239; extent reader 930, 4,099 amending laws; amending reader 861, 2,367 amending laws); switched labels 1,092 of 1,092 (fold_version). Digest before: 1,261 laws (scratchpad `digest-before.tsv`, 33 s).
