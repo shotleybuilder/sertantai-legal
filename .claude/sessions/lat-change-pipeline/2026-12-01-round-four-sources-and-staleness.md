@@ -18,8 +18,8 @@ The Waste, Water and Climate retrospective (Decisions 1 and 2, Jason 2026-12-01)
 Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (Jason's decisions: the code hash for all pipeline stamps, not ParserVersion or LabelVersion; no clock in freshness, a held non-register document is fresh).
 
 - ✅ Build: resume the session doc (active, with this plan, todos re-homed)
-- ⬜ Build, test first: the step close owns fetch-only Sources failures (`Step` gains a kind; `lat.sources` sets it; `Step.line`, `StepBugs` and the tests that held the old wording) (#217)
-- ⬜ Build, test first: `needs/2` widened (`:amending`: body, Schedules, introduction; the Act's feed); dry-run counts on Waste, Water and Climate (#217)
+- ✅ Build, test first: the step close owns fetch-only Sources failures (`Step` gains a kind; `lat.sources` sets it; `Step.line`, `StepBugs` and the tests that held the old wording) (#217)
+- ✅ Build, test first: `needs/2` widened (`:amending`: body, Schedules, introduction; the Act's feed); dry-run counts on Waste, Water and Climate (#217) — by evidence, Decision 3
 - ⬜ Build, test first: freshness without a clock: `register_valid` stamped at fetch, `stale?` and `feed_status` without age, the `--stamp` backfill (Jason's go: writes meta files) (#201)
 - ⬜ Build, test first: the `SourceVersion` code hash for the pipeline stamps, `KnownLimits` by glob; reach tests green (#218)
 - ⬜ Verify: digests before; re-read, rebuild and refold under the new stamps (Jason's go, restore point of the tables they write); digests, refold count and `lat.stale` compared (#218)
@@ -29,7 +29,7 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (Jas
 ## Pass rule (fixed)
 
 1. A Sources failure only of not-fetched, incomplete or stale documents prints as the closing step's own ("fetch before this close: `mix lat.sources --family F --fetch`") and `StepBugs` lists it under this step's open items, not inherited; a Sources code fault still names Sources. Tests show both.
-2. `needs/2` needs every amending law's body, Schedules and introduction, and every amending Act's feed (`:amending`); a unit test shows each; a Waste, Water and Climate dry run records the needs before and after.
+2. `needs/2` needs every amending law's body, Schedules and introduction, and every amending Act's feed (`:amending`) [amended by Decision 3: Schedules by evidence, introductions only where read]; a unit test shows each; a Waste, Water and Climate dry run records the needs before and after.
 3. `stale?` uses no clock; unit tests: a register law stamped and then revised (stale), one unrevised a year (fresh), a non-register document held a year (fresh), a feed held a year (fresh). `--stamp` backfills `register_valid` only where the register's date is on or before the copy's `fetched_at`.
 4. The code hash: same digest across a doc, spec, type, comment or whitespace edit, different for a body edit (tests); adding a known-limits file moves no stamp; every architecture reach test still passes.
 5. After the re-read, rebuild and refold under the new stamps: `lat.changes_digest --built` byte-identical before and after; the refold changes 0 label rows; `mix lat.stale --strict` 0 stale.
@@ -54,3 +54,18 @@ In: `scraper/sources.ex`, `sources/held.ex`, `mix lat.sources`; `clml_store.ex` 
 |---|---|---|---|---|---|
 
 ## Results
+
+- **Step close (4baa0be6, #217):** `Gate.Step` gains `kind: :fetch`; `Sources.gate_step/2` marks a gate failing only on documents (not fetched, incomplete, stale) as a fetch, printed "fetch before this close: mix lat.sources --family "F" --fetch"; `StepBugs` lists it under this step's open items, never inherited; a register difference still names Sources. Tests: step, step_bugs, sources.
+- **Needs (ebfafa82, #217):** `:territory` becomes `:amending`: every amending law's body; its Schedules where a change by it is made by a Schedule (`change_facts` `schedule_made`) or on the backlog; an amending Act's feed. Waste, Water and Climate dry runs (4m20s each):
+
+  | Rule | Needed | Failures (to fetch) |
+  |---|---|---|
+  | before | 4,549 | 27 |
+  | blanket (body, Schedules, introduction, feed) | 6,668 | 1,515 (1,145 introductions, 270 Schedules, 52 feeds, 43 stale) |
+  | by evidence (Decision 3) | 4,895 | 122 (52 Act feeds, 21+8 Schedules, 37 stale, 4 others) |
+
+- **Chains (for Decision 3):** Sources goes at most two hops and never follows an amending law's own amenders. In this family, 191 of 565 laws have no amending law; the median has 1; the Water Industry Act 1991 has 110, the Water Resources Act 1991 73, EPA 1990 51. Of 1,163 distinct amending laws, 790 touch one family law; 704 of 2,237 law–amender pairs make one change. 413 amending laws made a change by a Schedule.
+
+## Decision 3: needs by evidence (Jason 2026-12-02)
+
+**Question:** "every amending law's body, Schedules, introduction and feed" (the retrospective's wording) gave 1,515 documents to fetch for one family, about 11× that for round 4. **Aim:** `coverage-from-lgu` at a round in hours. **Chosen:** by evidence: every body; Schedules where a change is made by a Schedule or is on the backlog; an amending Act's feed; introductions only where read (an SI stating no extent, an Act with no Royal Assent held). RULES `sources-fetch-failures-swept-each-step` wording to match (close).
