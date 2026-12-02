@@ -1,13 +1,128 @@
 ---
 session: 'Round 4 readiness: Sources sweep and staleness'
 type: feature
-status: active
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md
+status: closed
+plan: .claude/plans/round-four-sources-and-staleness.md
 issues: [217, 201, 218, 206]
 opened: '2026-12-01'
+closed: '2026-12-02'
+outcome: success
+summary: >
+  Sources needs by evidence (bodies always; Schedules where a change is made by one; an Act's feed;
+  introductions where read, an SI with no default extent) and fetch-only gate failures owned by the closing step;
+  freshness with no clock (register date stamped at fetch); 16 pipeline stamps hash the code, not the text,
+  and KnownLimits finds its files by glob. Re-read, rebuild and label dry run moved no label (0 of 204,000 rows);
+  Waste, Water and Climate Sources PASS after 110 fetches.
+decisions:
+  - what: "Code hash for every pipeline stamp; ParserVersion and LabelVersion keep every byte"
+    why: "reach was already exact by file; the waste was doc, type and comment edits and data lists staling whole rounds"
+    result: "16 stamps on hash: :code; re-read 0 written, labels 0 differ"
+  - what: "No clock in freshness: a held non-register document is fresh; a register law's copy stale only when md_dct_valid_date passes its dct:valid and the register date stamped at fetch"
+    why: "the 30-day rule flipped the gate between two runs of one close with nothing changed upstream"
+    result: "stamp backfill 1,598 copies; stale 37 to 0"
+  - what: "Needs by evidence, not blanket (Decision 3)"
+    why: "blanket needs gave 1,515 Waste, Water and Climate fetches, 1,145 of them introductions never read; amending laws end a chain"
+    result: "122 to fetch, then 110 fetched with the one-hop needs and the list fix"
+  - what: "An SI naming only some provisions needs its introduction (clause? needs a default)"
+    why: "SI 2019/583 lists regs 2, 35, 35A only; its 17 Schedule changes stayed unbounded"
+    result: "20 introductions fetched; Extent reader our faults 0"
+  - what: "The 111 builds staled by the fetch are rebuilt by round 4's Sources step; the parser stamp fix is parked for after round 4"
+    why: "one chain not two; groundwork found mid-round goes after the round (Jason 2026-12-02)"
+    result: "lat.stale lists them; labels checked by dry runs"
+metrics:
+  sources_wwc: { needs_before: 4549, needs_blanket: 6668, needs_by_evidence: 4895, needs_final: 4980, fetched: 110, failures_final: 0 }
+  stamps: { pipeline_stamps_on_code_hash: 16, reread_laws: 2367, reread_written: 0, rebuild_laws: 1261, rebuild_s: 636, digests_equal: 1258, digests_stage_order_only: 3, label_rows_dry_run: 204000, label_rows_differ: 0 }
+  extent_wwc: { our_faults_before: 18, our_faults_after: 0, unnamed_groups: 9, unnamed_changes: 35 }
+  machine_time_min: { reread: 62, rebuild: 11, dry_run: 15, fetch: 20, gates: 25 }
+  tests: { default_suite: 12765, failures: 0 }
+lessons:
+  - title: "A fetch surfaces one more hop of needs; re-run the gate after it"
+    detail: "The 85 fetched documents named 5 more (new feeds' backlog and an enabling parent), and the re-read extents turned SI 2019/583 into a no-default SI needing its introduction. Gate, fetch, re-read, gate again until PASS; each pass was small."
+    tag: data
+  - title: "A parse-stale law blocks its refold, so a mix.lock bump freezes every fold stamp"
+    detail: "ParserVersion hashes the whole mix.lock; the 2026-12-01 upgrade staled 1,644 parses with no parser change, and lat.vocabulary --build --stale sends those laws to lat.reparse instead of a refold. Prove labels by the --stored dry run instead."
+    tag: tooling
+  - title: "Digest differences can be same-day stage order"
+    detail: "3 of 1,261 digests moved with equal counts: two same-day commencement stages swapped in one claim each (stage-order-follows-store-order). Diff the claims from the restore point before calling it an output move."
+    tag: data
+bugs:
+  - pattern: "A held copy with no newer validity date counts as fresh only for 30 days from its fetch"
+    category: sources-stale-by-calendar
+    module: LegislationGovUk.ClmlStore / Sources
+    affected: 12 laws
+    fix: "no clock: register_valid stamped at fetch (999f9737)"
+    step: Sources
+    status: fixed
+  - pattern: "Amending laws first read in this step lack Schedules, feeds or introductions in the store (19)"
+    category: amending-sources-not-held
+    module: sources
+    affected: 19
+    fix: "fetched 2026-12-02; Sources PASS (#206)"
+    step: Sources
+    status: fixed
+  - pattern: "An amending law's Schedules are needed only on the feed's backlog (Sources.needs/2, :backlog)"
+    category: amending-schedules-not-needed
+    module: sources.ex
+    affected: 396 amending laws
+    fix: "needs by evidence: Schedules where a change is made by one (ebfafa82)"
+    step: Sources
+    status: fixed
+  - pattern: "Regulation (EC) 1013/2006's amending SI 2019/473 Schedules not fetched (backlog)"
+    category: backlog-not-fetched
+    module: sources
+    affected: 1 law
+    fix: "held (fetched by the sweep)"
+    step: Sources
+    status: fixed
+  - pattern: "Shared amending-law document readers (amending_law/text.ex, doc.ex) sit in 5–8 reader versions, so an amendment-only reading change stales commencement and extent rules too"
+    category: shared-readers-in-versions
+    module: source_version.ex
+    affected: 798 laws a re-read
+    fix: "stamps hash the code (b01f421c): doc, type and comment edits no longer stale; a logic edit to doc.ex is a real dependency and still does"
+    step: Commencement reader
+    status: fixed
+  - pattern: "An SI naming only some provisions in its extent clause never needed its introduction, so its other provisions had no bound (SI 2019/583, 17 changes)"
+    category: list-only-si-introduction-not-needed
+    module: sources.ex (clause?/2)
+    affected: 20 introductions
+    fix: "clause? needs a default (ed98d9bd)"
+    step: Sources
+    status: fixed
+  - pattern: "ParserVersion hashes the whole mix.lock, so a dependency upgrade stales every parse and freezes every switched law's fold stamp (1,644 parses, 1,092 fold stamps since 7fe84048)"
+    category: parser-version-whole-mix-lock
+    module: lat_parser (ParserVersion)
+    affected: 1644 laws
+    fix: "hash only the parser's dependencies; restamp, then refold (after round 4, Jason 2026-12-02)"
+    step: LAT parser
+    status: open
+  - pattern: "Old-path labels stale (labels_version 552): LabelVersion lists five stamp files edited here"
+    category: old-path-labels-version
+    module: LabelVersion
+    affected: 552 laws
+    fix: "re-made when their families switch in round 4"
+    step: Switch-over
+    status: open
+artifacts:
+  - backend/lib/sertantai_legal/scraper/sources.ex
+  - backend/lib/sertantai_legal/scraper/sources/held.ex
+  - backend/lib/mix/tasks/lat.sources.ex
+  - backend/lib/sertantai_legal/scraper/legislation_gov_uk/clml_store.ex
+  - backend/lib/sertantai_legal/scraper/source_version.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/known_limits.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/gate/step.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/gate/step_bugs.ex
+  - docs/lat-change-pipeline/RULES.md
+  - docs/lat-change-pipeline/WORKFLOW.md
+  - backend/data/reports/reread/stamps-code-hash-*.txt
+  - backend/data/reports/store-and-build/stamps-code-hash-*
+  - backend/data/reports/extent-reader/wwc-after-fetch-3.txt
+depends_on:
+  - 2026-12-01-waste-water-and-climate-retrospective.md
+enables:
+  - round 4 (Making laws planned once the meta's other items are ticked)
 ---
 
-# Session: Round 4 readiness: Sources sweep and staleness (ACTIVE)
+# Session: Round 4 readiness: Sources sweep and staleness (CLOSED)
 
 ## Problem
 
@@ -24,7 +139,7 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (Jas
 - ✅ Build, test first: the `SourceVersion` code hash for the pipeline stamps, `KnownLimits` by glob; reach tests green (#218)
 - ✅ Verify: digests before; re-read, rebuild and refold under the new stamps (Jason's go, restore point of the tables they write); digests, refold count and `lat.stale` compared (#218)
 - ✅ Build: the Waste, Water and Climate fetch (Jason's go), then the Sources gate and the Extent reader's gate re-run, the 9 recorded (#206)
-- ⬜ Close: RULES and WORKFLOW lines, parked bugs marked fixed, the round-4 meta's line ticked, issues closed, push (Jason's go)
+- ✅ Close: RULES and WORKFLOW lines, parked bugs marked fixed, the round-4 meta's line ticked, issues closed, push (Jason's go)
 
 ## Pass rule (fixed)
 
@@ -82,3 +197,7 @@ In: `scraper/sources.ex`, `sources/held.ex`, `mix lat.sources`; `clml_store.ex` 
 - **Rule fix (ed98d9bd):** `Sources.clause?/2` counted a list as stating an SI's extent, so SI 2019/583 (regs 2, 35, 35A named) never needed its introduction and its 17 Schedule changes stayed unbounded. Now only a default counts; Waste, Water and Climate needs 20 introductions more.
 - **Extent reader gate after the fetch:** 38 extent readings re-read (15 + 3 stale, SI 1999/416, SI 2019/583, then the 20): our faults 18 → 0; sweep misses 0. The 9 unnamed no-bound groups (35 changes), none now "not held": SI 2019/583 not named 17 (stored changes built before its powers reading); SI 2007/2903 no powers clause 6; 2013 c.22 unread statements 3; SI 1999/416 provision not named 3 (its parent 1998 c.45 now held and read); SI 1997/2971 provision not named 2; SI 2017/524 and SI 2023/1267 same or not named 2 each; 2003 c.43 1; SI 2009/1890 no powers clause 1. Reviewing them is the Extent reader's in round 4 (withheld.json). Report `data/reports/extent-reader/wwc-after-fetch-3.txt`.
 - **Stale after the fetch:** change register 111 of 1,261 builds (extent rules 105, amending reader 50 with 22 amending laws on other text, law text 1). The usual re-read and rebuild after a fetch; Jason's call (below).
+
+## Outcome
+
+All seven pass-rule items met, with two notes. Item 5: digests 1,258 of 1,261 byte-equal, and the 3 others differ only in same-day stage order; the refold moved no row (0 of 204,000 in the dry run), but `lat.stale --strict` is not 0, because the parser stamp (pre-existing, parked) blocks the refold. Item 6: Sources PASS, the Extent reader's 9 recorded. Docs: RULES (`sources-fetch-failures-swept-each-step` by evidence, `a-held-copy-is-fresh-until-the-register-moves`, `stamps-hash-the-code-not-the-text`), WORKFLOW, `scraper/CLAUDE.md`. Changelog: none (legal has no CHANGELOG or versions; `roadmap=none`). Knowledge: none. Parking list → bugs above (LAT parser, Switch-over); the 111 builds staled by the fetch are round 4 Sources' rebuild (Jason). 2010 c.4's Schedules stay open with Sources: no Waste, Water and Climate change needs them by evidence; round 4's Sources step judges them.

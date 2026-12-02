@@ -21,7 +21,7 @@ Every item is ticked before Making laws is planned:
   2. ✅ `2026-12-01-devkit-session-plugin-agents-and-index.md` (#205; 75b5ce73): step sessions now start with `/sertantai:session-start`, the step rules in `.claude/session-profile.md`
   3. ⬜ `2026-12-01-devkit-auth-keys-and-error-tracking.md` (#213, #211)
   4. ⬜ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (#204 comments; whether legal deploys at all is decided first)
-- ⬜ `2026-12-01-round-four-sources-and-staleness.md` closed:
+- ✅ `2026-12-01-round-four-sources-and-staleness.md` closed (2026-12-02; Waste, Water and Climate Sources PASS; no label moved; parser stamp parked for after the round; 111 builds stale after the fetch are round 4 Sources' rebuild, Jason):
   - #217: Sources step 1 wider; the step close owns fetch-only failures;
   - #201: freshness by upstream change;
   - #218: stamps narrowed;
