@@ -12,10 +12,18 @@ defmodule SertantaiLegal.Scraper.Sources do
 
   1. `:own` — each law's own text (its LAT scope's documents)
   2. `:feed` — its changes feed (every page)
-  3. `:territory` — every amending law's body (its extent and application
-     clauses: the feed is weak on territory for every change); for an SI
-     stating no extent, its `:introduction` (enabling powers) and those
-     powers' `:enabling_parent` Acts (body)
+  3. `:amending` — every amending law's body (its extent and application
+     clauses: the feed is weak on territory for every change); its
+     Schedules where a change by it is made by a Schedule (the affecting
+     provision named, `schedule_made`); an amending Act's own feed (its
+     dates). By evidence, not blanket (Jason 2026-12-02, #217: Schedules
+     were needed only on the backlog, so 14,003 Schedule-made changes went
+     unread; every amending law's Schedules and introduction would fetch
+     1,515 documents for one round's family, 249 of 270 Schedules with no
+     change made by one). The chain ends at the amending law: its own
+     amending laws are never needed. For an SI stating no extent, its
+     `:introduction` (enabling powers) and those powers'
+     `:enabling_parent` Acts (body)
   4. `:dates` — gap A, a change the feed records with no date: an amending
      Act's own feed and the orders it names commencing the provisions that
      made those changes (an SI commences itself in its body, held under 3);
@@ -49,7 +57,7 @@ defmodule SertantaiLegal.Scraper.Sources do
   alias SertantaiLegal.Scraper.{EffectKind, LatRef, LatScope}
 
   @act_types ~w(ukpga asp anaw asc nia apni)
-  @order ~w(own feed territory introduction enabling_parent dates backlog royal_assent)a
+  @order ~w(own feed amending introduction enabling_parent dates backlog royal_assent)a
   @failing [:not_fetched, :incomplete, :stale]
 
   @type need :: %{category: atom(), law: String.t(), part: atom() | String.t(), for: String.t()}
@@ -86,7 +94,7 @@ defmodule SertantaiLegal.Scraper.Sources do
     [
       own: Enum.map(l.scope, &{law, &1}),
       feed: [{law, :feed}],
-      territory: Enum.map(amenders, &{&1, :body}),
+      amending: Enum.flat_map(amenders, &amending_docs(&1, Map.get(l, :schedule_made, []))),
       introduction: Enum.map(unclaused, &{&1, :introduction}),
       enabling_parent:
         for(
@@ -157,7 +165,16 @@ defmodule SertantaiLegal.Scraper.Sources do
     for law <- own ++ undated, act?(law), uniq: true, do: {law, introduction_path(law)}
   end
 
-  defp introduction_path(law) do
+  # an amending law's own documents, by evidence (#217)
+  defp amending_docs(law, schedule_made) do
+    schedules = if law in schedule_made, do: [{law, :schedules}], else: []
+    feed = if act?(law), do: [{law, :feed}], else: []
+    [{law, :body}] ++ schedules ++ feed
+  end
+
+  @doc "A law's introduction's store path."
+  @spec introduction_path(String.t()) :: String.t()
+  def introduction_path(law) do
     [_, type, year, number] = String.split(law, "_", parts: 4)
     "/#{type}/#{year}/#{number}/introduction/data.xml"
   end
@@ -296,7 +313,11 @@ defmodule SertantaiLegal.Scraper.Sources do
   doesn't record it — each with its amending law and the amending
   provisions named (the feed's, the note's, or the law's own rule key).
   """
-  @spec change_facts([Change.t()]) :: %{amenders: [String.t()], gaps: [gap()]}
+  @spec change_facts([Change.t()]) :: %{
+          amenders: [String.t()],
+          gaps: [gap()],
+          schedule_made: [String.t()]
+        }
   def change_facts(changes) do
     amenders =
       changes
@@ -312,8 +333,22 @@ defmodule SertantaiLegal.Scraper.Sources do
           gap != nil,
           do: %{by: by, gap: gap, provisions: provisions(c)}
 
-    %{amenders: amenders, gaps: gaps}
+    schedule_made =
+      for c <- changes,
+          by = c.resolved.by || Change.value(c, :markup, :cited),
+          by != nil,
+          Enum.any?(List.wrap(provisions(c)), &schedule?/1),
+          uniq: true,
+          do: by
+
+    %{amenders: amenders, gaps: gaps, schedule_made: schedule_made}
   end
+
+  # an affecting provision in a Schedule ("Sch. 15 para. 35(e)", "sch.15.para.35(e)")
+  defp schedule?(p) when is_binary(p),
+    do: p |> String.trim() |> String.downcase() |> String.starts_with?("sch")
+
+  defp schedule?(_), do: false
 
   defp gap(c) do
     cond do

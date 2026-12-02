@@ -24,7 +24,9 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
   @spec law(String.t()) :: map()
   def law(law) do
     slash = slash(law)
-    %{amenders: amenders, gaps: gaps} = law |> text_changes() |> Sources.change_facts()
+
+    %{amenders: amenders, gaps: gaps, schedule_made: schedule_made} =
+      law |> text_changes() |> Sources.change_facts()
 
     %{
       law: law,
@@ -32,6 +34,7 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
       effects: effects(law),
       amenders: amenders,
       gaps: gaps,
+      schedule_made: schedule_made,
       register: register(law),
       dated: Input.stated_made(law) != nil
     }

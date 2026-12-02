@@ -43,11 +43,29 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
 
   defp by(needs), do: Enum.group_by(needs, & &1.category, &{&1.law, &1.part})
 
-  test "own text and feed; every amending law's body, for territory" do
-    b = by(Sources.needs(@law, @amending))
+  # Waste, Water and Climate retrospective, Decision 1 (#217), by evidence
+  # (Jason 2026-12-02): Schedules were needed only on the backlog, so 14,003
+  # Schedule-made changes went unread; a blanket need would fetch 249
+  # Schedules with no change made by one in a single family
+  test "own text and feed; every amending law's body, an Act's feed, Schedules where a change is made by one" do
+    law = Map.put(%{@law | gaps: []}, :schedule_made, ["UK_uksi_2023_914"])
+    b = by(Sources.needs(law, @amending))
     assert b[:own] == [{"UK_uksi_2010_404", "/uksi/2010/404/body/data.xml"}]
     assert b[:feed] == [{"UK_uksi_2010_404", :feed}]
-    assert Enum.sort(b[:territory]) == Enum.sort(Enum.map(@law.amenders, &{&1, :body}))
+
+    assert Enum.sort(b[:amending]) ==
+             Enum.sort(
+               Enum.map(@law.amenders, &{&1, :body}) ++
+                 [
+                   {"UK_uksi_2023_914", :schedules},
+                   {"UK_ukpga_2022_30", :feed},
+                   {"UK_ukpga_1974_37", :feed}
+                 ]
+             )
+
+    refute b[:territory]
+    # never an amending law's introduction unless read (powers, Royal Assent)
+    refute Enum.any?(b[:amending], fn {_, part} -> is_binary(part) end)
   end
 
   test "enabling powers only for an SI stating no extent" do
@@ -85,8 +103,8 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
   test "gap A: an Act's feed and only the orders commencing the provisions that made the changes" do
     b = by(Sources.needs(@law, @amending))
 
+    # the Act's feed is needed already, as an amending Act's (#217)
     assert Enum.sort(b[:dates]) == [
-             {"UK_ukpga_2022_30", :feed},
              {"UK_uksi_2023_362", :body},
              {"UK_uksi_2023_362", :schedules}
            ]
@@ -95,8 +113,8 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
   test "gap B: body and schedules; an Act with no provisions named: every order its feed names" do
     b = by(Sources.needs(@law, @amending))
 
+    # the amending Act's own feed is needed already, as an amending Act's (#217)
     assert Enum.sort(b[:backlog]) == [
-             {"UK_ukpga_1974_37", :feed},
              {"UK_ukpga_1974_37", :schedules},
              {"UK_uksi_1974_1439", :body},
              {"UK_uksi_1974_1439", :schedules},
@@ -125,8 +143,8 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
     test "its clause leaves provisions to orders: every order on its list, with its schedules" do
       {law, amending} = asp(:a, @listed, true)
 
+      # the Act's own feed is needed as an amending Act's (#217)
       assert Enum.sort(by(Sources.needs(law, amending))[:dates]) == [
-               {"UK_asp_2002_3", :feed},
                {"UK_ssi_2002_118", :body},
                {"UK_ssi_2002_118", :schedules},
                {"UK_ssi_2004_530", :body},
@@ -141,17 +159,16 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
 
     test "its clause dates every provision itself: no order" do
       {law, amending} = asp(:a, @listed, false)
-      assert by(Sources.needs(law, amending))[:dates] == [{"UK_asp_2002_3", :feed}]
+      assert by(Sources.needs(law, amending))[:dates] == nil
     end
 
     test "its clause not read yet: the list only, never its orders" do
       {law, amending} = asp(:a, nil, nil)
 
-      assert Enum.sort(by(Sources.needs(law, amending))[:dates]) ==
-               [{"UK_asp_2002_3", :feed}, {"UK_asp_2002_3", :orders}]
+      assert by(Sources.needs(law, amending))[:dates] == [{"UK_asp_2002_3", :orders}]
 
       {law, amending} = asp(:a, @listed, nil)
-      assert by(Sources.needs(law, amending))[:dates] == [{"UK_asp_2002_3", :feed}]
+      assert by(Sources.needs(law, amending))[:dates] == nil
     end
 
     test "a feed naming an order for the provisions: that order only, never the list" do
@@ -163,7 +180,6 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
         ])
 
       assert Enum.sort(by(Sources.needs(law, amending))[:dates]) == [
-               {"UK_asp_2002_3", :feed},
                {"UK_ssi_2004_530", :body},
                {"UK_ssi_2004_530", :schedules}
              ]
@@ -176,7 +192,7 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
     end
   end
 
-  test "no gap, no need beyond the body: a feed-dated change's law needs no schedules or orders" do
+  test "no gap: a feed-dated change's law needs no orders" do
     l = %{@law | gaps: []}
     b = by(Sources.needs(l, @amending))
     assert b[:dates] == nil and b[:backlog] == nil
@@ -367,8 +383,24 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
           {:feed, :date, ~D[2002-01-01]}
         ])
 
-      facts = Sources.change_facts([undated, unrecorded, dated])
-      assert facts.amenders == ["UK_uksi_2000_1", "UK_uksi_2001_2", "UK_uksi_2002_3"]
+      by_schedule =
+        change("UK_uksi_2003_4", [
+          {:feed, :operation, :substituted},
+          {:feed, :date, ~D[2003-01-01]},
+          {:feed, :affecting, ["Sch. 2 para. 3"]}
+        ])
+
+      facts = Sources.change_facts([undated, unrecorded, dated, by_schedule])
+
+      assert facts.amenders == [
+               "UK_uksi_2000_1",
+               "UK_uksi_2001_2",
+               "UK_uksi_2002_3",
+               "UK_uksi_2003_4"
+             ]
+
+      # a change made by a Schedule names its law's Schedules (#217)
+      assert facts.schedule_made == ["UK_uksi_2003_4"]
 
       assert facts.gaps == [
                %{by: "UK_uksi_2000_1", gap: :a, provisions: ["reg. 2"]},
