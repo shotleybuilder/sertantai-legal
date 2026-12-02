@@ -23,8 +23,6 @@ defmodule Mix.Tasks.Lat.Sources do
   """
   use Mix.Task
 
-  alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
-
   alias SertantaiLegal.Scraper.ChangeVocabulary.Measures.Source, as: Scope
   alias SertantaiLegal.Repo
   alias SertantaiLegal.Scraper.Commencement.{Order, Orders}
@@ -73,7 +71,7 @@ defmodule Mix.Tasks.Lat.Sources do
     print(report, opts)
 
     if opts[:fetch], do: fetch(report.failures)
-    Step.new("Sources", report.pass, length(report.failures))
+    Sources.gate_step(report, opts[:family])
   end
 
   # --fetch: only the documents the check failed — a missing one fetched, a

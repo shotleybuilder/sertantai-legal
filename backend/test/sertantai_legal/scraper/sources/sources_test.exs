@@ -240,6 +240,21 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
 
       assert Sources.report([], cmp, explained: %{"B" => "register scraped before 2025"}).pass
     end
+
+    test "the gate's step: documents only is a fetch, the closing step's own; a register difference names Sources (#217)" do
+      fetch = Sources.report([{need(:amending, "C", :body), :not_fetched}], [])
+      step = Sources.gate_step(fetch, "Waste, Water and Climate")
+      assert %{step: "Sources", pass?: false, failing: 1, kind: :fetch} = step
+
+      assert step.owner ==
+               ~s(fetch before this close: mix lat.sources --family "Waste, Water and Climate" --fetch)
+
+      cmp = [%{law: "B", effects: 96, laws: 14, register: %{effects: 59, laws: 11}}]
+      code = Sources.gate_step(Sources.report([{need(:amending, "C", :body), :stale}], cmp), "F")
+      assert %{pass?: false, failing: 2, kind: nil, owner: nil} = code
+
+      assert %{pass?: true, kind: nil} = Sources.gate_step(Sources.report([], []), "F")
+    end
   end
 
   test "our feed counted as the register counts it: no self-changes, no revocations (Amending.build_stats_with_self)" do

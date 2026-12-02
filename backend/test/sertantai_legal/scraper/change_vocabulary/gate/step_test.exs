@@ -53,4 +53,12 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.StepTest do
     %{lines: [line]} = Step.summary([Step.new("Checked rows", false, 22, owner: owner)])
     assert line == "FAIL  Checked rows (22 failing; #{owner})"
   end
+
+  test "a fetch-only Sources failure names the fetch, not the Sources step (#217)" do
+    step = Step.new("Sources", false, 19, kind: :fetch, owner: "fetch before this close")
+    assert step.kind == :fetch
+    assert %{lines: [line]} = Step.summary([step])
+    assert line == "FAIL  Sources (19 failing; fetch before this close)"
+    assert Step.new("Sources", false, 1).kind == nil
+  end
 end

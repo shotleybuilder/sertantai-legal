@@ -7,7 +7,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.StepBugs do
 
   - **This step, fixed:** the session's bugs marked `fixed` (or `moved`,
     with a pointer), whatever step they were raised under.
-  - **This step, left open:** `open`, owned by this step, with their size.
+  - **This step, left open:** `open`, owned by this step, with their size;
+    and a fetch-only Sources failure at the close (#217), the closing
+    step's own to fetch.
   - **Passed to other steps:** `open`, owned by another step.
   - **Inherited:** the close's failing checks owned by another step (a
     gate of an earlier step, the checked rows, stale laws).
@@ -39,7 +41,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.StepBugs do
 
     %{
       fixed: Enum.filter(bugs, &(&1.status in ["fixed", "moved"])),
-      left_open: here,
+      left_open: here ++ for(r <- results, fetch?(r), do: fetch_item(r, step)),
       passed_on: Enum.sort_by(other, &{&1.step, &1.category}),
       inherited: for(r <- results, inherited?(r, step), do: inherited(r))
     }
@@ -73,10 +75,22 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.StepBugs do
     }
   end
 
+  defp inherited?(%Step{kind: :fetch}, _step), do: false
   defp inherited?(%Step{pass?: false, step: s}, step), do: s != step
   defp inherited?(%Step{}, _step), do: false
   defp inherited?({s, _}, step), do: s != step
 
   defp inherited(%Step{step: s, failing: n}), do: %{check: s, failing: n}
   defp inherited({s, _}), do: %{check: s, failing: 0}
+
+  defp fetch?(%Step{pass?: false, kind: :fetch}), do: true
+  defp fetch?(_), do: false
+
+  defp fetch_item(%Step{failing: n}, step),
+    do: %{
+      category: "sources-not-fetched (fetch before this close)",
+      step: step,
+      status: "open",
+      affected: "#{n} documents"
+    }
 end

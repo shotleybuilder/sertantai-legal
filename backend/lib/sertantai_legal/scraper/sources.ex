@@ -44,6 +44,7 @@ defmodule SertantaiLegal.Scraper.Sources do
 
   alias SertantaiLegal.Scraper.AmendingLaw.Pointer
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
+  alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
   alias SertantaiLegal.Scraper.Commencement.ClmlRef
   alias SertantaiLegal.Scraper.{EffectKind, LatRef, LatScope}
 
@@ -253,6 +254,28 @@ defmodule SertantaiLegal.Scraper.Sources do
       pass: failures == [] and differences == []
     }
   end
+
+  @doc """
+  The Sources gate's result for a step close. A failure made only of
+  documents not fetched, incomplete or stale is a fetch (`kind: :fetch`):
+  the closing step's own, named with the command that clears it, never
+  "inherited" (RULES `sources-fetch-failures-swept-each-step`, #217). A
+  feed differing from the register's statistics needs a reading, so it
+  stays with Sources.
+  """
+  @spec gate_step(map(), String.t() | nil) :: Step.t()
+  def gate_step(%{pass: true}, _family), do: Step.new("Sources", true)
+
+  def gate_step(%{failures: f, register_differences: []}, family),
+    do: Step.new("Sources", false, length(f), kind: :fetch, owner: fetch_command(family))
+
+  def gate_step(%{failures: f, register_differences: d}, _family),
+    do: Step.new("Sources", false, length(f) + length(d))
+
+  defp fetch_command(nil), do: "fetch before this close: mix lat.sources --fetch"
+
+  defp fetch_command(family),
+    do: ~s(fetch before this close: mix lat.sources --family "#{family}" --fetch)
 
   @doc "A needed document's store path: a law's body, its schedules, or a path as given."
   @spec doc_path(String.t(), atom() | String.t()) :: String.t()

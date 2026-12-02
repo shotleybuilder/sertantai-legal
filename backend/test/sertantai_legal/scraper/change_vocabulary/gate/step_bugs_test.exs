@@ -51,6 +51,25 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.StepBugsTest do
     assert own.inherited == []
   end
 
+  test "a fetch-only Sources failure is the closing step's own, never inherited (#217)" do
+    fetch = Step.new("Sources", false, 19, kind: :fetch, owner: "fetch before this close")
+    b = StepBugs.buckets([], "Merge", [Step.new("Merge", true), fetch])
+
+    assert b.inherited == []
+
+    assert [
+             %{
+               category: "sources-not-fetched (fetch before this close)",
+               affected: "19 documents",
+               step: "Merge"
+             }
+           ] =
+             b.left_open
+
+    code = StepBugs.buckets([], "Merge", [Step.new("Sources", false, 2)])
+    assert [%{check: "Sources"}] = code.inherited
+  end
+
   test "prints one table, every bucket named even when empty" do
     lines = bugs() |> StepBugs.buckets("Feed reader", []) |> StepBugs.lines()
 

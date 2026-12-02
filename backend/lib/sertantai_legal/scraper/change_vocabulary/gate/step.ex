@@ -11,23 +11,33 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step do
   """
 
   @enforce_keys [:step, :pass?]
-  defstruct [:step, :pass?, :owner, failing: 0]
+  defstruct [:step, :pass?, :owner, :kind, failing: 0]
 
   @type t :: %__MODULE__{
           step: String.t(),
           pass?: boolean(),
           failing: non_neg_integer(),
-          owner: String.t() | nil
+          owner: String.t() | nil,
+          kind: :fetch | nil
         }
 
   @doc """
   A check's result: `failing` counts what failed it (groups not named,
   faults). A check that is no step's gate (the checked rows, stale laws)
   names in `owner:` who takes its failures; a step's gate is its own.
+  `kind: :fetch` marks a failure a fetch clears (the Sources gate failing
+  only on documents not held or stale): the closing step's own, never
+  inherited (RULES `sources-fetch-failures-swept-each-step`, #217).
   """
   @spec new(String.t(), boolean(), non_neg_integer(), keyword()) :: t()
   def new(step, pass?, failing \\ 0, opts \\ []),
-    do: %__MODULE__{step: step, pass?: pass?, failing: failing, owner: opts[:owner]}
+    do: %__MODULE__{
+      step: step,
+      pass?: pass?,
+      failing: failing,
+      owner: opts[:owner],
+      kind: opts[:kind]
+    }
 
   @doc """
   The results in order: pass only when every step passed; the failing
