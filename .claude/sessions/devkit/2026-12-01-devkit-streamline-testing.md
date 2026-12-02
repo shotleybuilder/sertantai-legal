@@ -4,6 +4,14 @@ type: feature
 status: active
 opened: '2026-12-01'
 plan: .claude/plans/devkit-streamline-testing.md
+bugs:
+  - pattern: "The making-laws classifier's amending-text reading is quadratic on a long Act: AmendingLaw.Text.before/2 takes Enum.take(doc.ids, at) and splits it for every top provision (e.g. Water Industry Act 1991, 23,047 ids: 25 s alone, past ExUnit's 60 s under load)"
+    category: amending-text-before-quadratic
+    module: SertantaiLegal.Scraper.AmendingLaw.Text
+    affected: 10 checked laws over 5 s (ukpga 1991/56 25 s, 1990/43 16 s, 1995/25 11 s)
+    fix: "Index the earlier ids once per doc (a position-ordered tuple or per-Part lists) so before/2 slices instead of re-taking the list"
+    step: Amending-law reader
+    status: open
 ---
 
 # Session: Devkit: streamline testing (ACTIVE)
@@ -17,11 +25,11 @@ Every push runs everything: dialyzer, sobelow, the deps audit, usage rules, the 
 Plan: `.claude/plans/devkit-streamline-testing.md`, approved 2026-12-02 (decisions: store-reading tests out of the default run, `mix test.store` on demand; pre-push scoped by the paths a push touches; the Water Industry Act slowness raised to the Amending-law reader, not fixed here).
 
 - ✅ Build: resume the session doc (active, with this plan); tick the deploy session's todo 1 (hub c854d05)
-- ⬜ Measure: one timed default `mix test --slowest 20` under systemd-run; the store tests' share and the top slow tests
-- ⬜ Find: time `MakingLaws.classify` on the Water Industry Act alone; confirm `before/2`'s quadratic take; `bug-raise` to the Amending-law reader
-- ⬜ Build, test first: `:clml_store` out of the default run; `mix test.store` alias; `mix test.store` passes; commit
-- ⬜ Build: scope the pre-push hook by changed paths (full run as fallback); README and CLAUDE.md lines; commit
-- ⬜ Verify: dry run of the hook on each case (docs, frontend, backend, hooks); the timed default suite after
+- ✅ Measure: one timed default `mix test --slowest 20` under systemd-run; the store tests' share and the top slow tests
+- ✅ Find: time `MakingLaws.classify` on the Water Industry Act alone; confirm `before/2`'s quadratic take; `bug-raise` to the Amending-law reader
+- ✅ Build, test first: `:clml_store` out of the default run; `mix test.store` alias; `mix test.store` passes; commit
+- ✅ Build: scope the pre-push hook by changed paths (full run as fallback); README and CLAUDE.md lines; commit
+- ✅ Verify: dry run of the hook on each case (docs, frontend, backend, hooks); the timed default suite after
 - ⬜ Push: list `origin/main..HEAD`, push on Jason's go, check what GitHub received
 - ⬜ Close: session doc, parking list (`--stale`, offer the scoping to the hub); then the deploy session's close (#204 close and comment, #220 comment)
 
@@ -44,3 +52,16 @@ Plan: `.claude/plans/devkit-streamline-testing.md`, approved 2026-12-02 (decisio
 
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
+
+## Parking list
+
+- Devkit: `mix test --stale` for backend-only lib pushes — a later option once the scoped hook has run a while (out of this plan).
+- Hub: offer the pre-push scoping (by pushed paths) as a devkit pattern; pre-push is each repo's own.
+
+## Results
+
+- **Measure (before):** default `mix test --slowest 20`, quiet machine (load 0.5): 6m05s wall, 13,139 passed, 2 skipped, 305 excluded. The top 20 took 144 s (39.8%); 16 of them are checked making-laws rows (Water Industry Act 1991 25.3 s, Environmental Protection Act 1990 16.4 s, Environment Act 1995 11.0 s), the rest frozen extent-check reports (~5 s each).
+- **Find:** the Water Industry Act 1991 alone: load 13 ms, `Doc.new` 3.6 s, `MakingLaws.classify` 25.3 s over 23,047 ids. `Text.before/2` re-takes and splits the ids list for each top provision (the timeout's stack): quadratic. Raised to the Amending-law reader (bugs above), not fixed here.
+- **Pre-push scoped (f6d772c6):** `push_scope` reads the pushed range from git's ref lines; dry runs (`PREPUSH_DRY_RUN=1`) on real commits: docs-only (b19f935f) none; backend (7fe84048) backend only; frontend (e79db6b4) frontend only; a `.githooks` commit both; the held range both (it touches `.tool-versions` and CI); an unknown remote sha, a new branch and a delete fall back to both.
+- **Store tests out (see the commit after f6d772c6):** `test_helper.exs` always excludes `:clml_store`; `mix test.store` (alias, test env via `cli/0`) runs them: 379 passed in 4m43s. Default `mix test` after: **2m28s** (was 6m05s), 12,760 passed, 2 skipped, 684 excluded (305 + the 379 store tests: nothing lost). Slowest now the frozen extent-check reports (~5 s each).
+
