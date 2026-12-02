@@ -16,7 +16,7 @@ Plan: `.claude/plans/devkit-deploy-and-versions.md` (from `~/.claude/plans/gleam
 
 ## Todo
 
-- ⬜ Build: resume the session doc with the decision and the split; the hub's `fleet.conf` `deploy=none` line (Jason's go) and drift DEPLOY reads `-`
+- ✅ Build: resume the session doc with the decision and the split; the hub's `fleet.conf` `deploy=none` line (Jason's go) and drift DEPLOY reads `-` (hub c854d05, with `roadmap=none`)
 - ✅ Build: retire `scripts/deployment/`, the `production-deployment` skill and the `deploy` command; repoint the references; the profile's "Not deployed" line; commit (dff6a763)
 - ✅ Build: toolchain — `.tool-versions`, the three workflows reading it, the four Dockerfiles; commit (6e3e7ab1)
 - ✅ Build, test first: backend upgrades (phoenix, ash, ash_postgres, req, jose), `mix deps.update`; deprecations and Req 0.7 options (JwksClient to SIF's form); targeted tests, code commit (7fe84048; Ash functions v7 migration applied on Jason's go)

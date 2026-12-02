@@ -1,11 +1,12 @@
 ---
 session: 'Devkit: streamline testing'
 type: feature
-status: pending
+status: active
 opened: '2026-12-01'
+plan: .claude/plans/devkit-streamline-testing.md
 ---
 
-# Session: Devkit: streamline testing (PENDING)
+# Session: Devkit: streamline testing (ACTIVE)
 
 ## Problem
 
@@ -13,14 +14,33 @@ Every push runs everything: dialyzer, sobelow, the deps audit, usage rules, the 
 
 ## Todo
 
-- ⬜ Measure: `mix test --slowest 30` and the time per area (store-reading `:clml_store` tests vs the rest); the time of each pre-push check
-- ⬜ Find: why the Water Industry Act 1991 row takes ~60 s (`AmendingLaw.Text.before/2`'s `Enum.take`; quadratic on a long Act?) — a fix there belongs to the Making laws / Amending-law reader step's code, raised with `bug-raise` if so
-- ⬜ Decide (Jason): store-reading checked rows out of the default run — excluded by default, run by `mix lat.step_close` (which already re-runs checked rows), by a step's own gates, or `mix test --only clml_store` on demand; or kept with a per-module time budget
-- ⬜ Build: the pre-push hook scoped by what the push touched — docs-only skips the long checks; `frontend/**` only runs the frontend; `backend/**` only runs the backend; `.tool-versions`, `.githooks/`, CI files, `mix.lock` or `package-lock.json` run all
-- ⬜ Consider: `mix test --stale` for backend-only lib changes, with the full suite whenever `mix.lock`, `config/`, `test/support/`, `priv/repo/migrations/` or `.tool-versions` changed
-- ⬜ Verify: a docs-only push, a frontend-only push and a backend push each run what they should; the timed suite before and after
-- ⬜ Close: offer the scoping to the hub as a devkit pattern (pre-push is legal's own; the light checks are the hub's master)
+Plan: `.claude/plans/devkit-streamline-testing.md`, approved 2026-12-02 (decisions: store-reading tests out of the default run, `mix test.store` on demand; pre-push scoped by the paths a push touches; the Water Industry Act slowness raised to the Amending-law reader, not fixed here).
+
+- ✅ Build: resume the session doc (active, with this plan); tick the deploy session's todo 1 (hub c854d05)
+- ⬜ Measure: one timed default `mix test --slowest 20` under systemd-run; the store tests' share and the top slow tests
+- ⬜ Find: time `MakingLaws.classify` on the Water Industry Act alone; confirm `before/2`'s quadratic take; `bug-raise` to the Amending-law reader
+- ⬜ Build, test first: `:clml_store` out of the default run; `mix test.store` alias; `mix test.store` passes; commit
+- ⬜ Build: scope the pre-push hook by changed paths (full run as fallback); README and CLAUDE.md lines; commit
+- ⬜ Verify: dry run of the hook on each case (docs, frontend, backend, hooks); the timed default suite after
+- ⬜ Push: list `origin/main..HEAD`, push on Jason's go, check what GitHub received
+- ⬜ Close: session doc, parking list (`--stale`, offer the scoping to the hub); then the deploy session's close (#204 close and comment, #220 comment)
+
+## Pass rule (fixed)
+
+1. `mix test` (default) runs no `:clml_store` test; the excluded count shown; the suite passes.
+2. `mix test.store` runs the 14 store modules and passes (379/379 checked making-laws rows included).
+3. A dry run of the pre-push hook picks the right checks: docs-only light checks only; frontend-only the frontend tests; backend the backend checks; `.githooks/` everything.
+4. The default suite's time before and after recorded.
+5. Commit hooks pass, nothing staged, no `--no-verify`.
+6. The held commits push with the new hook passing (Jason's go).
+
+**The stop:** excluding the store tests makes another test fail; the hook's range detection can't be made reliable (then it falls back to everything).
 
 ## Dependencies
 
 - ✅ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (the upgrade push that showed it)
+
+## Agent use
+
+| Date | Agent | Model | Task | Tokens | Outcome |
+|---|---|---|---|---|---|
