@@ -38,9 +38,18 @@ Runs on every `git commit` to catch basic issues early:
 
 ### pre-push (Thorough Checks)
 
-Runs on every `git push` for comprehensive validation:
+Runs on every `git push`. The long checks are scoped by the files the pushed commits change (Devkit: streamline testing, 2026-12-02):
 
-**First, and fatal:** Mailgun-like keys in every commit being pushed (`effect-keys.sh --range`). Session-doc commits use `--no-verify`, which skips pre-commit, so this catches what pre-commit can't.
+| The push changes | Runs |
+|---|---|
+| only `*.md`, `docs/`, `.claude/` | the effect-key and light checks only |
+| `backend/` | + the backend checks below |
+| `frontend/` | + the frontend tests |
+| `.tool-versions`, `.githooks/`, `.github/`, anything else | everything |
+
+A range it can't read (a remote sha not held locally) runs everything. `PREPUSH_DRY_RUN=1` prints the scope and stops.
+
+**First, and fatal, on every push:** Mailgun-like keys in every commit being pushed (`effect-keys.sh --range`), then the hub's shared light checks.
 
 **Backend:**
 - Type checking (`mix dialyzer`)
@@ -48,7 +57,7 @@ Runs on every `git push` for comprehensive validation:
 - Dependency security audit (`mix deps.audit`)
 - Unused dependencies check (`mix deps.unlock --check-unused`)
 - Usage rules validation (`mix usage_rules.check`)
-- Test suite (`mix test`)
+- Test suite (`mix test`; store-reading `:clml_store` tests are excluded — run them with `mix test.store`)
 
 **Frontend:**
 - Test suite (`npm run test:run`)

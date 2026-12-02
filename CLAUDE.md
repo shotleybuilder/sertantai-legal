@@ -45,7 +45,8 @@ Legal and compliance share the same development database (`sertantai_legal_dev` 
 - A commit of only docs and session notes (`*.md`, `docs/**`, `.claude/sessions|plans|reviews/**`) runs only the shared light checks: no `.env` files, no secrets, no tenant names. It takes seconds.
 - Any other commit also runs the full pre-commit checks: formatting, compilation, Credo and its function ratchet, Ash codegen, frontend types and effect keys.
 - `commit-msg` refuses a tenant name in the message.
-- `pre-push` runs the effect-key and light checks on every pushed commit, then the long checks.
+- `pre-push` runs the effect-key and light checks on every pushed commit, then only the long checks the pushed files need: none for docs and session notes, the backend checks for `backend/`, the frontend tests for `frontend/`, everything for `.tool-versions`, `.githooks/`, `.github/` or anything else.
+- `mix test` never reads the local CLML store: `:clml_store` tests (checked making-laws rows, read stamps, store inputs) run with `mix test.store`, by a step session that needs them.
 
 If a hook fails, fix the cause. Never bypass it. Tenant names are read from `~/.config/sertantai/tenant-names`, never from the repo.
 
