@@ -630,9 +630,9 @@
 							<div class="max-h-32 overflow-y-auto text-sm font-mono">
 								{#each reparseResults.results as result}
 									<div class="flex items-center gap-2">
-										<span class={getStatusIcon(result.status)}
-											>[{getStatusSymbol(result.status)}]</span
-										>
+										<span class={getStatusIcon(result.status)}>
+											[{getStatusSymbol(result.status)}]
+										</span>
 										<span class="text-gray-700">{result.name}</span>
 										{#if result.status === 'error'}
 											<span class="text-red-500 text-xs">- {result.message}</span>
@@ -656,9 +656,9 @@
 							<div class="max-h-32 overflow-y-auto text-sm font-mono">
 								{#each enactingResults.results as result}
 									<div class="flex items-center gap-2">
-										<span class={getStatusIcon(result.status)}
-											>[{getStatusSymbol(result.status)}]</span
-										>
+										<span class={getStatusIcon(result.status)}>
+											[{getStatusSymbol(result.status)}]
+										</span>
 										<span class="text-gray-700">{result.name}</span>
 										{#if result.status === 'success' && result.added_count}
 											<span class="text-green-600 text-xs">+{result.added_count} laws added</span>
@@ -855,9 +855,9 @@
 											{/if}
 										</div>
 										{#if meta}
-											<span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded"
-												>Ready</span
-											>
+											<span class="text-xs text-green-600 bg-green-100 px-2 py-0.5 rounded">
+												Ready
+											</span>
 										{/if}
 									</div>
 								{/each}

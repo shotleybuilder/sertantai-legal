@@ -3,7 +3,7 @@
 	import '../app.css';
 	import { QueryClientProvider } from '@tanstack/svelte-query';
 	import { queryClient } from '$lib/query/client';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { adminAuth } from '$lib/stores/auth';
 
 	let { children }: { children: Snippet } = $props();

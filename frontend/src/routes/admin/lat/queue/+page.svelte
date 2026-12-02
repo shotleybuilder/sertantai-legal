@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onMount, onDestroy } from 'svelte';
 	import { GridLite, buildQuery } from '@shotleybuilder/svelte-gridlite-kit';
 	import '@shotleybuilder/svelte-gridlite-kit/styles';
@@ -1348,8 +1348,10 @@
 				<p class="text-red-600">{error}</p>
 				<button
 					class="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-					onclick={() => window.location.reload()}>Retry</button
+					onclick={() => window.location.reload()}
 				>
+					Retry
+				</button>
 			</div>
 		{:else if ready && adapter}
 			{#snippet toolbarStart()}
@@ -1521,15 +1523,17 @@
 							title="Double-click to edit"
 						>
 							{#if value === 'making'}
-								<span class="px-1.5 py-0.5 text-xs rounded bg-green-100 text-green-700">Making</span
-								>
+								<span class="px-1.5 py-0.5 text-xs rounded bg-green-100 text-green-700">
+									Making
+								</span>
 							{:else if value === 'not_making'}
-								<span class="px-1.5 py-0.5 text-xs rounded bg-red-100 text-red-700">Not Making</span
-								>
+								<span class="px-1.5 py-0.5 text-xs rounded bg-red-100 text-red-700">
+									Not Making
+								</span>
 							{:else if value === 'uncertain'}
-								<span class="px-1.5 py-0.5 text-xs rounded bg-amber-100 text-amber-700"
-									>Uncertain</span
-								>
+								<span class="px-1.5 py-0.5 text-xs rounded bg-amber-100 text-amber-700">
+									Uncertain
+								</span>
 							{:else}
 								<span class="text-gray-400">-</span>
 							{/if}
@@ -1564,8 +1568,10 @@
 								<span
 									class="px-1.5 py-0.5 text-xs rounded {fn === 'Making'
 										? 'bg-green-100 text-green-700'
-										: 'bg-blue-100 text-blue-700'}">{fn}</span
+										: 'bg-blue-100 text-blue-700'}"
 								>
+									{fn}
+								</span>
 							{/each}
 						</div>
 					{:else}

@@ -72,7 +72,7 @@
 		// Update URL without navigation
 		const url = new URL(window.location.href);
 		url.searchParams.set('law', law.law_name);
-		goto(url.pathname + url.search, { replaceState: true, noScroll: true });
+		goto(url.pathname + url.search, { replace: true, reset: false });
 	}
 
 	function deselectLaw() {
@@ -82,7 +82,7 @@
 		reparseError = '';
 		const url = new URL(window.location.href);
 		url.searchParams.delete('law');
-		goto(url.pathname + url.search, { replaceState: true, noScroll: true });
+		goto(url.pathname + url.search, { replace: true, reset: false });
 	}
 
 	// Auto-select law from ?law= URL param on mount
@@ -560,15 +560,19 @@
 							<tr>
 								<th
 									class="px-2 py-2 text-right text-xs font-medium text-gray-400 w-12"
-									title="Document position">#</th
+									title="Document position"
 								>
+									#
+								</th>
 								<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 w-28">Type</th>
 								<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 w-44">Citation</th>
 								<th class="px-2 py-2 text-left text-xs font-medium text-gray-500">Text</th>
 								<th
 									class="px-2 py-2 text-center text-xs font-medium text-gray-500 w-24"
-									title="Amendments / Modifications / Commencements / Extent">Ann.</th
+									title="Amendments / Modifications / Commencements / Extent"
 								>
+									Ann.
+								</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -695,26 +699,34 @@
 										{#if row.amendment_count}
 											<span
 												class="inline-block px-1 py-0.5 rounded text-xs bg-red-100 text-red-600"
-												title="Amendments">F{row.amendment_count}</span
+												title="Amendments"
 											>
+												F{row.amendment_count}
+											</span>
 										{/if}
 										{#if row.modification_count}
 											<span
 												class="inline-block px-1 py-0.5 rounded text-xs bg-orange-100 text-orange-600"
-												title="Modifications">C{row.modification_count}</span
+												title="Modifications"
 											>
+												C{row.modification_count}
+											</span>
 										{/if}
 										{#if row.commencement_count}
 											<span
 												class="inline-block px-1 py-0.5 rounded text-xs bg-blue-100 text-blue-600"
-												title="Commencements">I{row.commencement_count}</span
+												title="Commencements"
 											>
+												I{row.commencement_count}
+											</span>
 										{/if}
 										{#if row.extent_count}
 											<span
 												class="inline-block px-1 py-0.5 rounded text-xs bg-gray-100 text-gray-500"
-												title="Extent">E{row.extent_count}</span
+												title="Extent"
 											>
+												E{row.extent_count}
+											</span>
 										{/if}
 									</td>
 								</tr>

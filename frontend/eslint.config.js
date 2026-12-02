@@ -5,6 +5,8 @@ import svelte from 'eslint-plugin-svelte';
 import svelteParser from 'svelte-eslint-parser';
 
 const browserGlobals = {
+	// Build-time define (vite.config.ts), declared in src/app.d.ts
+	__APP_VERSION__: 'readonly',
 	// Core
 	fetch: 'readonly',
 	console: 'readonly',

@@ -505,29 +505,36 @@
 								<tr>
 									<th
 										class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
-										onclick={() => toggleSort('title')}>Law{sortIcon('title')}</th
+										onclick={() => toggleSort('title')}
 									>
+										Law{sortIcon('title')}
+									</th>
 									<th
 										class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
-										onclick={() => toggleSort('si_code')}>SI Code{sortIcon('si_code')}</th
+										onclick={() => toggleSort('si_code')}
 									>
+										SI Code{sortIcon('si_code')}
+									</th>
 									<th
 										class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 										onclick={() => toggleSort('assigned_family')}
-										>Assigned Family{sortIcon('assigned_family')}</th
 									>
+										Assigned Family{sortIcon('assigned_family')}
+									</th>
 									<th
 										class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 										onclick={() => toggleSort('parent_title')}
-										>Parent Act{sortIcon('parent_title')}</th
 									>
+										Parent Act{sortIcon('parent_title')}
+									</th>
 									<th class="text-left px-3 py-2 font-medium text-gray-600">Enacted SI Codes</th>
 									<th class="text-left px-3 py-2 font-medium text-gray-600">Enacted Families</th>
 									<th
 										class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 										onclick={() => toggleSort('parent_family')}
-										>Parent Family{sortIcon('parent_family')}</th
 									>
+										Parent Family{sortIcon('parent_family')}
+									</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-gray-100">
@@ -549,9 +556,9 @@
 												<span class="text-gray-300">-</span>
 											{/if}
 										</td>
-										<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate"
-											>{m.assigned_family || '-'}</td
-										>
+										<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate">
+											{m.assigned_family || '-'}
+										</td>
 										<td class="px-3 py-2">
 											<div class="text-xs font-medium text-gray-900">
 												{m.parent_title || m.parent_law}
@@ -565,13 +572,14 @@
 													.slice(0, 3) as [code, count]}
 													<span
 														class="inline-block mr-1 mb-0.5 px-1 py-0.5 bg-gray-100 rounded text-xs"
-														>{code} ({count})</span
 													>
+														{code} ({count})
+													</span>
 												{/each}
 												{#if Object.keys(m.parent_enacted_si_codes).length > 3}
-													<span class="text-gray-400"
-														>+{Object.keys(m.parent_enacted_si_codes).length - 3}</span
-													>
+													<span class="text-gray-400">
+														+{Object.keys(m.parent_enacted_si_codes).length - 3}
+													</span>
 												{/if}
 											{:else}
 												<span class="text-gray-300">-</span>
@@ -584,29 +592,30 @@
 													.slice(0, 3) as [fam, count]}
 													<span
 														class="inline-block mr-1 mb-0.5 px-1 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs"
-														>{fam} ({count})</span
 													>
+														{fam} ({count})
+													</span>
 												{/each}
 												{#if Object.keys(m.parent_enacted_families).length > 3}
-													<span class="text-gray-400"
-														>+{Object.keys(m.parent_enacted_families).length - 3}</span
-													>
+													<span class="text-gray-400">
+														+{Object.keys(m.parent_enacted_families).length - 3}
+													</span>
 												{/if}
 											{:else}
 												<span class="text-gray-300">-</span>
 											{/if}
 										</td>
-										<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate"
-											>{m.parent_family}</td
-										>
+										<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate">
+											{m.parent_family}
+										</td>
 									</tr>
 								{/each}
 								{#if filteredEnacted.length === 0}
-									<tr
-										><td colspan="7" class="px-3 py-8 text-center text-gray-400"
-											>No items match filters</td
-										></tr
-									>
+									<tr>
+										<td colspan="7" class="px-3 py-8 text-center text-gray-400">
+											No items match filters
+										</td>
+									</tr>
 								{/if}
 							</tbody>
 						</table>
@@ -624,26 +633,33 @@
 								</h3>
 								<button
 									class="text-gray-400 hover:text-gray-600 text-lg flex-shrink-0"
-									onclick={() => (selectedRow = null)}>x</button
+									onclick={() => (selectedRow = null)}
 								>
+									x
+								</button>
 							</div>
 							<div class="font-mono text-xs text-gray-400">{selectedRow.law_name}</div>
 							<div class="flex gap-2 flex-wrap">
 								<button
 									class="px-2 py-1 text-xs font-medium text-white bg-orange-600 rounded hover:bg-orange-700 disabled:opacity-50"
 									disabled={rescraping}
-									onclick={handleRescrape}>{rescraping ? 'Re-scraping...' : 'Re-scrape LRT'}</button
+									onclick={handleRescrape}
 								>
+									{rescraping ? 'Re-scraping...' : 'Re-scrape LRT'}
+								</button>
 								<button
 									class="px-2 py-1 text-xs font-medium text-white bg-indigo-600 rounded hover:bg-indigo-700 disabled:opacity-50"
 									disabled={reparsing}
-									onclick={handleReparse}>{reparsing ? 'Re-parsing...' : 'Re-parse LAT'}</button
+									onclick={handleReparse}
 								>
+									{reparsing ? 'Re-parsing...' : 'Re-parse LAT'}
+								</button>
 								<a
 									href="/admin/lat?law={encodeURIComponent(selectedRow.law_name)}"
 									class="px-2 py-1 text-xs text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded"
-									>LAT browser</a
 								>
+									LAT browser
+								</a>
 							</div>
 							<div class="border rounded p-3 space-y-2">
 								<h4 class="text-xs font-medium text-gray-700">Enacted Law</h4>
@@ -655,16 +671,15 @@
 										class="w-full px-2 py-1 border rounded text-xs bg-white"
 									>
 										<option value="">-- None --</option>
-										<optgroup label="H&S"
-											>{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
-										<optgroup label="Env"
-											>{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option
-												>{/each}</optgroup
-										>
-										<optgroup label="HR"
-											>{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
+										<optgroup label="H&S">
+											{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="Env">
+											{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="HR">
+											{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
 									</select>
 								</div>
 								<div>
@@ -675,16 +690,15 @@
 										class="w-full px-2 py-1 border rounded text-xs bg-white"
 									>
 										<option value="">-- None --</option>
-										<optgroup label="H&S"
-											>{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
-										<optgroup label="Env"
-											>{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option
-												>{/each}</optgroup
-										>
-										<optgroup label="HR"
-											>{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
+										<optgroup label="H&S">
+											{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="Env">
+											{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="HR">
+											{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
 									</select>
 								</div>
 								<button
@@ -692,44 +706,45 @@
 									disabled={saving}
 									onclick={() =>
 										saveFamily(selectedRow?.law_id ?? '', editFamily, editFamilyII, 'Enacted law')}
-									>{saving ? 'Saving...' : 'Save Enacted Law'}</button
 								>
+									{saving ? 'Saving...' : 'Save Enacted Law'}
+								</button>
 							</div>
 							<!-- QA Signals -->
 							<div class="border rounded p-3 space-y-1.5">
 								<h4 class="text-xs font-medium text-gray-700">QA Signals</h4>
 								<div class="flex flex-wrap gap-1.5">
 									{#if selectedRow.title_confirmed}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-green-100 text-green-700"
-											>title confirmed</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-green-100 text-green-700">
+											title confirmed
+										</span>
 									{/if}
 									{#if selectedRow.si_code_mismatch}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-amber-100 text-amber-700"
-											>SI mismatch: {selectedRow.si_code_family}</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-amber-100 text-amber-700">
+											SI mismatch: {selectedRow.si_code_family}
+										</span>
 									{:else if selectedRow.si_code_family}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-600"
-											>SI code: {selectedRow.si_code_family}</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-600">
+											SI code: {selectedRow.si_code_family}
+										</span>
 									{/if}
 									{#if selectedRow.outlier}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-red-100 text-red-700"
-											>outlier {selectedRow.outlier_pct}%</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-red-100 text-red-700">
+											outlier {selectedRow.outlier_pct}%
+										</span>
 									{:else if selectedRow.outlier_pct > 0}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-600"
-											>{selectedRow.outlier_pct}% of parent</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-600">
+											{selectedRow.outlier_pct}% of parent
+										</span>
 									{/if}
 									{#if selectedRow.si_enacts_si}
-										<span class="px-1.5 py-0.5 rounded text-xs bg-purple-100 text-purple-700"
-											>SI enacts SI</span
-										>
+										<span class="px-1.5 py-0.5 rounded text-xs bg-purple-100 text-purple-700">
+											SI enacts SI
+										</span>
 									{/if}
-									<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-500"
-										>parent: {selectedRow.parent_type}</span
-									>
+									<span class="px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-500">
+										parent: {selectedRow.parent_type}
+									</span>
 								</div>
 							</div>
 
@@ -743,19 +758,22 @@
 										class="px-2 py-1 text-xs font-medium text-white bg-orange-600 rounded hover:bg-orange-700 disabled:opacity-50"
 										disabled={rescrapingParent}
 										onclick={handleRescrapeParent}
-										>{rescrapingParent ? 'Re-scraping...' : 'Re-scrape LRT'}</button
 									>
+										{rescrapingParent ? 'Re-scraping...' : 'Re-scrape LRT'}
+									</button>
 									<button
 										class="px-2 py-1 text-xs font-medium text-white bg-indigo-600 rounded hover:bg-indigo-700 disabled:opacity-50"
 										disabled={reparsingParent}
 										onclick={handleReparseParent}
-										>{reparsingParent ? 'Re-parsing...' : 'Re-parse LAT'}</button
 									>
+										{reparsingParent ? 'Re-parsing...' : 'Re-parse LAT'}
+									</button>
 									<a
 										href="/admin/lat?law={encodeURIComponent(selectedRow.parent_law)}"
 										class="px-2 py-1 text-xs text-indigo-600 hover:text-indigo-800 border border-indigo-200 rounded"
-										>LAT browser</a
 									>
+										LAT browser
+									</a>
 								</div>
 								<div>
 									<label for="graph-edit-parent-family" class="text-xs text-gray-500">Family</label>
@@ -765,38 +783,36 @@
 										class="w-full px-2 py-1 border rounded text-xs bg-white"
 									>
 										<option value="">-- None --</option>
-										<optgroup label="H&S"
-											>{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
-										<optgroup label="Env"
-											>{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option
-												>{/each}</optgroup
-										>
-										<optgroup label="HR"
-											>{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
+										<optgroup label="H&S">
+											{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="Env">
+											{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="HR">
+											{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
 									</select>
 								</div>
 								<div>
-									<label for="graph-edit-parent-family-ii" class="text-xs text-gray-500"
-										>Family II</label
-									>
+									<label for="graph-edit-parent-family-ii" class="text-xs text-gray-500">
+										Family II
+									</label>
 									<select
 										id="graph-edit-parent-family-ii"
 										bind:value={editParentFamilyII}
 										class="w-full px-2 py-1 border rounded text-xs bg-white"
 									>
 										<option value="">-- None --</option>
-										<optgroup label="H&S"
-											>{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
-										<optgroup label="Env"
-											>{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option
-												>{/each}</optgroup
-										>
-										<optgroup label="HR"
-											>{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}</optgroup
-										>
+										<optgroup label="H&S">
+											{#each HS_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="Env">
+											{#each ENV_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
+										<optgroup label="HR">
+											{#each HR_FAMILIES as opt}<option value={opt}>{opt}</option>{/each}
+										</optgroup>
 									</select>
 								</div>
 								<button
@@ -808,8 +824,10 @@
 											editParentFamily,
 											editParentFamilyII,
 											'Parent Act'
-										)}>{saving ? 'Saving...' : 'Save Parent Act'}</button
+										)}
 								>
+									{saving ? 'Saving...' : 'Save Parent Act'}
+								</button>
 							</div>
 							{#if editMessage}<div class="text-xs text-green-700 bg-green-50 rounded p-2">
 									{editMessage}
@@ -840,27 +858,34 @@
 							<tr>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
-									onclick={() => toggleSort('law_name')}>Law{sortIcon('law_name')}</th
+									onclick={() => toggleSort('law_name')}
 								>
+									Law{sortIcon('law_name')}
+								</th>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('assigned_family')}
-									>Assigned Family{sortIcon('assigned_family')}</th
 								>
+									Assigned Family{sortIcon('assigned_family')}
+								</th>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('suggested_family')}
-									>Top Target Family{sortIcon('suggested_family')}</th
 								>
+									Top Target Family{sortIcon('suggested_family')}
+								</th>
 								<th
 									class="text-right px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('consensus_pct')}
-									>Consensus{sortIcon('consensus_pct')}</th
 								>
+									Consensus{sortIcon('consensus_pct')}
+								</th>
 								<th
 									class="text-right px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
-									onclick={() => toggleSort('total_amends')}>Total{sortIcon('total_amends')}</th
+									onclick={() => toggleSort('total_amends')}
 								>
+									Total{sortIcon('total_amends')}
+								</th>
 								<th class="text-left px-3 py-2 font-medium text-gray-600">Target Families</th>
 							</tr>
 						</thead>
@@ -871,12 +896,12 @@
 										<div class="font-medium text-gray-900 text-xs">{m.title || m.law_name}</div>
 										<div class="font-mono text-xs text-gray-400">{m.law_name}</div>
 									</td>
-									<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate"
-										>{m.assigned_family || '-'}</td
-									>
-									<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate"
-										>{m.suggested_family}</td
-									>
+									<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate">
+										{m.assigned_family || '-'}
+									</td>
+									<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate">
+										{m.suggested_family}
+									</td>
 									<td class="px-3 py-2 text-right tabular-nums">
 										<span
 											class="px-1.5 py-0.5 rounded text-xs {m.consensus_pct >= 80
@@ -888,9 +913,9 @@
 											{m.consensus_pct}%
 										</span>
 									</td>
-									<td class="px-3 py-2 text-right text-xs text-gray-500 tabular-nums"
-										>{m.total_amends}</td
-									>
+									<td class="px-3 py-2 text-right text-xs text-gray-500 tabular-nums">
+										{m.total_amends}
+									</td>
 									<td class="px-3 py-2 text-xs text-gray-500">
 										{#each m.target_families.slice(0, 3) as tf}
 											<span class="inline-block mr-1">{tf.family} ({tf.count})</span>
@@ -899,10 +924,9 @@
 								</tr>
 							{/each}
 							{#if filteredAmends.length === 0}
-								<tr
-									><td colspan="6" class="px-3 py-8 text-center text-gray-400">No mismatches</td
-									></tr
-								>
+								<tr>
+									<td colspan="6" class="px-3 py-8 text-center text-gray-400">No mismatches</td>
+								</tr>
 							{/if}
 						</tbody>
 					</table>
@@ -919,23 +943,28 @@
 							<tr>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
-									onclick={() => toggleSort('title')}>Law{sortIcon('title')}</th
+									onclick={() => toggleSort('title')}
 								>
+									Law{sortIcon('title')}
+								</th>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('assigned_family')}
-									>Assigned Family{sortIcon('assigned_family')}</th
 								>
+									Assigned Family{sortIcon('assigned_family')}
+								</th>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('rescinded_title')}
-									>Rescinded Law{sortIcon('rescinded_title')}</th
 								>
+									Rescinded Law{sortIcon('rescinded_title')}
+								</th>
 								<th
 									class="text-left px-3 py-2 font-medium text-gray-600 cursor-pointer hover:text-gray-900"
 									onclick={() => toggleSort('rescinded_family')}
-									>Rescinded Family{sortIcon('rescinded_family')}</th
 								>
+									Rescinded Family{sortIcon('rescinded_family')}
+								</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-gray-100">
@@ -945,25 +974,24 @@
 										<div class="font-medium text-gray-900 text-xs">{m.title || m.law_name}</div>
 										<div class="font-mono text-xs text-gray-400">{m.law_name}</div>
 									</td>
-									<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate"
-										>{m.assigned_family || '-'}</td
-									>
+									<td class="px-3 py-2 text-xs text-gray-600 max-w-40 truncate">
+										{m.assigned_family || '-'}
+									</td>
 									<td class="px-3 py-2">
 										<div class="text-xs font-medium text-gray-900">
 											{m.rescinded_title || m.rescinded_law}
 										</div>
 										<div class="font-mono text-xs text-gray-400">{m.rescinded_law}</div>
 									</td>
-									<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate"
-										>{m.rescinded_family}</td
-									>
+									<td class="px-3 py-2 text-xs text-red-700 font-medium max-w-40 truncate">
+										{m.rescinded_family}
+									</td>
 								</tr>
 							{/each}
 							{#if filteredRescinds.length === 0}
-								<tr
-									><td colspan="4" class="px-3 py-8 text-center text-gray-400">No mismatches</td
-									></tr
-								>
+								<tr>
+									<td colspan="4" class="px-3 py-8 text-center text-gray-400">No mismatches</td>
+								</tr>
 							{/if}
 						</tbody>
 					</table>

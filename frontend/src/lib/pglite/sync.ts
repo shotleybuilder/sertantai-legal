@@ -9,7 +9,7 @@
  * are fetched.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 import { getPglite } from './client';
 import { initSchema } from './schema.sql';

@@ -415,9 +415,9 @@
 						<span class="px-2 py-0.5 bg-red-100 text-red-700 rounded">{deletedCount} removed</span>
 					{/if}
 					{#if modifiedCount > 0}
-						<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded"
-							>{modifiedCount} updated</span
-						>
+						<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded">
+							{modifiedCount} updated
+						</span>
 					{/if}
 					{#if addedCount > 0}
 						<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded">{addedCount} added</span>

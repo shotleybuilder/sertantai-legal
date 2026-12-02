@@ -215,32 +215,39 @@
 						<tr>
 							<th
 								class="px-4 py-2 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Table</th
 							>
+								Table
+							</th>
 							<th
 								class="px-4 py-2 text-right text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Dev Rows</th
 							>
+								Dev Rows
+							</th>
 							<th
 								class="px-4 py-2 text-right text-xs font-medium uppercase tracking-wider text-gray-500"
-								>NAS Rows</th
 							>
+								NAS Rows
+							</th>
 							<th
 								class="px-4 py-2 text-right text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Diff</th
 							>
+								Diff
+							</th>
 							<th
 								class="px-4 py-2 text-right text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Dev Latest</th
 							>
+								Dev Latest
+							</th>
 							<th
 								class="px-4 py-2 text-right text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Pending</th
 							>
+								Pending
+							</th>
 							<th
 								class="px-4 py-2 text-center text-xs font-medium uppercase tracking-wider text-gray-500"
-								>Status</th
 							>
+								Status
+							</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-gray-200">
@@ -379,50 +386,54 @@
 					<li class="flex gap-3">
 						<span
 							class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700"
-							>1</span
 						>
+							1
+						</span>
 						<div>
 							<div class="font-medium">NAS Snapshot</div>
-							<code class="mt-0.5 block text-xs text-gray-500"
-								>./scripts/nas/export-snapshot.sh --archive</code
-							>
+							<code class="mt-0.5 block text-xs text-gray-500">
+								./scripts/nas/export-snapshot.sh --archive
+							</code>
 						</div>
 					</li>
 					<li class="flex gap-3">
 						<span
 							class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700"
-							>2</span
 						>
+							2
+						</span>
 						<div>
 							<div class="font-medium">Delta Export</div>
-							<code class="mt-0.5 block text-xs text-gray-500"
-								>cd backend && mix data.export_delta</code
-							>
+							<code class="mt-0.5 block text-xs text-gray-500">
+								cd backend && mix data.export_delta
+							</code>
 						</div>
 					</li>
 					<li class="flex gap-3">
 						<span
 							class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700"
-							>3</span
 						>
+							3
+						</span>
 						<div>
 							<div class="font-medium">Review Delta SQL</div>
-							<span class="mt-0.5 block text-xs text-gray-500"
-								>Inspect the generated .sql file — remove any rows not ready for prod</span
-							>
+							<span class="mt-0.5 block text-xs text-gray-500">
+								Inspect the generated .sql file — remove any rows not ready for prod
+							</span>
 						</div>
 					</li>
 					<li class="flex gap-3">
 						<span
 							class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700"
-							>4</span
 						>
+							4
+						</span>
 						<div>
 							<div class="font-medium">Apply to Production</div>
-							<code class="mt-0.5 block text-xs text-gray-500"
-								>cat scripts/sync/delta_*.sql | ssh sertantai-hz "docker exec -i shared_postgres
-								psql -U postgres -d sertantai_legal_prod -v ON_ERROR_STOP=1"</code
-							>
+							<code class="mt-0.5 block text-xs text-gray-500">
+								cat scripts/sync/delta_*.sql | ssh sertantai-hz "docker exec -i shared_postgres psql
+								-U postgres -d sertantai_legal_prod -v ON_ERROR_STOP=1"
+							</code>
 						</div>
 					</li>
 				</ol>

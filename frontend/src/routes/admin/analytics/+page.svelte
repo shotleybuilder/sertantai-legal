@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onMount } from 'svelte';
 	import { startSync, syncStatus } from '$lib/pglite/sync';
 	import { getPglite } from '$lib/pglite/client';
@@ -386,8 +386,9 @@
 										class="h-2 rounded-full bg-green-400"
 										style="width: {pctNum(count, totalRecords)}%"
 									></div>
-									<span class="text-gray-600 whitespace-nowrap truncate max-w-[200px]">{label}</span
-									>
+									<span class="text-gray-600 whitespace-nowrap truncate max-w-[200px]">
+										{label}
+									</span>
 									<span class="text-gray-400 ml-auto">{fmt(count)}</span>
 								</div>
 							{/each}
@@ -746,9 +747,9 @@
 										class="h-2 rounded-full bg-rose-400 flex-shrink-0"
 										style="width: {(count / maxAffect) * 100}%"
 									></div>
-									<span class="text-gray-600 truncate max-w-[180px] font-mono text-xs"
-										>{affect_type}</span
-									>
+									<span class="text-gray-600 truncate max-w-[180px] font-mono text-xs">
+										{affect_type}
+									</span>
 									<span class="text-gray-400 ml-auto">{fmt(count)}</span>
 								</div>
 							{/each}
@@ -925,8 +926,9 @@
 										class="h-2 rounded-full bg-orange-400 flex-shrink-0"
 										style="width: {(count / maxCount) * 100}%"
 									></div>
-									<span class="text-gray-600 truncate max-w-[180px] font-mono text-xs">{field}</span
-									>
+									<span class="text-gray-600 truncate max-w-[180px] font-mono text-xs">
+										{field}
+									</span>
 									<span class="text-gray-400 ml-auto">{fmt(count)}</span>
 								</div>
 							{/each}
@@ -1037,21 +1039,21 @@
 						<table class="min-w-full divide-y divide-gray-200">
 							<thead class="bg-gray-50">
 								<tr>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Type</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Status</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Sessions</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Group 1</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Persisted</th
-									>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Type
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Status
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Sessions
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Group 1
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Persisted
+									</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-gray-200">
@@ -1101,24 +1103,24 @@
 							<table class="min-w-full divide-y divide-gray-200">
 								<thead class="bg-gray-50">
 									<tr>
-										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-											>Session</th
-										>
-										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-											>Type</th
-										>
-										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-											>Status</th
-										>
-										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-											>G1</th
-										>
-										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-											>Persisted</th
-										>
-										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-											>Created</th
-										>
+										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+											Session
+										</th>
+										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+											Type
+										</th>
+										<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+											Status
+										</th>
+										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+											G1
+										</th>
+										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+											Persisted
+										</th>
+										<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+											Created
+										</th>
 									</tr>
 								</thead>
 								<tbody class="divide-y divide-gray-200">

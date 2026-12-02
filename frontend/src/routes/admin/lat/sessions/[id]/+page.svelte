@@ -219,13 +219,15 @@
 				<thead class="bg-gray-50">
 					<tr>
 						<th class="px-3 py-3 w-10"></th>
-						<th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Law Name</th
-						>
+						<th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+							Law Name
+						</th>
 						<th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
 						<th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Family</th>
 						<th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase">Live</th>
-						<th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase">Status</th
-						>
+						<th class="px-3 py-3 text-center text-xs font-medium text-gray-500 uppercase">
+							Status
+						</th>
 						<th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase">LAT</th>
 						<th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase">Ann.</th>
 						<th class="px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase">Time</th>

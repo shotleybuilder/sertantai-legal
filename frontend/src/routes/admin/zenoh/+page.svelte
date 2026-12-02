@@ -185,9 +185,9 @@
 				</div>
 				{#if sub.data.status.key_expr}
 					<p class="text-sm text-gray-500 mb-4">
-						Key: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs"
-							>{sub.data.status.key_expr}</code
-						>
+						Key: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+							{sub.data.status.key_expr}
+						</code>
 					</p>
 				{/if}
 
@@ -223,14 +223,15 @@
 					<table class="min-w-full divide-y divide-gray-200">
 						<thead class="bg-gray-50">
 							<tr>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Event</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Details</th
-								>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Time
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Event
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Details
+								</th>
 							</tr>
 						</thead>
 						<tbody class="bg-white divide-y divide-gray-200">
@@ -252,9 +253,9 @@
 											{entry.metadata.source_id}
 										{/if}
 										{#if entry.metadata.provisions}
-											<span class="text-gray-400 ml-1"
-												>({entry.metadata.provisions} provisions)</span
-											>
+											<span class="text-gray-400 ml-1">
+												({entry.metadata.provisions} provisions)
+											</span>
 										{/if}
 										{#if entry.metadata.controls}
 											<span class="text-gray-400 ml-1">({entry.metadata.controls} controls)</span>
@@ -265,15 +266,17 @@
 										{#if entry.metadata.is_predicate}
 											<span
 												class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-purple-100 text-purple-700"
-												>predicate</span
 											>
+												predicate
+											</span>
 										{/if}
 										{#if entry.metadata.reason}
 											<span class="text-red-600">{entry.metadata.reason}</span>
 										{/if}
 										{#if entry.metadata.key_expr}
-											<code class="bg-gray-100 px-1 rounded text-xs">{entry.metadata.key_expr}</code
-											>
+											<code class="bg-gray-100 px-1 rounded text-xs">
+												{entry.metadata.key_expr}
+											</code>
 										{/if}
 									</td>
 								</tr>
@@ -358,17 +361,18 @@
 					<table class="min-w-full divide-y divide-gray-200">
 						<thead class="bg-gray-50">
 							<tr>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Event</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Key Expression</th
-								>
-								<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase"
-									>Duration</th
-								>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Time
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Event
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Key Expression
+								</th>
+								<th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+									Duration
+								</th>
 							</tr>
 						</thead>
 						<tbody class="bg-white divide-y divide-gray-200">
@@ -384,8 +388,9 @@
 									</td>
 									<td class="px-6 py-3 text-sm text-gray-500">
 										{#if entry.metadata.key_expr}
-											<code class="bg-gray-100 px-1 rounded text-xs">{entry.metadata.key_expr}</code
-											>
+											<code class="bg-gray-100 px-1 rounded text-xs">
+												{entry.metadata.key_expr}
+											</code>
 										{/if}
 										{#if entry.metadata.reason}
 											<span class="text-red-600">{entry.metadata.reason}</span>
@@ -418,9 +423,9 @@
 
 				{#if data.change_notifier.status.key}
 					<p class="text-sm text-gray-500 mb-4">
-						Key: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs"
-							>{data.change_notifier.status.key}</code
-						>
+						Key: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+							{data.change_notifier.status.key}
+						</code>
 					</p>
 				{/if}
 
@@ -456,17 +461,18 @@
 					<table class="min-w-full divide-y divide-gray-200">
 						<thead class="bg-gray-50">
 							<tr>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Event</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Table</th
-								>
-								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-									>Action</th
-								>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Time
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Event
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Table
+								</th>
+								<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+									Action
+								</th>
 							</tr>
 						</thead>
 						<tbody class="bg-white divide-y divide-gray-200">

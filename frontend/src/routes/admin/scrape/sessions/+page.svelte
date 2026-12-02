@@ -163,19 +163,19 @@
 								<div class="flex space-x-3">
 									<span title="Total fetched">{session.total_fetched}</span>
 									{#if session.group1_count > 0}
-										<span class="text-green-600" title="Group 1 (SI match)"
-											>G1: {session.group1_count}</span
-										>
+										<span class="text-green-600" title="Group 1 (SI match)">
+											G1: {session.group1_count}
+										</span>
 									{/if}
 									{#if session.group2_count > 0}
-										<span class="text-blue-600" title="Group 2 (Term match)"
-											>G2: {session.group2_count}</span
-										>
+										<span class="text-blue-600" title="Group 2 (Term match)">
+											G2: {session.group2_count}
+										</span>
 									{/if}
 									{#if session.group3_count > 0}
-										<span class="text-gray-600" title="Group 3 (Excluded)"
-											>G3: {session.group3_count}</span
-										>
+										<span class="text-gray-600" title="Group 3 (Excluded)">
+											G3: {session.group3_count}
+										</span>
 									{/if}
 								</div>
 							</td>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { startSync, syncStatus } from '$lib/pglite/sync';
@@ -509,17 +509,17 @@
 					{#if selectedDef.scope}
 						<span>Scope: {selectedDef.scope}</span>
 					{/if}
-					<span
-						>Type: <span class="font-medium {defTypeClass(selectedDef)}"
-							>{defType(selectedDef)}</span
-						></span
-					>
+					<span>
+						Type: <span class="font-medium {defTypeClass(selectedDef)}">
+							{defType(selectedDef)}
+						</span>
+					</span>
 					{#if selectedDef.references_other_law && !selectedDef.citation}
-						<span
-							>Status: <span class="font-medium {linkStatusClass(selectedDef)}"
-								>{linkStatus(selectedDef)}</span
-							></span
-						>
+						<span>
+							Status: <span class="font-medium {linkStatusClass(selectedDef)}">
+								{linkStatus(selectedDef)}
+							</span>
+						</span>
 					{/if}
 					<a
 						href={lawSourceUrl(selectedLaw)}

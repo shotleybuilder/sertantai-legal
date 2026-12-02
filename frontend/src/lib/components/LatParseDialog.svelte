@@ -188,11 +188,9 @@
 							disabled={familyOptionsQuery.isLoading}
 							class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-sm"
 						>
-							<option value=""
-								>{familyOptionsQuery.isLoading
-									? 'Loading families...'
-									: '-- Select Family --'}</option
-							>
+							<option value="">
+								{familyOptionsQuery.isLoading ? 'Loading families...' : '-- Select Family --'}
+							</option>
 							{#if familyOptionsQuery.data?.grouped}
 								<optgroup label="Health & Safety">
 									{#each familyOptionsQuery.data.grouped.health_safety || [] as opt}

@@ -112,9 +112,9 @@
 		>
 			Person
 		</button>
-		<span class="ml-auto text-xs text-gray-400"
-			>{rules.length} rule{rules.length !== 1 ? 's' : ''}</span
-		>
+		<span class="ml-auto text-xs text-gray-400">
+			{rules.length} rule{rules.length !== 1 ? 's' : ''}
+		</span>
 	</div>
 
 	<!-- Grouped rules -->
@@ -135,17 +135,19 @@
 							{#if rule.polarity === 'AppliesTo'}
 								<span
 									class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-green-100 text-green-700 font-medium"
-									>Applies</span
 								>
+									Applies
+								</span>
 							{:else if rule.polarity === 'DisappliesTo'}
 								<span
 									class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-medium"
-									>Disapplies</span
 								>
+									Disapplies
+								</span>
 							{:else}
-								<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600"
-									>{rule.polarity || '?'}</span
-								>
+								<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">
+									{rule.polarity || '?'}
+								</span>
 							{/if}
 
 							<!-- Article reference (shown when grouping by person) -->

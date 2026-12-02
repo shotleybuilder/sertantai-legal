@@ -596,24 +596,24 @@
 							<thead class="bg-gray-50 sticky top-0">
 								<tr>
 									<th class="w-8 px-4 py-2"></th>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Law</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Title</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Year</th
-									>
-									<th class="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase"
-										>Layer</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Source Laws</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Actions</th
-									>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Law
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Title
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Year
+									</th>
+									<th class="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase">
+										Layer
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Source Laws
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Actions
+									</th>
 								</tr>
 							</thead>
 							<tbody class="bg-white divide-y divide-gray-200">
@@ -631,8 +631,10 @@
 										<td class="px-4 py-2 font-mono text-xs">{entry.affected_law}</td>
 										<td
 											class="px-4 py-2 text-sm text-gray-600 max-w-xs truncate"
-											title={entry.title_en}>{entry.title_en || '-'}</td
+											title={entry.title_en}
 										>
+											{entry.title_en || '-'}
+										</td>
 										<td class="px-4 py-2 text-sm">{entry.year || '-'}</td>
 										<td class="px-4 py-2 text-center">
 											<span
@@ -748,37 +750,38 @@
 							<thead class="bg-gray-50 sticky top-0">
 								<tr>
 									<th class="w-8 px-4 py-2"></th>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase w-16"
-										>Status</th
-									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Name</th
-									>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase w-16">
+										Status
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Name
+									</th>
 									<th
 										class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase max-w-xs"
-										>Title</th
 									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Type</th
-									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Year</th
-									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Number</th
-									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>SI Codes</th
-									>
-									<th class="px-2 py-2 text-center text-xs font-medium text-gray-500 uppercase"
-										>Layer</th
-									>
-									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Source</th
-									>
-									<th class="px-2 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Actions</th
-									>
+										Title
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Type
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Year
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Number
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										SI Codes
+									</th>
+									<th class="px-2 py-2 text-center text-xs font-medium text-gray-500 uppercase">
+										Layer
+									</th>
+									<th class="px-2 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Source
+									</th>
+									<th class="px-2 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Actions
+									</th>
 								</tr>
 							</thead>
 							<tbody class="bg-white divide-y divide-gray-200">
@@ -976,21 +979,21 @@
 							<thead class="bg-gray-50 sticky top-0">
 								<tr>
 									<th class="w-8 px-4 py-2"></th>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Parent Law</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Title</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Current Enacting</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>To Add</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Actions</th
-									>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Parent Law
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Title
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Current Enacting
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										To Add
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Actions
+									</th>
 								</tr>
 							</thead>
 							<tbody class="bg-white divide-y divide-gray-200">
@@ -1008,8 +1011,10 @@
 										<td class="px-4 py-2 font-mono text-xs">{entry.affected_law}</td>
 										<td
 											class="px-4 py-2 text-sm text-gray-600 max-w-xs truncate"
-											title={entry.title_en}>{entry.title_en || '-'}</td
+											title={entry.title_en}
 										>
+											{entry.title_en || '-'}
+										</td>
 										<td
 											class="px-4 py-2 text-xs text-gray-500 max-w-xs truncate"
 											title={entry.current_enacting?.join(', ') || ''}
@@ -1020,9 +1025,9 @@
 												<span class="text-gray-400">None</span>
 											{/if}
 										</td>
-										<td class="px-4 py-2 text-xs text-green-600 font-medium"
-											>{entry.source_laws.join(', ')}</td
-										>
+										<td class="px-4 py-2 text-xs text-green-600 font-medium">
+											{entry.source_laws.join(', ')}
+										</td>
 										<td class="px-4 py-2 text-right">
 											<button
 												onclick={() => handleDeleteEntry(entry.id)}
@@ -1079,15 +1084,15 @@
 							<thead class="bg-gray-50 sticky top-0">
 								<tr>
 									<th class="w-8 px-4 py-2"></th>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>Parent Law</th
-									>
-									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase"
-										>New Children</th
-									>
-									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase"
-										>Actions</th
-									>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										Parent Law
+									</th>
+									<th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+										New Children
+									</th>
+									<th class="px-4 py-2 text-right text-xs font-medium text-gray-500 uppercase">
+										Actions
+									</th>
 								</tr>
 							</thead>
 							<tbody class="bg-white divide-y divide-gray-200">

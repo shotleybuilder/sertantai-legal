@@ -167,8 +167,9 @@
 						{#if record.is_making}
 							<span
 								class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-green-100 text-green-700"
-								>Yes</span
 							>
+								Yes
+							</span>
 						{:else}
 							<span class="ml-1 text-gray-400">No</span>
 						{/if}

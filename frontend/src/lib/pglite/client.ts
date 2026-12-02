@@ -11,7 +11,7 @@
  * NOTE: Must only be called in the browser (SvelteKit client-side code).
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { PGlite } from '@electric-sql/pglite';
 import { live, type LiveNamespace } from '@electric-sql/pglite/live';
 import { electricSync, type SyncNamespaceObj } from '@electric-sql/pglite-sync';

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { onMount, onDestroy } from 'svelte';
 	import { GridLite, buildQuery } from '@shotleybuilder/svelte-gridlite-kit';
 	import '@shotleybuilder/svelte-gridlite-kit/styles';
@@ -1303,8 +1303,10 @@
 				<p class="text-red-600">{error}</p>
 				<button
 					class="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-					onclick={() => window.location.reload()}>Retry</button
+					onclick={() => window.location.reload()}
 				>
+					Retry
+				</button>
 			</div>
 		{:else if ready && db}
 			<!-- Stats -->
@@ -1519,13 +1521,17 @@
 								<button
 									type="button"
 									class="px-2 py-0.5 text-xs bg-green-600 text-white rounded hover:bg-green-700 ml-auto"
-									onclick={saveEdit}>Save</button
+									onclick={saveEdit}
 								>
+									Save
+								</button>
 								<button
 									type="button"
 									class="px-2 py-0.5 text-xs bg-gray-400 text-white rounded hover:bg-gray-500"
-									onclick={cancelEdit}>Cancel</button
+									onclick={cancelEdit}
 								>
+									Cancel
+								</button>
 							</div>
 						{:else}
 							<button
@@ -1825,9 +1831,9 @@
 					<p><span class="font-medium">Making:</span> {r.is_making ? 'Yes' : 'No'}</p>
 					<p class="mt-3">
 						<span class="text-2xl font-bold text-red-600">{r.lat_count?.toLocaleString()}</span>
-						<span class="text-gray-500 ml-1"
-							>LAT rows will be deleted (archived to the NAS first)</span
-						>
+						<span class="text-gray-500 ml-1">
+							LAT rows will be deleted (archived to the NAS first)
+						</span>
 					</p>
 					<label class="mt-3 block">
 						<span class="font-medium">Reason:</span>

@@ -441,9 +441,9 @@
 									<div class="text-xs text-gray-400 font-mono">{law.law_name}</div>
 								</td>
 								<td class="px-3 py-2 text-gray-600 max-w-48 truncate">{law.family || '-'}</td>
-								<td class="px-3 py-2 text-right text-gray-700 tabular-nums"
-									>{law.total_rows.toLocaleString()}</td
-								>
+								<td class="px-3 py-2 text-right text-gray-700 tabular-nums">
+									{law.total_rows.toLocaleString()}
+								</td>
 								<td class="px-3 py-2 text-right tabular-nums">
 									<span
 										class={law.structural_text_pct > 10
@@ -467,9 +467,9 @@
 										<span class="text-gray-300">0</span>
 									{/if}
 								</td>
-								<td class="px-3 py-2 text-right text-gray-500 tabular-nums"
-									>{formatBytes(law.max_row_bytes)}</td
-								>
+								<td class="px-3 py-2 text-right text-gray-500 tabular-nums">
+									{formatBytes(law.max_row_bytes)}
+								</td>
 							</tr>
 						{/each}
 						{#if filteredLaws.length === 0}

@@ -104,21 +104,23 @@
 			<table class="min-w-full divide-y divide-gray-200">
 				<thead class="bg-gray-50">
 					<tr>
-						<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase"
-							>Session ID</th
-						>
+						<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+							Session ID
+						</th>
 						<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Records</th
-						>
-						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase"
-							>LAT Rows</th
-						>
-						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase"
-							>Annotations</th
-						>
+						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+							Records
+						</th>
+						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+							LAT Rows
+						</th>
+						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+							Annotations
+						</th>
 						<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created</th>
-						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th
-						>
+						<th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">
+							Actions
+						</th>
 					</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-200">

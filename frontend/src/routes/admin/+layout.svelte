@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { adminAuth, isAdmin, type AuthUser } from '$lib/stores/auth';
 	import { selectedCountry, COUNTRIES } from '$lib/stores/country';
 
@@ -59,7 +59,7 @@
 	}
 
 	// Reactive pathname for proper updates on navigation
-	let pathname = $derived($page.url.pathname);
+	let pathname = $derived(page.url.pathname);
 
 	let loading = $state(true);
 	let user: AuthUser | null = $derived($adminAuth);

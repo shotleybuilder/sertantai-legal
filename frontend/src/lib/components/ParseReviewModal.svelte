@@ -811,27 +811,30 @@
 								</div>
 								<div>
 									<span class="text-gray-500">Family:</span>
-									<span class="ml-1 text-gray-900"
-										>{getField(displayRecord, 'family') || 'Uncategorized'}</span
-									>
+									<span class="ml-1 text-gray-900">
+										{getField(displayRecord, 'family') || 'Uncategorized'}
+									</span>
 								</div>
 								<div>
 									<span class="text-gray-500">Making:</span>
 									{#if getField(displayRecord, 'making_classification') === 'making'}
 										<span
 											class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-green-100 text-green-700"
-											>Making</span
 										>
+											Making
+										</span>
 									{:else if getField(displayRecord, 'making_classification') === 'not_making'}
 										<span
 											class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-gray-100 text-gray-600"
-											>Not Making</span
 										>
+											Not Making
+										</span>
 									{:else if getField(displayRecord, 'making_classification') === 'uncertain'}
 										<span
 											class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-amber-100 text-amber-700"
-											>Uncertain</span
 										>
+											Uncertain
+										</span>
 									{:else}
 										<span class="ml-1 text-gray-400">-</span>
 									{/if}

@@ -159,12 +159,12 @@
 			<div class="flex items-center justify-between mb-3">
 				<h2 class="text-lg font-semibold text-gray-800">Scraper Sessions</h2>
 				<div class="flex gap-3">
-					<a href="/admin/scrape" class="text-sm text-blue-600 hover:text-blue-800"
-						>New scrape &rarr;</a
-					>
-					<a href="/admin/scrape/sessions" class="text-sm text-blue-600 hover:text-blue-800"
-						>All sessions &rarr;</a
-					>
+					<a href="/admin/scrape" class="text-sm text-blue-600 hover:text-blue-800">
+						New scrape &rarr;
+					</a>
+					<a href="/admin/scrape/sessions" class="text-sm text-blue-600 hover:text-blue-800">
+						All sessions &rarr;
+					</a>
 				</div>
 			</div>
 
