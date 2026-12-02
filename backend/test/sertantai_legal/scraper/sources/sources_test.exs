@@ -436,7 +436,10 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
                Sources.commencing_orders(effects, law)
     end
 
-    test "clause?: an amending law states its extent when its rules hold a default or a list" do
+    # a list names some provisions only: the rest are bounded by its enabling
+    # powers, so its introduction is needed (SI 2019/583: regs 2, 35, 35A
+    # named; 17 Waste, Water and Climate changes by its Schedules unbounded)
+    test "clause?: an amending law states its extent for every provision only with a default" do
       clauses = %{
         "UK_uksi_2023_1" => %{default: "E+W", lists: []},
         "UK_uksi_2023_2" => %{default: nil, lists: [%{}]},
@@ -444,7 +447,7 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
       }
 
       assert Sources.clause?(clauses, "UK_uksi_2023_1")
-      assert Sources.clause?(clauses, "UK_uksi_2023_2")
+      refute Sources.clause?(clauses, "UK_uksi_2023_2")
       refute Sources.clause?(clauses, "UK_uksi_2023_3")
       refute Sources.clause?(clauses, "UK_uksi_2023_4")
     end

@@ -430,11 +430,15 @@ defmodule SertantaiLegal.Scraper.Sources do
         }
   end
 
-  @doc "Whether an amending law states its extent: its stored rules hold a default or a list."
+  @doc """
+  Whether an amending law states its extent for every provision: its stored
+  rules hold a default. A list names some provisions only; the rest are
+  bounded by its enabling powers, so its introduction is needed.
+  """
   @spec clause?(%{String.t() => map()}, String.t()) :: boolean()
   def clause?(clauses, law) do
     case Map.get(clauses, law) do
-      %{default: d, lists: ls} -> d != nil or ls != []
+      %{default: d} -> d != nil
       _ -> false
     end
   end
