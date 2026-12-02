@@ -6,6 +6,7 @@ defmodule SertantaiLegal.Scraper.LegislationGovUk.FeedVersion do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: ~w(
       lib/sertantai_legal/scraper/legislation_gov_uk/changes_feed.ex
       lib/sertantai_legal/scraper/id_field.ex

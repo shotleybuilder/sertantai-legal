@@ -8,6 +8,7 @@ defmodule SertantaiLegal.Scraper.Commencement.ClmlRows.Version do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/doc.ex
       lib/sertantai_legal/scraper/amending_law/doc/*.ex

@@ -8,6 +8,7 @@ defmodule SertantaiLegal.Scraper.Commencement.ReadVersion.Orders do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/defined_terms.ex
       lib/sertantai_legal/scraper/amending_law/doc.ex

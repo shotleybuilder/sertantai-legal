@@ -16,6 +16,16 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
   compile time, so a new file was missed until something else recompiled
   the module (#193: `Extent.ReadVersion` missed four files).
 
+  `hash: :code` (#218, Jason 2026-12-02: the LAT Change Pipeline's
+  stamps) hashes each `.ex` file by the code it compiles (`code/1`): its
+  quoted form without `@doc`, `@moduledoc`, `@typedoc`, `@spec`, `@type`,
+  `@typep`, `@opaque`, `@callback`, comments, layout or line numbers. A
+  doc, type or comment edit then stales nothing (a type-only edit in
+  `law_start.ex` staled every build; a doc edit to the shared
+  `amending_law/doc.ex` every commencement and extent read). The default,
+  `:text`, keeps every byte (`ParserVersion`, `LabelVersion`). Other files
+  (data, `mix.lock`) are hashed by their bytes either way.
+
   `deps: ~w(sweet_xml)` adds only those dependencies' `mix.lock` entries,
   not the whole lock: another dependency's bump leaves the version as it is
   (run time 2026-10-26: `ChangeVocabulary.Version` hashed all of `mix.lock`).
@@ -46,7 +56,36 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
 
   @doc "The digest of `files` as they are on disk."
   @spec of_files([String.t()]) :: String.t()
-  def of_files(files), do: digest(Enum.map(files, &{&1, File.read!(Path.join(@root, &1))}))
+  def of_files(files), do: of_files(files, [], :text)
+
+  @doc """
+  The code an Elixir source compiles, as a binary: its quoted form with
+  docs, specs, types and line metadata stripped (comments and layout never
+  reach it). What `hash: :code` hashes.
+  """
+  @spec code(String.t()) :: binary()
+  def code(source) do
+    source
+    |> Code.string_to_quoted!()
+    |> Macro.postwalk(&strip/1)
+    |> :erlang.term_to_binary([:deterministic])
+  end
+
+  @stripped ~w(doc moduledoc typedoc spec type typep opaque callback macrocallback)a
+
+  # children first: a stripped attribute is dropped from its block; every
+  # node loses its metadata
+  defp strip({:@, _, [{name, _, _}]}) when name in @stripped, do: :__stripped__
+
+  defp strip({:__block__, _, items}) do
+    case Enum.reject(items, &(&1 == :__stripped__)) do
+      [one] -> one
+      kept -> {:__block__, [], kept}
+    end
+  end
+
+  defp strip({form, meta, args}) when is_list(meta), do: {form, [], args}
+  defp strip(other), do: other
 
   @doc """
   The named dependencies' entries in a `mix.lock` text, as
@@ -62,12 +101,29 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
 
   @doc "The digest of `files` as on disk, with the named deps' lock entries."
   @spec of_files([String.t()], [String.t()]) :: String.t()
-  def of_files(files, []), do: of_files(files)
+  def of_files(files, deps), do: of_files(files, deps, :text)
 
-  def of_files(files, deps) do
-    lock = File.read!(Path.join(@root, "mix.lock"))
-    digest(Enum.map(files, &{&1, File.read!(Path.join(@root, &1))}) ++ lock_entries(lock, deps))
+  @doc """
+  The digest of `files` as on disk, hashed by `:text` (every byte) or
+  `:code` (an `.ex` file's code, `code/1`), with the named deps' lock
+  entries.
+  """
+  @spec of_files([String.t()], [String.t()], :text | :code) :: String.t()
+  def of_files(files, deps, hash) do
+    pairs = Enum.map(files, &{&1, content(&1, hash)})
+
+    case deps do
+      [] -> digest(pairs)
+      deps -> digest(pairs ++ lock_entries(File.read!(Path.join(@root, "mix.lock")), deps))
+    end
   end
+
+  defp content(file, :code) do
+    text = File.read!(Path.join(@root, file))
+    if Path.extname(file) in [".ex", ".exs"], do: code(text), else: text
+  end
+
+  defp content(file, :text), do: File.read!(Path.join(@root, file))
 
   @doc "The absolute path of a backend-relative file."
   @spec path(String.t()) :: String.t()
@@ -77,7 +133,8 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
     quote bind_quoted: [
             patterns: Keyword.fetch!(opts, :patterns),
             except: Keyword.get(opts, :except, []),
-            deps: Keyword.get(opts, :deps, [])
+            deps: Keyword.get(opts, :deps, []),
+            hash: Keyword.get(opts, :hash, :text)
           ] do
       @source_patterns patterns
       @source_except except
@@ -88,7 +145,7 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
       if deps != [],
         do: @external_resource(SertantaiLegal.Scraper.SourceVersion.path("mix.lock"))
 
-      @source_version SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps)
+      @source_version SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps, hash)
 
       @doc "The version this build was compiled from."
       @spec current() :: String.t()

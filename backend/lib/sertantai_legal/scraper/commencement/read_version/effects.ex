@@ -8,6 +8,7 @@ defmodule SertantaiLegal.Scraper.Commencement.ReadVersion.Effects do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: ~w(
       lib/sertantai_legal/scraper/commencement/clml_ref.ex
       lib/sertantai_legal/scraper/commencement/effects.ex

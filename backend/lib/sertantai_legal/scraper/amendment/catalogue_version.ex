@@ -46,7 +46,9 @@ defmodule SertantaiLegal.Scraper.Amendment.CatalogueVersion do
     lib/sertantai_legal/scraper/territory.ex
   )
 
-  use SertantaiLegal.Scraper.SourceVersion, patterns: @patterns
+  use SertantaiLegal.Scraper.SourceVersion,
+    patterns: @patterns,
+    hash: :code
 
   @doc "The files this stamp lists."
   @spec patterns() :: [String.t()]

@@ -20,23 +20,24 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.KnownLimits do
   Reads the files; writes nothing.
   """
 
-  @files ~w(
+  @cv06 ~w(
     data/reports/change-vocabulary/cv-06a-known-limits.md
     data/reports/change-vocabulary/cv-06-date-gaps.md
-    data/reports/switch-over/maritime-safety-known-limits.md
-    data/reports/switch-over/environmental-protection-known-limits.md
-    data/reports/switch-over/fire-and-ohs-known-limits.md
-    data/reports/switch-over/waste-water-and-climate-known-limits.md
   )
 
-  @doc "The files listing them."
+  # each switched family's list, found at run time: registering one is a
+  # data change, never a code edit, so it moves no stamp and refolds only
+  # its own laws (their sids are each law's fold input, `FoldInputs`; #218)
+  @families "data/reports/switch-over/*-known-limits.md"
+
+  @doc "The files listing them: the two CV-06 lists, then every family's, sorted."
   @spec files() :: [String.t()]
-  def files, do: @files
+  def files, do: @cv06 ++ Enum.sort(Path.wildcard(@families))
 
   @doc "Their section_ids."
   @spec sids() :: MapSet.t(String.t())
   def sids do
-    for file <- @files,
+    for file <- files(),
         {:ok, text} <- [File.read(file)],
         sid <- parse(text),
         into: MapSet.new(),

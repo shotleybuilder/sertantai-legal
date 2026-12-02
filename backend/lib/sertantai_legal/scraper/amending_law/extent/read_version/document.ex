@@ -71,5 +71,7 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion.Document do
   @spec patterns() :: [String.t()]
   def patterns, do: @patterns
 
-  use SertantaiLegal.Scraper.SourceVersion, patterns: @patterns
+  use SertantaiLegal.Scraper.SourceVersion,
+    patterns: @patterns,
+    hash: :code
 end

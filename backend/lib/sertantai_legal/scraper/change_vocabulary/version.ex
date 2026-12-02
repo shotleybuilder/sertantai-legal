@@ -25,6 +25,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: ~w(
       lib/sertantai_legal/scraper/change_vocabulary.ex
       lib/sertantai_legal/scraper/change_vocabulary/build.ex

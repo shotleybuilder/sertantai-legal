@@ -24,6 +24,7 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion do
   )
 
   use SertantaiLegal.Scraper.SourceVersion,
+    hash: :code,
     patterns: Document.patterns() ++ @placement ++ ParserVersion.patterns()
 
   @doc """
