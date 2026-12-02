@@ -30,6 +30,7 @@ Plan: `.claude/plans/devkit-streamline-testing.md`, approved 2026-12-02 (decisio
 - ✅ Build, test first: `:clml_store` out of the default run; `mix test.store` alias; `mix test.store` passes; commit
 - ✅ Build: scope the pre-push hook by changed paths (full run as fallback); README and CLAUDE.md lines; commit
 - ✅ Verify: dry run of the hook on each case (docs, frontend, backend, hooks); the timed default suite after
+- ✅ Build: the frozen scoring-run tests out of the default run, `mix test.frozen` (Jason 2026-12-02, added after the per-area measure)
 - ⬜ Push: list `origin/main..HEAD`, push on Jason's go, check what GitHub received
 - ⬜ Close: session doc, parking list (`--stale`, offer the scoping to the hub); then the deploy session's close (#204 close and comment, #220 comment)
 
@@ -64,4 +65,6 @@ Plan: `.claude/plans/devkit-streamline-testing.md`, approved 2026-12-02 (decisio
 - **Find:** the Water Industry Act 1991 alone: load 13 ms, `Doc.new` 3.6 s, `MakingLaws.classify` 25.3 s over 23,047 ids. `Text.before/2` re-takes and splits the ids list for each top provision (the timeout's stack): quadratic. Raised to the Amending-law reader (bugs above), not fixed here.
 - **Pre-push scoped (f6d772c6):** `push_scope` reads the pushed range from git's ref lines; dry runs (`PREPUSH_DRY_RUN=1`) on real commits: docs-only (b19f935f) none; backend (7fe84048) backend only; frontend (e79db6b4) frontend only; a `.githooks` commit both; the held range both (it touches `.tool-versions` and CI); an unknown remote sha, a new branch and a delete fall back to both.
 - **Store tests out (see the commit after f6d772c6):** `test_helper.exs` always excludes `:clml_store`; `mix test.store` (alias, test env via `cli/0`) runs them: 379 passed in 4m43s. Default `mix test` after: **2m28s** (was 6m05s), 12,760 passed, 2 skipped, 684 excluded (305 + the 379 store tests: nothing lost). Slowest now the frozen extent-check reports (~5 s each).
+- **Per area (after run):** the reader and pipeline unit tests are ~9,500 of 12,760 but ~40 s of the 79 s summed test time (change vocabulary 4,251 tests 7.9 s; Commencement 2,495 8.1 s; Amending-law 1,883 5.4 s). Kept in the default run: a step's pass is a data verdict, its code keeps changing and the steps share modules (`AmendingLaw.Doc`, `Text`), so these are the cross-step regression net. About 55 s of the wall time is fixed (loading ~600 test files, sandbox) before any test runs.
+- **Frozen runs out (Jason 2026-12-02):** `@describetag :frozen_run` on the extent census run-07 and extent shapes run-03 describes (7 tests, ~26 s of test time); `mix test.frozen` 7 passed. Default `mix test` now **2m02s**, 12,753 passed, 2 skipped, 691 excluded.
 
