@@ -35,6 +35,34 @@ bugs:
     fix: 'Merged into the wsi name (mix legal.merge_duplicates --apply, 31 pairs, 2026-12-03)'
     step: Making laws
     status: fixed
+  - pattern: 'mix lat.reparse creates lat_reparse_<tag> snapshot tables in public even for laws with no rows (4 empty tables left from this step: lat_reparse_making_pilot[_cm], lat_reparse_making_maritime[_cm])'
+    category: restore-points
+    module: 'Scraper.LatReparse.snapshot!/2'
+    affected: '4'
+    fix: '#189 (b850130f, 6508539b): copies only into the restore schema through Restore.copy!, none for a batch with no rows, a reused tag refused; 0 lat_reparse tables in any schema after the round''s parses'
+    step: LAT parser
+    status: fixed
+  - pattern: 'mix lat.reparse again left lat_reparse_<tag> snapshot tables in public (lat_reparse_making_environmental_protection[_2][_cm], 4 tables) for laws with no rows'
+    category: restore-points
+    module: 'Scraper.LatReparse.snapshot!/2'
+    affected: '4'
+    fix: '#189 (b850130f, 6508539b): copies only into the restore schema through Restore.copy!, none for a batch with no rows, a reused tag refused; 0 lat_reparse tables in any schema after the round''s parses'
+    step: LAT parser
+    status: fixed
+  - pattern: 'mix lat.reparse left lat_reparse_<tag> snapshot tables in public again (lat_reparse_making_fire_and_ohs[_cm], lat_reparse_restamp_fire_and_ohs[_cm])'
+    category: restore-points
+    module: 'Scraper.LatReparse.snapshot!/2'
+    affected: '4'
+    fix: '#189 (b850130f, 6508539b): copies only into the restore schema through Restore.copy!, none for a batch with no rows, a reused tag refused; 0 lat_reparse tables in any schema after the round''s parses'
+    step: LAT parser
+    status: fixed
+  - pattern: 'EU wording ''shall enter into force'' is not commencement words for SentencePatterns (@cif reads come/came/coming/brought into force or operation only), so a retained EU Regulation''s own entry-into-force article reads as a requirement (e.g. UK_eur_2019_1010 art. 11, its only one: decided making)'
+    category: eu-enter-into-force
+    module: 'commencement/sentence_patterns.ex (@cif) and the making verdicts'
+    affected: '68 LAT laws (106 rows) hold the wording; 2 making verdicts would move'
+    fix: 'Round 4: Making laws measured its reach (QQ''s 34 EU laws: 26 read the article as a requirement, 1 verdict moved: EU 2016/1387, reviewed not making, Decision 7); the class (@cif) is the Commencement reader''s, closed in its round 4 step'
+    step: Making laws
+    status: moved
 ---
 
 # Session: Round 4: Making laws (ACTIVE)
@@ -198,12 +226,16 @@ The Sources sweep does not apply: Making laws comes before Sources.
 **Aim:** `binds-on-date`; golden from inputs.
 **Options:** (a) rename the entry to `UK_wsi_2017_544`, expectation unchanged, then re-run the golden (recommended); (b) leave it failing as a known limit.
 
+**Decided (Jason, 2026-12-03): (a).** Renamed (900687e4); the extended golden is 43/50, the same failures as the baseline.
+
 ## Decision 7: EU 2016/1387
 
 **The question.** Its only "requirement" is its entry-into-force article (the parked `eu-enter-into-force` class), so it is not making by its text.
 **Aim:** `binds-on-date`.
 **Options:** (a) record a review "not making" (`mix making.review`), and delete the 4 rows this step's parse gave it (recommended: rows only for making laws, and no one has used them); (b) record not making and keep the rows, as Decision 5 did for laws holding rows before the step.
 The class itself stays the Commencement reader's (`@cif`), closed there; the Making laws entry is marked moved.
+
+**Decided (Jason, 2026-12-03): (a).** Its rows copied to `restore.round_4_eu_2016_1387__*` (legal_articles 4, lat_events 7, lat_label_timeline 8, lat_change_log 2), then deleted; `mix making.review … --verdict not_making`: is_making false (review).
 
 ## Rebuild then fetch, and Settle (todos 4–6, QQ's scope)
 
