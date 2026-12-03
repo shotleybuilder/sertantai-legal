@@ -6,6 +6,35 @@ plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-03
 issue: 189
 family: Round 4
 step: Making laws
+bugs:
+  - pattern: 'A Welsh SI held under a UK SI name (UK_uksi_2009_995 for wsi/2009/995): the feed''s record of its own commencement names the wsi law, so no made period is shown, and changed_by can credit the law twice (SI 2020/206, 2009/995, 2005/1806, 2006/2988)'
+    category: welsh-si-held-under-uk-name
+    module: 'legal_register names (the Register)'
+    affected: '440 rows in 3 Environmental Protection laws (no made period); changed_by duplicated on SI 2005/1806 rows'
+    fix: 'Merged into the wsi name (mix legal.merge_duplicates --apply, 31 pairs, 2026-12-03)'
+    step: Register
+    status: fixed
+  - pattern: 'One Welsh SI held twice in the register, under uksi and wsi names (UK_uksi_2009_995 and UK_wsi_2009_995 both in Environmental Protection, each with 254 LAT rows; SI 2020/206, SI 2005/1806, SI 2017/544 likewise, the wsi record in another family)'
+    category: welsh-si-two-register-records
+    module: 'Register (uk_lrt identity)'
+    affected: '4 laws, 2 pairs with LAT rows under both names'
+    fix: 'Merged into the wsi name (mix legal.merge_duplicates --apply, 31 pairs, 2026-12-03)'
+    step: Register
+    status: fixed
+  - pattern: 'The register holds two rows for one Welsh SI, UK_uksi_2009_995 and UK_wsi_2009_995 (Environmental Damage (Prevention and Remediation) (Wales) Regulations), so a Welsh title yields amending rules on both (WSI 2015/1394 reg.2(6))'
+    category: law-identity-two-types
+    module: 'register (uk_lrt rows for one law under two type codes)'
+    affected: '1 law pair (Environmental Protection)'
+    fix: 'Merged into the wsi name (mix legal.merge_duplicates --apply, 31 pairs, 2026-12-03)'
+    step: Register
+    status: fixed
+  - pattern: 'A Welsh SI held twice, as uksi and as wsi, each with its own LAT rows (UK_uksi_2017_544 and UK_wsi_2017_544, 465 rows each), so an amending law''s rules fall on both (WSI 2024/924)'
+    category: welsh-si-held-as-uksi-and-wsi
+    module: 'legal_register / making laws'
+    affected: '11 law pairs (uksi/wsi 2003/1848, 2004/1490, 2004/1656, 2005/1806, 2008/663, 2009/995, 2010/1433, 2016/359, 2017/544, 2017/567, 2018/647)'
+    fix: 'Merged into the wsi name (mix legal.merge_duplicates --apply, 31 pairs, 2026-12-03)'
+    step: Making laws
+    status: fixed
 ---
 
 # Session: Round 4: Making laws (ACTIVE)
@@ -150,6 +179,8 @@ The Sources sweep does not apply: Making laws comes before Sources.
   - **Moved to the wsi name:** 8 laws' rows (1,824: SI 2006/2988, 2006/2989, 2012/801, 2013/755, 2015/1522, 2017/530, 2020/206, 2020/594) with their labels (3,076), changes (2,322) and events. Also every control (29), control mapping (33) and evidence pattern (22), 11 of QQ's 13 applicabilities, and 161 import records.
   - **Dropped as doubled copies:** 3,533 rows of the laws parsed under both names, with their labels (6,226), changes (5,080), 522 definitions (their links moved first) and QQ's 2 doubled applicabilities (the same organisation and answer, Enhesa against the BMS import).
   - **Register records:** the wsi record's values stand, mostly a narrower family (Air Quality, Waste, Nuclear & Radiological, GMOs, Noise) where the uksi copy said Environmental Protection.
+  - **Applied 2026-12-03 on Jason's go** (697 s, one transaction): the NAS restore point first (`restore-points/2026-12-03-round-4-welsh-merge`, 20 tables, 61 s); the apply report (`round-4-welsh-merge-apply.txt`) matches the dry run pair for pair. After it, no uksi name with a wsi twin holds a register record, rows or applicabilities, except the 3 different laws (SI 2021/50, 2026/105, 2026/20). The four Welsh bug entries are marked fixed.
+  - **Follow-ups:** compliance (QQ's 11 applicabilities renamed and 2 dropped; `sync_row_mappings` still names the uksi copies, theirs to update); fractalaw (31 law names retired for their wsi names).
   - The first dry run mixed two parses: the uksi parse's own `lat_changes` and renames were renamed into a wsi law that holds its own rows. Fixed before the commit: when the wsi holds rows, every derived table of the uksi copy goes.
 - **Run time (Making laws' own code).** The profile (120 held laws) puts 80% in classifying, with a heavy tail (SI 2016/765: 25.7 s, 20 M regex runs in `AmendingLaw.Text`). Two fixes:
   - each provision's text is read once, not twice (`provision_texts/1`);
