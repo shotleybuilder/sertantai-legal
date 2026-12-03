@@ -60,9 +60,9 @@ bugs:
     category: eu-enter-into-force
     module: 'commencement/sentence_patterns.ex (@cif) and the making verdicts'
     affected: '68 LAT laws (106 rows) hold the wording; 2 making verdicts would move'
-    fix: 'Round 4: Making laws measured its reach (QQ''s 34 EU laws: 26 read the article as a requirement, 1 verdict moved: EU 2016/1387, reviewed not making, Decision 7); the class (@cif) is the Commencement reader''s, closed in its round 4 step'
+    fix: 'Making laws'' half done in every round: verdicts decided by reading (Round 4: QQ''s 34 EU laws, 26 read the article as a requirement, 1 verdict moved: EU 2016/1387, reviewed not making, Decision 7). The reading (@cif) stays open once, under the Commencement reader (Waste, Water and Climate Making laws entry); this text''s copies closed with it'
     step: Making laws
-    status: moved
+    status: fixed
 ---
 
 # Session: Round 4: Making laws (ACTIVE)
