@@ -17,6 +17,7 @@ defmodule Mix.Tasks.Lat.LabelChecked do
   alias SertantaiLegal.Scraper.ChangeVocabulary.{Checked, LabelPeriods, Store}
   alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
   alias SertantaiLegal.Scraper.LabelTools.FamilyFold
+  alias SertantaiLegal.Scraper.LawRunner
   alias SertantaiLegal.Scraper.PipelineRun.Log
 
   @shortdoc "The switch-over's checked rows against the current labels (read-only)"
@@ -61,11 +62,13 @@ defmodule Mix.Tasks.Lat.LabelChecked do
   # Round 4 readiness, runs in hours, #219); logged to pipeline-runs.jsonl
   defp current(laws) do
     weights = Store.counts()
+    workers = LawRunner.workers_for(laws, [])
 
     {folds, _run} =
-      Log.record([run: "label_checked", scope: "checked rows", laws: length(laws)], fn ->
-        FamilyFold.rows(laws, weight: &Map.get(weights, &1, 0))
-      end)
+      Log.record(
+        [run: "label_checked", scope: "checked rows", laws: length(laws), workers: workers],
+        fn -> FamilyFold.rows(laws, workers: workers, weight: &Map.get(weights, &1, 0)) end
+      )
 
     for {law, rs} <- folds,
         is_list(rs),

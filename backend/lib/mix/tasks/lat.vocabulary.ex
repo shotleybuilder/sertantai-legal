@@ -267,14 +267,20 @@ defmodule Mix.Tasks.Lat.Vocabulary do
 
   defp label_run(laws, f, opts) do
     weights = change_counts()
+    workers = SertantaiLegal.Scraper.LawRunner.workers_for(laws, workers: opts[:workers])
 
     # logged to data/reports/pipeline-runs.jsonl (#219)
     {results, run} =
       SertantaiLegal.Scraper.PipelineRun.Log.record(
-        [run: "labels stage", scope: opts[:family] || "all", laws: length(laws)],
+        [
+          run: "labels stage",
+          scope: opts[:family] || "all",
+          laws: length(laws),
+          workers: workers
+        ],
         fn ->
           SertantaiLegal.Scraper.LawRunner.run(laws, f, fn _law, _result -> :ok end,
-            workers: opts[:workers],
+            workers: workers,
             # the heaviest laws first, as the build (#219)
             weight: &Map.get(weights, &1, 0)
           )

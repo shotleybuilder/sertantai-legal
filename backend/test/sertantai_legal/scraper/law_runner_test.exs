@@ -68,6 +68,16 @@ defmodule SertantaiLegal.Scraper.LawRunnerTest do
 
       assert out == ""
     end
+
+    # code review of fff25b98, finding 2: the count decided once, for the
+    # run and for its line in pipeline-runs.jsonl
+    test "workers_for/2: the caller's count, one for one law, else the guard's" do
+      assert LawRunner.workers_for(~w(a b c), workers: 3) == 3
+      assert capture_io(fn -> assert LawRunner.workers_for(~w(a), []) == 1 end) == ""
+
+      out = capture_io(fn -> assert LawRunner.workers_for(~w(a b), []) >= 1 end)
+      assert out =~ "laws read"
+    end
   end
 
   test "the heaviest laws start first (opts[:weight])" do

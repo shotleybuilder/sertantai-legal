@@ -36,12 +36,7 @@ defmodule SertantaiLegal.Scraper.LawRunner do
   @spec run([String.t()], (String.t() -> term()), (String.t(), term() -> any()), keyword()) ::
           %{String.t() => term()}
   def run(laws, fun, on_result, opts \\ []) do
-    workers =
-      case {Keyword.get(opts, :workers), laws} do
-        {n, _} when is_integer(n) and n > 0 -> n
-        {_, [_, _ | _]} -> Guard.workers()
-        _ -> 1
-      end
+    workers = workers_for(laws, opts)
 
     laws
     |> heaviest_first(Keyword.get(opts, :weight))
@@ -54,6 +49,20 @@ defmodule SertantaiLegal.Scraper.LawRunner do
       on_result.(law, result)
       Map.put(acc, law, result)
     end)
+  end
+
+  @doc """
+  How many of `laws` `run/4` runs at once: `opts[:workers]` when given,
+  one for a single law (without asking), else the guard's decision. A
+  caller resolves it once to run and log the same count (#219).
+  """
+  @spec workers_for([String.t()], keyword()) :: pos_integer()
+  def workers_for(laws, opts) do
+    case {Keyword.get(opts, :workers), laws} do
+      {n, _} when is_integer(n) and n > 0 -> n
+      {_, [_, _ | _]} -> Guard.workers()
+      _ -> 1
+    end
   end
 
   @doc """

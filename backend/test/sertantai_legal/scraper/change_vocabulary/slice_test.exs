@@ -130,6 +130,28 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.SliceTest do
       assert Fold.labels(law, @xml, @provisions, changes) == one
     end
 
+    # code review of fff25b98, finding 1: a row that raises in a chunk is
+    # raised in the caller, as with one worker, so `LawRunner.safely/2` and
+    # `LabelRefresh`'s rescue see it as that law's error, never a linked
+    # task's exit signal ending the run
+    test "a row that raises is raised in the caller, with one worker or several" do
+      rows = for i <- 1..9, do: {"reg.#{i}", %{}}
+
+      fold = fn
+        {"reg.5", _} -> raise ArgumentError, "reg.5 can't be folded"
+        {id, _} -> {id, []}
+      end
+
+      for opts <- [[workers: 1], [workers: 3, chunk: 2]] do
+        assert_raise ArgumentError, "reg.5 can't be folded", fn ->
+          Fold.map_rows(rows, opts, fold)
+        end
+      end
+
+      assert Fold.map_rows(Enum.take(rows, 4), [workers: 3, chunk: 1], fold) ==
+               Enum.map(Enum.take(rows, 4), fn {id, _} -> {id, []} end)
+    end
+
     test "reg.14: in force in Wales from the England-only omission; the Welsh heading change versions it",
          %{labels: labels} do
       assert labels["reg.14"] == [

@@ -15,7 +15,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
   alias SertantaiLegal.Scraper.ChangeVocabulary.Readers.Markup
   alias SertantaiLegal.Scraper.{LatRef, LawTerritory, Territory}
 
-  # a law with this many rows folds across the cores (`fold_rows/3`)
+  # a law with this many rows folds across the cores (`map_rows/3`)
   @parallel_from 500
 
   @doc """
@@ -41,7 +41,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
       |> whole_law(provisions, Keyword.get(opts, :all_rows, false))
 
     provisions
-    |> fold_rows(opts, fn {id, provision} ->
+    |> map_rows(opts, fn {id, provision} ->
       {base, version} = Ref.version(id)
 
       provision =
@@ -62,13 +62,19 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
     |> held_rows(Map.new(provisions, fn {id, p} -> {id, Map.get(p, :containers, []) -- [id]} end))
   end
 
-  # Each row folds on its own, so a heavy law's rows are folded in chunks
-  # across the cores, in order (Round 4 readiness, runs in hours, #219: the
-  # Water Industry Act 1991, 8,308 rows, alone set every cold pass's floor).
-  # `opts`: `:workers` (default: the cores from `@parallel_from` rows, else 1)
-  # and `:chunk` (default: the rows shared evenly).
-  defp fold_rows(provisions, opts, fold) do
-    rows = Enum.to_list(provisions)
+  @doc """
+  `fold` over `rows`, in order. Each row folds on its own, so a heavy law's
+  rows are folded in chunks across the cores (Round 4 readiness, runs in
+  hours, #219: the Water Industry Act 1991, 8,308 rows, alone set every
+  cold pass's floor). `opts`: `:workers` (default: the cores from
+  #{@parallel_from} rows, else 1) and `:chunk` (default: the rows shared
+  evenly). A row that raises is raised in the caller, as with one worker:
+  each chunk hands back what it raised, never a linked task's exit signal,
+  which no caller's `rescue` sees (code review of fff25b98).
+  """
+  @spec map_rows(Enumerable.t(), keyword(), (term() -> result)) :: [result] when result: term()
+  def map_rows(rows, opts, fold) do
+    rows = Enum.to_list(rows)
     workers = Keyword.get_lazy(opts, :workers, fn -> default_workers(length(rows)) end)
 
     if workers > 1 do
@@ -76,16 +82,26 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
 
       rows
       |> Enum.chunk_every(chunk)
-      |> Task.async_stream(&Enum.map(&1, fold),
+      |> Task.async_stream(&caught(fn -> Enum.map(&1, fold) end),
         max_concurrency: workers,
         ordered: true,
         timeout: :infinity
       )
-      |> Enum.flat_map(fn {:ok, folded} -> folded end)
+      |> Enum.map(fn {:ok, chunk_result} -> chunk_result end)
+      |> Enum.flat_map(&landed/1)
     else
       Enum.map(rows, fold)
     end
   end
+
+  defp caught(fun) do
+    {:ok, fun.()}
+  catch
+    kind, reason -> {:raised, kind, reason, __STACKTRACE__}
+  end
+
+  defp landed({:ok, folded}), do: folded
+  defp landed({:raised, kind, reason, stack}), do: :erlang.raise(kind, reason, stack)
 
   defp default_workers(rows) when rows >= @parallel_from, do: System.schedulers_online()
   defp default_workers(_rows), do: 1

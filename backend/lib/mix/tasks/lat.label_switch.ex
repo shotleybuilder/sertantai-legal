@@ -44,18 +44,17 @@ defmodule Mix.Tasks.Lat.LabelSwitch do
   """
   use Mix.Task
 
-  alias SertantaiLegal.Scraper.{LabelProjection, LabelRefresh, LabelTimeline, LawRunner}
+  alias SertantaiLegal.Scraper.{LabelProjection, LabelTimeline, LawRunner}
   alias SertantaiLegal.Scraper.Amendment.PatternSource
 
   alias SertantaiLegal.Scraper.ChangeVocabulary.{
     LabelSwitch,
     LabelSwitchReport,
     Rounds,
-    StaleStages,
     Store
   }
 
-  alias SertantaiLegal.Scraper.LabelTools.FoldCache
+  alias SertantaiLegal.Scraper.LabelTools.{FoldCache, SwitchApply}
   alias SertantaiLegal.Scraper.PipelineRun.Log
 
   @csv_dir "data/reports/change-vocabulary"
@@ -104,9 +103,11 @@ defmodule Mix.Tasks.Lat.LabelSwitch do
   defp dry_run(family, laws, csv, opts) do
     run = if opts[:stored], do: "label_switch --stored", else: "label_switch dry run"
 
+    workers = LawRunner.workers_for(laws, [])
+
     {results, _run} =
-      Log.record([run: run, scope: family, laws: length(laws)], fn ->
-        fold_all(laws, opts[:stored] == true)
+      Log.record([run: run, scope: family, laws: length(laws), workers: workers], fn ->
+        fold_all(laws, opts[:stored] == true, workers)
       end)
 
     reports = for {:ok, {r, _moved}} <- results, do: r
@@ -142,12 +143,13 @@ defmodule Mix.Tasks.Lat.LabelSwitch do
   # several laws at once (`LawRunner`'s guard), the heaviest first, each
   # law's fold through the disk cache, the results in the laws' order (#191,
   # #219); a law that raises is not folded, as `{:error, why}` is
-  defp fold_all(laws, stored?) do
+  defp fold_all(laws, stored?, workers) do
     today = LabelProjection.uk_today()
     weights = Store.counts()
 
     by_law =
       LawRunner.run(laws, &dry_run_law(&1, today, stored?), fn _, _ -> :ok end,
+        workers: workers,
         weight: &Map.get(weights, &1, 0)
       )
 
@@ -195,31 +197,18 @@ defmodule Mix.Tasks.Lat.LabelSwitch do
     Rounds.switched?(family, LabelSwitch.families()) ||
       Mix.raise("#{family} is not in the :label_families setting: set it (config) first")
 
-    built = MapSet.new(Map.keys(Store.builds()))
-    stale = MapSet.new(StaleStages.stale_changes())
     weights = Store.counts()
+    workers = LawRunner.workers_for(laws, [])
 
-    {by_law, _run} =
-      Log.record([run: "label_switch --apply", scope: family, laws: length(laws)], fn ->
-        LawRunner.run(laws, &apply_law(&1, built, stale), fn _, _ -> :ok end,
-          weight: &Map.get(weights, &1, 0)
-        )
-      end)
-
-    failed = for law <- laws, by_law[law] != :ok, do: law
+    # each law written through `LabelRefresh`, the heaviest first; a built,
+    # current law folded again with no build (`SwitchApply`, #219)
+    {failed, _run} =
+      Log.record(
+        [run: "label_switch --apply", scope: family, laws: length(laws), workers: workers],
+        fn -> SwitchApply.run(laws, workers: workers, weight: &Map.get(weights, &1, 0)) end
+      )
 
     Mix.shell().info("#{length(laws) - length(failed)} laws written, #{length(failed)} failed")
     for law <- failed, do: Mix.shell().info("  failed: #{law}")
-  end
-
-  # several laws at once, the heaviest first (#219): each law writes only
-  # its own changes and timeline. A law built and current folds again from
-  # its stored changes — through the cache its dry run wrote — never built
-  # twice (`LabelSwitch.apply_action/3`)
-  defp apply_law(law, built, stale) do
-    case LabelSwitch.apply_action(law, built, stale) do
-      :refold -> LabelRefresh.refold(law, rows: &FoldCache.rows/1)
-      :refresh -> LabelRefresh.run(law, rows: &FoldCache.rows/1)
-    end
   end
 end

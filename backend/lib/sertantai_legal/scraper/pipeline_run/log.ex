@@ -17,7 +17,7 @@ defmodule SertantaiLegal.Scraper.PipelineRun.Log do
           run: String.t(),
           scope: String.t(),
           laws: non_neg_integer(),
-          workers: pos_integer() | nil,
+          workers: pos_integer(),
           started_at: DateTime.t(),
           commit: String.t() | nil,
           wall_s: float(),
@@ -27,7 +27,8 @@ defmodule SertantaiLegal.Scraper.PipelineRun.Log do
   @doc """
   Runs `fun`, appends its record to the log and returns `{value, run}`.
   `fields`: `:run` (what ran), `:scope` (a family, or "all"), `:laws`,
-  `:workers`; `:log`, the log's path (for tests).
+  `:workers` (the count the run used: `LawRunner.workers_for/2`); `:log`,
+  the log's path (for tests).
   """
   @spec record(keyword(), (-> value)) :: {value, run()} when value: term()
   def record(fields, fun) do
@@ -38,7 +39,7 @@ defmodule SertantaiLegal.Scraper.PipelineRun.Log do
       run: Keyword.fetch!(fields, :run),
       scope: Keyword.fetch!(fields, :scope),
       laws: Keyword.fetch!(fields, :laws),
-      workers: Keyword.get(fields, :workers),
+      workers: Keyword.fetch!(fields, :workers),
       started_at: started,
       commit: CatalogueLog.commit(),
       wall_s: Float.round(us / 1_000_000, 1),
