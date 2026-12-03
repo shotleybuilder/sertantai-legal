@@ -13,7 +13,8 @@ defmodule Mix.Tasks.Lat.Reparse do
                                                       # plan only, persist nothing
       mix lat.reparse --laws A,B --store only --workers 3 --tag x  # laws at once (default: the guard's with --store only, else 1; LR-38)
 
-  Each run snapshots the batch to `lat_reparse_<tag>` (+ `_cm`), re-parses
+  Each run copies the batch's rows to `restore.reparse_<tag>__legal_articles`
+  and `__control_mappings` (none when no law has rows; never `public`, #189), re-parses
   the laws in parallel (LR-38; `--workers`, default the guard's with `--store only`,
   else 1: the client's rate limit is per process), stops starting new laws at the
   first error or failed enrichment gate (laws in flight finish; the rest are
@@ -73,7 +74,7 @@ defmodule Mix.Tasks.Lat.Reparse do
         preview(laws, opts[:tag] || "preview", store_mode(opts[:store]))
 
       true ->
-        tag = opts[:tag] || Mix.raise("--tag is required (snapshot and report name)")
+        tag = opts[:tag] || Mix.raise("--tag is required (restore copy and report name)")
         reparse(laws, tag, opts)
     end
   end
@@ -121,11 +122,11 @@ defmodule Mix.Tasks.Lat.Reparse do
   end
 
   defp reparse(laws, tag, opts) do
-    Mix.shell().info("Re-parsing #{length(laws)} laws (snapshot lat_reparse_#{tag})")
+    Mix.shell().info("Re-parsing #{length(laws)} laws (restore copy restore.reparse_#{tag}__*)")
 
     report =
       LatReparse.run(laws,
-        snapshot: "lat_reparse_" <> tag,
+        restore: tag,
         force: Keyword.get(opts, :force, false),
         cause: opts[:cause],
         store: store_mode(opts[:store]),

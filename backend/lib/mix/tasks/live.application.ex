@@ -11,7 +11,7 @@ defmodule Mix.Tasks.Live.Application do
   With `--parse`, each SI's preamble is read first (the makers "as respects
   England …", `EnactedBy.PreambleApplication`); laws it does not settle go
   through the normal LAT pipeline
-  (`LatReparse`, snapshot `lat_reparse_live_app_<batch>`): the LAT persist
+  (`LatReparse`, restore copy `restore.reparse_live_app_<batch>__*`): the LAT persist
   refreshes extent and `application_clause` and re-decides live status
   (`ExtentBackfill.refresh/1`). LAT parsed only for this — the law held none
   and is not Making — is then discarded with an archive
@@ -144,7 +144,7 @@ defmodule Mix.Tasks.Live.Application do
     before = lat_state(names)
     tag = "live_app_" <> String.replace(label, ".", "_")
 
-    report = LatReparse.run(names, snapshot: "lat_reparse_" <> tag)
+    report = LatReparse.run(names, restore: tag)
     Mix.shell().info("\nLAT parse: #{inspect(report.status)}")
 
     discard =

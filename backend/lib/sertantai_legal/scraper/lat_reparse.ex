@@ -4,8 +4,10 @@ defmodule SertantaiLegal.Scraper.LatReparse do
   through the normal pipeline while proving provision enrichment survives.
 
   For a batch:
-  1. snapshot the laws' `legal_articles` and `control_mappings` rows into
-     `<snapshot>` / `<snapshot>_cm` (rollback source)
+  1. copy the laws' `legal_articles` and `control_mappings` rows into the
+     `restore` schema (`Restore.copy!/4`, tag `reparse_<restore>`: the
+     rollback source; never `public`, #189), or nothing when no law in the
+     batch has rows
   2. re-parse each law (`LatStagedParser.parse/2` by default), which persists
      through `LatPersister`'s merge and enrichment gate
   3. record per law: rows and enriched rows before/after, carried, renamed,
@@ -17,11 +19,14 @@ defmodule SertantaiLegal.Scraper.LatReparse do
   key format — the ones a re-parse fixes.
   """
 
-  alias SertantaiLegal.Repo
+  alias SertantaiLegal.{Repo, Restore}
   alias SertantaiLegal.Scraper.{LatMerge, LatParser, LatStagedParser, LawRunner}
   alias SertantaiLegal.Scraper.LatPersister.Carry
 
   require Logger
+
+  # the tables a re-parse writes, copied before it (#189)
+  @restored ["legal_articles", "control_mappings"]
 
   @type law_report :: %{
           law_name: String.t(),
@@ -70,8 +75,8 @@ defmodule SertantaiLegal.Scraper.LatReparse do
   end
 
   @doc """
-  Snapshot, then re-parse `laws` in order. Options: `snapshot` (table name,
-  required), `parse_fn` (`law_name -> {:ok, result}`; default
+  Copy for restore, then re-parse `laws` in order. Options: `restore` (the
+  copy's tag, required: `restore.reparse_<restore>__<table>`), `parse_fn` (`law_name -> {:ok, result}`; default
   `LatStagedParser.parse/2`), `force` (bypass the enrichment gate — for
   laws whose loss has been accepted), `cause` (`"correction"` / `"scope"`,
   recorded on each parse's lat_event; #167), `on_law` (callback per law report),
@@ -85,10 +90,11 @@ defmodule SertantaiLegal.Scraper.LatReparse do
   @spec run([String.t()], keyword()) :: %{
           status: :ok | {:stopped, String.t()},
           laws: [law_report()],
-          skipped: [String.t()]
+          skipped: [String.t()],
+          restore: [String.t()] | nil
         }
   def run(laws, opts) do
-    table = Keyword.fetch!(opts, :snapshot)
+    tag = "reparse_" <> Keyword.fetch!(opts, :restore)
     force = Keyword.get(opts, :force, false)
     cause = Keyword.get(opts, :cause)
     store = Keyword.get(opts, :store)
@@ -102,12 +108,15 @@ defmodule SertantaiLegal.Scraper.LatReparse do
 
     on_law = Keyword.get(opts, :on_law, fn _ -> :ok end)
 
-    snapshot!(laws, table)
+    copies = restore_copy!(laws, tag)
 
-    case Keyword.get(opts, :workers, 1) do
-      1 -> sequential(laws, parse_fn, on_law)
-      workers -> parallel(laws, parse_fn, on_law, workers)
-    end
+    report =
+      case Keyword.get(opts, :workers, 1) do
+        1 -> sequential(laws, parse_fn, on_law)
+        workers -> parallel(laws, parse_fn, on_law, workers)
+      end
+
+    Map.put(report, :restore, copies)
   end
 
   defp sequential(laws, parse_fn, on_law) do
@@ -270,31 +279,26 @@ defmodule SertantaiLegal.Scraper.LatReparse do
     {rows, enriched}
   end
 
-  defp snapshot!(laws, table) do
-    unless Regex.match?(~r/^[a-z_][a-z0-9_]*$/, table),
-      do: raise(ArgumentError, "invalid snapshot table name: #{table}")
+  # the batch's rows copied to `restore` before any write (#189): none when
+  # no law in the batch has rows
+  defp restore_copy!(laws, tag) do
+    %{rows: [[rows]]} =
+      Repo.query!("SELECT count(*) FROM legal_articles WHERE law_name = ANY($1)", [laws])
 
-    Repo.transaction(fn ->
-      Repo.query!(
-        "CREATE TABLE IF NOT EXISTS #{table} AS SELECT * FROM legal_articles WHERE false"
-      )
-
-      Repo.query!(
-        "CREATE TABLE IF NOT EXISTS #{table}_cm AS SELECT * FROM control_mappings WHERE false"
-      )
-
-      Repo.query!("INSERT INTO #{table} SELECT * FROM legal_articles WHERE law_name = ANY($1)", [
-        laws
-      ])
-
-      Repo.query!(
-        "INSERT INTO #{table}_cm SELECT * FROM control_mappings WHERE law_name = ANY($1)",
-        [
-          laws
-        ]
-      )
-    end)
-
-    Logger.info("[LatReparse] snapshot #{table}: #{length(laws)} laws")
+    copy!(laws, tag, rows)
   end
+
+  defp copy!(laws, _tag, 0) do
+    Logger.info("[LatReparse] #{length(laws)} laws hold no rows: no restore copy")
+    nil
+  end
+
+  defp copy!(laws, tag, rows) do
+    {:ok, copies} = Repo.transaction(fn -> Enum.map(@restored, &copy_table!(laws, tag, &1)) end)
+    Logger.info("[LatReparse] restore copy #{tag}: #{length(laws)} laws, #{rows} rows")
+    copies
+  end
+
+  defp copy_table!(laws, tag, table),
+    do: Restore.copy!(tag, table, "SELECT * FROM #{table} WHERE law_name = ANY($1)", [laws])
 end

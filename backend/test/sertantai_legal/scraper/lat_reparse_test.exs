@@ -84,7 +84,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
     report =
       LatReparse.run([a],
-        snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+        restore: "test_#{System.unique_integer([:positive])}",
         parse_fn: parse_fn(fn n -> [row(n, 1, "One."), row(n, 2, "Two.")] end)
       )
 
@@ -96,14 +96,14 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
     assert name in LatReparse.older_format_laws()
   end
 
-  test "snapshots the batch, re-parses, and reports enrichment kept", %{} do
+  test "copies the batch into the restore schema, re-parses, and reports enrichment kept" do
     {a, _} = law()
     {b, _} = law()
-    table = "lat_reparse_test_#{System.unique_integer([:positive])}"
+    tag = "test_#{System.unique_integer([:positive])}"
 
     report =
       LatReparse.run([a, b],
-        snapshot: table,
+        restore: tag,
         parse_fn: parse_fn(fn n -> [row(n, 1, "One."), row(n, 2, "Two.")] end)
       )
 
@@ -112,8 +112,50 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
     assert ra.enriched_before == 2 and ra.enriched_after == 2
     assert ra.carried == 2
 
-    %{rows: [[n]]} = Repo.query!("SELECT count(*) FROM #{table}", [])
-    assert n == 4
+    # #189: the rollback copy is in `restore`, never `public`
+    articles = "restore.reparse_#{tag}__legal_articles"
+    mappings = "restore.reparse_#{tag}__control_mappings"
+    assert report.restore == [articles, mappings]
+    assert %{rows: [[4]]} = Repo.query!("SELECT count(*) FROM #{articles}", [])
+    assert %{rows: [[0]]} = Repo.query!("SELECT count(*) FROM #{mappings}", [])
+    assert public_tables(tag) == []
+
+    assert %{rows: [[2]]} =
+             Repo.query!("SELECT count(*) FROM restore.points WHERE tag = $1", ["reparse_" <> tag])
+  end
+
+  test "a batch with no rows makes no copy (#189)" do
+    name = "UK_uksi_2099_#{System.unique_integer([:positive])}"
+
+    LegalRegister
+    |> Ash.Changeset.for_create(:create, %{
+      country: "uk",
+      name: name,
+      title_en: "Test Regulations",
+      type_code: "uksi",
+      year: 2099,
+      number: "1"
+    })
+    |> Ash.create!()
+
+    tag = "test_#{System.unique_integer([:positive])}"
+    report = LatReparse.run([name], restore: tag, parse_fn: parse_fn(fn _ -> [] end))
+
+    assert report.restore == nil
+    assert public_tables(tag) == []
+
+    assert %{rows: [[0]]} =
+             Repo.query!("SELECT count(*) FROM pg_tables WHERE tablename LIKE $1", ["%#{tag}%"])
+  end
+
+  defp public_tables(tag) do
+    %{rows: rows} =
+      Repo.query!(
+        "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename LIKE $1",
+        ["%#{tag}%"]
+      )
+
+    rows
   end
 
   test "stops at the first failing law and leaves the rest untouched" do
@@ -126,7 +168,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
     report =
       LatReparse.run([a, b],
-        snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+        restore: "test_#{System.unique_integer([:positive])}",
         parse_fn: parse_fn(bad)
       )
 
@@ -154,7 +196,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
     report =
       LatReparse.run([a, b],
-        snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+        restore: "test_#{System.unique_integer([:positive])}",
         parse_fn: parse_fn
       )
 
@@ -169,7 +211,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
       report =
         LatReparse.run(laws,
-          snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+          restore: "test_#{System.unique_integer([:positive])}",
           parse_fn: parse_fn(fn n -> [row(n, 1, "One."), row(n, 2, "Two.")] end),
           workers: 3
         )
@@ -196,7 +238,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
       report =
         LatReparse.run(laws,
-          snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+          restore: "test_#{System.unique_integer([:positive])}",
           parse_fn: parse_fn,
           workers: 2
         )
@@ -228,7 +270,7 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
 
       report =
         LatReparse.run([a, b],
-          snapshot: "lat_reparse_test_#{System.unique_integer([:positive])}",
+          restore: "test_#{System.unique_integer([:positive])}",
           parse_fn: parse_fn,
           workers: 2
         )

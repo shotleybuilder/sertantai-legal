@@ -238,7 +238,7 @@ For scale: the whole public schema is 7,743 MB; the snapshots are two thirds of 
 
 ### Policy (points 1 and 2 done 2026-11-11; points 3–5 PROPOSED)
 
-`live.recompute`, `live.apply_effects`, `live.unapplied_effects`, `drrp.remap` and `extent.resolve` now copy into the `restore` schema through `SertantaiLegal.Restore` (Environmental Protection: Store and build). Still in `public`: `making.resolve` (parked with Making laws) and `LatReparse` (parked with LAT parser).
+`live.recompute`, `live.apply_effects`, `live.unapplied_effects`, `drrp.remap` and `extent.resolve` now copy into the `restore` schema through `SertantaiLegal.Restore` (Environmental Protection: Store and build). `making.resolve` followed (Fire and OH&S: Making laws), and `LatReparse` last (#189, Round 4: Making laws, 2026-12-03): `restore.reparse_<tag>__legal_articles` and `__control_mappings`, none when no law in the batch has rows. No code writes a copy into `public` now.
 
 
 1. **One schema.** Every in-DB copy goes into a schema named `restore` (`restore.<tag>__<table>`), never into `public`. Code that makes copies (`LatReparse` and the live tasks) takes the schema from one helper.
