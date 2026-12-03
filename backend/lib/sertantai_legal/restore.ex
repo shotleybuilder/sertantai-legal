@@ -31,6 +31,7 @@ defmodule SertantaiLegal.Restore do
   @spec copy!(String.t(), String.t(), String.t(), list()) :: String.t()
   def copy!(tag, table, select, params \\ []) do
     copy = name(tag, table)
+    unused!(tag, copy)
 
     %{num_rows: rows} =
       Repo.query!("CREATE TABLE #{copy} AS #{select}", params, timeout: :infinity)
@@ -41,6 +42,15 @@ defmodule SertantaiLegal.Restore do
     )
 
     copy
+  end
+
+  # a tag names one copy: a re-run under it raises before any write, never
+  # "relation already exists" (code review, Round 4: Making laws)
+  defp unused!(tag, copy) do
+    %{rows: [[held]]} = Repo.query!("SELECT to_regclass($1) IS NOT NULL", [copy])
+
+    held &&
+      raise(ArgumentError, "restore copy #{copy}: the tag #{tag} is already used; pick a new one")
   end
 
   defp identifier(s), do: s |> String.downcase() |> String.replace(~r/[^a-z0-9_]+/, "_")

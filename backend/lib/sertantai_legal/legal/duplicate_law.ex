@@ -151,6 +151,8 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
 
   @doc "What `merge!/1` would do for `pairs`; writes nothing."
   @spec plan([pair()]) :: plan()
+  def plan([]), do: %{pairs: [], renames: []}
+
   def plan(pairs) do
     swap = swap!(pairs)
 
@@ -162,20 +164,33 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
 
   @doc "Merge each pair's `from` into its `to`, in one transaction; returns the plan carried out."
   @spec merge!([pair()]) :: plan()
+  def merge!([]), do: %{pairs: [], renames: []}
+
   def merge!(pairs) do
+    swap = swap!(pairs)
+
     {:ok, plan} =
       Repo.transaction(
         fn ->
-          plan = plan(pairs)
-          Enum.each(plan.pairs, &drop!/1)
-          Enum.each(@references, &rename!(&1, swap!(pairs)))
-          Enum.each(plan.pairs, &retire!/1)
-          plan
+          planned = Enum.map(pairs, &pair_plan/1)
+          Enum.each(planned, &held!/1)
+          Enum.each(planned, &drop!/1)
+          # each column's count is its UPDATE's, not a second scan (code review)
+          renames = Enum.map(@references, &rename!(&1, swap))
+          Enum.each(planned, &retire!/1)
+          %{pairs: planned, renames: renames}
         end,
         timeout: :infinity
       )
 
     plan
+  end
+
+  # both register records held, checked before any write
+  defp held!(%{register: register} = plan) do
+    for side <- [:from, :to],
+        register[side] == nil,
+        do: raise(ArgumentError, "#{plan[side]} is not in the register")
   end
 
   defp pair_plan({from, to}) do
@@ -220,10 +235,12 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
   defp parsed?(law), do: count("legal_articles", "law_name", law) > 0
 
   defp key_count({table, col, key}, from, to) do
+    {held, params} = held_by_to(table, col, key, from, to)
+
     %{rows: [[f, d]]} =
       Repo.query!(
-        "SELECT count(*), count(*) FILTER (WHERE #{held_by_to(table, col, key)}) FROM #{table} a WHERE a.#{col} = $1",
-        [from, to]
+        "SELECT count(*), count(*) FILTER (WHERE #{held}) FROM #{table} a WHERE a.#{col} = $1",
+        params
       )
 
     %{table: table, from: f, to: count(table, col, to), drop: d}
@@ -243,10 +260,18 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
     n
   end
 
-  defp held_by_to(table, col, key) do
-    same = Enum.map_join(key, " AND ", &"b.#{&1} IS NOT DISTINCT FROM a.#{&1}")
-    "EXISTS (SELECT 1 FROM #{table} b WHERE b.#{col} = $2 AND #{same})"
+  # `to` holds the row's key: a section id compared with `from`'s renamed,
+  # as it names the law (code review)
+  defp held_by_to(table, col, key, from, to) do
+    same = Enum.map_join(key, " AND ", &same_key/1)
+    held = "EXISTS (SELECT 1 FROM #{table} b WHERE b.#{col} = $2 AND #{same})"
+    {held, [from, to] ++ if("section_id" in key, do: [pattern(from), replacement(to)], else: [])}
   end
+
+  defp same_key("section_id"),
+    do: "b.section_id IS NOT DISTINCT FROM regexp_replace(a.section_id, $3, $4)"
+
+  defp same_key(col), do: "b.#{col} IS NOT DISTINCT FROM a.#{col}"
 
   defp register(name) do
     %{rows: rows, columns: cols} =
@@ -260,9 +285,6 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
 
   # ── writes ──────────────────────────────────────────────────────────────
 
-  defp drop!(%{register: %{to: nil}, to: to}),
-    do: raise(ArgumentError, "#{to} is not in the register")
-
   defp drop!(%{from: from, to: to, drops: drops}) do
     for %{table: table, drop: n} <- drops, n > 0, do: drop_table!(table, from, to)
   end
@@ -275,10 +297,8 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
   defp drop_table!(table, from, to) do
     case List.keyfind(@by_key, table, 0) do
       {^table, col, key} ->
-        Repo.query!(
-          "DELETE FROM #{table} a WHERE a.#{col} = $1 AND #{held_by_to(table, col, key)}",
-          [from, to]
-        )
+        {held, params} = held_by_to(table, col, key, from, to)
+        Repo.query!("DELETE FROM #{table} a WHERE a.#{col} = $1 AND #{held}", params)
 
       nil ->
         {^table, col} = List.keyfind(@whole_law, table, 0)
@@ -306,11 +326,14 @@ defmodule SertantaiLegal.Legal.DuplicateLaw do
   end
 
   defp rename!({table, col, type}, {pattern, replacement}) do
-    Repo.query!(
-      "UPDATE #{table} SET #{col} = #{renamed(col, type)} WHERE #{col}::text ~ $1",
-      [pattern, replacement],
-      timeout: :infinity
-    )
+    %{num_rows: n} =
+      Repo.query!(
+        "UPDATE #{table} SET #{col} = #{renamed(col, type)} WHERE #{col}::text ~ $1",
+        [pattern, replacement],
+        timeout: :infinity
+      )
+
+    %{column: "#{table}.#{col}", rows: n}
   end
 
   defp renamed(col, :text), do: "regexp_replace(#{col}, $1, $2, 'g')"

@@ -69,8 +69,9 @@ defmodule SertantaiLegal.Scraper.MakingLaws do
     # a cited provision's caption is that provision's words ("for the
     # purposes of section 45(3) of the Act (cases in respect of which a charge
     # for collection may be made)": SI 2012/811 Sch. 1 para. 4(2), Round 4:
-    # Making laws)
-    ~r/\b(?:section|regulation|article|rule)\s+\d+[A-Z]*(?:\([0-9A-Za-z]+\))*(?:\s+of\s+(?:the|that|this)\s+[^()]{1,80}?)?\s+\([^()]*\s[^()]*\)/i
+    # Making laws); the law named after "of" never holds a modal, which
+    # would be this law's own (code review)
+    ~r/\b(?:section|regulation|article|rule)\s+\d+[A-Z]*(?:\([0-9A-Za-z]+\))*(?:\s+of\s+(?:the|that|this)\s+(?:(?!\b(?:shall|must|may)\b)[^()]){1,80}?)?\s+\([^()]*\s[^()]*\)/i
   ]
   # "is liable to pay … a fee" is a duty (SI 2020/1444 reg. 3(1))
   @requirement ~r/\b(?:shall|must)\b|\b(?:is|are),? (?:jointly and severally )?liable to pay\b/i

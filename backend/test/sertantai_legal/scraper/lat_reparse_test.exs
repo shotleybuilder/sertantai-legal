@@ -96,6 +96,18 @@ defmodule SertantaiLegal.Scraper.LatReparseTest do
     assert name in LatReparse.older_format_laws()
   end
 
+  # code review, Round 4: Making laws: a tag names one restore copy
+  test "a tag already used stops the run before any write, naming the tag" do
+    {a, _} = law()
+    tag = "test_#{System.unique_integer([:positive])}"
+    parse = parse_fn(fn n -> [row(n, 1, "One."), row(n, 2, "Two.")] end)
+    assert %{status: :ok} = LatReparse.run([a], restore: tag, parse_fn: parse)
+
+    assert_raise ArgumentError, ~r/reparse_#{tag}.*already used/, fn ->
+      LatReparse.run([a], restore: tag, parse_fn: parse)
+    end
+  end
+
   test "copies the batch into the restore schema, re-parses, and reports enrichment kept" do
     {a, _} = law()
     {b, _} = law()

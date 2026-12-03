@@ -71,6 +71,97 @@ defmodule SertantaiLegal.Legal.DuplicateLawTest do
     refute {"UK_uksi_2099_#{n}", "UK_wsi_2099_#{n}"} in pairs
   end
 
+  test "welsh_pairs/0: a law held under both names with one title is a pair", %{uksi: u, wsi: w} do
+    assert {u.name, w.name} in DuplicateLaw.welsh_pairs()
+  end
+
+  test "no pairs: the plan and the merge are empty, and write nothing" do
+    assert DuplicateLaw.plan([]) == %{pairs: [], renames: []}
+    assert DuplicateLaw.merge!([]) == %{pairs: [], renames: []}
+  end
+
+  test "a pair whose from is not in the register raises before any write", %{wsi: w} do
+    rows(w, ["One."])
+    from = String.replace(w.name, "UK_wsi_", "UK_uksi_")
+    Repo.query!("DELETE FROM legal_register WHERE name = $1", [from])
+
+    assert_raise ArgumentError, ~r/#{from} is not in the register/, fn ->
+      DuplicateLaw.merge!([{from, w.name}])
+    end
+
+    assert [[1]] = q("SELECT count(*) FROM legal_articles WHERE law_name = $1", [w.name])
+  end
+
+  test "a control mapped under both names keeps the wsi mapping; others move", %{uksi: u, wsi: w} do
+    rows(u, ["One.", "Two."])
+    rows(w, ["One.", "Two."])
+
+    [[control]] =
+      q(
+        "INSERT INTO controls (control_id, law_name, inserted_at, updated_at) SELECT 'CTL-' || $1, $2, now(), now() RETURNING id",
+        [System.unique_integer([:positive]) |> to_string(), w.name]
+      )
+
+    for {law, reg} <- [{u, 1}, {w, 1}, {u, 2}] do
+      q(
+        "INSERT INTO control_mappings (control_id, law_name, section_id, inserted_at, updated_at) VALUES ($1, $2, $3, now(), now())",
+        [control, law.name, "#{law.name}:reg.#{reg}"]
+      )
+    end
+
+    DuplicateLaw.merge!([{u.name, w.name}])
+
+    assert q(
+             "SELECT section_id FROM control_mappings WHERE control_id = $1 ORDER BY 1",
+             [control]
+           ) == [["#{w.name}:reg.1"], ["#{w.name}:reg.2"]]
+  end
+
+  test "a definition dropped as doubled has its links moved to the wsi definition first",
+       %{uksi: u, wsi: w} do
+    other = law("uksi", System.unique_integer([:positive]), "Other Regulations")
+    rows(w, ["One."])
+
+    [[fu], [fw], [fo]] =
+      for {law, term} <- [{u, "ship"}, {w, "ship"}, {other, "ship"}] do
+        [row] =
+          q(
+            "INSERT INTO legislative_definitions (id, term, definition, law_name, section_id, inserted_at, updated_at) VALUES (gen_random_uuid(), $1, 'a vessel', $2, $3, now(), now()) RETURNING id",
+            [term, law.name, "#{law.name}:reg.1"]
+          )
+
+        row
+      end
+
+    q(
+      "INSERT INTO definition_links (child_definition_id, root_definition_id, inserted_at) VALUES ($1, $2, now())",
+      [fo, fu]
+    )
+
+    DuplicateLaw.merge!([{u.name, w.name}])
+
+    assert q("SELECT count(*) FROM legislative_definitions WHERE id = $1", [fu]) == [[0]]
+
+    assert q("SELECT root_definition_id FROM definition_links WHERE child_definition_id = $1", [
+             fo
+           ]) == [[fw]]
+  end
+
+  test "a law name inside json is renamed", %{uksi: u, wsi: w} do
+    rows(w, ["One."])
+    session = "s#{System.unique_integer([:positive])}"
+
+    q(
+      "INSERT INTO scrape_session_records (id, session_id, law_name, \"group\", parsed_data, inserted_at, updated_at) VALUES (gen_random_uuid(), $1, $2, '1', $3, now(), now())",
+      [session, "UK_x", %{"enacted_by" => [u.name]}]
+    )
+
+    DuplicateLaw.merge!([{u.name, w.name}])
+
+    assert q("SELECT parsed_data FROM scrape_session_records WHERE session_id = $1", [session]) ==
+             [[%{"enacted_by" => [w.name]}]]
+  end
+
   test "rows held only under the uksi name move to the wsi name, section ids and law_id with them",
        %{uksi: u, wsi: w} do
     rows(u, ["One.", "Two."])

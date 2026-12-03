@@ -204,6 +204,21 @@ defmodule SertantaiLegal.Scraper.MakingLawsTest do
       assert MakingLaws.kind(d, "regulation-6") == :power
     end
 
+    # code review, Round 4: Making laws: a modal between the citation and a
+    # later bracket is this law's own
+    test "a duty or power before a later bracket is never taken into a caption" do
+      d =
+        si([
+          {"regulation-7",
+           "The holder of a permit under regulation 12 of the 2016 Regulations must keep records (whether written or electronic) for two years."},
+          {"regulation-8",
+           "An inspector appointed under section 19 of the Act may require the operator to produce documents (including records kept electronically)."}
+        ])
+
+      assert MakingLaws.kind(d, "regulation-7") == :requirement
+      assert MakingLaws.kind(d, "regulation-8") == :power
+    end
+
     test "subject to a duty, or paid by a person, is still a requirement" do
       d =
         si([
