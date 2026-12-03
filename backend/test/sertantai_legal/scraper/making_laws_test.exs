@@ -186,6 +186,24 @@ defmodule SertantaiLegal.Scraper.MakingLawsTest do
           do: assert(MakingLaws.kind(d, id) == :standard, id)
     end
 
+    # Round 4: Making laws (SI 2012/811 Sch. 1 para. 4(2), held with its
+    # Schedules since 2026-12-02)
+    test "a cited provision's caption is the other law's words, never this law's" do
+      d =
+        si([
+          {"regulation-4-2",
+           "The third column indicates which household waste is prescribed for the purposes of section 45(3) of the Act (cases in respect of which a charge for collection may be made)."},
+          {"regulation-5",
+           "Where regulation 3(1) (duty to keep records) applies, the operator shall keep the records for two years."},
+          {"regulation-6",
+           "A notice under section 34 of the Environmental Protection Act 1990 (duty of care) may be given in writing."}
+        ])
+
+      assert MakingLaws.kind(d, "regulation-4-2") == :standard
+      assert MakingLaws.kind(d, "regulation-5") == :requirement
+      assert MakingLaws.kind(d, "regulation-6") == :power
+    end
+
     test "subject to a duty, or paid by a person, is still a requirement" do
       d =
         si([

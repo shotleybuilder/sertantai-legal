@@ -65,7 +65,12 @@ defmodule SertantaiLegal.Scraper.MakingLaws do
     # and Climate, Making laws)
     ~r/\b(?:shall|must)(?:, [^,]+(?:, [^,]+)?,)?(?: not| each| also)? (?:be (?:construed|read|treated|deemed|taken|cited|guilty|liable|known|conclusive|received|subject to (?:annulment|(?:sub)?section))|affect|have (?:the same )?(?:effect|meanings?)|mean|include|(?:not )?apply|cease|continue|expire|extend(?: and apply)?|remain in (?:force|effect))\b/i,
     ~r/\b(?:shall|must)(?:, [^,]+(?:, [^,]+)?,)?(?: not)? be paid (?:out of money provided by Parliament|into the Consolidated Fund)\b/i,
-    ~r/\bshall be (?:amended|inserted|substituted|omitted|revoked|repealed|added|renumbered|deleted|left out)\b/i
+    ~r/\bshall be (?:amended|inserted|substituted|omitted|revoked|repealed|added|renumbered|deleted|left out)\b/i,
+    # a cited provision's caption is that provision's words ("for the
+    # purposes of section 45(3) of the Act (cases in respect of which a charge
+    # for collection may be made)": SI 2012/811 Sch. 1 para. 4(2), Round 4:
+    # Making laws)
+    ~r/\b(?:section|regulation|article|rule)\s+\d+[A-Z]*(?:\([0-9A-Za-z]+\))*(?:\s+of\s+(?:the|that|this)\s+[^()]{1,80}?)?\s+\([^()]*\s[^()]*\)/i
   ]
   # "is liable to pay … a fee" is a duty (SI 2020/1444 reg. 3(1))
   @requirement ~r/\b(?:shall|must)\b|\b(?:is|are),? (?:jointly and severally )?liable to pay\b/i
@@ -91,7 +96,8 @@ defmodule SertantaiLegal.Scraper.MakingLaws do
   # legislation.gov.uk holds some laws as a scanned print only: the XML has
   # no provisions (NumberOfProvisions="0")
   defp classify_provisions(doc) do
-    kinds = for id <- provisions(doc), do: {id, kind(doc, id)}
+    # each provision's text read once (Round 4: Making laws, run time)
+    kinds = for {id, text} <- provision_texts(doc), do: {id, kind_of(doc, id, text)}
     counts = Enum.frequencies_by(kinds, &elem(&1, 1))
 
     first =
@@ -116,20 +122,24 @@ defmodule SertantaiLegal.Scraper.MakingLaws do
 
   @doc "The law's provisions with words of their own, outside quoted text, in document order."
   @spec provisions(Doc.t()) :: [String.t()]
-  def provisions(%Doc{} = doc) do
+  def provisions(%Doc{} = doc), do: Enum.map(provision_texts(doc), &elem(&1, 0))
+
+  defp provision_texts(doc) do
     quoted = quoted_ids(doc)
 
     for id <- doc.ids,
         id =~ @provision,
         not MapSet.member?(quoted, id),
-        own_words(doc, id) != "",
-        do: id
+        text = Text.of(doc, id),
+        own_words(text) != "",
+        do: {id, text}
   end
 
   @doc "A provision's kind (see the moduledoc)."
   @spec kind(Doc.t(), String.t()) :: kind()
-  def kind(doc, id) do
-    text = Text.of(doc, id)
+  def kind(doc, id), do: kind_of(doc, id, Text.of(doc, id))
+
+  defp kind_of(doc, id, text) do
     words = text |> own_words() |> with_items(text)
 
     cond do
@@ -167,7 +177,6 @@ defmodule SertantaiLegal.Scraper.MakingLaws do
       SentencePatterns.commencement_words?(words) and
         SentencePatterns.form(words).role == "statement"
 
-  defp own_words(doc, id), do: doc |> Text.of(id) |> own_words()
   defp own_words(nil), do: ""
   defp own_words(%Text{instruction: i}), do: i |> Clauses.unquote_words() |> String.trim()
 

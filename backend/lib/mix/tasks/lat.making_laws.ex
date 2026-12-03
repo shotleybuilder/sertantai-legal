@@ -21,6 +21,7 @@ defmodule Mix.Tasks.Lat.MakingLaws do
   alias SertantaiLegal.Repo
   alias SertantaiLegal.Scraper.{MakingLaws, Sources}
   alias SertantaiLegal.Scraper.Amendment.{PatternSource, ReadLaw}
+  alias SertantaiLegal.Scraper.LawRunner
   alias SertantaiLegal.Scraper.LegislationGovUk.{Client, ClmlStore}
 
   @shortdoc "Decide a family's making laws from their own text"
@@ -46,7 +47,9 @@ defmodule Mix.Tasks.Lat.MakingLaws do
 
     if opts[:fetch], do: fetch(laws)
 
-    rows = Enum.map(laws, &row/1)
+    # several laws at once, in the laws' order (`LawRunner`'s guard; run
+    # time, Round 4: Making laws)
+    rows = laws |> LawRunner.ordered(&row/1) |> Enum.to_list()
     out = opts[:out] || "data/reports/making-laws/#{slug(family)}.csv"
     write_csv(out, rows)
     report(rows, out)
