@@ -26,10 +26,10 @@ Every item is ticked before Making laws is planned:
   - #201: freshness by upstream change;
   - #218: stamps narrowed;
   - #206: the WWC fetch, and the Extent reader's 9 re-checked
-- ⬜ #214: rows with no territory (9,513), with its table rule. It is the Extent reader's, and is fixed in round 4's Extent reader step unless Jason brings it forward
-- ⬜ #215 (range commencement before insertion) and #216 (partial words insertion) are in their steps' parked lists, and so are named in those plans
-- ⬜ #219 / #191: each long run profiled and given a target before the round. Round 4's apply at this round's rate would be about 10 h
-- ⬜ The round's name and its exact families in `ChangeVocabulary.Rounds`, with a test
+- ✅ #214: rows with no territory (9,513), with its table rule. It is the Extent reader's, and is fixed in round 4's Extent reader step unless Jason brings it forward. Confirmed in the index under the Extent reader 2026-12-02
+- ✅ #215 (range commencement before insertion) and #216 (partial words insertion) are in their steps' parked lists, and so are named in those plans. Confirmed in the index (Commencement reader, Label fold) 2026-12-02
+- ✅ #219 / #191: each long run profiled and given a target before the round. Round 4's apply at this round's rate would be about 10 h. Done 2026-12-03 (`2026-12-02-round-four-runs-in-hours.md`): a cold label pass at round 4's size about 6–8 min (target 10), warm 1–2 (target 3), the apply under 15; outputs byte-identical
+- ✅ The round's name and its exact families in `ChangeVocabulary.Rounds`, with a test. Done 2026-12-03: "Round 4", 31 families
 - ⬜ Making laws measures the built size first. Over about 2,000 built laws, the round splits in two there (Decision 3)
 
 ## How this session runs

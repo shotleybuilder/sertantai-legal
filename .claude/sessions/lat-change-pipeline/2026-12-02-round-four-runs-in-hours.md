@@ -23,7 +23,7 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (rou
 - ✅ Build, test first: `LabelSource.timeline` through `FoldCache`; dry run and `--stored` weighted largest first; `label_run` weighted; `lat.label_checked` through `FamilyFold`
 - ✅ Build, test first: the apply on `LawRunner` (guard width, weighted), refold without re-building where `StaleStages` says the stored changes are current; a timing line per run to `pipeline-runs.jsonl`
 - ✅ Build, test first: "Round 4" in `ChangeVocabulary.Rounds` with its 31 families, and the test
-- ⬜ Verify: step 2's runs again — outputs byte-identical, wall times against baseline and target; the apply proven by its dry-run equivalence, no apply write
+- ✅ Verify: step 2's runs again — outputs byte-identical, wall times against baseline and target; the apply proven by its dry-run equivalence, no apply write
 - ⬜ Close: WORKFLOW lines, the meta's ticks, #219 and #191 closed, push (Jason's go)
 
 ## Pass rule (fixed)
@@ -147,4 +147,30 @@ The profile found that the scan was not the `reaches?` filter alone. Every row a
 - the hooks passed.
 
 **Finding: the stamps move.** `lat_ref.ex` and `store.ex` are in the build's version, and the fold files in `FoldVersion` (stamps hash the code). So after this commit `lat.stale` lists every built law's changes as stale and every switched law's labels too, although no output differs (todo 7 proves it). One `lat.vocabulary --build --stale` run, about 11 min plus the labels stage, clears the changes. The switched labels already wait on the parked ParserVersion re-parse. Round 4's families are not built yet, so the round is not affected.
+
+### Verify (todo 7, 2026-12-03, Jason's go)
+
+The same runs, after fff25b98: `backend/data/reports/runs-in-hours/after/` (`times.tsv` now holds each run's peak RSS). The cache was set aside first (`data/cache/label-fold.before-verify`), so the gate's first pass is cold.
+- Every run exited 0.
+- **Same output:** 42 of 42 csv and rows files are byte-identical (the dry run and `--stored`, all 14 switched families).
+- Every gate, `--stored`, dry-run, checked-rows and golden log is identical to the baseline's, apart from timing lines.
+- Golden is 27/27. Checked rows are as before (744 rows, the same "NOT PASSED" counts).
+
+| Run | Baseline | After | Note |
+|---|---|---|---|
+| Label gate, cold (Waste, Water and Climate) | 1,587 s | 356 s | Water & Wastewater 1,356 → 264 s |
+| Label gate, warm | 58 s | 61 s | |
+| `--stored`, the 8 families not just folded (cold) | 709 s | 196 s | |
+| `--stored`, all 14 | 2,280 s | 214 s | Waste, Water and Climate read the gate's cache |
+| Dry run, all 14 | 2,270 s | 75 s | reads `--stored`'s cache: one fold serves both |
+| `lat.label_checked` | 150 s | 3 s | warm |
+| Golden | 269 s | 235 s | |
+| Peak RSS, any run | — | 2.2 GB | |
+
+**Projection for round 4** (279 M cost today; the Planning Act about 3–6 min alone):
+- a cold label pass about 6–8 min;
+- a warm pass, or a dry run after `--stored`, about 1–2 min;
+- the apply: after its dry run each law's fold is a cache hit and the build is skipped where current, so it is mostly writes; well under 15 min. It was not run (no apply write in this session).
+
+Every target in the decision (cold at most 10 min, warm at most 3, the apply at most 15) is met on this projection. The apply's figure will be confirmed by its first logged run (`pipeline-runs.jsonl`).
 
