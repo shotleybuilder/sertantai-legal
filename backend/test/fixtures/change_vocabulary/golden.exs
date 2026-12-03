@@ -724,7 +724,7 @@
     id: "reg.1(1)",
     start: ~D[2017-05-05],
     case: "Welsh SI (territory W, not legal extent E+W); renumbered reg.1 → reg.1(1) 2024 (C4)",
-    law: "UK_uksi_2017_544",
+    law: "UK_wsi_2017_544",
     periods: [
       %{
         status: :in_force,
