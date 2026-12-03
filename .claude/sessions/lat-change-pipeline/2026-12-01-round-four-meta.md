@@ -1,12 +1,12 @@
 ---
 session: 'LAT Change Pipeline: round 4 — Meta Session'
 type: meta
-status: pending
+status: active
 opened: '2026-12-01'
 family: 'round 4 (the remaining QQ families)'
 ---
 
-# Session: LAT Change Pipeline: round 4 — Meta Session (PENDING)
+# Session: LAT Change Pipeline: round 4 — Meta Session (ACTIVE)
 
 ## Problem
 
@@ -16,11 +16,11 @@ Round 4 takes the 31 QQ families not yet switched: 6,636 live UK laws, 1,039 bod
 
 Every item is ticked before Making laws is planned:
 
-- ⬜ Devkit sessions (`.claude/sessions/devkit/`), in order:
+- ✅ Devkit sessions (`.claude/sessions/devkit/`), in order:
   1. ✅ `2026-12-01-devkit-git-hooks-and-housekeeping.md` (#204 hooks; closed 2026-12-01, 4750865c)
   2. ✅ `2026-12-01-devkit-session-plugin-agents-and-index.md` (#205; 75b5ce73): step sessions now start with `/sertantai:session-start`, the step rules in `.claude/session-profile.md`
-  3. ⬜ `2026-12-01-devkit-auth-keys-and-error-tracking.md` (#213, #211)
-  4. ⬜ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (#204 comments; whether legal deploys at all is decided first)
+  3. ✅ `2026-12-01-devkit-auth-keys-and-error-tracking.md` (#213, #211; closed 2026-12-01)
+  4. ✅ `2026-12-01-devkit-deploy-baseline-and-versioning.md` (#204; closed 2026-12-02, `deploy=none`)
 - ✅ `2026-12-01-round-four-sources-and-staleness.md` closed (2026-12-02; Waste, Water and Climate Sources PASS; no label moved; parser stamp parked for after the round; 111 builds stale after the fetch are round 4 Sources' rebuild, Jason):
   - #217: Sources step 1 wider; the step close owns fetch-only failures;
   - #201: freshness by upstream change;
@@ -30,7 +30,7 @@ Every item is ticked before Making laws is planned:
 - ✅ #215 (range commencement before insertion) and #216 (partial words insertion) are in their steps' parked lists, and so are named in those plans. Confirmed in the index (Commencement reader, Label fold) 2026-12-02
 - ✅ #219 / #191: each long run profiled and given a target before the round. Round 4's apply at this round's rate would be about 10 h. Done 2026-12-03 (`2026-12-02-round-four-runs-in-hours.md`): a cold label pass at round 4's size about 6–8 min (target 10), warm 1–2 (target 3), the apply under 15; outputs byte-identical
 - ✅ The round's name and its exact families in `ChangeVocabulary.Rounds`, with a test. Done 2026-12-03: "Round 4", 31 families
-- ⬜ Making laws measures the built size first. Over about 2,000 built laws, the round splits in two there (Decision 3)
+- ✅ Making laws measures the built size first. Over about 2,000 built laws, the round splits in two there (Decision 3). Taken into the Making laws plan (2026-12-03, pass rule 5)
 
 ## How this session runs
 
@@ -48,3 +48,4 @@ As the second round, with the retrospective's changes:
 
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
 |---|---|---|---|---|---|---|---|---|---|
+| Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | | | | | | | |
