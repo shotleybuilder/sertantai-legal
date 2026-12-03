@@ -19,10 +19,10 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (rou
 
 - ✅ Build: the session doc (active, this plan), and the round 4 meta's lines for #214, #215 and #216 confirmed in the index (Extent reader, Commencement reader, Label fold)
 - ✅ Measure: baseline — each long run timed on Waste, Water and Climate cold and warm, byte outputs kept (dry run and `--stored` csvs and rows, label gate, golden); `:tprof` on the slowest fold; projection to 6,600 laws (read-only, about 1.5 h, Jason's go)
-- ⬜ Decide: a target per run, to Jason in this doc (question, aim, options, recommendation), then into WORKFLOW
-- ⬜ Build, test first: `LabelSource.timeline` through `FoldCache`; dry run and `--stored` weighted largest first; `label_run` weighted; `lat.label_checked` through `FamilyFold`
-- ⬜ Build, test first: the apply on `LawRunner` (guard width, weighted), refold without re-building where `StaleStages` says the stored changes are current; a timing line per run to `pipeline-runs.jsonl`
-- ⬜ Build, test first: "Round 4" in `ChangeVocabulary.Rounds` with its 31 families, and the test
+- ✅ Decide: a target per run, to Jason in this doc (question, aim, options, recommendation), then into WORKFLOW
+- ✅ Build, test first: `LabelSource.timeline` through `FoldCache`; dry run and `--stored` weighted largest first; `label_run` weighted; `lat.label_checked` through `FamilyFold`
+- ✅ Build, test first: the apply on `LawRunner` (guard width, weighted), refold without re-building where `StaleStages` says the stored changes are current; a timing line per run to `pipeline-runs.jsonl`
+- ✅ Build, test first: "Round 4" in `ChangeVocabulary.Rounds` with its 31 families, and the test
 - ⬜ Verify: step 2's runs again — outputs byte-identical, wall times against baseline and target; the apply proven by its dry-run equivalence, no apply write
 - ⬜ Close: WORKFLOW lines, the meta's ticks, #219 and #191 closed, push (Jason's go)
 
@@ -112,3 +112,39 @@ A step rebuilds after each fix batch, and a rebuild invalidates the cache (it is
 - **C. A, and park the index for after the round** (with ParserVersion).
 
 **Recommendation: B.** Cold passes are the round's common case, and the scan is the floor: rows × changes on two laws. It is a search change under an output proof, with no rule and no label touched. Because this widens the approved scope (the fold's modules were out), it needs your go.
+
+**Decided: B** (Jason, 2026-12-03). The scope widens to the fold's search; the rules are not touched. The targets go into WORKFLOW at the close, with the measured figures.
+
+### The build (todos 4–6, commit fff25b98)
+
+The profile found that the scan was not the `reaches?` filter alone. Every row also worked out the ancestors of every change's target by regex (`LatRef.ancestors/1`, from `Existence` and `Version`): about 2,900 regex runs a row. The changes, all with the same answers:
+
+| Change | Where | Proof |
+|---|---|---|
+| A row's ancestors once per filter: `Label.reacher/1` | `Label` (:92, :102, `reaching/3`), `LabelSource` | `reacher/1` equals `reaches?/2` over the reach test's grid |
+| `part_arabic/1` runs its regex only on "pt." refs | `Label` | `holds?/2` cases |
+| `LatRef.ancestors/1`: each regex only where it can match; a level cut at its last parenthesis | `LatRef` | the old code kept verbatim in the test, equal over 10,368 ids |
+| A heavy law's rows folded in chunks across the cores (from 500 rows) | `Fold.labels/5` | the same labels with 1 worker or 3 |
+| The dry run and `--stored` through `FoldCache`, heaviest first | `lat.label_switch`, `LabelSource.timeline/2`, `LabelSwitch.timeline/3` | `timeline/3` test |
+| The apply on `LawRunner`, heaviest first; a built and current law refolded without a second build; reads its dry run's cache | `lat.label_switch`, `LabelSwitch.apply_action/3`, `LabelRefresh.refold/2` | `apply_action/3` test |
+| The labels stage weighted and logged | `lat.vocabulary` `label_run` | — |
+| `lat.label_checked` through `FamilyFold`, weighted | `lat.label_checked`, `FamilyFold` `:weight` | the weight test |
+| One JSON line a run to `data/reports/pipeline-runs.jsonl` | `PipelineRun.Log` (new) | log test |
+| `Store.counts/0`, the shared weight (the build's own, moved) | `Store`, `lat.vocabulary` | counts test |
+| "Round 4", 31 families | `Rounds` | each a register family (`Models`), none in an earlier round; all 31 also in the live register |
+
+**One law's fold, before → after:**
+- asp 2005/3: 3.0 s → 0.7 s;
+- the Health and Safety at Work Act: 17.7 s → 5.2 s;
+- the Water Industry Act 1991: 1,340 s → 163 s;
+- the Town and Country Planning Act 1990: 364 s (no baseline; that run overlapped the full test suite).
+
+**Checks:**
+- targeted folders: 4,292 passed;
+- `mix test`: 12,776 passed;
+- compile `--warnings-as-errors` clean, format clean;
+- `credo-diff.sh`: no issue added;
+- the hooks passed.
+
+**Finding: the stamps move.** `lat_ref.ex` and `store.ex` are in the build's version, and the fold files in `FoldVersion` (stamps hash the code). So after this commit `lat.stale` lists every built law's changes as stale and every switched law's labels too, although no output differs (todo 7 proves it). One `lat.vocabulary --build --stale` run, about 11 min plus the labels stage, clears the changes. The switched labels already wait on the parked ParserVersion re-parse. Round 4's families are not built yet, so the round is not affected.
+
