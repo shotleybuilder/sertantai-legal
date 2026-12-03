@@ -253,5 +253,13 @@ The doc that changed is WORKFLOW, which took the targets and the "Landed" line. 
 | 4 | The inner fan-out is hidden from the guard | **Contested.** Measured: the heaviest law peaks at 1.77 GB RSS with its chunks, within the guard's 1.8 GB a law; the verify's highest peak was 2.2 GB under MemoryMax 14G. Kept as a note for round 4's first logged runs. |
 | 5 | `Store.builds/0` queried twice; borrowed log helpers | **Taken** (the second query, by deriving `built` from `StaleStages.changes/0`). **Contested** (the shared helper module: two callers, one-line borrowings). |
 
-The fixes for 1, 2, 3 and 5 wait on Jason's go: the session is closed.
+Fixed on Jason's go (2026-12-03), commit 3c4b011e:
+1. **Raising rows:** `Fold.map_rows/3` hands back each chunk's raise and raises it in the caller (test: a raising row with 1 and 3 workers).
+2. **Workers in the log:** `LawRunner.workers_for/2` resolves the count once for the run and its log line; `:workers` is now required in the log.
+3. **The apply:** moved to `LabelTools.SwitchApply`, its runners injected, with 3 tests.
+5. **One builds query:** the built laws come from `StaleStages.changes/0`'s keys.
+
+Checks:
+- 12,781 tests passed; Credo adds nothing; the hooks passed.
+- Environmental Protection and Noise `--stored` are byte-identical to the baseline, with `workers: 4` logged.
 
