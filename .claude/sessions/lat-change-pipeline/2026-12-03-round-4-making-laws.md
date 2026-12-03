@@ -18,8 +18,8 @@ Jason (2026-12-03) asked to leave the step clean: no open action and no open bug
 
 ## Todo
 
-- ⬜ Measure: the session doc; the meta's housekeeping (devkit lines ticked, set active, the step row opened); the extended golden baseline; a read-only run on held text; a projected built size
-- ⬜ Find: size the parked bugs: the EU entry-into-force reach in the round; every Welsh pair in the register and what refers to each uksi copy; #189's three callers
+- ✅ Measure: the session doc; the meta's housekeeping (devkit lines ticked, set active, the step row opened); the extended golden baseline; a read-only run on held text; a projected built size
+- ✅ Find: size the parked bugs: the EU entry-into-force reach in the round; every Welsh pair in the register and what refers to each uksi copy; #189's three callers
 - ⬜ Fix, test first, in one batch: #189 (`Restore.copy!`, and the skip when no law has rows); the new standard forms from the held text; the Welsh retirement task as a dry run
 - ⬜ Rebuild then fetch: the fetch of the bodies and Schedules not held (about 5,600; Jason's go; timed); two full runs, byte-identical; the decisions to Jason in the session doc (the no-verdict list, checked-law disagreements, EU entry-into-force laws, Welsh pairs, misfiled laws, not-making laws holding rows, and the split if the built size is over 2,000)
 - ⬜ Settle: restore points; the apply of the verdicts and of the decided Welsh retirement (Jason's go); tell fractalaw
@@ -72,6 +72,121 @@ The Sources sweep does not apply: Making laws comes before Sources.
 1. `eu-enter-into-force` (68 laws, 106 rows, 2 verdicts). Its fix belongs to the Commencement reader (Waste, Water and Climate Decision 2b). Here: its reach in the round is measured, each law is decided by reading, and the Making laws entry is moved.
 2. `welsh-si-held-as-uksi-and-wsi` (11 pairs), with the Register's `welsh-si-held-under-uk-name` and `welsh-si-two-register-records`.
 3. #189 (LAT parser, by Jason's say): `lat.reparse` writes tables into `public`. The open entries from Maritime, EP and Fire and OH&S are closed with it.
+
+## Measure (todo 1)
+
+- **Extended golden baseline:** 43 of 50 pass, in 292 s (`backend/data/reports/making-laws/round-4-golden-extended-baseline.txt`). The 7 failing are the frozen baseline; each one is already parked with its step.
+- **The held-text run crashed** after 204 s, with a `SystemLimitError`. The cause is `AmendingLaw.ListedPlaces`'s caption regex, which the classifier calls through `AmendingLaw.Text.of/2`. A long unclosed bracket makes it backtrack past PCRE's match limit, so Making laws can't read the round (Decision 2).
+
+- **The held-text run, with Decision 2's fix in the working tree:** 1,295 s (21.6 min), read-only. It covers 6,637 live UK laws; 103 non-UK laws are out of scope.
+  - **Held text (1,118 laws):** 548 making, 498 not making, and 72 with no verdict (39 changes and powers, 23 no operative provision, 7 powers only, 3 no provisions upstream).
+  - **No text held:** 5,519 laws.
+- **Projected built size.**
+  - Held laws whose stored estimate is making read making 82% of the time; laws estimated not making read making 18% of the time.
+  - Applied to the 5,519 laws not held (1,567 estimated making, 3,952 not), that gives about 2,000 more making laws, so about 2,500 in all.
+  - That is over the split line. The verdicts after the fetch decide it (pass rule 5).
+- **EU law:** 99 EU laws; 13 held, all read making; 86 not held. The entry-into-force reach is measured after the fetch.
+- **Run time (step's own code):** 1.16 s a law on held text, so about 2 h for a full run of the round, and 4 h for the two repeatability runs. That is against a round in hours, so it is profiled in the fix batch (`:tprof` on the slowest laws).
+
+## Decision 3: the fetch
+
+**The question.** 5,519 laws need their body and Schedules: about 11,000 requests. The classifier reads Schedule paragraphs, so the Schedules are needed. The client waits 2 s between requests, and the last fetch ran at about 6 s a document. Sequential, that is about 10–15 h. How is it run?
+
+**Aim:** a round in hours. This is the corpus's one-time acquisition (later rounds only refresh), so it is recorded as machine time apart.
+
+**Options:**
+- **(a) One process, overnight** (recommended). It runs under the memory cap and is resumable: `--fetch` skips laws already held and stores each document as it lands. The step's other work (the Welsh task, the profile, commits) goes on meanwhile. One process is the precedent for live fetches (`lat.reparse`: "the client's rate limit is per process").
+- **(b) Three processes in parallel,** about 4–5 h. That is three times the request rate to legislation.gov.uk, a risk of being throttled or blocked.
+
+**Recommendation: (a).**
+
+**Decided (Jason, 2026-12-03): not yet. The fetch is held until the other work is done.**
+
+## Decision 1: the Welsh SIs held twice
+
+**The question.** 31 Welsh SIs are held under both a uksi and a wsi name. The cause is the QQ import from Enhesa (June 2026), which inferred uksi for them. `mix legal.fix_misidentified` was written for that import, but it only renames import records and applicabilities; it predates LAT rows, changes and labels. What does this step do with the 31?
+
+**Aim:** `binds-on-date`. One law should get one set of labels, under the name legislation.gov.uk gives it. Today the round would read, build and label 14 of these laws twice, and QQ's 13 applicabilities point at the copy the pipeline treats as second.
+
+**Options:**
+- **(a) Merge into the wsi record, in this step** (recommended).
+  - A dry-run task, which grows `legal.fix_misidentified`, covers every one of the 21 tables. A reference held only under the uksi name moves to the wsi name: the rows of 8 laws, controls, definitions, QQ's 13 applicabilities and the import records. A reference held under both names keeps the wsi one, and the uksi one is dropped: the 11 laws' rows, stored changes, labels and events, which later steps rebuild anyway.
+  - Then the uksi register records go.
+  - Before it: a restore point of every table it writes, a dry run for you, and your go. After it: a note to compliance, since it reads the applicabilities, and to fractalaw.
+  - Cost: about half a day of session time, a few minutes of machine time.
+- **(b) Take the uksi copies out of the pipeline only.** Mark them duplicates, so no round step reads them, and leave the merge to a Register session with compliance. The duplicates stay in the data, and so do QQ's references to the wrong copy.
+- **(c) A known limit.** Both copies go through the round twice.
+
+**Recommendation: (a).** It fixes the mistake at its source, under the law's own name, and the round then runs each law once.
+
+**Decided (Jason, 2026-12-03): (a), merge now.**
+
+## Decision 2: the caption regex in the Amending-law reader
+
+**The question.** The crash is in the Amending-law reader's code (`amending_law/listed_places.ex`), so fixing it here is another step's code: a stop in the plan. Without a fix, Making laws can't read the round. Fix it here?
+
+**Aim:** a round in hours. One long bracket stops the whole run.
+
+**What is ready (test first, not committed).**
+- The pattern is made unambiguous: the first run of words takes no top-level space, and both runs are possessive. The matches are the same, and a long unclosed bracket now fails in linear time.
+- `listed_places_caption_test` keeps the old pattern verbatim. It proves the same output over a grid of 13³ × 3 strings, and that the old form raised on a long unclosed bracket while the new one completes.
+- The amending-law, amendment and making-laws tests: 2,783 pass.
+- `amending_law/` is in LabelVersion, so the edit stales every built law's stamp with no output change. That is the runs-in-hours precedent (2026-12-03): prove the output equal, and leave the rebuild to the next step that rebuilds (round 4 builds at its readers anyway).
+
+**Options:**
+- **(a) Fix it here,** as above (recommended). One behaviour-identical edit, committed alone.
+- **(b) Catch the error in Making laws,** so a law that raises gets no verdict. That patches around the fault, and the Amending-law reader would still crash on the same text later in the round.
+
+**Recommendation: (a).**
+
+**Decided (Jason, 2026-12-03): (a), fix here.**
+
+## Fix (todo 3)
+
+- **#189 (b850130f).** `LatReparse` copies to `restore.reparse_<tag>__legal_articles` and `__control_mappings` through `Restore.copy!/4`, and makes no copy when no law in the batch has rows. Tests 11/11. DATA-ARCHITECTURE (f) now says no code copies into `public`.
+- **The caption regex (e1d0a63e, Decision 2).** The pattern is behaviour-identical: the grid test passes, and the amending-law, amendment and making tests are 2,783 green.
+- **Welsh merge task (11653374, Decision 1).** `DuplicateLaw` and `mix legal.merge_duplicates`, tests 6/6.
+  - **The dry run** (`backend/data/reports/making-laws/round-4-welsh-merge-dry-run.txt`, 206 s) covers 31 pairs.
+  - **Moved to the wsi name:** 8 laws' rows (1,824: SI 2006/2988, 2006/2989, 2012/801, 2013/755, 2015/1522, 2017/530, 2020/206, 2020/594) with their labels (3,076), changes (2,322) and events. Also every control (29), control mapping (33) and evidence pattern (22), 11 of QQ's 13 applicabilities, and 161 import records.
+  - **Dropped as doubled copies:** 3,533 rows of the laws parsed under both names, with their labels (6,226), changes (5,080), 522 definitions (their links moved first) and QQ's 2 doubled applicabilities (the same organisation and answer, Enhesa against the BMS import).
+  - **Register records:** the wsi record's values stand, mostly a narrower family (Air Quality, Waste, Nuclear & Radiological, GMOs, Noise) where the uksi copy said Environmental Protection.
+  - The first dry run mixed two parses: the uksi parse's own `lat_changes` and renames were renamed into a wsi law that holds its own rows. Fixed before the commit: when the wsi holds rows, every derived table of the uksi copy goes.
+- **Run time (Making laws' own code).** The profile (120 held laws) puts 80% in classifying, with a heavy tail (SI 2016/765: 25.7 s, 20 M regex runs in `AmendingLaw.Text`). Two fixes:
+  - each provision's text is read once, not twice (`provision_texts/1`);
+  - the laws are classified several at once, in order (`LawRunner.ordered/3`).
+- **A checked law that disagrees.** `making_laws_checked_test` was 378/379 before this session's code: SI 2012/811 (checked not making, enrichment) now reads "changes and powers". Its Schedules were first fetched 2026-12-02 (Sources), and Sch. 1 para. 4(2) reads "section 45(3) of the Act (cases in respect of which a charge for collection may be made)". That is the cited section's caption, not a power. New standard form: a cited provision's caption is the other provision's words (test by kind, with guards that a duty or power beside a captioned citation still counts).
+- **The caption form and the speed-up (d9ff5169).**
+  - **Reach in round 4** (held text, before against after): 4 verdicts move, each read.
+    - Off making: SI 2022/159 reg.18 (the caption of the regulation it amends) and SI 2024/829 reg.3(b) (a commencement list).
+    - No verdict to not making: SSI 2018/391 and SI 2010/558 (captions).
+    - 21 laws change only their requirement counts.
+  - **Reach in the switched scopes** (the old and new classifier both run now, so no text change since): Occupational 0, Maritime 1, EP 2, Fire and OH&S 3, Waste, Water and Climate 9. All 15 go from no verdict to not making, and every one is an amended or cited provision's caption ("In regulation 4 (persons who may apply for a grant)—"). None holds rows except SI 2012/811, which the checked test now passes.
+  - **Run time:** 1,295 s to 414 s on the round's held text.
+
+## Find (todo 2)
+
+**Welsh SIs held twice** (read-only SQL, 2026-12-03). The register holds 34 numbers as both `UK_uksi_Y_N` and `UK_wsi_Y_N`.
+- **31 are one law held twice:** the titles are identical, and legislation.gov.uk files them as wsi. The parked entry named 11 of them, the ones whose rows are held under both names.
+- **3 are different laws** that share a number: 2021/50, 2026/105 and 2026/20. They stay as they are.
+- **Rows:** 8 laws hold rows only under the uksi name (for example SI 2012/801, 725 rows), and 1 only under the wsi name (2026/105, a different law).
+- **By round:** 14 pairs are wholly round 4's, 13 belong to switched families, and 4 are split across the two.
+- **What refers to the 31 uksi names:** 21 tables in `public`. These include:
+  - `legal_articles` 5,357;
+  - `lat_label_timeline` 9,302;
+  - `provision_changes` 7,402;
+  - `amendment_annotations` 1,157;
+  - `legislative_definitions` 522;
+  - `controls` 29;
+  - `org_applicabilities` 13 (QQ's screenings, which compliance reads).
+
+This is past the stop ("the Welsh retirement reaches more than the pairs found"), so it goes to Jason (Decision 1).
+
+**#189's callers:**
+- `mix lat.reparse` (`--tag`, giving `lat_reparse_<tag>`);
+- `mix live.application` (`snapshot: "lat_reparse_" <> tag`);
+- `lat_admin_controller`.
+
+No code reads the tables back, so the copy is only a manual rollback source.
 
 ## Parking list
 
