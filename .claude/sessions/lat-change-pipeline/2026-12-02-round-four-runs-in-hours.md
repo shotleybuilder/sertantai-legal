@@ -1,13 +1,68 @@
 ---
 session: 'Round 4 readiness: runs in hours'
 type: feature
-status: active
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md
+status: closed
+plan: .claude/plans/round-four-runs-in-hours.md
 issues: [219, 191]
 opened: '2026-12-02'
+closed: '2026-12-03'
+outcome: success
+summary: >
+  Each long label run profiled. One law's fold set every cold pass's floor (the Water Industry Act 1991, 22 min),
+  because every row worked out every change's ancestors by regex. The fold's search was made to give the same
+  answers with no repeated regex, and heavy laws now fold across the cores; the switch's runs read the disk cache,
+  heaviest first, and the apply builds only laws not current. All 14 families' outputs are byte-identical; a cold
+  Waste, Water and Climate gate went from 1,587 s to 356 s, and round 4's cold pass is projected at 6–8 min. Round 4's
+  31 families are in Rounds.
+decisions:
+  - what: "B: the fold's search sped up with no rule touched, under an output proof (Jason 2026-12-03)"
+    why: "most label passes in a round are cold (a rebuild invalidates the cache); the rows-by-changes scan on two laws was the floor"
+    result: "Water Industry Act 1,340 s to 163 s; 42 of 42 outputs identical"
+  - what: "Targets for round 4: a cold label pass at most 10 min, warm at most 3 min, the apply at most 15 min"
+    why: "a round in hours; round 4 time boxes are 1–2 days a step"
+    result: "projected 6–8, 1–2, and under 15 min; written in WORKFLOW"
+  - what: "The stamps moved by this code change are left to round 4's rebuilds (Jason)"
+    why: "the outputs are identical, and round 4's steps rebuild anyway"
+    result: "lat.stale lists the built laws until then"
+metrics:
+  baseline_s: { gate_cold_wwc: 1587, gate_warm_wwc: 58, stored_14: 2280, dry_14: 2270, checked: 150, golden: 269 }
+  after_s: { gate_cold_wwc: 356, gate_warm_wwc: 61, stored_14: 214, dry_14: 75, checked: 3, golden: 235 }
+  one_law_fold_s: { water_industry_act_before: 1340, water_industry_act_after: 163, hswa_before: 17.7, hswa_after: 5.2 }
+  peak_rss_gb: { heaviest_law: 1.77, any_run: 2.2 }
+  round4_size: { live_laws: 6678, with_rows: 436, rows: 218025, changes: 126589 }
+  verify: { files_identical: 42, files_differ: 0, golden: "27/27" }
+  machine_time_min: { baseline: 109, verify: 15 }
+  tests: { default_suite: 12776, failures: 0 }
+lessons:
+  - title: "Profile before choosing the fix: the cost was in a helper, not the obvious filter"
+    detail: "The planned index on reaches? would have saved little: about 2,900 regex runs a row came from LatRef.ancestors/1, called on every change's target from Existence and Version. Guarding each regex and cutting levels by binary search halved the time; chunking rows across the cores did the rest."
+    tag: tooling
+  - title: "Call-tracing profilers run out of memory on a whole law's fold"
+    detail: ":tprof hit 14 GB and :eprof 12 GB on the Health and Safety at Work Act (millions of calls). Profile a law of about 500 rows with :eprof, and time the larger ones with :timer.tc."
+    tag: tooling
+  - title: "One fold serves the switch's three runs"
+    detail: "The FoldCache key holds the stored timeline, so --stored, the dry run and the apply after them share a fold; only a write or a rebuild moves the key."
+    tag: tooling
+  - title: "A speed-only change moves every code-hash stamp it touches"
+    detail: "lat_ref.ex and store.ex sit in the build's version, so a behaviour-identical change stales every built law; prove the outputs equal and leave the rebuild to the next step that rebuilds."
+    tag: tooling
+bugs: []
+artifacts:
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/label.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/fold.ex
+  - backend/lib/sertantai_legal/scraper/lat_ref.ex
+  - backend/lib/sertantai_legal/scraper/pipeline_run/log.ex
+  - backend/lib/mix/tasks/lat.label_switch.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/rounds.ex
+  - backend/data/reports/runs-in-hours/
+  - docs/lat-change-pipeline/WORKFLOW.md
+depends_on:
+  - 2026-12-01-round-four-sources-and-staleness.md
+enables:
+  - Round 4's Making laws step
 ---
 
-# Session: Round 4 readiness: runs in hours (ACTIVE)
+# Session: Round 4 readiness: runs in hours (CLOSED)
 
 ## Problem
 
@@ -15,7 +70,7 @@ At the second round's rate, round 4 (31 families, about 6,600 live laws) would t
 
 ## Todo
 
-Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (round name "Round 4", Jason).
+Plan: `.claude/plans/round-four-runs-in-hours.md`, approved 2026-12-02 (round name "Round 4", Jason).
 
 - ✅ Build: the session doc (active, this plan), and the round 4 meta's lines for #214, #215 and #216 confirmed in the index (Extent reader, Commencement reader, Label fold)
 - ✅ Measure: baseline — each long run timed on Waste, Water and Climate cold and warm, byte outputs kept (dry run and `--stored` csvs and rows, label gate, golden); `:tprof` on the slowest fold; projection to 6,600 laws (read-only, about 1.5 h, Jason's go)
@@ -24,7 +79,7 @@ Plan: `~/.claude/plans/gleaming-doodling-matsumoto.md`, approved 2026-12-02 (rou
 - ✅ Build, test first: the apply on `LawRunner` (guard width, weighted), refold without re-building where `StaleStages` says the stored changes are current; a timing line per run to `pipeline-runs.jsonl`
 - ✅ Build, test first: "Round 4" in `ChangeVocabulary.Rounds` with its 31 families, and the test
 - ✅ Verify: step 2's runs again — outputs byte-identical, wall times against baseline and target; the apply proven by its dry-run equivalence, no apply write
-- ⬜ Close: WORKFLOW lines, the meta's ticks, #219 and #191 closed, push (Jason's go)
+- ✅ Close: WORKFLOW lines, the meta's ticks, #219 and #191 closed, push (Jason's go)
 
 ## Pass rule (fixed)
 
@@ -173,4 +228,16 @@ The same runs, after fff25b98: `backend/data/reports/runs-in-hours/after/` (`tim
 - the apply: after its dry run each law's fold is a cache hit and the build is skipped where current, so it is mostly writes; well under 15 min. It was not run (no apply write in this session).
 
 Every target in the decision (cold at most 10 min, warm at most 3, the apply at most 15) is met on this projection. The apply's figure will be confirmed by its first logged run (`pipeline-runs.jsonl`).
+
+## Outcome
+
+Pass rule:
+1. Profile: PASS (baseline and the floor laws timed; `:tprof` replaced by `:eprof` on a smaller law and `:timer.tc`, after the profilers ran out of memory).
+2. Targets: PASS (decided, in WORKFLOW).
+3. Same output: PASS (42 of 42 files, logs, golden 27/27).
+4. Faster: PASS (projection within every target).
+5. Rounds: PASS (31 families).
+6. Checks: PASS (12,776 tests, compile, format, credo-diff, hooks).
+
+The doc that changed is WORKFLOW, which took the targets and the "Landed" line. No new rule went to RULES. The parking list is empty. Changelog: none (internal run times; no audience outside legal). Push and the closing of #219 and #191 on Jason's go (2026-12-03).
 
