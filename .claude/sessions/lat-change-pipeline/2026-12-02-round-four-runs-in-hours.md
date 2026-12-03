@@ -241,3 +241,17 @@ Pass rule:
 
 The doc that changed is WORKFLOW, which took the targets and the "Landed" line. No new rule went to RULES. The parking list is empty. Changelog: none (internal run times; no audience outside legal). Push and the closing of #219 and #191 on Jason's go (2026-12-03).
 
+## Code review after close (2026-12-03, Jason's request)
+
+`sertantai:code-reviewer` on fff25b98; report at `backend/data/code-reviews/round-four-runs-in-hours-code-fff25b98.md`.
+
+| # | Finding | Triage |
+|---|---|---|
+| 1 | A raising row in a law of 500+ rows kills the run (linked chunk tasks) | **Taken.** Confirmed: `LawRunner.safely/2` catches raises and throws in its own process, not a linked task's exit signal. Fix: each chunk returns its raise, and the caller re-raises it, so the behaviour equals one worker. Test with `workers: 3`. |
+| 2 | The log's `workers` is always null | **Taken.** Resolve the count with `Guard.workers/1` once; pass it to `LawRunner` and the log. |
+| 3 | The apply's path is untested in the task | **Taken.** Move the plan and per-law call to `LabelSwitch.Apply` with its runners injected; test the refold, build-first and failed cases. |
+| 4 | The inner fan-out is hidden from the guard | **Contested.** Measured: the heaviest law peaks at 1.77 GB RSS with its chunks, within the guard's 1.8 GB a law; the verify's highest peak was 2.2 GB under MemoryMax 14G. Kept as a note for round 4's first logged runs. |
+| 5 | `Store.builds/0` queried twice; borrowed log helpers | **Taken** (the second query, by deriving `built` from `StaleStages.changes/0`). **Contested** (the shared helper module: two callers, one-line borrowings). |
+
+The fixes for 1, 2, 3 and 5 wait on Jason's go: the session is closed.
+
