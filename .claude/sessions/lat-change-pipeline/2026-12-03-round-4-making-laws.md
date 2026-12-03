@@ -49,9 +49,9 @@ Jason (2026-12-03) asked to leave the step clean: no open action and no open bug
 
 - ✅ Measure: the session doc; the meta's housekeeping (devkit lines ticked, set active, the step row opened); the extended golden baseline; a read-only run on held text; a projected built size
 - ✅ Find: size the parked bugs: the EU entry-into-force reach in the round; every Welsh pair in the register and what refers to each uksi copy; #189's three callers
-- ⬜ Fix, test first, in one batch: #189 (`Restore.copy!`, and the skip when no law has rows); the new standard forms from the held text; the Welsh retirement task as a dry run
-- ⬜ Rebuild then fetch: the fetch of the bodies and Schedules not held (about 5,600; Jason's go; timed); two full runs, byte-identical; the decisions to Jason in the session doc (the no-verdict list, checked-law disagreements, EU entry-into-force laws, Welsh pairs, misfiled laws, not-making laws holding rows, and the split if the built size is over 2,000)
-- ⬜ Settle: restore points; the apply of the verdicts and of the decided Welsh retirement (Jason's go); tell fractalaw
+- ✅ Fix, test first, in one batch: #189 (`Restore.copy!`, and the skip when no law has rows); the new standard forms from the held text; the Welsh retirement task as a dry run
+- ✅ Rebuild then fetch (QQ's scope, Decision 4): the fetch of the bodies and Schedules not held (about 5,600; Jason's go; timed); two full runs, byte-identical; the decisions to Jason in the session doc (the no-verdict list, checked-law disagreements, EU entry-into-force laws, Welsh pairs, misfiled laws, not-making laws holding rows, and the split if the built size is over 2,000)
+- ✅ Settle: restore points; the apply of the verdicts and of the decided Welsh retirement (Jason's go); tell fractalaw
 - ⬜ Rebuild then fetch: the parse of the making laws without rows (`lat.reparse --store only`; Jason's go; timed); the re-stamp of the parser-stale laws after a text diff; confirm 0 tables in `public`
 - ⬜ Check: the code review of the step's diff (`sertantai:code-reviewer`), its findings fixed in one batch; the extended golden, `mix test`, Credo and the hooks; the step close (Jason's go)
 - ⬜ Close: RULES section 0 and WORKFLOW; the meta's row; the index entries; #189 closed on Jason's go; the session close; the push on Jason's go
@@ -65,7 +65,7 @@ Jason (2026-12-03) asked to leave the step clean: no open action and no open bug
 
 1. **Rule.** The rule is unit-tested by kind, including any new forms the round shows.
 2. **Checked laws.** The classifier agrees with every checked law in the round. Each disagreement is decided by Jason, and the laws are added to the checked test.
-3. **Accounted.** All 6,620 live UK laws are accounted for, and the no-verdict list is at most 10% or decided by Jason. Scanned prints are counted in it.
+3. **Accounted.** (Decision 4: QQ's 251) All 6,620 live UK laws are accounted for, and the no-verdict list is at most 10% or decided by Jason. Scanned prints are counted in it.
 4. **Repeatable.** Two runs give a byte-identical CSV.
 5. **Built size.** It is measured from the verdicts before any parse. Over about 2,000, Jason decides the split first.
 6. **Rows.** Every making law has rows after the parse, or is named with a reason. Every parser-stale law is re-stamped after a text diff. Every not-making law that holds rows is decided by Jason.
@@ -131,6 +131,18 @@ The Sources sweep does not apply: Making laws comes before Sources.
 
 **Decided (Jason, 2026-12-03): not yet. The fetch is held until the other work is done.**
 
+## Decision 4: the round's scope is QQ's register
+
+**The question.** Of the 5,515 laws with no text, only 44 are in QQ's register. Large families are barely QQ's: Agriculture, Animals, Health: Coronavirus, Plant Health and Energy are about 2,100 of the fetch, with 1 QQ law among them. Fetch them all (10–15 h, built size about 2,500), or QQ's first?
+
+**Decided (Jason, 2026-12-03): "qq-first is the scope of round 4".** The round's laws are QQ's register within the 31 families: **251 live UK laws** (239 applicable, 12 not applicable). 194 already hold rows, and 44 have no text (fetched now, minutes). The other laws of the families keep today's register values and rows, untouched by this round, and are not a known limit of this step.
+
+**Pass rule, as amended by this decision** (the plan's items 3, 5 and 6 read over QQ's laws):
+- 3. **Accounted:** all 251 of QQ's live UK laws in the round, with the no-verdict list at most 10% or decided by Jason.
+- 5. **Built size:** QQ's making laws (far under 2,000; no split).
+- 6. **Rows:** every QQ making law has rows after the parse, or is named with a reason; every not-making QQ law holding rows is decided by Jason.
+- The verdicts applied (`--apply`) are QQ's laws only.
+
 ## Decision 1: the Welsh SIs held twice
 
 **The question.** 31 Welsh SIs are held under both a uksi and a wsi name. The cause is the QQ import from Enhesa (June 2026), which inferred uksi for them. `mix legal.fix_misidentified` was written for that import, but it only renames import records and applicabilities; it predates LAT rows, changes and labels. What does this step do with the 31?
@@ -169,6 +181,19 @@ The Sources sweep does not apply: Making laws comes before Sources.
 **Recommendation: (a).**
 
 **Decided (Jason, 2026-12-03): (a), fix here.**
+
+## Rebuild then fetch, and Settle (todos 4–6, QQ's scope)
+
+- **Fetch** (`mix clml.fetch --whole`, 407 s plus retries): QQ's 44 laws with no text. 43 held. SSI 2005/66 (Possession of Pesticides (Scotland) Order) is not: legislation.gov.uk answers 500 for its body on every try (a known limit, its own wording upstream).
+- **Two runs** over the round (342 s each): byte-identical. QQ's run (`--org`, fe6784d9; `data/reports/making-laws/round-4.csv`, 220 s): **244 laws**: 184 making, 41 not making, 19 no verdict (7.8%).
+- **Checked laws:** `making_laws_checked_test` 379/379.
+- **Decision 5 (Jason 2026-12-03, "agree with the 3"):**
+  - 9 not-making laws holding rows (all amendments only, e.g. SSI 2007/179's 26 provisions amend EPA 1990 Part 2A): recorded not making, rows kept; dropping them is a later cleanup, not this step's.
+  - 19 with no verdict keep today's register value, named in the report: 3 EU Directives with no provisions published, SSI 2005/66, 15 "changes and powers" or "powers only".
+  - 16 verdicts differing from the register: applied by tier.
+- **Apply** (on Jason's go; NAS restore point `2026-12-03-round-4-making-verdicts`, `legal_register`): 225 verdicts recorded, 0 errors (331 s). 9 values moved (8 to making: 3 EU regulations, SI 1994/2716, 1999/1892, 2005/2686, 2007/1518; 2 to not making: SSI 2007/179, WSI 2006/2988). 7 keep their stored value under a higher tier (review or fractalaw's enrichment), as designed: the Obscene Publications Act 1964 and the Hedgerows Regulations 1997 (enrichment says not making; text says making), and 5 not making by text that a review or enrichment holds making.
+- **Parse** (`lat.reparse --store only --tag round-4-making`, 38 s): QQ's 9 making laws without rows, 0 → 3,232 rows. No restore copy (no rows before), 0 `lat_reparse` tables in any schema.
+- **Parser-stale** (`lat.stale --family "Round 4"`, 45 s): 439 laws in the round, 191 of them QQ's. Text diff (`lat.text_diff --store only`, 318 s): 12 rows in 2 laws, both rows moved by the Welsh merge (WSI 2006/2989, 2017/530): 9 lose a stray "[W: …]" prefix, 3 a wrong "E excluded" extent. Territory checks: 4 rows in 2 laws from the existing parse (WIA 1991 s.80(1)(a)-(b) child live where parent excluded; SI 2010/2214 reg.37[W] markup against effect application): the Extent reader's.
 
 ## Fix (todo 3)
 
