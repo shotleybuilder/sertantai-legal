@@ -182,6 +182,29 @@ The Sources sweep does not apply: Making laws comes before Sources.
 
 **Decided (Jason, 2026-12-03): (a), fix here.**
 
+## Check (todo 7)
+
+- **Re-stamp** (Jason's go; `lat.reparse --store only --tag round-4-restamp`, 1,259 s): QQ's 191 parser-stale laws. 9 rows changed in 2 laws (WSI 2006/2989, 2017/530); 3 rows of WSI 2006/2989 lost their enrichment (text changed): fractalaw to re-enrich. Restore copy only in `restore.reparse_round_4_restamp__*`. QQ parser-stale after: 0 (129 of QQ's laws stale on labels and the change register: later steps').
+- **Code review** (`sertantai:code-reviewer`, `backend/data/code-reviews/2026-12-03-round-4-making-laws.md`, 2beb4a41): 8 findings.
+  - Taken (6508539b, test first): 1 Blocker (the caption form swallowed a modal before a later bracket; reach over the round: no verdict moves, 10 laws gain back 1–4 requirements, QQ's ERA 1996 among them); 2 control mapping under both names; 3 no pairs; 4 from not in the register; 5 tests (welsh_pairs positive, definition links, json); 6 one scan, not two; 7 a reused tag raises a named error.
+  - Contested: 8 `in_register/2` stays in the task, beside `laws/1`, the family's law list it filters.
+- **Checks:** `mix test` 12,800 passed, 0 failures; format, compile, `credo-diff.sh`, `ash.codegen --check` clean; checked laws 379/379; the two QQ runs byte-identical.
+- **Extended golden:** 42/50 against the baseline's 43/50. The one new failure is UK_uksi_2017_544 reg.1(1): the frozen entry names the uksi copy the Welsh merge retired (Decision 1); its rows are now UK_wsi_2017_544's, so the read finds no row and the territory falls back to E+W. Decision 6.
+- **EU entry-into-force reach** (QQ's 34 EU laws): 26 read their entry-into-force article as a requirement; one verdict moves: Commission Delegated Regulation 2016/1387 (FLEGT annexes, Indonesia), whose only own requirement is art. 3, its entry into force. Recorded making and parsed (4 rows) in this step. Decision 7.
+
+## Decision 6: the golden entry for the merged Welsh SI
+
+**The question.** The frozen extended golden names `UK_uksi_2017_544` reg.1(1), a name the Welsh merge retired. Its expectation (territory W, renumbered 2024) is about the law, not the name.
+**Aim:** `binds-on-date`; golden from inputs.
+**Options:** (a) rename the entry to `UK_wsi_2017_544`, expectation unchanged, then re-run the golden (recommended); (b) leave it failing as a known limit.
+
+## Decision 7: EU 2016/1387
+
+**The question.** Its only "requirement" is its entry-into-force article (the parked `eu-enter-into-force` class), so it is not making by its text.
+**Aim:** `binds-on-date`.
+**Options:** (a) record a review "not making" (`mix making.review`), and delete the 4 rows this step's parse gave it (recommended: rows only for making laws, and no one has used them); (b) record not making and keep the rows, as Decision 5 did for laws holding rows before the step.
+The class itself stays the Commencement reader's (`@cif`), closed there; the Making laws entry is marked moved.
+
 ## Rebuild then fetch, and Settle (todos 4–6, QQ's scope)
 
 - **Fetch** (`mix clml.fetch --whole`, 407 s plus retries): QQ's 44 laws with no text. 43 held. SSI 2005/66 (Possession of Pesticides (Scotland) Order) is not: legislation.gov.uk answers 500 for its body on every try (a known limit, its own wording upstream).
