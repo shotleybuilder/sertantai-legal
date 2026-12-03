@@ -8,12 +8,17 @@ defmodule Mix.Tasks.Lat.MakingLaws do
       mix lat.making_laws --family "Maritime Safety"
       mix lat.making_laws --family "Maritime Safety" --fetch   # fetch bodies and Schedules not held
       mix lat.making_laws --family "Maritime Safety" --apply   # record the verdicts (Making.record/4)
+      mix lat.making_laws --family "Round 4" --org ID [--apply] # only the laws in one organisation's register
 
   Writes `data/reports/making-laws/<family>.csv` (`--out` to change), one row
   per law in name order, and prints the verdicts, the disagreements with the
   stored `is_making` by its source, and the laws with no verdict (Jason's
   list). `--apply` records each verdict as the resolver's `law_text` tier:
   below a human review and fractalaw's enrichment, above every estimate.
+
+  `--org` keeps only the family's laws in that organisation's register
+  (`org_applicabilities`, any answer): Round 4's scope is QQ's register
+  (Jason 2026-12-03, Round 4: Making laws, Decision 4).
   """
   use Mix.Task
 
@@ -32,13 +37,17 @@ defmodule Mix.Tasks.Lat.MakingLaws do
   def run(args) do
     {opts, _, _} =
       OptionParser.parse(args,
-        strict: [family: :string, fetch: :boolean, apply: :boolean, out: :string]
+        strict: [family: :string, fetch: :boolean, apply: :boolean, out: :string, org: :string]
       )
 
     family = opts[:family] || Mix.raise("--family is required")
     Mix.Task.run("app.start")
 
-    {laws, other} = Enum.split_with(laws(family), &String.starts_with?(&1.law, "UK_"))
+    {laws, other} =
+      family
+      |> laws()
+      |> in_register(opts[:org])
+      |> Enum.split_with(&String.starts_with?(&1.law, "UK_"))
 
     # legislation.gov.uk publishes UK law only: the family's other laws are
     # outside the pipeline
@@ -74,6 +83,20 @@ defmodule Mix.Tasks.Lat.MakingLaws do
     |> Enum.map(fn [id, name, title, making, source, rows?] ->
       %{id: id, law: name, title: title, is_making: making, source: source, has_rows: rows?}
     end)
+  end
+
+  defp in_register(laws, nil), do: laws
+
+  defp in_register(laws, org) do
+    held =
+      Repo.query!(
+        "SELECT law_name FROM org_applicabilities WHERE organization_id = $1",
+        [Ecto.UUID.dump!(org)]
+      ).rows
+      |> MapSet.new(fn [name] -> name end)
+
+    Mix.shell().info("#{MapSet.size(held)} laws in the organisation's register")
+    Enum.filter(laws, &MapSet.member?(held, &1.law))
   end
 
   defp row(law), do: Map.merge(law, MakingLaws.classify(ReadLaw.doc(law.law)))
