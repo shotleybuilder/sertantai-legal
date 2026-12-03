@@ -51,11 +51,12 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSwitch do
   @doc """
   A switched law's timeline: its merged changes' periods, a known limit's
   old ones (`old`: the register's periods, structs or maps) in their place;
-  `{:error, {:violations, list}}` when the table's rules break.
+  `{:error, {:violations, list}}` when the table's rules break. `opts`:
+  `:rows`, the law's fold (`LabelSource.timeline/2`).
   """
-  @spec timeline(String.t(), [map()]) :: {:ok, [map()]} | {:error, term()}
-  def timeline(law, old) do
-    with {:ok, new} <- LabelSource.timeline(law),
+  @spec timeline(String.t(), [map()], keyword()) :: {:ok, [map()]} | {:error, term()}
+  def timeline(law, old, opts \\ []) do
+    with {:ok, new} <- LabelSource.timeline(law, opts),
          rows = merge_kept(new, old, KnownLimits.sids()),
          [] <- LabelPeriods.violations(rows) do
       {:ok, rows}
@@ -63,6 +64,21 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSwitch do
       [_ | _] = violations -> {:error, {:violations, violations}}
       {:error, _} = error -> error
     end
+  end
+
+  @doc """
+  What the apply does for `law`: `:refold` its stored changes when they are
+  built and current, else `:refresh` (built, then folded). `built`: the
+  built laws; `stale`: those whose changes are stale (`StaleStages`). A
+  second build of a law the step just built changes nothing it folds
+  (Round 4 readiness, runs in hours, #219). Pure.
+  """
+  @spec apply_action(String.t(), MapSet.t(String.t()), MapSet.t(String.t())) ::
+          :refold | :refresh
+  def apply_action(law, built, stale) do
+    if MapSet.member?(built, law) and not MapSet.member?(stale, law),
+      do: :refold,
+      else: :refresh
   end
 
   @doc """

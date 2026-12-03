@@ -31,6 +31,41 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Rounds do
       "POLLUTION",
       "AIR QUALITY",
       "NOISE"
+    ],
+    # the final round: the second QQ round meta's 37 families less Waste,
+    # Water and Climate's six (round 4 meta; name, Jason 2026-12-02)
+    "Round 4" => [
+      "ENERGY",
+      "WILDLIFE & COUNTRYSIDE",
+      "AGRICULTURE",
+      "ANIMALS & ANIMAL HEALTH",
+      "FISHERIES & FISHING",
+      "TOWN & COUNTRY PLANNING",
+      "PLANNING & INFRASTRUCTURE",
+      "TRANSPORT: Harbours & Shipping",
+      "PLANT HEALTH",
+      "HEALTH: Coronavirus",
+      "MARINE & RIVERINE",
+      "FOOD",
+      "TRANSPORT: Road Safety",
+      "HR: Insurance / Compensation / Wages / Benefits",
+      "PUBLIC: Building Safety",
+      "HR: Employment",
+      "NUCLEAR & RADIOLOGICAL",
+      "HEALTH: Public",
+      "HEALTH: Drug & Medicine Safety",
+      "TRANSPORT: Roads & Vehicles",
+      "TRANSPORT: Air Safety",
+      "PUBLIC: Consumer / Product Safety",
+      "GMOs",
+      "PUBLIC",
+      "PUBLIC: Data",
+      "TREES: Forestry & Timber",
+      "TRANSPORT: Rail Safety",
+      "HISTORIC ENVIRONMENT",
+      "BUILDINGS",
+      "AGRICULTURE: Pesticides",
+      "HR: Working Time"
     ]
   }
 

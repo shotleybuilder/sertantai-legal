@@ -44,6 +44,22 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.StoreDbTest do
     assert one.resolved.conflicts != []
   end
 
+  # Round 4 readiness, runs in hours (#219): the weight the label runs
+  # start the heaviest laws by, as the build does
+  test "counts/0: each law's stored change count" do
+    two =
+      [
+        change("key-a", "s.1", [{:feed, :operation, :repealed}]),
+        change("key-b", "s.2", [{:feed, :operation, :inserted}])
+      ]
+      |> Enum.map(&Evidence.resolve(&1, "E+W"))
+
+    {:ok, _} = Store.write("UK_test_2099_5", two)
+    {:ok, _} = Store.write("UK_test_2099_6", tl(two))
+
+    assert %{"UK_test_2099_5" => 2, "UK_test_2099_6" => 1} = Store.counts()
+  end
+
   defp register(name) do
     [_, type, year, number] = String.split(name, "_")
 

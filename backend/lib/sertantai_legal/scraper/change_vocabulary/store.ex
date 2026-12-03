@@ -151,6 +151,20 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Store do
   end
 
   @doc """
+  Each built law's stored change count: the weight the build and the label
+  runs start the heaviest laws by (`LawRunner.run/4`; #191, #219).
+  """
+  @spec counts() :: %{String.t() => non_neg_integer()}
+  def counts do
+    %{rows: rows} =
+      Repo.query!("SELECT law_name, count(*) FROM provision_changes GROUP BY law_name", [],
+        timeout: :infinity
+      )
+
+    Map.new(rows, fn [law, n] -> {law, n} end)
+  end
+
+  @doc """
   The output digest `law`'s latest build recorded (`changes_digest`), nil
   for a law never built or built before #194.
   """

@@ -119,6 +119,17 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.SliceTest do
       %{labels: labels("UK_uksi_2010_404", @xml, effects_404(), @provisions)}
     end
 
+    # Round 4 readiness, runs in hours (#219): a heavy law's rows folded in
+    # chunks across the cores, the same labels as one at a time
+    test "the same labels folded one row at a time or in chunks across workers" do
+      law = "UK_uksi_2010_404"
+      changes = ChangeVocabulary.changes(law, @xml, effects_404(), @provisions)
+      one = Fold.labels(law, @xml, @provisions, changes, workers: 1)
+
+      assert Fold.labels(law, @xml, @provisions, changes, workers: 3, chunk: 1) == one
+      assert Fold.labels(law, @xml, @provisions, changes) == one
+    end
+
     test "reg.14: in force in Wales from the England-only omission; the Welsh heading change versions it",
          %{labels: labels} do
       assert labels["reg.14"] == [

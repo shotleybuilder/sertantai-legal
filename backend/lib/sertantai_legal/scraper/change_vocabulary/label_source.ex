@@ -92,7 +92,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSource do
           extent: p.extent,
           start: start,
           periods: Map.get(labels, id, []),
-          reaching: Enum.filter(changes, &Label.reaches?(&1, base)),
+          reaching: Enum.filter(changes, Label.reacher(base)),
           # its Parts and Chapters, for the shadow's evidence (`Label.reaching/3`)
           containers: p.containers,
           # the law's making and the text's date, for the rules (CV-06)
@@ -108,11 +108,13 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSource do
   @doc """
   The law's label timeline from its stored changes, in the timeline's shape
   (`LabelPeriods`): each provision row's periods under its stored
-  section_id. `{:error, why}` when the law can't be folded.
+  section_id. `{:error, why}` when the law can't be folded. `opts`:
+  `:rows`, the law's fold in place of `rows/1` (the disk cache's,
+  `FoldCache.rows/2`, for the switch's runs: #219).
   """
-  @spec timeline(String.t()) :: {:ok, [map()]} | {:error, atom()}
-  def timeline(law) do
-    with [_ | _] = rows <- rows(law) do
+  @spec timeline(String.t(), keyword()) :: {:ok, [map()]} | {:error, term()}
+  def timeline(law, opts \\ []) do
+    with [_ | _] = rows <- Keyword.get(opts, :rows, &rows/1).(law) do
       {:ok, Enum.flat_map(rows, &LabelPeriods.periods(law, &1.sid, &1.periods, &1.reaching))}
     else
       [] -> {:ok, []}

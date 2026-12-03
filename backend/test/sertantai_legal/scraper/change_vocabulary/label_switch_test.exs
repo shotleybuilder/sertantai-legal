@@ -40,6 +40,52 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelSwitchTest do
              kept
   end
 
+  # Round 4 readiness, runs in hours (#219): the switch's runs read a
+  # law's fold through the disk cache (`FoldCache.rows/2`), given here
+  test "timeline/3: the fold's rows from the function given, as timeline rows" do
+    law = "UK_uksi_2099_7"
+
+    fold = fn ^law ->
+      [
+        %{
+          sid: "#{law}:reg.1",
+          reaching: [],
+          periods: [
+            %{
+              valid_from: ~D[2099-01-01],
+              valid_to: nil,
+              status: :in_force,
+              in_force_from: ~D[2099-01-01],
+              changed_by: [],
+              commenced_by: [],
+              territory: "E+W",
+              tiers: %{}
+            }
+          ]
+        }
+      ]
+    end
+
+    assert {:ok, [%{section_id: "UK_uksi_2099_7:reg.1", status: "in_force", territory: "E+W"}]} =
+             LabelSwitch.timeline(law, [], rows: fold)
+
+    assert {:error, :no_clml} =
+             LabelSwitch.timeline(law, [], rows: fn _ -> {:error, :no_clml} end)
+
+    assert {:ok, []} = LabelSwitch.timeline(law, [], rows: fn _ -> [] end)
+  end
+
+  # Round 4 readiness, runs in hours (#219): the apply builds a law only
+  # where its stored changes are not current; else it folds them again
+  test "apply_action/3: built and current folds again; never built or stale builds first" do
+    built = MapSet.new(["UK_a", "UK_b"])
+    stale = MapSet.new(["UK_b"])
+
+    assert LabelSwitch.apply_action("UK_a", built, stale) == :refold
+    assert LabelSwitch.apply_action("UK_b", built, stale) == :refresh
+    assert LabelSwitch.apply_action("UK_c", built, stale) == :refresh
+  end
+
   test "the known-limit tables' rows: their first cell" do
     text = """
     | Row | Amending law | Why |

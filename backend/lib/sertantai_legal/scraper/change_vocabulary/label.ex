@@ -89,7 +89,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
 
     # a law commenced by an order, no start held: from its making (S4)
     base = base_id(id)
-    provision = Made.by_order(provision, Enum.filter(changes, &reaches?(&1, base)))
+    provision = Made.by_order(provision, Enum.filter(changes, reacher(base)))
     version = Map.get(provision, :version)
     version_start = Map.get(provision, :version_start)
 
@@ -99,7 +99,7 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
     # E+W+S words in SI 2008/1597 reg.21(2)(a), 2015, are in the NI text)
     reaching =
       changes
-      |> Enum.filter(&reaches?(&1, id))
+      |> Enum.filter(reacher(id))
       |> Enum.filter(&(&1.resolved.date != nil))
       |> Enum.filter(&(version == nil or for_version?(&1, provision, version)))
 
@@ -238,10 +238,11 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
   @spec reaching([Change.t()], String.t(), [String.t()]) :: [Change.t()]
   def reaching(changes, id, containers) do
     base = base_id(id)
+    reaches = reacher(base)
 
     changes
     |> Enum.zip(within(changes, own_containers(id, containers)))
-    |> Enum.filter(fn {_c, read} -> reaches?(read, base) end)
+    |> Enum.filter(fn {_c, read} -> reaches.(read) end)
     |> Enum.map(&elem(&1, 0))
   end
 
@@ -272,7 +273,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
   # a Part written either way: "pt.I" is "pt.1" (both in the changes)
   @numerals ~w(I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX)
 
-  defp part_arabic(ref) do
+  # only a ref beginning "pt." can be a Part numeral: the rest as written,
+  # with no regex (the fold asks it of every change on every row)
+  defp part_arabic("pt." <> _ = ref) do
     Regex.replace(~r/^pt\.([IVX]+)(?=$|[.A-Z])/, ref, fn whole, numeral ->
       case Enum.find_index(@numerals, &(&1 == numeral)) do
         nil -> whole
@@ -280,6 +283,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
       end
     end)
   end
+
+  defp part_arabic(ref), do: ref
 
   # a change counts for a version where its territory overlaps the
   # version's own — the union's before the split (Jason, round 7) — or the
@@ -379,9 +384,23 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Label do
   2026-11-07: the Merchant Shipping Act 1995, 516 s a fold).
   """
   @spec reaches?(Change.t(), String.t()) :: boolean()
-  def reaches?(%Change{target: target, resolved: r} = c, id) do
+  def reaches?(c, id), do: reaches?(c, id, MapSet.new(above(id)))
+
+  @doc """
+  `reaches?/2` for one row as a predicate, its ancestors worked out once:
+  a filter over a law's changes asks the same row of each (Round 4
+  readiness, runs in hours, #219: the Water Industry Act 1991's 8,308 rows
+  by 12,363 changes, 22 min a fold).
+  """
+  @spec reacher(String.t()) :: (Change.t() -> boolean())
+  def reacher(id) do
+    above = MapSet.new(above(id))
+    &reaches?(&1, id, above)
+  end
+
+  defp reaches?(%Change{target: target, resolved: r} = c, id, above) do
     target == id or
-      ((target == "*" or (holds_prefix?(target, id) and target in above(id))) and
+      ((target == "*" or (holds_prefix?(target, id) and MapSet.member?(above, target))) and
          ((r.level == :provision and (level_stated?(r) or WholeLaw.whole?(r))) or
             (Facts.earlier_amendment?(c) and r.level != :words)))
   end

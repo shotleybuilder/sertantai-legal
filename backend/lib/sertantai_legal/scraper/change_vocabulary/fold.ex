@@ -15,6 +15,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
   alias SertantaiLegal.Scraper.ChangeVocabulary.Readers.Markup
   alias SertantaiLegal.Scraper.{LatRef, LawTerritory, Territory}
 
+  # a law with this many rows folds across the cores (`fold_rows/3`)
+  @parallel_from 500
+
   @doc """
   Label periods for each provision in `provisions` (id → `%{extent, start}`,
   ids in LAT grammar without the law prefix), from the law's CLML and its
@@ -37,7 +40,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
       |> Windsor.confine(law_name)
       |> whole_law(provisions, Keyword.get(opts, :all_rows, false))
 
-    Map.new(provisions, fn {id, provision} ->
+    provisions
+    |> fold_rows(opts, fn {id, provision} ->
       {base, version} = Ref.version(id)
 
       provision =
@@ -54,8 +58,37 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Fold do
 
       {id, Label.fold(base, provision, changes)}
     end)
+    |> Map.new()
     |> held_rows(Map.new(provisions, fn {id, p} -> {id, Map.get(p, :containers, []) -- [id]} end))
   end
+
+  # Each row folds on its own, so a heavy law's rows are folded in chunks
+  # across the cores, in order (Round 4 readiness, runs in hours, #219: the
+  # Water Industry Act 1991, 8,308 rows, alone set every cold pass's floor).
+  # `opts`: `:workers` (default: the cores from `@parallel_from` rows, else 1)
+  # and `:chunk` (default: the rows shared evenly).
+  defp fold_rows(provisions, opts, fold) do
+    rows = Enum.to_list(provisions)
+    workers = Keyword.get_lazy(opts, :workers, fn -> default_workers(length(rows)) end)
+
+    if workers > 1 do
+      chunk = Keyword.get(opts, :chunk, max(div(length(rows) + workers - 1, workers), 1))
+
+      rows
+      |> Enum.chunk_every(chunk)
+      |> Task.async_stream(&Enum.map(&1, fold),
+        max_concurrency: workers,
+        ordered: true,
+        timeout: :infinity
+      )
+      |> Enum.flat_map(fn {:ok, folded} -> folded end)
+    else
+      Enum.map(rows, fold)
+    end
+  end
+
+  defp default_workers(rows) when rows >= @parallel_from, do: System.schedulers_online()
+  defp default_workers(_rows), do: 1
 
   # a Part, Chapter or Title is prospective while every row it holds is
   # (Waste, Water and Climate: Label fold, Decision 4), and goes with its

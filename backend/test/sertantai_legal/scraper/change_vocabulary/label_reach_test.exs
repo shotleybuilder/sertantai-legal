@@ -75,6 +75,37 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.LabelReachTest do
     end
   end
 
+  # Round 4 readiness, runs in hours (#219): a row's ancestors worked out
+  # once per filter, not once per change
+  test "reacher/1 answers as reaches?/2 for every row, target and kind" do
+    kinds = [
+      fn t -> change(t, :provision, []) end,
+      fn t -> change(t, :provision, sources: %{level: nil}) end,
+      fn t -> change(t, :words, []) end,
+      fn t -> change(t, :words, claims: [{:feed, :earlier_amendment, true}]) end,
+      fn t -> change(t, :heading, claims: [{:feed, :earlier_amendment, true}]) end
+    ]
+
+    for id <- @ids do
+      reaches = Label.reacher(id)
+
+      for t <- @targets, kind <- kinds do
+        c = kind.(t)
+        assert reaches.(c) == Label.reaches?(c, id), "#{inspect(t)} #{c.resolved.level} on #{id}"
+      end
+    end
+  end
+
+  test "holds?/2: a Part written either way, other refs as written" do
+    assert Label.holds?(["pt.III.ch.2A", "pt.III"], "pt.3.ch.2A")
+    assert Label.holds?(["pt.3"], "pt.III")
+    refute Label.holds?(["pt.IV.ch.2A"], "pt.3.ch.2A")
+    refute Label.holds?(["pt.III"], "s.3")
+    assert Label.holds?(["ch.2"], "ch.2")
+    refute Label.holds?(["pt.XXI"], "pt.21")
+    assert Label.holds?(["pt.IIIA"], "pt.3A")
+  end
+
   test "a change on a provision holding it, a sibling and a longer number" do
     whole = change("s.33", :provision, [])
     assert Label.reaches?(whole, "s.33(2)(a)")

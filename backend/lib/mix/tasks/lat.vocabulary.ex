@@ -266,17 +266,25 @@ defmodule Mix.Tasks.Lat.Vocabulary do
   defp label_run([], _f, _opts), do: :ok
 
   defp label_run(laws, f, opts) do
-    {us, results} =
-      :timer.tc(fn ->
-        SertantaiLegal.Scraper.LawRunner.run(laws, f, fn _law, _result -> :ok end,
-          workers: opts[:workers]
-        )
-      end)
+    weights = change_counts()
+
+    # logged to data/reports/pipeline-runs.jsonl (#219)
+    {results, run} =
+      SertantaiLegal.Scraper.PipelineRun.Log.record(
+        [run: "labels stage", scope: opts[:family] || "all", laws: length(laws)],
+        fn ->
+          SertantaiLegal.Scraper.LawRunner.run(laws, f, fn _law, _result -> :ok end,
+            workers: opts[:workers],
+            # the heaviest laws first, as the build (#219)
+            weight: &Map.get(weights, &1, 0)
+          )
+        end
+      )
 
     failed = for {law, r} <- results, r != :ok, do: law
 
     Mix.shell().info(
-      "  #{length(laws)} labels in #{Float.round(us / 1_000_000, 1)} s; #{length(failed)} failed" <>
+      "  #{length(laws)} labels in #{run.wall_s} s; #{length(failed)} failed" <>
         if(failed != [], do: " (labels_failed events): #{Enum.join(failed, ", ")}", else: "")
     )
   end
@@ -339,16 +347,7 @@ defmodule Mix.Tasks.Lat.Vocabulary do
   defp built_line(other), do: "FAILED #{inspect(other)}"
 
   # each built law's stored change count, its build's weight
-  defp change_counts do
-    %{rows: rows} =
-      SertantaiLegal.Repo.query!(
-        "SELECT law_name, count(*) FROM provision_changes GROUP BY law_name",
-        [],
-        timeout: :infinity
-      )
-
-    Map.new(rows, fn [law, n] -> {law, n} end)
-  end
+  defp change_counts, do: SertantaiLegal.Scraper.ChangeVocabulary.Store.counts()
 
   defp show(opts) do
     law = opts[:law] || Mix.raise("--law is required")

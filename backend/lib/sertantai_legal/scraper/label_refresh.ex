@@ -39,12 +39,12 @@ defmodule SertantaiLegal.Scraper.LabelRefresh do
   the Merchant Shipping Act 1979's new labels). Any other law: its register
   and its timeline from it. `opts`: `parsed` — the parse's
   `%{rows, notes, effects}` (else the law is parsed from the store; the
-  register path only).
+  register path only); `rows` — a switched law's fold (`refold/2`).
   """
   @spec run(String.t(), keyword()) :: :ok | {:error, term()}
   def run(law_name, opts \\ []) do
     if LabelSwitch.switched?(law_name),
-      do: run_switched(law_name),
+      do: run_switched(law_name, opts),
       else: run_register(law_name, opts)
   rescue
     e -> fail(law_name, {:exception, Exception.message(e)})
@@ -52,9 +52,9 @@ defmodule SertantaiLegal.Scraper.LabelRefresh do
 
   # a switched family's law (CV-06): its merged changes, then its timeline
   # from them (`refold/1`)
-  defp run_switched(law_name) do
+  defp run_switched(law_name, opts) do
     Build.law(law_name)
-    refold(law_name)
+    refold(law_name, Keyword.take(opts, [:rows]))
   end
 
   @doc """
@@ -64,13 +64,20 @@ defmodule SertantaiLegal.Scraper.LabelRefresh do
   `labels_refreshed` event records the fold's version (`FoldVersion`), the
   output digest of the build it folded (`Store.digest/1`) and its other
   inputs (`FoldInputs`), so `LabelStaleness` sees labels behind any of them.
-  The known-limit rows keep their stored periods (`LabelSwitch`).
+  The known-limit rows keep their stored periods (`LabelSwitch`). `opts`:
+  `rows`, the law's fold (the switch's apply reads the disk cache its dry
+  run wrote, `FoldCache.rows/2`: #219).
   """
-  @spec refold(String.t()) :: :ok | {:error, term()}
-  def refold(law_name) do
+  @spec refold(String.t(), keyword()) :: :ok | {:error, term()}
+  def refold(law_name, opts \\ []) do
     digest = Store.digest(law_name)
 
-    with {:ok, periods} <- LabelSwitch.timeline(law_name, LabelSwitch.stored(law_name)),
+    with {:ok, periods} <-
+           LabelSwitch.timeline(
+             law_name,
+             LabelSwitch.stored(law_name),
+             Keyword.take(opts, [:rows])
+           ),
          {:ok, _} <- LabelTimeline.write(law_name, periods, code_version(true)) do
       # no register records: the old register isn't written for it
       record_success(law_name, %{

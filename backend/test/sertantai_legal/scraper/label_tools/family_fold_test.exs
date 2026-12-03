@@ -14,6 +14,24 @@ defmodule SertantaiLegal.Scraper.LabelTools.FamilyFoldTest do
     assert FamilyFold.rows(laws, fold: fold, workers: 4) == Enum.map(laws, &{&1, [&1]})
   end
 
+  # Round 4 readiness, runs in hours (#219): the heaviest laws start
+  # first, the results still in the laws' order
+  test "with a weight, the heaviest law starts first; results in the laws' order" do
+    me = self()
+    weights = %{"light" => 1, "heavy" => 100, "mid" => 10}
+
+    fold = fn law ->
+      send(me, {:started, law})
+      [law]
+    end
+
+    assert FamilyFold.rows(~w(light heavy mid), fold: fold, workers: 1, weight: &weights[&1]) ==
+             [{"light", ["light"]}, {"heavy", ["heavy"]}, {"mid", ["mid"]}]
+
+    started = for _ <- 1..3, do: receive(do: ({:started, l} -> l))
+    assert started == ["heavy", "mid", "light"]
+  end
+
   test "a law that can't be folded keeps its place as its error" do
     fold = fn
       "bad" -> {:error, :no_clml}

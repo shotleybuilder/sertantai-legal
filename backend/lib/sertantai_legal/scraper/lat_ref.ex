@@ -48,7 +48,7 @@ defmodule SertantaiLegal.Scraper.LatRef do
   """
   @spec ancestors(String.t()) :: [String.t()]
   def ancestors(section_id) do
-    case Regex.run(~r/\A(.+?)(\[[^\]]*\])\z/, section_id) do
+    case tagged(section_id) do
       [_, untagged, tag] ->
         levels = levels(undisambiguated(untagged))
         Enum.uniq([section_id | Enum.map(levels, &(&1 <> tag))] ++ levels)
@@ -58,14 +58,40 @@ defmodule SertantaiLegal.Scraper.LatRef do
     end
   end
 
+  # The fold asks this of every change on every row (Round 4 readiness,
+  # runs in hours, #219), so each regex runs only where it can match: a tag
+  # ends "]", a disambiguator a digit, and a bracket level is cut at its
+  # last parenthesis with no regex.
+  defp tagged(id) do
+    if String.ends_with?(id, "]"), do: Regex.run(~r/\A(.+?)(\[[^\]]*\])\z/, id)
+  end
+
+  # "s.1(2)(a)" → ["s.1(2)(a)", "s.1(2)", "s.1"]: a level is the id before
+  # its last "(", when the id ends ")" with no other parenthesis after it
   defp levels(id) do
-    case Regex.run(~r/\A(.+)\([^()]*\)\z/, id) do
-      [_, parent] -> [id | levels(parent)]
+    case parent(id) do
       nil -> [id]
+      parent -> [id | levels(parent)]
     end
   end
 
-  defp undisambiguated(id), do: String.replace(id, ~r/(?<=[)0-9A-Za-z])n\d+\z/, "")
+  defp parent(id) do
+    with true <- String.ends_with?(id, ")"),
+         inner = binary_part(id, 0, byte_size(id) - 1),
+         [_ | _] = parens <- :binary.matches(inner, ["(", ")"]),
+         {at, 1} when at > 0 <- List.last(parens),
+         "(" <- binary_part(inner, at, 1) do
+      binary_part(inner, 0, at)
+    else
+      _ -> nil
+    end
+  end
+
+  defp undisambiguated(id) do
+    if String.ends_with?(id, ~w(0 1 2 3 4 5 6 7 8 9)),
+      do: String.replace(id, ~r/(?<=[)0-9A-Za-z])n\d+\z/, ""),
+      else: id
+  end
 
   @doc "A section_id's ref: no law, no extent suffix, no disambiguator (\"UK_x:s.33(2)(a)n1\" → \"s.33(2)(a)\")."
   @spec bare(String.t()) :: String.t()

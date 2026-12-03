@@ -14,8 +14,10 @@ defmodule Mix.Tasks.Lat.LabelChecked do
   """
   use Mix.Task
 
-  alias SertantaiLegal.Scraper.ChangeVocabulary.{Checked, LabelPeriods, LabelSource}
+  alias SertantaiLegal.Scraper.ChangeVocabulary.{Checked, LabelPeriods, Store}
   alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
+  alias SertantaiLegal.Scraper.LabelTools.FamilyFold
+  alias SertantaiLegal.Scraper.PipelineRun.Log
 
   @shortdoc "The switch-over's checked rows against the current labels (read-only)"
   @fixture "test/fixtures/change_vocabulary/switch_checked.json"
@@ -33,13 +35,7 @@ defmodule Mix.Tasks.Lat.LabelChecked do
 
     rows = @fixture |> File.read!() |> Jason.decode!() |> Map.fetch!("rows")
 
-    current =
-      for law <- rows |> Enum.map(& &1["law"]) |> Enum.uniq(),
-          rs = LabelSource.rows(law),
-          is_list(rs),
-          r <- rs,
-          into: %{},
-          do: {"#{law}|#{r.sid}", LabelPeriods.periods(law, r.sid, r.periods, r.reaching)}
+    current = current(rows |> Enum.map(& &1["law"]) |> Enum.uniq())
 
     results = Checked.compare(rows, current)
     counts = Enum.frequencies_by(results, &elem(&1, 0))
@@ -58,6 +54,24 @@ defmodule Mix.Tasks.Lat.LabelChecked do
 
     failing = counts |> Map.drop([:match, :known, :upstream]) |> Map.values() |> Enum.sum()
     Step.new("Checked rows", pass?, failing, owner: @owner)
+  end
+
+  # the rows' laws folded several at once, the heaviest first, each through
+  # the disk cache the family's other label tools share (`FamilyFold`;
+  # Round 4 readiness, runs in hours, #219); logged to pipeline-runs.jsonl
+  defp current(laws) do
+    weights = Store.counts()
+
+    {folds, _run} =
+      Log.record([run: "label_checked", scope: "checked rows", laws: length(laws)], fn ->
+        FamilyFold.rows(laws, weight: &Map.get(weights, &1, 0))
+      end)
+
+    for {law, rs} <- folds,
+        is_list(rs),
+        r <- rs,
+        into: %{},
+        do: {"#{law}|#{r.sid}", LabelPeriods.periods(law, r.sid, r.periods, r.reaching)}
   end
 
   defp accept(ids, current, why) do

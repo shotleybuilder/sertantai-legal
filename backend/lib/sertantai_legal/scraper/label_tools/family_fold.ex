@@ -13,15 +13,21 @@ defmodule SertantaiLegal.Scraper.LabelTools.FamilyFold do
 
   @doc """
   `[{law, rows | {:error, why}}]` in `laws`' order. `opts`: `cache: false`
-  (fold afresh, write nothing); `:workers`; `:fold` (law → result) in place
-  of `FoldCache.rows/2`.
+  (fold afresh, write nothing); `:workers`; `:weight` (law → number, the
+  heaviest started first: `LawRunner.run/4`, #219); `:fold` (law → result)
+  in place of `FoldCache.rows/2`.
   """
   @spec rows([String.t()], keyword()) :: [{String.t(), [map()] | {:error, term()}}]
   def rows(laws, opts \\ []) do
     fold = Keyword.get(opts, :fold, &FoldCache.rows(&1, cache: Keyword.get(opts, :cache, true)))
 
     results =
-      LawRunner.run(laws, &ship(fold.(&1)), fn _, _ -> :ok end, Keyword.take(opts, [:workers]))
+      LawRunner.run(
+        laws,
+        &ship(fold.(&1)),
+        fn _, _ -> :ok end,
+        Keyword.take(opts, [:workers, :weight])
+      )
 
     case for(
            {law, {:error, {kind, _, why}}} <- results,

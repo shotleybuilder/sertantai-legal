@@ -33,6 +33,29 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.RoundsTest do
     refute Rounds.switched?("Waste, Water and Climate", ["WASTE"])
   end
 
+  # Round 4, the final round (Jason 2026-12-02): the second QQ round's 37
+  # families less Waste, Water and Climate's six
+  test "Round 4 is its 31 families, each a register family, none in an earlier round" do
+    alias SertantaiLegal.Scraper.Models
+
+    fams = Rounds.families("Round 4")
+    assert length(fams) == 31
+    assert length(Enum.uniq(fams)) == 31
+
+    register =
+      (Models.ehs_family() ++ Models.hr_family())
+      |> Enum.map(&String.replace(&1, ~r/^[^[:alnum:]]+/u, ""))
+
+    assert fams -- register == []
+
+    earlier = Enum.flat_map(Rounds.names() -- ["Round 4"], &Rounds.families/1)
+    assert Enum.filter(fams, &(&1 in earlier)) == []
+
+    assert "TOWN & COUNTRY PLANNING" in fams and "HR: Working Time" in fams
+    refute "WATER & WASTEWATER" in fams
+    refute "ENVIRONMENTAL PROTECTION" in fams
+  end
+
   test "a plain family is no round" do
     assert Rounds.families("ENVIRONMENTAL PROTECTION") == nil
     refute Rounds.round?("OH&S")
