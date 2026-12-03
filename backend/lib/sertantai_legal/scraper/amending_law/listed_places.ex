@@ -21,13 +21,17 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
   @below "provisions listed below"
 
   # (never inside a caption: "(which provide for the provisions mentioned in
-  # paragraph (a) to be piloted …)", 2011 c.20 s.47(b))
-  @caption ~r/\((?:[^()]|\([^()]*\))*\s(?:[^()]|\([^()]*\))*\)/u
+  # paragraph (a) to be piloted …)", 2011 c.20 s.47(b)). A bracket holding a
+  # space outside its inner brackets: the first such space ends the first
+  # run, and both runs are possessive, so a long unclosed bracket fails in
+  # linear time (the form before 2026-12-03 backtracked past PCRE's match
+  # limit, Round 4: Making laws)
+  @caption ~r/\((?:[^()\s]|\([^()]*\))*+\s(?:[^()]|\([^()]*\))*+\)/u
 
   @doc "`words` of the provision `id` in `doc` with the list they point to read in; else as they are."
   @spec expand(Doc.t(), String.t(), String.t()) :: String.t()
   def expand(doc, id, words) do
-    bare = String.replace(words, @caption, "")
+    bare = uncaptioned(words)
 
     cond do
       match = Regex.run(@in_sub, bare) -> sub_list(doc, id, words, match)
@@ -54,6 +58,10 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.ListedPlaces do
       _ -> words
     end
   end
+
+  @doc "`words` without their captions (bracketed words holding a space)."
+  @spec uncaptioned(String.t()) :: String.t()
+  def uncaptioned(words), do: String.replace(words, @caption, "")
 
   @doc "Whether `words` (as `expand/3` gives them) point to a list read in."
   @spec listed?(String.t()) :: boolean()
