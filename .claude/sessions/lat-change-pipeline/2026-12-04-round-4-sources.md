@@ -10,6 +10,27 @@ bugs:
     fix: "clear once after round 4's last code change, in the Merge-to-Switch-over session (Decision 2, Jason 2026-12-04)"
     step: Switch-over
     status: open
+  - pattern: "A held copy with no newer validity date counted fresh only 30 days from its fetch, so the gate flipped by the calendar"
+    category: sources-thirty-day-clock
+    module: Sources.stale?/2
+    affected: 12 documents (Waste, Water and Climate)
+    fix: "no clock since #201; held by sources_test 'no clock' (confirmed Round 4: Sources)"
+    step: Sources
+    status: fixed
+  - pattern: "The store holds a document legislation.gov.uk served for another path under the path asked (Welsh SI 2005/423 under uksi/)"
+    category: held-under-another-path
+    module: Sources.document_status/3
+    affected: 88 laws store-wide, 0 in Round 4's needs
+    fix: "the gate reads the document's own type (Order.HeldAs): :other_instrument, never held, not a failure (7b480481)"
+    step: Sources
+    status: fixed
+  - pattern: "An amending law's Schedules were needed only on the feed's backlog, so Schedule-made changes were never read from its text"
+    category: schedules-only-on-backlog
+    module: Sources.needs/2
+    affected: 396 amending laws (Waste, Water and Climate)
+    fix: "Schedules needed wherever a change is made by one; held by sources_test (confirmed Round 4: Sources)"
+    step: Sources
+    status: fixed
 opened: '2026-12-04'
 plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04; that file now holds the stamp-reach plan (same plan-mode file), so this doc's todos and pass rule are the record
 family: Round 4
@@ -27,8 +48,8 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 ## Todo
 
 - ✅ Measure: session doc; meta row opened; baseline gate on QQ's 199 laws via `--laws` before any fix (`round-4-0.txt`); extended golden baseline; `mix lat.stale` for the 111 inherited builds
-- ⬜ Find: each parked bug sized against the baseline (store-path mismatches, 2010 c.4 and SI 2019/473 reach, the NI orders upstream, the consolidation repeal)
-- ⬜ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
+- ✅ Find: each parked bug sized against the baseline (store-path mismatches, 2010 c.4 and SI 2019/473 reach, the NI orders upstream, the consolidation repeal)
+- ✅ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
 - ⬜ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
 - ⬜ Rebuild then fetch, further rounds (Jason's go each fetch): until 0 failures; register differences dry run → Jason → restore point → re-scrape; rebuild laws whose feed moved
 - ⬜ Settle (Jason's go): restore point; rebuild the 111 inherited stale builds; `lat.stale` re-checked; known limits (rows 4, 5, 7, 8, 9 as decided) into RULES
@@ -115,6 +136,30 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
   - builds, folds and readings are unchanged (Decision 2: Switch-over's);
   - parses stale fell from 1,442 to 361.
 - **The baseline gate holds** (`round-4-0.txt`). The step goes on from todo 2 (Find), and Decision 1 is still to build (todo 3).
+
+## Find (todo 2): the 9 parked bugs against QQ's round
+
+- **Method:** QQ's 3,904 needs, from the gate's own `Sources.needs`. Each bug's laws are checked against them, and against the baseline's failures.
+- **The store-wide scan for bug 2** (read-only, 7,954 instrument files): 88 laws are held under another instrument's path, mostly Welsh SIs held as `uksi` and some Northern Ireland orders.
+
+| # | Bug | In QQ's round | Plan |
+|---|---|---|---|
+| 1 | 30-day freshness clock | none: no clock since #201 (`sources.ex:192`) | confirm fixed (todo 3) |
+| 2 | held under another path | 88 laws store-wide; **0** of QQ's needs | fix: the gate refuses a held copy of the wrong type (todo 3) |
+| 3 | 19 amending laws missing parts (Waste, Water and Climate) | none of the named laws in QQ's needs; any QQ gap shows as a gate failure | closed by the fetch rounds |
+| 4 | a repeal by a later consolidation not held | not in QQ's needs | known limit (Settle) |
+| 5 | repealing schedules held only as PDF | among the gate's absent needs (backlog 94, dates 199, amending 1), each needing a reason | known limit (Settle) |
+| 6 | Schedules needed only on the backlog | none: the gate now needs amending `:schedules` | confirm fixed (todo 3) |
+| 7 | 2010 c.4's Schedules not held | not in QQ's needs | known limit (Settle) |
+| 8 | SI 2019/473's Schedules | not in QQ's needs | known limit (Settle) |
+| 9 | Northern Ireland orders whose commencing orders aren't held | 2 of the 7 (NISI 1999/662, 2006/3336) needed as amending laws; 1999/662's introduction not fetched | the fetch takes the introduction; the gap stays a known limit (Settle) |
+
+## Fix (todo 3)
+
+- **Decision 1 built** (f14d4aa4): `Rounds.register/1` names QQ's organisation for Round 4, and `PatternSource.family_filter/3` adds its laws as `$2`. `family_laws("Round 4")` is now 199 (pass item 1), and `rounds_test` holds it.
+- **Bug 2 fixed** (7b480481): a held copy whose own type is another instrument's is `:other_instrument`, counted beside absent, never held and never a failure.
+- **Rows 1 and 6 confirmed fixed** by their tests (`sources_test` "no clock"; Schedules where a change is made by one).
+- No stamp moved (`lat.stamps --reach` compared).
 
 ## Parking list
 
