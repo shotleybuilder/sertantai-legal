@@ -50,7 +50,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - ✅ Measure: session doc; meta row opened; baseline gate on QQ's 199 laws via `--laws` before any fix (`round-4-0.txt`); extended golden baseline; `mix lat.stale` for the 111 inherited builds
 - ✅ Find: each parked bug sized against the baseline (store-path mismatches, 2010 c.4 and SI 2019/473 reach, the NI orders upstream, the consolidation repeal)
 - ✅ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
-- ⬜ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
+- ✅ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
 - ⬜ Rebuild then fetch, further rounds (Jason's go each fetch): until 0 failures; register differences dry run → Jason → restore point → re-scrape; rebuild laws whose feed moved
 - ⬜ Settle (Jason's go): restore point; rebuild the 111 inherited stale builds; `lat.stale` re-checked; known limits (rows 4, 5, 7, 8, 9 as decided) into RULES
 - ⬜ Check: two gate runs identical; targeted tests and `mix test`; Credo, format, codegen; extended golden; step close (Jason's go), which is also the Sources sweep
@@ -160,6 +160,17 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - **Bug 2 fixed** (7b480481): a held copy whose own type is another instrument's is `:other_instrument`, counted beside absent, never held and never a failure.
 - **Rows 1 and 6 confirmed fixed** by their tests (`sources_test` "no clock"; Schedules where a change is made by one).
 - No stamp moved (`lat.stamps --reach` compared).
+
+## Rebuild then fetch, round 1 (todo 4)
+
+| Run | Machine time | Result |
+|---|---|---|
+| Gate + `--fetch` (`round-4-fetch-1.txt`) | 1 h 59 min | 3,904 needs; 1,560 failures; fetched 1,523, failed 37 (32 legislation.gov.uk 500s, 4 502s, one `:no_title` order for 2006 c.91) |
+| Restore point `2026-12-04-sources-round-4-build` | 17 s | provision_changes 394,950; provision_change_claims 3,269,914; lat_events 119,599 |
+| Build, QQ's 199 laws (`round-4-build-1.txt`) | 4 min 45 s (4 workers, MemoryMax 14G) | 199 built, 0 failed |
+| Full-needs gate (`round-4-1.txt`) | 9 min 36 s | FAIL: needs 7,220 (was 3,904), failures 2,160 |
+
+The needs grew because the build read the newly held feeds and amending laws, which name more amending laws, introductions, dates and backlog. Failures by category: amending 815 (767 not fetched, 48 stale), introduction 603, dates 340, backlog 333, royal assent 54, enabling parent 15. Own laws and feeds are all held. The next fetch round is todo 5 (Jason's go).
 
 ## Parking list
 
