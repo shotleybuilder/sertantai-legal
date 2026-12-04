@@ -9,7 +9,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.MarkupPatterns.Version do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries: ~w(lib/sertantai_legal/scraper/change_vocabulary/markup_patterns/law_read.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/defined_terms.ex
       lib/sertantai_legal/scraper/amending_law/doc.ex
