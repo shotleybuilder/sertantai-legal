@@ -42,4 +42,10 @@ defmodule SertantaiLegal.Architecture.StampReachTest do
     assert {CV.Fold, :map_rows, 3} in r
     assert {CV.Label, :reaches?, 2} in r
   end
+
+  test "the order read path never expands listed places (the caption regex, Making laws)" do
+    refute {SertantaiLegal.Scraper.AmendingLaw.ListedPlaces, :expand, 3} in reached(
+             SertantaiLegal.Scraper.Commencement.ReadVersion.Orders
+           )
+  end
 end
