@@ -48,9 +48,15 @@ As the second round, with the retrospective's changes:
 
 Jason (2026-12-03): "qq-first is the scope of round 4". Every step of round 4 runs on the laws of the 31 families that are in QQ's register: 244 live UK laws (`mix lat.making_laws --org`). The families' other live UK laws, about 6,380 of 6,620, are not decided, fetched or parsed in round 4. They wait until after round 4, as their own piece of work, to be planned then. The step close's "stale laws" count still includes them, so a later step reads its close against this scope.
 
+## Paused for groundwork (Jason, 2026-12-04)
+
+Round 4: Sources is suspended after its measure. The round 4 rule (groundwork after the round, never between steps) is broken on purpose: pipeline stamps hash whole files, so a one-form fix stales every law the stamp covers. Two output-identical edits (#219 and Making laws' caption regex) left 1,250 switched builds stale.
+- A new session first makes stamp reach by function.
+- The switched families' staleness is cleared once, at Switch-over (Sources Decision 2).
+
 ## Step status
 
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
 |---|---|---|---|---|---|---|---|---|---|
 | Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | 2026-12-04 | 1 | 80 min (re-stamp 21, Welsh merge 12, round runs 11, golden 8, fetch 7, apply 6, text diff 5, rest 10) | yes on QQ's 244 laws (Decision 4); close FAIL on inherited gates only | 8 closed / 0 parked | code review ~1 call (Fable) | 8 code, 7 docs |
-| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | | | | | | | |
+| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | suspended 2026-12-04 | | gate 5 min, stale 0.5 min | | | | |

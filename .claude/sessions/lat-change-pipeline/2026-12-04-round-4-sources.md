@@ -1,13 +1,23 @@
 ---
 session: 'Round 4: Sources'
-status: active
+status: suspended
+suspended: '2026-12-04'
+suspend_reason: "Jason 2026-12-04: foundations first: a session for stamp reach by function, not by file, before round 4 goes on"
+bugs:
+  - pattern: "Switched families' builds, readings and labels stale on code changes proven output-identical (#219 store/fold; the Making laws caption regex), plus 111 builds the pre-round fetch staled: 1,250 builds, 1,080 fold stamps, commencement readings on 1,228 laws, amending readings on 853"
+    category: switched-families-stale-on-code
+    module: "none (a re-read and rebuild: lat.commencement/lat.amending --stale, lat.vocabulary --build --stale)"
+    affected: 1250 builds
+    fix: "clear once after round 4's last code change, in the Merge-to-Switch-over session (Decision 2, Jason 2026-12-04)"
+    step: Switch-over
+    status: open
 opened: '2026-12-04'
 plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04
 family: Round 4
 step: Sources
 ---
 
-# Session: Round 4: Sources (ACTIVE)
+# Session: Round 4: Sources (SUSPENDED)
 
 ## Problem
 
@@ -64,7 +74,45 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
   - (b) a `--laws` list on each task (`lat.step_close` has none).
 - **Chosen (a):** in the plan Jason approved, 2026-12-04.
 
+## Measure (todo 1)
+
+- **Baseline gate on QQ's 199 laws** (`--laws`, 5 min 6 s; `data/reports/sources/round-4-0.txt`):
+  - 3,904 needs and 1,560 failing: amending 551, introduction 453, dates 338, backlog 183, own 11 stale, feed 11, royal assent 13;
+  - 88 register differences.
+  - The round is not built yet, so the build adds needs.
+- **`lat.stale --strict --switched`** (34 s; `round-4-stale-0.txt`) is wider than the 111 the plan carried:
+  - all 1,250 builds are stale on `code_version`;
+  - commencement readings are stale on 1,228 laws, and amending readings on 853 (2,360 amending laws);
+  - fold stamps are stale on all 1,080 switched laws;
+  - extent rules are stale on 103 laws: the 111 the fetch made;
+  - parser stamps are stale on 1,442 laws (parked for after round 4), and old-path labels on 362 (Switch-over).
+- **Cause, from git:**
+  - fff25b98 (runs in hours, #219) edited `store.ex`, `fold.ex` and `label.ex`. Its session proved the outputs identical and left the stamps "to round 4's rebuilds (Jason)", about 11 min plus the labels stage.
+  - e1d0a63e (Making laws Decision 2, the caption regex, proven behaviour-identical) edited `amending_law/listed_places.ex`. That file is in the Amending-law `ReaderVersion` and the Commencement order `ReadVersion`, so every amending and order reading is stale.
+
+## Decision 2: the stale builds beyond the 111
+
+- **Question:** the switched families' builds and labels are stale on code changes proven behaviour-identical (#219, Making laws' caption regex), not only on the 111 the fetch made. Does this step clear them all?
+- **Aim:** `binds-on-date`. The labels are right today, but `lat.stale --strict` is not 0 and every step close counts it.
+- **Options:**
+  - (a) Clear them all in Settle, in one batch under one restore point:
+    - re-read the stale order and amending readings (`--stale` modes);
+    - `lat.vocabulary --build --stale` with its labels stage;
+    - digests before and after, expecting 0 rows moved.
+    - Machine time is about 30–60 min (estimated). This widens pass item 6, so it needs a new plan.
+  - (b) As planned: the round build and the 111 only. The code-made staleness waits for round 4's Commencement and Amending-law readers and Merge to Switch-over, which re-read and rebuild anyway. `lat.stale` stays non-zero until then.
+- **Recommendation: (a).** #219 named the next rebuilding step, which is this one. It is one heavy batch, not a run per step, and every later step's close then starts from 0 code-stale.
+- **Jason (2026-12-04), after asking whether #218 had landed properly:**
+  - #218 works as built: doc, type and comment edits no longer stale.
+  - But reach is by file, so a real logic edit stales everything its stamp covers, even when the output comes out identical.
+  - The step close counts only the family's laws (QQ's 199 after Decision 1), and the switched families only at Switch-over. So clearing now would be undone by the next reader fix.
+  - **Chosen:** hand the switched families' staleness, the 111 included, to Switch-over, cleared once after the round's last code change (bug above).
+  - Pass item 6 now reads: "the switched families' stale counts are recorded with their causes and handed to Switch-over".
+- **Then (Jason):** suspend this step. Breaking the round 4 rule on groundwork, a new session first makes stamp reach **by function, not by file**, so that a one-form fix no longer stales every law ("we've hardly started round 4 and need the foundations right"). Sources resumes after it, from todo 2 (Find); the baseline gate holds. Decision 1 is not yet built.
+
 ## Parking list
+
+- Devkit (before round 4 goes on, Jason 2026-12-04): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
 
 ## Agent use
 
