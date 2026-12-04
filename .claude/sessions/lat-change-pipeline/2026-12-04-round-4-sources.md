@@ -265,7 +265,7 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - 76 re-read; 4 hit legislation.gov.uk 502s (asc 2023/3, asp 2003/2, SI 2006/3368, SI 2014/1643).
 - **56 of the 76 now match the feed.** The re-scrape clears them.
 - **20 still differ:**
-  - 11 are capped at one page of 1,000 effects (`register-stats-capped-at-1000`, as in `explained.json`): the Road Traffic Act 1988, EPA 1990 c.8 and c.16, 1991 c.22, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078 and SI 2010/2214.
+  - 11 are capped at one page of 1,000 effects (`register-stats-capped-at-1000`, as in `explained.json`): the Road Traffic Act 1988, the Town and Country Planning Act 1990, the Food Safety Act 1990, the New Roads and Street Works Act 1991, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078 and SI 2010/2214.
   - 6 read more than our stored feed held, so legislation.gov.uk has moved. The dry run rewrote those feeds, and the next gate recounts them.
   - 3 read fewer, below the cap (the Wildlife and Countryside Act 1981, the Energy Act 2004, the Building Safety Act 2022), and their cause is to be found.
 - **Live status moves (5):**
