@@ -52,7 +52,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - ✅ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
 - ✅ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
 - ✅ Fix, test first (plan 2): the 2002 rule and `:sample` in `Sources` (f3892c72); RULES `feed-trusted-from-2002` and WORKFLOW
-- ⬜ Measure (plan 2): the gate with no fetch under the rule, by category and year
+- ✅ Measure (plan 2): the gate with no fetch under the rule, by category and year
 - ⬜ Rebuild then fetch, round 2 and later (Jason's go each fetch): fetch; restore point `sources-round-4-build-2`; build the 199; gate; until 0 failures or the stop; then the register differences dry run → Jason → restore point → re-scrape
 - ⬜ Settle, Check and close: the 111 stale builds; known limits for rows 4, 5, 7, 8 and 9 (Jason); two identical gates; `mix test`, Credo, format, codegen; extended golden; step close (Jason's go); meta row; session close; push on Jason's go
 
@@ -203,6 +203,22 @@ The needs grew because the build read the newly held feeds and amending laws, wh
 **Recommendation: A.**
 
 **Decided: A** (Jason 2026-12-04). Plan 2 replaces todos 5–8 and pass item 2. Built as f3892c72; the rule is in RULES (`feed-trusted-from-2002`). The reader work on the sample is on the parking list.
+
+## Measure under the 2002 rule (plan 2)
+
+The gate run (`round-4-2.txt`) took 7 min 58 s and still FAILs: needs 4,713 (was 7,220), failures 1,138 (was 2,160).
+
+| Category | From 2002 | Before 2002 |
+|---|---|---|
+| amending (bodies, Schedules, Acts' feeds) | 150 | 87 |
+| introduction | 68 | 69 |
+| enabling parent | 0 | 9 |
+| dates | 305 | 35 |
+| backlog | 179 | 154 |
+| Royal Assent | 53 | 1 |
+| sample | 28 | — |
+
+From 2002, 150 amending and 68 introductions remain, from laws with a change in a feed gap. The sample is 201 documents across the families, 173 of them already held.
 
 ## Parking list
 
