@@ -172,6 +172,36 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 
 The needs grew because the build read the newly held feeds and amending laws, which name more amending laws, introductions, dates and backlog. Failures by category: amending 815 (767 not fetched, 48 stale), introduction 603, dates 340, backlog 333, royal assent 54, enabling parent 15. Own laws and feeds are all held. The next fetch round is todo 5 (Jason's go).
 
+## Decision 3: trust the feed for laws made from 2002
+
+**The question.** After fetch round 1 the needs grew from 3,904 to 7,220 and 2,160 still fail. Jason (2026-12-04): we trust the feed for laws from 2002, so we need not fetch every text for them. Fetch a representative sample of their texts per family to improve the readers, and fetch every text needed for laws before 2002.
+
+**The aim it bears on:** the time machine (AIMS). A label must say when a provision bound and where. Fewer documents mean a round in hours.
+
+**The gate's 2,160 failures by the document's year** (`round-4-1.txt`; every one is needed for one of QQ's 199 laws, so the growth is not a cascade):
+
+| Category | What the text adds over the feed | From 2002 | Before 2002 |
+|---|---|---|---|
+| Amending laws' bodies | territory: their extent and application clauses | 728 | 87 |
+| Introductions | territory: an SI's enabling powers | 534 | 69 |
+| Enabling parents | territory: the parent Act's extent | 3 | 12 |
+| Dates | a date the feed leaves out (gap A) | 305 | 35 |
+| Backlog | a change the feed leaves out (gap B) | 179 | 154 |
+| Royal assent | an Act's start date | 54, not split by year | |
+
+**The options.**
+- **A. Cut only the territory documents from 2002 to a sample (recommended).** Of the 2,160, 1,265 go: the bodies, introductions and enabling parents for amending laws from 2002. Instead, a seeded sample per family is fetched for the readers. About 895 remain: every pre-2002 document, plus the dates, backlog and Royal Assent needs of every year. Territory for a change by a post-2002 law then comes from the feed and the markup, with a derived tier. The dates and backlog needs stay because they fill gaps that the feed itself leaves.
+- **B. Trust the feed wholly from 2002.** This also cuts 305 dates and 179 backlog needs, leaving about 410. The cost: those changes go undated or unknown in their labels, which breaks the time-machine aim for those provisions.
+- **C. No change.** Fetch rounds until 0 failures, at about 2¾ h a round, with the count still growing.
+
+**What changes under A or B:**
+- RULES `source-authority`;
+- `Sources.needs/2`, cut by the amending law's year;
+- the pass rule's held-needs item, which needs a new plan to be approved;
+- the reader sample, which goes to the parking list for after the round (Round 4 rule: groundwork waits).
+
+**Recommendation: A.**
+
 ## Parking list
 
 - ✅ Done 2026-12-04 (`2026-12-04-stamp-reach-by-function.md`): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
