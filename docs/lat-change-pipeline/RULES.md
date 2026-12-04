@@ -1155,6 +1155,12 @@ A value no source claims is a gap. It is published by cause, and never counted a
 - **Example:** `commenced_by` for an EU amender.
 - **Serves:** `unknown-over-guess` · **Code:** the check tools and quality statements (the `evidence-check` skill prompt) · **Test:** none in code · **Origin:** Jason 2026-10-29, `cv-s08-evidence`
 
+### `a-law-legislation-gov-uk-does-not-have-is-absent`
+Where a note cites an Act that legislation.gov.uk does not have, and its body is a stored 404, the Act's order list is absent with a reason, never a failure. The change stays credited to the law the note names, as the note states it.
+- **Example:** the Road Traffic Act 1988's note on s.91 ("Words in s. 91 substituted (27.2.2007)", commentary c19274941) cites the Road Safety Act 2006 as "2006 c.91". Its 113 other citations of that Act give c.49, the right chapter, and there is no 2006 c.91.
+- **Below the triage size:** it is one law, and the error is legislation.gov.uk's own (`rabbit-hole triage`).
+- **Serves:** `coverage-from-lgu`, `unknown-over-guess` · **Code:** `Sources.order_list_status/2`, `Sources.Held.status/2` · **Test:** `sources_test` "an Act legislation.gov.uk doesn't have has no order list (absent)" · **Origin:** Jason 2026-12-04, Round 4: Sources (known limit)
+
 ### `known-limits-keep-the-old-label`
 The named missing-repeal rows and the named date gaps keep the old register's label. Every other OH&S row, including the 47 known checked rows, takes the new one.
 - **Example:** Factories Act 1961 s.8 keeps "repealed" (by the PDF-only SI 1977/746).
