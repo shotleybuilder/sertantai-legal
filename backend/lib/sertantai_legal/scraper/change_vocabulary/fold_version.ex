@@ -18,7 +18,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.FoldVersion do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries:
+      ~w(lib/sertantai_legal/scraper/change_vocabulary/label_switch.ex lib/sertantai_legal/scraper/change_vocabulary/fold.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/change_vocabulary/fold.ex
       lib/sertantai_legal/scraper/change_vocabulary/label.ex

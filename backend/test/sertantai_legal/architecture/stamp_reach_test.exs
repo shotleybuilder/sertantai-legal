@@ -36,4 +36,10 @@ defmodule SertantaiLegal.Architecture.StampReachTest do
     refute {CV.Store, :counts, 0} in r
     assert {CV.Store, :write, 4} in r
   end
+
+  test "the fold's stamp holds what the timeline path runs (#219's fold edits)" do
+    r = reached(CV.FoldVersion)
+    assert {CV.Fold, :map_rows, 3} in r
+    assert {CV.Label, :reaches?, 2} in r
+  end
 end
