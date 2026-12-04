@@ -73,5 +73,6 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion.Document do
 
   use SertantaiLegal.Scraper.SourceVersion,
     patterns: @patterns,
-    hash: :code
+    hash: :reach,
+    entries: ~w(lib/sertantai_legal/scraper/amending_law/extent/reader.ex)
 end
