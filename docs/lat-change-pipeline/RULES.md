@@ -757,6 +757,17 @@ The disagreement is still reported, whichever side wins (`disagreements-reported
 - **Example:** asp 2002/3 s.29C by asp 2005/3 s.21(1): "for section 29 there is substituted" ss.29-29E. The feed's "inserted" (a new number) is right; the law's text reads the whole quote as substituted. The round's moves against the stored values (2026-11-29, in memory): operation 249, level 141, date 143 (with 41 commencing laws), territory 1.
 - **Serves:** `binds-on-date`, `fix-where-owned` · **Code:** `Evidence` (`@overrides`, `@bound`, `rules/1`, `override/5`), `LegislationGovUkErrors`, `Store.Inputs` (`:legislation_gov_uk_errors`) · **Test:** `evidence_test` "legislation.gov.uk first where it differs", `legislation_gov_uk_errors_test` · **Origin:** Jason 2026-11-29, Waste, Water and Climate: Evidence, Decisions 1-3 (#203, #202, #200)
 
+### `feed-trusted-from-2002`
+legislation.gov.uk's feed is trusted for the changes made by amending laws from 2002. Sources does not fetch such a law's text where none of its changes falls in a feed gap: not its body, its Schedules, its introduction or its enabling parents.
+- **A law that still needs its text:** one with a change the feed leaves undated (gap A) or doesn't record (gap B). Its body dates an SI, and its text holds gap B's instruction.
+- **Every year:** an amending Act's own feed (its dates), the commencing orders, the backlog and the Royal Assent needs, and every document needed for a law before 2002.
+- **What it costs:**
+  - The territory of a change by a feed-trusted law comes from the feed's effect extent (`extent-feed-first-where-it-speaks`) and the markup, with a derived tier. The amending law's application clause and extent ceiling are lost where its text is not held.
+  - The Amending-law reader reads only the texts held. The 2,284 amending laws already held in Round 4 are still read.
+- **The readers' sample:** instead of those texts, each family's seeded sample of up to 5 feed-trusted amending laws is held, held ones first (`:sample`, seed 2002). It is for improving the reading of the full text.
+- **Example:** Round 4 (QQ's 199 laws), after fetch round 1. There were 2,160 failures. 1,749 were documents from 2002, and 1,166 of those were bodies, Schedules, introductions and parents.
+- **Serves:** `coverage-from-lgu`, `binds-on-date` · **Code:** `Sources.feed_trusted?/2`, `Sources.trusted/1`, `Sources.needs/2`, `Sources.sample/3`, `Sources.sample_needs/2`; `mix lat.sources` (`sample/1`) · **Test:** `sources_test` "feed-trusted from 2002 (Decision 3)" · **Origin:** Jason 2026-12-04, Round 4: Sources, Decision 3 ("We have the Feed step. And we trust it for the data we need for post 2002 laws")
+
 ### `disagreements-reported-not-reconciled`
 A primary and a derived claim that disagree are both kept, and the disagreement is reported as a conflict. It is reported whichever side wins (since 2026-11-29 legislation.gov.uk wins some, `legislation-gov-uk-over-the-law-where-they-differ`). Only like-for-like claims are compared:
 - a substitution the markup shows as an insertion is no conflict (the markup only: the feed's "inserted" against the law's "substituted" is a quote's new number, and is reported);
@@ -867,6 +878,7 @@ A step's rebuild can need sources the Sources step never needed: a note newly re
 - **Example:** the Fire and OH&S Markup reader's close failed Sources on 9 documents: SI 1992/1728 for the Offshore Safety Act 1992, needed once a newly read note named it; 3 stale backlog schedules; and the Feed reader's 3 not fetched. The Commencement reader opens with the fetch.
 - **By evidence:** for Waste, Water and Climate the blanket wording (every body, Schedules, introduction and feed) gave 1,515 documents to fetch, 1,145 of them introductions and 249 of 270 Schedules with no change made by one; by evidence, 122. Of the family's 1,163 amending laws, 790 touch one family law.
 - **Serves:** `coverage-from-lgu` · **Code:** `mix lat.sources --fetch`; `Sources.needs/2` (`:amending`, `change_facts/1` `schedule_made`), `Sources.gate_step/2`; `Gate.Step` `kind: :fetch`, `Gate.StepBugs`; `mix lat.step_close` (the Sources gate) · **Test:** the sources gate; `sources_test` (needs, gate step), `step_test`, `step_bugs_test` · **Origin:** Jason 2026-11-14, after the Fire and OH&S Markup reader ("how do we correct the Sources 9 within the workflow now that Sources is 2 steps ago?"); by evidence, Jason 2026-12-02 (session "Round 4 readiness: Sources sweep and staleness", #217)
+- **From 2002:** an amending law the feed is trusted for needs no text (`feed-trusted-from-2002`, Round 4: Sources, Decision 3).
 
 ### `a-held-copy-is-fresh-until-the-register-moves`
 A stored copy is stale only when legislation.gov.uk shows a change: the register's validity date (`md_dct_valid_date`, kept by the monthly pull) is after both the copy's own `dct:valid` and the register date stamped on it at fetch. No clock. A document the register doesn't hold (most amending laws, orders) is fresh while held; the monthly cycle refreshes it. A feed read whole is held; the register's change counts judge it.

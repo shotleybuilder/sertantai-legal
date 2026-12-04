@@ -103,6 +103,12 @@ A rebuild moves no switched label until `LabelRefresh` runs. Laws whose rows don
 
 **Amenders are counted from text changes** (same session). `Sources.Held.law/1` needs an amender only for a change with an operation, the changes a label reads. Fire and OH&S's 39 "not held" amenders were all nil-op, so this is right by design. The Commencement reader's own list counts them all (parked there: held-amenders-counts-non-text-changes).
 
+**The feed is trusted from 2002** (Round 4: Sources, 2026-12-04, Decision 3; rule `feed-trusted-from-2002`).
+- **What is cut:** an amending law made from 2002 with no change in a feed gap needs no body, Schedules, introduction or enabling parent.
+- **What stays, for every year:** dates, backlog and Royal Assent.
+- **The sample:** each family keeps up to 5 such laws' texts (`:sample`), for reader work.
+- **Why:** after one fetch round QQ's needs had grown from 3,904 to 7,220, most of them territory texts for laws from 2002.
+
 **The register-differences dry run is a kept script.** `backend/scripts/sources/register_dry_run.exs <gate report> <out>` re-reads every differing law through `StagedParser` `:amended_by`, with no write. For each law it prints:
 - stored, feed and fresh figures;
 - live status before and after, with `LiveStatus`'s description and evidence.

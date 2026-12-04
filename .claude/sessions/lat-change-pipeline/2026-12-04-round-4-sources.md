@@ -32,7 +32,7 @@ bugs:
     step: Sources
     status: fixed
 opened: '2026-12-04'
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04; that file now holds the stamp-reach plan (same plan-mode file), so this doc's todos and pass rule are the record
+plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # plan 1 approved 2026-12-04 (overwritten); plan 2 (Decision 3) approved 2026-12-04 is the file now; this doc's todos and pass rule are the record
 family: Round 4
 step: Sources
 ---
@@ -51,10 +51,10 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - ✅ Find: each parked bug sized against the baseline (store-path mismatches, 2010 c.4 and SI 2019/473 reach, the NI orders upstream, the consolidation repeal)
 - ✅ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
 - ✅ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
-- ⬜ Rebuild then fetch, further rounds (Jason's go each fetch): until 0 failures; register differences dry run → Jason → restore point → re-scrape; rebuild laws whose feed moved
-- ⬜ Settle (Jason's go): restore point; rebuild the 111 inherited stale builds; `lat.stale` re-checked; known limits (rows 4, 5, 7, 8, 9 as decided) into RULES
-- ⬜ Check: two gate runs identical; targeted tests and `mix test`; Credo, format, codegen; extended golden; step close (Jason's go), which is also the Sources sweep
-- ⬜ Close: WORKFLOW Sources (round figures, the round register); RULES; meta row; index entries; session close; push on Jason's go with bcb1f3e7
+- ✅ Fix, test first (plan 2): the 2002 rule and `:sample` in `Sources` (f3892c72); RULES `feed-trusted-from-2002` and WORKFLOW
+- ⬜ Measure (plan 2): the gate with no fetch under the rule, by category and year
+- ⬜ Rebuild then fetch, round 2 and later (Jason's go each fetch): fetch; restore point `sources-round-4-build-2`; build the 199; gate; until 0 failures or the stop; then the register differences dry run → Jason → restore point → re-scrape
+- ⬜ Settle, Check and close: the 111 stale builds; known limits for rows 4, 5, 7, 8 and 9 (Jason); two identical gates; `mix test`, Credo, format, codegen; extended golden; step close (Jason's go); meta row; session close; push on Jason's go
 
 ## Dependencies
 
@@ -64,7 +64,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 ## Pass rule (fixed)
 
 1. **Scope:** `mix lat.sources --family "Round 4"` reads 199 laws, and `rounds_test` holds the round's register.
-2. **Held:** every needed document is held, or absent with a reason (no XML upstream, 404, or a named known limit). The gate prints 0 failures.
+2. **Held** (plan 2, Decision 3): every needed document under the 2002 rule is held, or absent with a reason (no XML upstream, 404, or a named known limit). The gate prints 0 failures. The sample is held for every family.
 3. **Register:** each law's feed matches the register's statistics, or the difference is in `explained.json` with its cause.
 4. **Repeatable:** two gate runs, identical (`cmp`).
 5. **Parked bugs:** all 9 closed, each fixed or a known limit Jason decides.
@@ -202,7 +202,11 @@ The needs grew because the build read the newly held feeds and amending laws, wh
 
 **Recommendation: A.**
 
+**Decided: A** (Jason 2026-12-04). Plan 2 replaces todos 5–8 and pass item 2. Built as f3892c72; the rule is in RULES (`feed-trusted-from-2002`). The reader work on the sample is on the parking list.
+
 ## Parking list
+
+- ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
 
 - ✅ Done 2026-12-04 (`2026-12-04-stamp-reach-by-function.md`): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
 
