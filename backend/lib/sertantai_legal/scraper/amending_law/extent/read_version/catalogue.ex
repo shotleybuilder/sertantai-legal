@@ -10,7 +10,9 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion.Catalogue do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries:
+      ~w(lib/sertantai_legal/scraper/amending_law/extent/patterns/example.ex lib/sertantai_legal/scraper/amending_law/extent/sweep.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/extent/patterns/example.ex
       lib/sertantai_legal/scraper/amending_law/extent/sweep.ex
