@@ -1,12 +1,78 @@
 ---
 session: 'Round 4 readiness: stamp reach by function'
 type: feature
-status: active
+status: closed
 opened: '2026-12-04'
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04 (after the plan review)
+closed: '2026-12-04'
+outcome: success
+plan: .claude/plans/2026-12-04-stamp-reach-by-function.md   # approved 2026-12-04 (after the plan review)
+
+summary: >
+  The 16 LAT Change Pipeline stamps now hash only the functions their stage
+  runs (hash: :reach, read from compiled BEAM), and ParserVersion holds
+  sweet_xml and jason's lock entries instead of all of mix.lock. A one-off
+  restamp translated what provably named the same code (parses stale 1,442 →
+  361, none newly stale); the builds and readings staled by #219 and Making
+  laws stay stale for one re-run each (Decision 3, A).
+
+decisions:
+  - what: Reach is read from compiled BEAM debug info, not source
+    why: the compiler resolves imports, aliases, defaults, structs and compile-time attributes, settling the plan review's construct list
+    result: 15 reach unit tests by construct; no dynamic call in any of the 16 stamps
+  - what: legacy/0 dropped; lat.restamp works the old values out from git at the base revision 930f9bae
+    why: a stamp's own file is in its list, so moving its use options changes its :code digest
+    result: the method reproduces stored values exactly (ad5f5dc7e290 at 321604f3; 9eadc72a747c at 15f092d2)
+  - what: Already-stale stamps are left stale (Decision 3, A)
+    why: one re-run per stage costs minutes; retroactive clearing needs worktree compiles and new one-use code
+    result: 1,250 builds, the folds and readings re-run once in round 4; reach stops these cascades from now on
+  - what: LabelVersion (the old label path) is translated by text too
+    why: its :text list holds five reach stamps' modules; moving their options staled QQ's 199 labels
+    result: 199 labels_refreshed events translated on Jason's go; labels_version back to 362
+  - what: Pass item 3 recorded as measured (Jason)
+    why: ListedPlaces.expand/3 is not reached by the Commencement orders; the order path never calls it
+    result: the caption edit would have staled 853 amending readings, not 853 + 1,228
+
+metrics:
+  reach: { stamps: 16, fallback: 0, dynamic_calls: 0, build_reached: 1029, build_total: 1776, fold_reached: 327, fold_total: 1284 }
+  restamp: { extent_rules: 15859, commencement_rules: 58992, parses: 1283, labels_refreshed: 199 }
+  stale: { parser_before: 1442, parser_after: 361, builds_before: 1250, builds_after: 1250, labels_version_after: 362 }
+  parser_history: { stored_values: 10, placed: 9 }
+  checks: { mix_test: 12834, failures: 0, extended_golden: "43/50 (baseline)" }
+  machine_minutes: 10
+
+lessons:
+  - title: Count every stamp that hashes the moved stamps' own files
+    detail: Moving a stamp's use options changed LabelVersion's :text digest (its list holds five stamp modules), staling 199 labels; the dry run of the planned stores missed it, lat.stale against the baseline caught it.
+    tag: tooling
+  - title: A history walk must include every input of the old method
+    detail: The parser history first walked no mix.lock commits, so it missed the Ash bump's value (7bfd55165131); the dry run showed 1 of 10 placed, which pointed at it.
+    tag: tooling
+  - title: A translation cannot clear what was already stale
+    detail: Every stored build, fold and reader value was stale under the old method at the base (#219 on 2026-12-03), so the restamp moved none of them; reach helps from now on, not retroactively.
+    tag: data
+
+bugs: []
+
+artifacts:
+  - backend/lib/sertantai_legal/scraper/source_version/reach.ex
+  - backend/lib/sertantai_legal/scraper/restamp.ex
+  - backend/lib/sertantai_legal/scraper/restamp/git.ex
+  - backend/lib/sertantai_legal/scraper/restamp/stores.ex
+  - backend/lib/mix/tasks/lat.stamps.ex
+  - backend/lib/mix/tasks/lat.restamp.ex
+  - backend/test/sertantai_legal/architecture/stamp_reach_test.exs
+  - backend/data/reports/stamps/
+  - /mnt/nas/sertantai-data/data/snapshots/restore-points/2026-12-04-stamp-reach
+
+depends_on:
+  - 2026-12-01-round-four-sources-and-staleness.md
+  - 2026-12-02-round-four-runs-in-hours.md
+
+enables:
+  - Round 4 Sources resumes (todo 2, Find) with stamps that move only on run code
 ---
 
-# Session: Round 4 readiness: stamp reach by function (ACTIVE)
+# Session: Round 4 readiness: stamp reach by function (CLOSED)
 
 ## Problem
 
@@ -14,14 +80,14 @@ Each pipeline stamp hashes whole files, so an edit to any function in a stamped 
 
 ## Todo
 
-- ⬜ Measure: session doc and meta note; issue (Jason's go); stamp storage columns confirmed in code (the plan's Design 4 table); dynamic calls counted per stamp from the BEAM; `lat.stale` baseline (`stamp-reach-0.txt`)
+- ✅ Measure: session doc and meta note; issue (Jason: none); stamp storage columns confirmed in code (the plan's Design 4 table); dynamic calls counted per stamp from the BEAM; `lat.stale` baseline (`stamp-reach-0.txt`)
 - ✅ Fix, test first: `SourceVersion.Reach` and `hash: :reach` (pass item 1) — 70ea5b53, ef38d163; 15 reach tests
 - ✅ Fix, test first: `mix lat.stamps --reach`, then the stamps moved one commit each, in the table's order, with the architecture tests and pass item 3 at each — a2907a4d … 54f8add8 (16 commits); `data/reports/stamps/reach-all.txt`
 - ✅ Fix, test first: `ParserVersion` `deps:` (pass item 5) — d30c68a3
 - ✅ Fix, test first: `mix lat.restamp`, with `legacy/0` and the parser history (hand-built stamps, a temp git repo) — 743034dd; `legacy/0` replaced by the base revision (Design adjustments)
-- ⬜ Settle (Jason's go): dry run with counts; restore point; write; `lat.stale` against the baseline (pass item 4); `legacy/0` removed after
-- ⬜ Check: `mix test`, Credo, format, codegen; extended golden; hooks
-- ⬜ Close: RULES, WORKFLOW, `scraper/CLAUDE.md`; meta note and the Sources Decision 2 pointer; session close; push on Jason's go (with bcb1f3e7, 126ff087, facf09cf)
+- ✅ Settle (Jason's go): dry run with counts; restore point; write; `lat.stale` against the baseline (pass item 4); `legacy/0` removed after
+- ✅ Check: `mix test`, Credo, format, codegen; extended golden; hooks — 12,834 / 0 failures; golden 43/50 (the baseline's seven)
+- ✅ Close: RULES, WORKFLOW, `scraper/CLAUDE.md`; meta note and the Sources Decision 2 pointer; session close; push on Jason's go (with bcb1f3e7, 126ff087, facf09cf)
 
 ## Dependencies
 
@@ -139,6 +205,29 @@ The pass rule is the plan's items 1–7, held there word for word:
   - **B, retroactive:** compile each held revision in a worktree and compare its reach digest with today's. That is a few compiles of about 5 minutes each, new code used once, and a re-approved plan, because the plan dropped this (review finding 5).
 - **Recommendation: A.** The one-off re-runs cost less than B's build, and Switch-over already owns the switched families' staleness.
 
+## Settle (todo 6)
+
+- **Restore point:** `restore-points/2026-12-04-stamp-reach` (`lat_events`, `extent_rules`, `commencement_rules`).
+- **Write:** `data/reports/stamps/restamp-write.txt`, covering 15,859 extent rules, 58,992 commencement rules, 1,283 parses, and then, on Jason's second go, 199 `LabelVersion` events.
+- **`lat.stale` against the baseline** (`stamp-reach-1.txt` against `-0.txt`): builds, labels, folds and readings are identical; parses stale fell from 1,442 to 361. Nothing is newly stale.
+
+## Outcome
+
+| Pass item | | Figure |
+|---|---|---|
+| 1. Reach unit tests | ✅ | 15 by construct |
+| 2. Reach listed; architecture tests unchanged | ✅ | `reach-all.txt`; 74 architecture tests green at every move |
+| 3. The cases | ✅ | as measured: `expand/3` is reached by the Amending reader only (Jason) |
+| 4. Translation | ✅ | none newly stale; parses 1,442 → 361 |
+| 5. Parser stamp moves only on its deps | ✅ | `parser_version_test` |
+| 6. Checks | ✅ | `mix test` 12,834 / 0 failures; format, Credo, codegen clean; golden 43/50, as in the baseline |
+| 7. Docs | ✅ | RULES `stamps-move-on-the-code-their-stage-runs`, WORKFLOW, `scraper/CLAUDE.md` (9d0f1372) |
+
+- **Docs:** RULES, WORKFLOW and `scraper/CLAUDE.md`. Nothing that compliance reads changed.
+- **Changelog:** none. This is local admin tooling, seen by none of the four audiences.
+- **Knowledge:** none.
+- **Parking list:** the `LabelVersion` `mix.lock` line goes to Switch-over (it retires the old label path) and is already named in the meta.
+
 ## Plan review
 
 Done by `sertantai:plan-reviewer` (Fable) on the first draft: 3 Blockers, 4 Majors and 1 Nit, all taken. The plan's last section has the triage.
@@ -152,3 +241,5 @@ Done by `sertantai:plan-reviewer` (Fable) on the first draft: 3 Blockers, 4 Majo
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
 | 2026-12-04 | sertantai:plan-reviewer | Fable | review of the first plan draft | 65,972 | 8 findings, all taken into the plan |
+
+No other agent was used.

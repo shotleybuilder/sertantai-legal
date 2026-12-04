@@ -112,7 +112,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 
 ## Parking list
 
-- Devkit (before round 4 goes on, Jason 2026-12-04): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
+- ✅ Done 2026-12-04 (`2026-12-04-stamp-reach-by-function.md`): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
 
 ## Agent use
 

@@ -51,7 +51,11 @@ Jason (2026-12-03): "qq-first is the scope of round 4". Every step of round 4 ru
 ## Paused for groundwork (Jason, 2026-12-04)
 
 Round 4: Sources is suspended after its measure. The round 4 rule (groundwork after the round, never between steps) is broken on purpose: pipeline stamps hash whole files, so a one-form fix stales every law the stamp covers. Two output-identical edits (#219 and Making laws' caption regex) left 1,250 switched builds stale.
-- A new session first makes stamp reach by function: `2026-12-04-stamp-reach-by-function.md` (active).
+- A new session first made stamp reach by function: `2026-12-04-stamp-reach-by-function.md`, **closed 2026-12-04**.
+  - All 16 pipeline stamps now move only on the functions their stage runs. `ParserVersion` holds `sweet_xml` and `jason`, not all of `mix.lock`.
+  - The restamp translated what provably named the same code: parses stale fell from 1,442 to 361. Nothing became newly stale.
+  - The builds, folds and readings staled by #219 and Making laws stay stale (Decision 3, A); each stage re-runs once.
+  - Machine time: under 10 min (restamp 16 s, `lat.stale` 1½ min twice, extended golden about 5 min, `mix test` 100 s).
 - The switched families' staleness is cleared once, at Switch-over (Sources Decision 2).
 
 ## Step status
