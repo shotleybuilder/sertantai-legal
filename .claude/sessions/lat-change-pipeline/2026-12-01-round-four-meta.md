@@ -50,7 +50,7 @@ Jason (2026-12-03): "qq-first is the scope of round 4". Every step of round 4 ru
 
 ## Paused for groundwork (Jason, 2026-12-04)
 
-Round 4: Sources is suspended after its measure. The round 4 rule (groundwork after the round, never between steps) is broken on purpose: pipeline stamps hash whole files, so a one-form fix stales every law the stamp covers. Two output-identical edits (#219 and Making laws' caption regex) left 1,250 switched builds stale.
+Round 4: Sources was suspended after its measure, and resumed on 2026-12-04 once stamp reach landed. The round 4 rule (groundwork after the round, never between steps) is broken on purpose: pipeline stamps hash whole files, so a one-form fix stales every law the stamp covers. Two output-identical edits (#219 and Making laws' caption regex) left 1,250 switched builds stale.
 - A new session first made stamp reach by function: `2026-12-04-stamp-reach-by-function.md`, **closed 2026-12-04**.
   - All 16 pipeline stamps now move only on the functions their stage runs. `ParserVersion` holds `sweet_xml` and `jason`, not all of `mix.lock`.
   - The restamp translated what provably named the same code: parses stale fell from 1,442 to 361. Nothing became newly stale.
@@ -63,4 +63,4 @@ Round 4: Sources is suspended after its measure. The round 4 rule (groundwork af
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
 |---|---|---|---|---|---|---|---|---|---|
 | Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | 2026-12-04 | 1 | 80 min (re-stamp 21, Welsh merge 12, round runs 11, golden 8, fetch 7, apply 6, text diff 5, rest 10) | yes on QQ's 244 laws (Decision 4); close FAIL on inherited gates only | 8 closed / 0 parked | code review ~1 call (Fable) | 8 code, 7 docs |
-| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | suspended 2026-12-04 | | gate 5 min, stale 0.5 min | | | | |
+| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | | | gate 5 min, stale 0.5 min | | | | |

@@ -1,8 +1,7 @@
 ---
 session: 'Round 4: Sources'
-status: suspended
-suspended: '2026-12-04'
-suspend_reason: "Jason 2026-12-04: foundations first: a session for stamp reach by function, not by file, before round 4 goes on"
+status: active
+resumed: '2026-12-04'   # after stamp reach by function closed (4df51616)
 bugs:
   - pattern: "Switched families' builds, readings and labels stale on code changes proven output-identical (#219 store/fold; the Making laws caption regex), plus 111 builds the pre-round fetch staled: 1,250 builds, 1,080 fold stamps, commencement readings on 1,228 laws, amending readings on 853"
     category: switched-families-stale-on-code
@@ -12,12 +11,12 @@ bugs:
     step: Switch-over
     status: open
 opened: '2026-12-04'
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04
+plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-04; that file now holds the stamp-reach plan (same plan-mode file), so this doc's todos and pass rule are the record
 family: Round 4
 step: Sources
 ---
 
-# Session: Round 4: Sources (SUSPENDED)
+# Session: Round 4: Sources (ACTIVE)
 
 ## Problem
 
@@ -27,7 +26,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 
 ## Todo
 
-- ⬜ Measure: session doc; meta row opened; baseline gate on QQ's 199 laws via `--laws` before any fix (`round-4-0.txt`); extended golden baseline; `mix lat.stale` for the 111 inherited builds
+- ✅ Measure: session doc; meta row opened; baseline gate on QQ's 199 laws via `--laws` before any fix (`round-4-0.txt`); extended golden baseline; `mix lat.stale` for the 111 inherited builds
 - ⬜ Find: each parked bug sized against the baseline (store-path mismatches, 2010 c.4 and SI 2019/473 reach, the NI orders upstream, the consolidation repeal)
 - ⬜ Fix, test first, one batch: Decision 1 (the round's register in `Rounds` and `family_filter`); the held-under-another-path check (parked bug 2); rows 1 and 6 confirmed fixed
 - ⬜ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
@@ -109,6 +108,13 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
   - **Chosen:** hand the switched families' staleness, the 111 included, to Switch-over, cleared once after the round's last code change (bug above).
   - Pass item 6 now reads: "the switched families' stale counts are recorded with their causes and handed to Switch-over".
 - **Then (Jason):** suspend this step. Breaking the round 4 rule on groundwork, a new session first makes stamp reach **by function, not by file**, so that a one-form fix no longer stales every law ("we've hardly started round 4 and need the foundations right"). Sources resumes after it, from todo 2 (Find); the baseline gate holds. Decision 1 is not yet built.
+
+## Resumed (2026-12-04)
+
+- **Stamp reach by function landed** (`2026-12-04-stamp-reach-by-function.md`): stamps now move only on the functions their stage runs. Stale counts since (`backend/data/reports/stamps/stamp-reach-1.txt`):
+  - builds, folds and readings are unchanged (Decision 2: Switch-over's);
+  - parses stale fell from 1,442 to 361.
+- **The baseline gate holds** (`round-4-0.txt`). The step goes on from todo 2 (Find), and Decision 1 is still to build (todo 3).
 
 ## Parking list
 
