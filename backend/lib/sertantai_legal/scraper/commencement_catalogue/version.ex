@@ -11,7 +11,9 @@ defmodule SertantaiLegal.Scraper.CommencementCatalogue.Version do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries:
+      ~w(lib/sertantai_legal/scraper/commencement_catalogue/law_read.ex lib/sertantai_legal/scraper/commencement_catalogue/law_scan.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/defined_terms.ex
       lib/sertantai_legal/scraper/amending_law/doc.ex
