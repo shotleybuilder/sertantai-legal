@@ -1,13 +1,18 @@
 ---
 session: "LH-07: Welsh SI Duplicates (#178)"
-status: pending
+status: closed
+closed: '2026-12-04'
+outcome: deferred
+summary: >
+  Obsolete: done in Round 4: Making laws (lat-change-pipeline/2026-12-03-round-4-making-laws.md, Decision 1). The 31 Welsh SIs
+  held as uksi and wsi were merged into the wsi name (mix legal.merge_duplicates, 11653374, applied 2026-12-03); #178 closed.
 release: v0.1
 opened: 2026-10-08
 parent: lat-handoff/2026-10-08-lh-00-meta.md
 issue: 178
 ---
 
-# Session: LH-07 Welsh SI Duplicates (PENDING)
+# Session: LH-07 Welsh SI Duplicates (CLOSED)
 
 ## Problem
 
