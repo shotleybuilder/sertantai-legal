@@ -48,4 +48,10 @@ defmodule SertantaiLegal.Architecture.StampReachTest do
              SertantaiLegal.Scraper.Commencement.ReadVersion.Orders
            )
   end
+
+  test "the amending reader's stamp holds the caption regex's function" do
+    assert {SertantaiLegal.Scraper.AmendingLaw.ListedPlaces, :expand, 3} in reached(
+             SertantaiLegal.Scraper.Amendment.ReaderVersion
+           )
+  end
 end
