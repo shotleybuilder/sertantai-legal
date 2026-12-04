@@ -1212,6 +1212,18 @@ Every LAT Change Pipeline stamp (the build, the fold, the readers' and catalogue
 - **Example:** a type-only edit in `law_start.ex` staled every build; registering Waste, Water and Climate's known-limits list refolded all 527 switched laws; a doc edit to the shared `amending_law/doc.ex` staled every commencement and extent read.
 - **Serves:** `binds-on-date` (a round in hours) · **Code:** `SourceVersion` (`hash: :code`, `code/1`), `KnownLimits.files/0` · **Test:** `source_version_test` "code/1", `known_limits_files_test`, `architecture/version_coverage_test.exs` · **Origin:** Waste, Water and Climate retrospective, Decision 2 (#218); code hash for every pipeline stamp, Jason 2026-12-02
 
+### `stamps-move-on-the-code-their-stage-runs`
+A pipeline stamp moves only when a function its stage runs changes, or a dependency it names. Each of the 16 pipeline stamps (`hash: :reach`) names its entry files: the files its reach test starts from. Its digest covers the functions reachable from those files' public functions within its own file list, read from the compiled code (imports, defaults, structs and compile-time attributes come resolved), plus its data files and named lock entries. `files/0` stays at module level, so the architecture reach tests are unchanged.
+- **Rules:**
+  - A module named as a value (a callback module) reaches its public functions.
+  - A call whose module or function is not literal falls back to the whole list. There are none today; `StampReachTest` holds that.
+  - The Elixir and OTP versions are in every reach digest, so a toolchain bump moves every reach stamp: that is a real change.
+  - A fix in a function a stage runs still costs one re-run of that stage. A re-run that finds its output unchanged stops the chain (readings unchanged keep `read_at`; builds unchanged keep their digest).
+  - `ParserVersion` names `sweet_xml` and `jason`, never all of `mix.lock`.
+  - A change of stamp method is translated once by `mix lat.restamp`, and only where a stored value provably names the same code. Already-stale values stay stale.
+- **Example:** `Store.counts/0`, used only by the label switch, staled all 1,250 builds (#219); the build stamp no longer reaches it. The Ash and Ecto bump staled 1,442 parses; 1,081 were translated back.
+- **Serves:** `binds-on-date` (a round in hours) · **Code:** `SourceVersion` (`hash: :reach`, `reach_version/1`), `SourceVersion.Reach`, `Restamp`, `mix lat.stamps --reach`, `mix lat.restamp` · **Test:** `source_version/reach_test.exs`, `architecture/stamp_reach_test.exs`, `restamp_test.exs`, `parser_version_test.exs` · **Origin:** stamp reach by function, Jason 2026-12-04 (Round 4 readiness)
+
 ## Convention letters in code comments
 
 Code comments and the golden file still cite the 2026-10 convention letters. Here they are by rule name:
