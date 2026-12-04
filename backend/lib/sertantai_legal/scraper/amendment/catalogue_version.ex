@@ -48,7 +48,8 @@ defmodule SertantaiLegal.Scraper.Amendment.CatalogueVersion do
 
   use SertantaiLegal.Scraper.SourceVersion,
     patterns: @patterns,
-    hash: :code
+    hash: :reach,
+    entries: ~w(lib/sertantai_legal/scraper/amendment/catalogue_read.ex)
 
   @doc "The files this stamp lists."
   @spec patterns() :: [String.t()]
