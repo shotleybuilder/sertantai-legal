@@ -233,6 +233,26 @@ The failures are 207 commencing orders newly named by the rebuilt changes (dates
 
 Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to prune Docker's build cache and dangling images, which freed 6 GB (now 7.7 GB free). No volume was touched.
 
+## Rebuild then fetch, round 3 (Jason's go)
+
+| Run | Machine time | Result |
+|---|---|---|
+| Gate + `--fetch` (`round-4-fetch-3.txt`) | 22 min | 214 failures; fetched 210, failed 4 |
+| Restore point `2026-12-04-sources-round-4-build-3` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 119,997 |
+| Build, the 199 (`round-4-build-3.txt`) | 4 min 47 s | 199 built, 0 failed |
+| Gate (`round-4-4.txt`) | 9 min 37 s | FAIL: needs 4,904; failures 4; register differences 80 |
+
+**The 4 failures:**
+- **Three are legislation.gov.uk gateway errors** (502 and 504), not a fault of ours: SI 2016/896's Schedules, and SI 2017/189's body and Schedules (for the Equality Act 2010). A retry should fetch them.
+- **One is legislation.gov.uk's own error:** the order list for "ukpga 2006/91" (for the Road Traffic Act 1988 s.91).
+  - One note in the Road Traffic Act 1988 (commentary c19274941, "Words in s. 91 substituted (27.2.2007)") cites the Road Safety Act 2006 as c.91.
+  - Its 113 other citations give c.49, the right chapter.
+  - There is no 2006 c.91: our stored copy is a 404.
+  - So one change on s.91 is credited to a law that doesn't exist. I had earlier called this "the Companies Act 2006 order list"; that was wrong.
+  - Recommendation: a known limit, per the rabbit-hole triage: one law, and legislation.gov.uk's own data.
+
+**Register differences:** 80 laws' feeds differ from the register's statistics (pass item 3). Next comes the dry run (`scripts/sources/register_dry_run.exs`). It re-reads them from legislation.gov.uk with no DB write, so it needs Jason's go.
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
