@@ -33,8 +33,9 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
   before. An edit to a function the stage never runs then stales nothing
   (`Store.counts/0`, used by the label switch alone, staled 1,250 builds).
   Worked out at run time (it needs the compiled modules) and cached per
-  compiled stamp; `legacy/0` keeps the `:code` digest of the same files
-  for `mix lat.restamp`.
+  compiled stamp. The values stamps stored before reach are worked out
+  from git by `mix lat.restamp` (a stamp's own file is in its list, so the
+  move itself changes its `:code` digest).
 
   `deps: ~w(sweet_xml)` adds only those dependencies' `mix.lock` entries,
   not the whole lock: another dependency's bump leaves the version as it is
@@ -220,15 +221,9 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
       @source_entries entries
 
       if hash == :reach do
-        @source_legacy SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps, :code)
-
         @doc "The version of the code this stage runs: its entry files' reach, by function."
         @spec current() :: String.t()
         def current, do: SertantaiLegal.Scraper.SourceVersion.reach_version(__MODULE__)
-
-        @doc "The `:code` digest of the same files: what stamps stored before reach (`mix lat.restamp`)."
-        @spec legacy() :: String.t()
-        def legacy, do: @source_legacy
 
         @doc "The entry files, relative to the backend root."
         @spec entries() :: [String.t()]

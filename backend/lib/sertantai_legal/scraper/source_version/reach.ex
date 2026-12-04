@@ -22,7 +22,7 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
 
   @type mfa_t :: {module(), atom(), arity()}
   @type dynamic_call :: {:named, atom(), arity()} | :any
-  @type info :: %{code: binary(), calls: [mfa_t], dynamic: [dynamic_call()]}
+  @type info :: %{code: binary(), calls: [mfa_t], dynamic: [dynamic_call()], values: [module()]}
   @type t :: %__MODULE__{
           functions: %{mfa_t => info()},
           exports: %{module() => [{atom(), arity()}]}
@@ -56,39 +56,42 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
 
   defp function_info(mod, form) do
     stripped = :erl_parse.map_anno(fn _ -> 0 end, form)
-    {calls, dynamic} = calls(mod, form)
+    {calls, dynamic, values} = calls(mod, form)
 
     %{
       code: :crypto.hash(:sha256, :erlang.term_to_binary(stripped, [:deterministic])),
       calls: Enum.uniq(calls),
-      dynamic: Enum.uniq(dynamic)
+      dynamic: Enum.uniq(dynamic),
+      values: Enum.uniq(values)
     }
   end
 
-  # every call, capture and apply in a function's body, as {static, dynamic}
+  # every call, capture and apply in a function's body, and every app
+  # module named as a value: {static, dynamic, values}
   defp calls(mod, form) do
-    {_, acc} = walk(form, {[], []}, mod)
+    {_, acc} = walk(form, {[], [], []}, mod)
     acc
   end
 
+  # a call's head is a call, never a value: only its arguments are walked
   defp walk(
-         {:call, _, {:remote, _, {:atom, _, :erlang}, {:atom, _, :apply}}, [m, f, args]} = t,
+         {:call, _, {:remote, _, {:atom, _, :erlang}, {:atom, _, :apply}}, [m, f, args]},
          acc,
          mod
        ),
-       do: children(t, add_apply(m, f, args, acc), mod)
+       do: children(args, add_apply(m, f, args, acc), mod)
 
-  defp walk({:call, _, {:remote, _, {:atom, _, m}, {:atom, _, f}}, args} = t, acc, mod),
-    do: children(t, add({m, f, length(args)}, acc), mod)
+  defp walk({:call, _, {:remote, _, {:atom, _, m}, {:atom, _, f}}, args}, acc, mod),
+    do: children(args, add({m, f, length(args)}, acc), mod)
 
-  defp walk({:call, _, {:remote, _, _m, {:atom, _, f}}, args} = t, acc, mod),
-    do: children(t, add_dynamic({:named, f, length(args)}, acc), mod)
+  defp walk({:call, _, {:remote, _, m, {:atom, _, f}}, args}, acc, mod),
+    do: children([m | args], add_dynamic({:named, f, length(args)}, acc), mod)
 
   defp walk({:call, _, {:remote, _, _, _}, _} = t, acc, mod),
     do: children(t, add_dynamic(:any, acc), mod)
 
-  defp walk({:call, _, {:atom, _, f}, args} = t, acc, mod),
-    do: children(t, add({mod, f, length(args)}, acc), mod)
+  defp walk({:call, _, {:atom, _, f}, args}, acc, mod),
+    do: children(args, add({mod, f, length(args)}, acc), mod)
 
   defp walk({:fun, _, {:function, {:atom, _, m}, {:atom, _, f}, {:integer, _, a}}}, acc, _mod),
     do: {nil, add({m, f, a}, acc)}
@@ -97,6 +100,16 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
     do: {nil, add({mod, f, a}, acc)}
 
   defp walk({:fun, _, {:function, _, _, _}}, acc, _mod), do: {nil, add_dynamic(:any, acc)}
+
+  # a struct literal's module is its shape, inlined at compile time
+  defp walk({field, _, {:atom, _, :__struct__}, {:atom, _, _}}, acc, _mod)
+       when field in [:map_field_assoc, :map_field_exact],
+       do: {nil, acc}
+
+  # a module named as a value (a callback module, a GenServer): OTP or a
+  # library calls it, not our code, so its public functions are reached;
+  # its own name (`__MODULE__` in Logger metadata) is not
+  defp walk({:atom, _, a}, acc, mod) when a != mod, do: {nil, add_value(a, acc)}
   defp walk(t, acc, mod), do: children(t, acc, mod)
 
   defp children(t, acc, mod) when is_tuple(t), do: children(Tuple.to_list(t), acc, mod)
@@ -129,8 +142,14 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
 
   defp list_length(_), do: nil
 
-  defp add(mfa, {calls, dyn}), do: {[mfa | calls], dyn}
-  defp add_dynamic(d, {calls, dyn}), do: {calls, [d | dyn]}
+  defp add(mfa, {calls, dyn, vals}), do: {[mfa | calls], dyn, vals}
+  defp add_dynamic(d, {calls, dyn, vals}), do: {calls, [d | dyn], vals}
+
+  defp add_value(a, {calls, dyn, vals} = acc) do
+    if String.starts_with?(Atom.to_string(a), "Elixir."),
+      do: {calls, dyn, [a | vals]},
+      else: acc
+  end
 
   # the compiler's own exports: never an entry point (`__info__/1` holds the
   # export list, so it would move with any public function added)
@@ -188,7 +207,9 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
     if protocol?(m, index) do
       {info.calls ++ for(i <- impls(m, index, scope), do: {i, f, a}), []}
     else
-      {info.calls ++ Enum.flat_map(info.dynamic, &named(&1, index, scope)),
+      {info.calls ++
+         Enum.flat_map(info.dynamic, &named(&1, index, scope)) ++
+         Enum.flat_map(info.values, &exports(&1, index)),
        info.dynamic -- named_only(info.dynamic)}
     end
   end
@@ -203,6 +224,9 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
       )
 
   defp named(:any, _index, _scope), do: []
+
+  defp exports(m, index),
+    do: for({f, a} <- Map.get(index.exports, m, []), {f, a} not in @generated, do: {m, f, a})
 
   # named dynamic calls are followed by name: only `:any` stays dynamic
   defp named_only(dynamic), do: Enum.filter(dynamic, &match?({:named, _, _}, &1))

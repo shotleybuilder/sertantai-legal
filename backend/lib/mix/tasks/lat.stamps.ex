@@ -45,7 +45,7 @@ defmodule Mix.Tasks.Lat.Stamps do
     total = map_size(index.functions)
     shell = Mix.shell()
 
-    shell.info("\n#{inspect(stamp)}  #{stamp.current()}  (legacy #{stamp.legacy()})")
+    shell.info("\n#{inspect(stamp)}  #{stamp.current()}")
     shell.info("  entries: #{Enum.join(entries, ", ")}")
     shell.info("  functions reached: #{length(r.reached)} of #{total}; fallback: #{r.fallback}")
     for {mfa, d} <- r.dynamic, do: shell.info("  dynamic call in #{inspect(mfa)}: #{inspect(d)}")

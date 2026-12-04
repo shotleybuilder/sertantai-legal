@@ -164,6 +164,42 @@ defmodule SertantaiLegal.Scraper.SourceVersion.ReachTest do
     end
   end
 
+  describe "a module named as a value" do
+    test "reaches its public functions (a callback module: OTP calls it, not our code)" do
+      src = fn v ->
+        """
+        defmodule ReachT.Srv do
+          def init(x), do: {:ok, x + #{v}}
+        end
+        defmodule ReachT.Start do
+          def entry, do: GenServer.start_link(ReachT.Srv, 1)
+        end
+        """
+      end
+
+      assert {ReachT.Srv, :init, 1} in reached(src.(1), [ReachT.Start]).reached
+      refute digest(src.(1), [ReachT.Start]) == digest(src.(2), [ReachT.Start])
+    end
+
+    test "a struct literal or the module's own name is not such a value" do
+      src = """
+      defmodule ReachT.S do
+        defstruct [:a]
+        def other, do: 1
+      end
+      defmodule ReachT.SUser do
+        require Logger
+        def entry, do: %ReachT.S{a: 1}
+        def log, do: Logger.debug("x")
+        def own, do: 2
+      end
+      """
+
+      r = reached(src, [ReachT.SUser]).reached
+      refute {ReachT.S, :other, 0} in r
+    end
+  end
+
   describe "dynamic calls" do
     test "a variable module and function falls back to every function in scope" do
       src = fn v ->
