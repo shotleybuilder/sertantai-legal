@@ -253,6 +253,36 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 
 **Register differences:** 80 laws' feeds differ from the register's statistics (pass item 3). Next comes the dry run (`scripts/sources/register_dry_run.exs`). It re-reads them from legislation.gov.uk with no DB write, so it needs Jason's go.
 
+## Retry, known limit and register dry run (Jason's go)
+
+**The retry** (`round-4-fetch-4.txt`) fetched SI 2016/896's Schedules. SI 2017/189's body and Schedules failed again, with a 502 and a timeout.
+
+**The known limit** for "2006 c.91" (ba5e30e2, c1267b1c):
+- An Act that legislation.gov.uk doesn't have (its body a stored 404) has no order list. That need is absent, never a failure (`Sources.order_list_status/2`).
+- RULES `a-law-legislation-gov-uk-does-not-have-is-absent`.
+
+**The register dry run** (`round-4-register-dry-run.txt`) took 10 min 10 s over 80 laws and wrote nothing to the DB.
+- 76 re-read; 4 hit legislation.gov.uk 502s (asc 2023/3, asp 2003/2, SI 2006/3368, SI 2014/1643).
+- **56 of the 76 now match the feed.** The re-scrape clears them.
+- **20 still differ:**
+  - 11 are capped at one page of 1,000 effects (`register-stats-capped-at-1000`, as in `explained.json`): the Road Traffic Act 1988, EPA 1990 c.8 and c.16, 1991 c.22, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078 and SI 2010/2214.
+  - 6 read more than our stored feed held, so legislation.gov.uk has moved. The dry run rewrote those feeds, and the next gate recounts them.
+  - 3 read fewer, below the cap (the Wildlife and Countryside Act 1981, the Energy Act 2004, the Building Safety Act 2022), and their cause is to be found.
+- **Live status moves (5):**
+
+| Law | Before → after | Read |
+|---|---|---|
+| Public Health Act 1961 | in force → part revoked | stored 0/0 before; plausible |
+| SI 2024/110 | in force → part revoked | fresh 56/6, more than the stored feed; plausible |
+| Regulation (EC) 273/2004 (drug precursors) | in force → **revoked** by SI 2026/607 | that revocation is for N.I. only, and the law's own regions are unknown. This is the parked Register bug (a one-territory revocation read as whole). **Wrong; don't apply** |
+| Regulation (EC) 111/2005 (drug precursors trade) | in force → **revoked** by SI 2026/607 | the same |
+| Data Protection Act 2018 | part revoked → **in force** | capped: it read 969 of 2,214 effects, so it missed the revocations. **Wrong; don't apply** |
+
+**Recommendation:**
+- Re-scrape the 73 others, after a restore point of `legal_register`.
+- Leave out those 3, and the 4 laws that hit errors, until a retry.
+- Then `lat.stale` names the laws whose feed moved, for a rebuild and the gate. The capped laws go into `explained.json` after Jason reviews them.
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
