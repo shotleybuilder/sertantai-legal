@@ -44,6 +44,10 @@ As the second round, with the retrospective's changes:
 - **The extended golden (50) gates.**
 - **The step-status table records machine minutes apart from session time,** against the target of hours.
 
+## Scope: QQ's register (Making laws, Decision 4)
+
+Jason (2026-12-03): "qq-first is the scope of round 4". Every step of round 4 runs on the laws of the 31 families that are in QQ's register: 244 live UK laws (`mix lat.making_laws --org`). The families' other live UK laws, about 6,380 of 6,620, are not decided, fetched or parsed in round 4. They wait until after round 4, as their own piece of work, to be planned then. The step close's "stale laws" count still includes them, so a later step reads its close against this scope.
+
 ## Step status
 
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |

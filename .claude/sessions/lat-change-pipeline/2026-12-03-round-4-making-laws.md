@@ -110,6 +110,13 @@ bugs:
     fix: 'Making laws'' half done in every round: verdicts decided by reading (Round 4: QQ''s 34 EU laws, 26 read the article as a requirement, 1 verdict moved: EU 2016/1387, reviewed not making, Decision 7). The reading (@cif) stays open once, under the Commencement reader (Waste, Water and Climate Making laws entry); this text''s copies closed with it'
     step: Making laws
     status: fixed
+  - pattern: "Not-making laws that hold LAT rows: 4 in Round 4's QQ scope (SSI 2007/179, SSI 2015/250, SI 2007/2079, WSI 2006/2988; 9 read not making by text, less SI 2005/1904, 2006/1379, 2008/198, 2018/24 and 2021/426, whose review or enrichment keeps them making). Kept by Decision 5, cleanup later"
+    category: not-making-laws-hold-rows
+    module: lat_parser/ (lean-LAT discard)
+    affected: 4 laws
+    fix: "discard the not-making laws' LAT with an archive, as for the earlier rounds' parked sets"
+    step: LAT parser
+    status: open
 ---
 
 # Session: Round 4: Making laws (CLOSED)
@@ -406,7 +413,7 @@ No code reads the tables back, so the copy is only a manual rollback source.
 
 ## Outcome
 
-Success on QQ's scope. Docs changed: RULES (`lat-rows-for-making-laws-only`, the round 4 example) and WORKFLOW (step 0's `--org`; round 4's scope); DATA-ARCHITECTURE (f) earlier (b850130f). Changelog: none, legal has no changelog or roadmap (`roadmap=none`); the changes reach compliance as reference data. Knowledge: none. Follow-ups: compliance (QQ's 11 applicabilities renamed, 2 dropped; `sync_row_mappings` names the uksi copies); fractalaw (31 law names retired, 9 laws newly parsed, 3 rows of WSI 2006/2989 to re-enrich). Waiting on Jason: #189 closed on GitHub; the push.
+Success on QQ's scope. Docs changed: RULES (`lat-rows-for-making-laws-only`, the round 4 example) and WORKFLOW (step 0's `--org`; round 4's scope); DATA-ARCHITECTURE (f) earlier (b850130f). Changelog: none, legal has no changelog or roadmap (`roadmap=none`); the changes reach compliance as reference data. Knowledge: none. Follow-ups, sent 2026-12-04 as GitHub issues since neither was running: compliance shotleybuilder/sertantai-compliance#52 (QQ's 11 applicabilities renamed, 2 dropped; 22 `sync_row_mappings` rows name the uksi copies); fractalaw fractalatai/fractalatai#79 (31 law names retired, 8 laws newly parsed (9, less EU 2016/1387), 3 rows of WSI 2006/2989 to re-enrich). The 4 not-making laws holding rows parked (LAT parser); round 4's scope, and the families' non-QQ laws waiting till after it, recorded in the round 4 meta. Waiting on Jason: #189 closed on GitHub; the push.
 
 ## Parking list
 
