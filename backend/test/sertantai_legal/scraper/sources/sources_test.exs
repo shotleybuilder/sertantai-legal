@@ -187,10 +187,18 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
              ]
     end
 
-    test "order_list_status/1: held once searched (an empty list too), else not fetched" do
-      assert Sources.order_list_status(["UK_ssi_2002_118"]) == :held
-      assert Sources.order_list_status([]) == :held
-      assert Sources.order_list_status(nil) == :not_fetched
+    test "order_list_status/2: held once searched (an empty list too), else not fetched" do
+      assert Sources.order_list_status(["UK_ssi_2002_118"], :none) == :held
+      assert Sources.order_list_status([], :none) == :held
+      assert Sources.order_list_status(nil, :none) == :not_fetched
+    end
+
+    # Round 4: Sources (Jason 2026-12-04, a known limit): a Road Traffic Act
+    # 1988 note cites the Road Safety Act 2006 as "2006 c.91" (c.49 in its 113
+    # other citations); no such Act exists, its body a stored 404
+    test "order_list_status/2: an Act legislation.gov.uk doesn't have has no order list (absent)" do
+      assert Sources.order_list_status(nil, {:missing, %{status: "missing"}}) == :absent
+      assert Sources.order_list_status(["UK_ssi_2002_118"], {:missing, %{}}) == :held
     end
   end
 

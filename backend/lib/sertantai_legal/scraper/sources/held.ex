@@ -116,7 +116,10 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
     do: Sources.introduction_status(EnablingCache.cached(law), stored_introduction(law))
 
   def status(%{part: :orders, law: law}, _valid),
-    do: law |> Orders.cached() |> Sources.order_list_status()
+    do:
+      law
+      |> Orders.cached()
+      |> Sources.order_list_status(ClmlStore.get(Sources.doc_path(law, :body)))
 
   def status(%{part: :feed, law: law}, _valid) do
     [_, type, year, number] = String.split(law, "_", parts: 4)

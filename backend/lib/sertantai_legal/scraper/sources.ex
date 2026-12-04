@@ -236,13 +236,16 @@ defmodule SertantaiLegal.Scraper.Sources do
   defp order_docs(orders), do: for(o <- orders, p <- [:body, :schedules], do: {o, p})
 
   @doc """
-  An Act's order list's status (`Commencement.Orders.cached/1`): held once
-  searched, an empty list too; never searched, not fetched (`--fetch`
-  searches it: `Orders.for_act/4`).
+  An Act's order list's status (`Commencement.Orders.cached/1`) and its
+  body's (`ClmlStore.get/1`): held once searched, an empty list too; never
+  searched, not fetched (`--fetch` searches it: `Orders.for_act/4`), unless
+  legislation.gov.uk has no such Act (its body a stored 404): absent (Round
+  4: Sources, a note citing the Road Safety Act 2006 as "2006 c.91").
   """
-  @spec order_list_status([String.t()] | nil) :: status()
-  def order_list_status(nil), do: :not_fetched
-  def order_list_status(orders) when is_list(orders), do: :held
+  @spec order_list_status([String.t()] | nil, term()) :: status()
+  def order_list_status(orders, _body) when is_list(orders), do: :held
+  def order_list_status(nil, {:missing, _}), do: :absent
+  def order_list_status(nil, _body), do: :not_fetched
 
   # an Act whose Royal Assent is held nowhere: its introduction states it
   defp royal_assent(l, amenders, amending) do
