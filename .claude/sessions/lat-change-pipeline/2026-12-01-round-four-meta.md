@@ -51,7 +51,7 @@ Jason (2026-12-03): "qq-first is the scope of round 4". Every step of round 4 ru
 ## Paused for groundwork (Jason, 2026-12-04)
 
 Round 4: Sources is suspended after its measure. The round 4 rule (groundwork after the round, never between steps) is broken on purpose: pipeline stamps hash whole files, so a one-form fix stales every law the stamp covers. Two output-identical edits (#219 and Making laws' caption regex) left 1,250 switched builds stale.
-- A new session first makes stamp reach by function.
+- A new session first makes stamp reach by function: `2026-12-04-stamp-reach-by-function.md` (active).
 - The switched families' staleness is cleared once, at Switch-over (Sources Decision 2).
 
 ## Step status
