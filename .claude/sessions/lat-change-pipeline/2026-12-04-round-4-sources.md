@@ -220,6 +220,19 @@ The gate run (`round-4-2.txt`) took 7 min 58 s and still FAILs: needs 4,713 (was
 
 From 2002, 150 amending and 68 introductions remain, from laws with a change in a feed gap. The sample is 201 documents across the families, 173 of them already held.
 
+## Rebuild then fetch, round 2 (Jason's go)
+
+| Run | Machine time | Result |
+|---|---|---|
+| Gate + `--fetch` (`round-4-fetch-2.txt`) | 1 h 10 min | 1,138 failures; fetched 1,134, failed 4 (2 legislation.gov.uk 500s, 1 502, the 2006 c.91 order list `:no_title`) |
+| Restore point `2026-12-04-sources-round-4-build-2` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 119,798 |
+| Build, the 199 (`round-4-build-2.txt`) | 4 min 29 s | 199 built, 0 failed |
+| Gate (`round-4-3.txt`) | 9 min 41 s | FAIL: needs 4,904, failures 214 |
+
+The failures are 207 commencing orders newly named by the rebuilt changes (dates 123, backlog 84; 103 for laws before 2002), 5 enabling parents and 2 stale backlog Schedules. Every amending text, introduction, Royal Assent and sample need is held.
+
+Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to prune Docker's build cache and dangling images, which freed 6 GB (now 7.7 GB free). No volume was touched.
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
