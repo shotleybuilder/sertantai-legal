@@ -10,10 +10,16 @@ defmodule SertantaiLegal.Scraper.ParserVersion do
   `CommentaryParser`, the changes-feed effects that give rows their effect
   joins and territory, `LatScope` fragments, PDF transcripts), not Ash
   resources or fetch plumbing: an edit there doesn't change parse output.
+
+  The dependencies are `sweet_xml` (the XML read) and `jason` (cached
+  JSON), by their lock entries, not all of `mix.lock` (stamp reach by
+  function, 2026-12-04): the Ash and Ecto bump of 7fe84048 staled 1,442
+  parses with no parser file changed. `Ecto.UUID` makes row ids and
+  `Ash.Type.Enum` defines `SectionType`'s values; neither shapes the
+  parse's output.
   """
 
-  use SertantaiLegal.Scraper.SourceVersion,
-    patterns: ~w(
+  @patterns ~w(
       lib/sertantai_legal/scraper/lat_parser.ex
       lib/sertantai_legal/scraper/lat_parser/*.ex
       lib/sertantai_legal/scraper/lat_staged_parser.ex
@@ -37,8 +43,18 @@ defmodule SertantaiLegal.Scraper.ParserVersion do
       lib/sertantai_legal/scraper/pdf_backlog/transcript.ex
       lib/sertantai_legal/legal/lat/transforms.ex
       lib/sertantai_legal/legal/lat/section_type.ex
-      mix.lock
     )
+  @deps ~w(sweet_xml jason)
+
+  use SertantaiLegal.Scraper.SourceVersion, patterns: @patterns, deps: @deps
+
+  @doc "The file patterns this stamp lists (`mix lat.restamp` reads them per revision)."
+  @spec patterns() :: [String.t()]
+  def patterns, do: @patterns
+
+  @doc "The dependencies whose lock entries this stamp holds."
+  @spec deps() :: [String.t()]
+  def deps, do: @deps
 
   @doc "A 12-hex digest of `{path, content}` pairs, independent of their order."
   @spec digest([{String.t(), String.t()}]) :: String.t()

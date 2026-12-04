@@ -7,7 +7,7 @@ defmodule SertantaiLegal.Scraper.ParserVersionTest do
     assert ParserVersion.current() =~ ~r/^[0-9a-f]{12}$/
   end
 
-  test "it covers the parse, its effect joins and territory, the note parser and the locked deps" do
+  test "it covers the parse, its effect joins and territory, and the note parser" do
     files = ParserVersion.files()
 
     for f <- ~w(
@@ -22,7 +22,6 @@ defmodule SertantaiLegal.Scraper.ParserVersionTest do
           lib/sertantai_legal/scraper/lat_territory.ex
           lib/sertantai_legal/scraper/commentary_parser.ex
           lib/sertantai_legal/legal/lat/transforms.ex
-          mix.lock
         ),
         do: assert(f in files, f)
 
@@ -34,5 +33,31 @@ defmodule SertantaiLegal.Scraper.ParserVersionTest do
     assert ParserVersion.digest(a) == ParserVersion.digest(Enum.reverse(a))
     refute ParserVersion.digest(a) == ParserVersion.digest([{"a.ex", "x"}, {"b.ex", "z"}])
     refute ParserVersion.digest(a) == ParserVersion.digest([{"a.ex", "x"}, {"c.ex", "y"}])
+  end
+
+  describe "the dependencies (stamp reach by function, 2026-12-04)" do
+    test "only sweet_xml and jason's lock entries, never the whole mix.lock" do
+      refute "mix.lock" in ParserVersion.files()
+      assert ParserVersion.deps() == ~w(sweet_xml jason)
+
+      assert ParserVersion.current() ==
+               SertantaiLegal.Scraper.SourceVersion.of_files(
+                 ParserVersion.files(),
+                 ~w(sweet_xml jason)
+               )
+    end
+
+    test "moves on a sweet_xml or jason bump, not on an ash one" do
+      lock = File.read!("mix.lock")
+      entries = &SertantaiLegal.Scraper.SourceVersion.lock_entries(&1, ParserVersion.deps())
+
+      bump = fn dep ->
+        Regex.replace(~r/("#{dep}": \{:hex, :#{dep}, ")([^"]+)"/, lock, "\\1\\2-bumped\"")
+      end
+
+      assert entries.(bump.("ash")) == entries.(lock)
+      refute entries.(bump.("sweet_xml")) == entries.(lock)
+      refute entries.(bump.("jason")) == entries.(lock)
+    end
   end
 end
