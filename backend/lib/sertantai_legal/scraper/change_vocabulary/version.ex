@@ -25,7 +25,9 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Version do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    # the build (`StageSplitTest` `@build`): only what it runs counts
+    entries: ~w(lib/sertantai_legal/scraper/change_vocabulary/build.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/change_vocabulary.ex
       lib/sertantai_legal/scraper/change_vocabulary/build.ex
