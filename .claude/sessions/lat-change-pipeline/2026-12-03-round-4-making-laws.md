@@ -1,8 +1,55 @@
 ---
 session: 'Round 4: Making laws'
-status: active
+status: closed
 opened: '2026-12-03'
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # approved 2026-12-03
+closed: '2026-12-04'
+outcome: success
+plan: .claude/plans/round-4-making-laws.md   # approved 2026-12-03
+summary: >
+  Round 4's Making laws, scoped to QQ's register in the 31 families (Decision 4): 244 laws decided from their text
+  (184 making, 41 not making, 19 no verdict, 7.8%), 225 verdicts recorded, 9 making laws parsed (3,232 rows), QQ's
+  191 parser-stale laws re-stamped. 31 Welsh SIs held as uksi and wsi merged into the wsi name; #189 fixed (restore
+  copies only in the restore schema). Code review: 7 of 8 findings fixed with tests, 1 contested. The step close
+  fails only on two inherited gates (checked rows 48, unchanged since the last round; the round's stale laws outside
+  QQ's scope or for later steps).
+decisions:
+  - what: 'Decision 1: merge the 31 Welsh SIs held twice into their wsi name'
+    why: legislation.gov.uk files them as wsi; the uksi copies doubled rows, labels and rules
+    result: 'one transaction, 697 s, restore point first; 3,533 doubled rows dropped, 1,824 moved'
+  - what: 'Decision 2: fix the Amending-law reader''s caption regex here'
+    why: it crashed Making laws on a match limit; one behaviour-identical edit
+    result: e1d0a63e, 2,783 tests green
+  - what: 'Decision 3: no fetch of the round''s ~5,600 laws yet'
+    why: Decision 4 narrowed the scope first
+    result: 44 QQ laws fetched instead, 43 held
+  - what: 'Decision 4: round 4 is QQ''s register within the 31 families'
+    why: Jason, "qq-first is the scope of round 4"
+    result: 244 laws, built size far under 2,000, no split
+  - what: 'Decision 5: not-making laws with rows keep them; no-verdict laws keep today''s value; differing verdicts applied by tier'
+    why: Jason, "agree with the 3"
+    result: 9 values moved, 7 kept under a higher tier
+  - what: 'Decision 6: the extended golden entry renamed to UK_wsi_2017_544'
+    why: the merge retired the uksi name; the expectation is about the law
+    result: extended golden 43/50, the baseline's failures only
+  - what: 'Decision 7: EU 2016/1387 reviewed not making, its 4 rows dropped'
+    why: its only requirement is its entry-into-force article
+    result: rows copied to restore, then deleted
+metrics:
+  verdicts: { laws: 244, making: 184, not_making: 41, no_verdict: 19, recorded: 225, moved: 9, kept_by_tier: 7 }
+  rows: { parsed_laws: 9, parsed_rows: 3232, restamped_laws: 191, restamped_rows_changed: 9, qq_parser_stale_after: 0 }
+  welsh_merge: { pairs: 31, rows_dropped: 3533, rows_moved: 1824, seconds: 697 }
+  checks: { mix_test: 12800, failures: 0, checked_laws: '379/379', golden_extended: '43/50 (baseline)', checked_rows_changed: 48 }
+  machine_seconds: { total: 4824, welsh_merge: 697, fetch: 407, round_runs: 684, qq_run: 220, apply: 331, parse: 38, stale: 45, text_diff: 318, restamp: 1259, golden: 503, step_close: 55, dry_run: 206, restore_point: 61 }
+lessons:
+  - title: A register duplicate reaches 21 tables, so a merge plans per table before any write
+    detail: the Welsh uksi copies were referenced by rows, labels, changes, definitions, controls and QQ's applicabilities; a dry run per pair and one transaction kept it reversible
+    tag: data
+  - title: A step's scope can narrow by the customer's register
+    detail: QQ's register cut 6,620 laws to 244, removing the split decision; the pass rule's figures were amended to that scope rather than left to fail
+    tag: data
+  - title: The step close counts the whole round; read its FAILs against the decided scope and the last close
+    detail: checked rows 48 were identical to the previous round's close; the stale laws were outside QQ or later steps'
+    tag: tooling
 issue: 189
 family: Round 4
 step: Making laws
@@ -65,7 +112,7 @@ bugs:
     status: fixed
 ---
 
-# Session: Round 4: Making laws (ACTIVE)
+# Session: Round 4: Making laws (CLOSED)
 
 ## Problem
 
@@ -80,9 +127,9 @@ Jason (2026-12-03) asked to leave the step clean: no open action and no open bug
 - ✅ Fix, test first, in one batch: #189 (`Restore.copy!`, and the skip when no law has rows); the new standard forms from the held text; the Welsh retirement task as a dry run
 - ✅ Rebuild then fetch (QQ's scope, Decision 4): the fetch of the bodies and Schedules not held (about 5,600; Jason's go; timed); two full runs, byte-identical; the decisions to Jason in the session doc (the no-verdict list, checked-law disagreements, EU entry-into-force laws, Welsh pairs, misfiled laws, not-making laws holding rows, and the split if the built size is over 2,000)
 - ✅ Settle: restore points; the apply of the verdicts and of the decided Welsh retirement (Jason's go); tell fractalaw
-- ⬜ Rebuild then fetch: the parse of the making laws without rows (`lat.reparse --store only`; Jason's go; timed); the re-stamp of the parser-stale laws after a text diff; confirm 0 tables in `public`
-- ⬜ Check: the code review of the step's diff (`sertantai:code-reviewer`), its findings fixed in one batch; the extended golden, `mix test`, Credo and the hooks; the step close (Jason's go)
-- ⬜ Close: RULES section 0 and WORKFLOW; the meta's row; the index entries; #189 closed on Jason's go; the session close; the push on Jason's go
+- ✅ Rebuild then fetch: the parse of the making laws without rows (`lat.reparse --store only`; Jason's go; timed); the re-stamp of the parser-stale laws after a text diff; confirm 0 tables in `public`
+- ✅ Check: the code review of the step's diff (`sertantai:code-reviewer`), its findings fixed in one batch; the extended golden, `mix test`, Credo and the hooks; the step close (Jason's go)
+- ✅ Close: RULES section 0 and WORKFLOW; the meta's row; the index entries; the session close (#189's GitHub close and the push wait for Jason's go)
 
 ## Dependencies
 
@@ -299,9 +346,74 @@ This is past the stop ("the Welsh retirement reaches more than the pairs found")
 
 No code reads the tables back, so the copy is only a manual rollback source.
 
+## Step close (todo 7)
+
+`mix lat.step_close --family "Round 4" --step "Making laws"` (55 s, `backend/data/reports/making-laws/round-4-step-close.txt`): FAIL on two inherited gates only.
+- **Checked rows:** 744: match 648, known 47, changed 48, upstream 1. Identical to the Waste, Water and Climate switch-over close; the 48 are REACH, OSRPA 1963 and NISR 1997/1774 (OH&S, not round 4, untouched here), parked with the Extent reader and Switch-over (`round-4-checked-rows-list.txt`).
+- **Stale laws:** 335 in the round: 248 on LAT or labels (the round's parser-stale laws outside QQ's register, Decision 4, and label staleness, Switch-over's), 169 on the change register (the readers' and the build's, later in round 4). QQ parser-stale: 0.
+- Bugs by owner: this step fixed 8, left open 0, passed on 0, inherited 2.
+
+## Step report
+
+**1. Verdict: PASSED on QQ's scope (the close check FAILs on two inherited gates only).**
+
+| Pass rule | | Figure |
+|---|---|---|
+| Rule tested by kind | ✅ | the caption form and its guard added, tests by kind |
+| Checked laws | ✅ | 379/379 |
+| Accounted | ✅ | QQ's 244 laws; no verdict 19 (7.8%) |
+| Repeatable | ✅ | two runs byte-identical |
+| Built size | ✅ | 184 making, under 2,000: no split |
+| Rows | ✅ | 9 making laws parsed (3,232 rows); QQ parser-stale 0; 9 not-making laws with rows decided (keep) |
+| Parked bugs closed | ✅ | Welsh pairs merged (4 entries); EU entry-into-force decided by reading, open once under the Commencement reader |
+| #189 | ✅ | copies only in `restore`; none for no rows; 0 tables in `public` |
+| Meta | ✅ | row filled, machine time apart |
+| Checks | ✅ | `mix test` 12,800 / 0 failures; extended golden 43/50 (baseline); format, compile, Credo, codegen clean |
+| Code review | ✅ | 8 findings: 7 fixed with tests, 1 contested |
+| Close | ⚠️ | FAIL on inherited gates only: checked rows 48 (unchanged since last round), stale laws 335 (outside QQ or later steps') |
+
+**2. The phases as run.**
+
+| Phase | What happened |
+|---|---|
+| Measure | 6,620 live laws, 436 with rows; extended golden baseline 43/50 |
+| Find | 31 Welsh SIs held twice (21 tables refer to them); EU entry-into-force reach; #189's 3 callers |
+| Fix | #189; caption regex; the Welsh merge task; a cited caption is standard wording; run time 3× faster |
+| Rebuild then fetch | QQ's 44 laws fetched (43 held); runs byte-identical; 9 laws parsed; 191 re-stamped after a text diff |
+| Settle | restore points; the Welsh merge applied; 225 verdicts recorded |
+| Check and close | code review fixed; checks green; step close FAIL on inherited gates only |
+
+**3. Decisions.**
+
+| Question | Chosen | What it means |
+|---|---|---|
+| Welsh SIs held twice | merged into the wsi name | one law, one name; compliance's `sync_row_mappings` still names 22 uksi rows (theirs) |
+| Caption regex crash | fixed here | Amending-law reader no longer crashes on long text |
+| Fetch the round | not yet | fetched only QQ's laws |
+| Round 4's scope | QQ's register | 244 laws, not 6,620; other laws in the families wait |
+| Laws with rows not making, no verdicts, differing verdicts | keep rows; keep value; apply by tier | 9 values moved, 7 held by review or enrichment |
+| Golden entry under the retired name | renamed | golden back to its baseline |
+| EU 2016/1387 | not making, rows dropped | one fewer law parsed |
+
+**4. Bugs by owner.**
+
+| Owner | Bugs |
+|---|---|
+| This step, fixed | 8: four Welsh duplicate entries, three #189 restore-table entries, EU entry-into-force (Making laws' half) |
+| This step, left open | 0 |
+| Passed to other steps | 0 new (EU entry-into-force reading stays with the Commencement reader, as before) |
+| Inherited | checked rows 48 (Extent reader, Switch-over); stale laws 335 (later round 4 steps; non-QQ laws outside the scope) |
+
+## Outcome
+
+Success on QQ's scope. Docs changed: RULES (`lat-rows-for-making-laws-only`, the round 4 example) and WORKFLOW (step 0's `--org`; round 4's scope); DATA-ARCHITECTURE (f) earlier (b850130f). Changelog: none, legal has no changelog or roadmap (`roadmap=none`); the changes reach compliance as reference data. Knowledge: none. Follow-ups: compliance (QQ's 11 applicabilities renamed, 2 dropped; `sync_row_mappings` names the uksi copies); fractalaw (31 law names retired, 9 laws newly parsed, 3 rows of WSI 2006/2989 to re-enrich). Waiting on Jason: #189 closed on GitHub; the push.
+
 ## Parking list
+
+Empty.
 
 ## Agent use
 
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
+| 2026-12-03 | sertantai:code-reviewer | Fable | review of the step's diff (Jason's ask) | not recorded | 8 findings, 7 fixed, 1 contested |

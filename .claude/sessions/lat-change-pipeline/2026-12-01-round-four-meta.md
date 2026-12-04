@@ -48,4 +48,4 @@ As the second round, with the retrospective's changes:
 
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
 |---|---|---|---|---|---|---|---|---|---|
-| Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | | | | | | | |
+| Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | 2026-12-04 | 1 | 80 min (re-stamp 21, Welsh merge 12, round runs 11, golden 8, fetch 7, apply 6, text diff 5, rest 10) | yes on QQ's 244 laws (Decision 4); close FAIL on inherited gates only | 8 closed / 0 parked | code review ~1 call (Fable) | 8 code, 7 docs |

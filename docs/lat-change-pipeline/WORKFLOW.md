@@ -44,7 +44,7 @@ Steps 2–8 all land in the change register through one build (`mix lat.vocabula
 - **making:** at least one own provision states a requirement ("shall" or "must") outside quoted text and outside a modification ("shall have effect as if");
 - **no verdict, to Jason's list:** powers only ("may"), no XML upstream, or text not read.
 
-**Check.** `mix lat.making_laws --family F` (read-only; `--fetch` fetches missing bodies, `--apply` records the verdicts; ask Jason first for both). The checked laws (human review and fractalaw verdicts in the family) are a fixture test.
+**Check.** `mix lat.making_laws --family F` (read-only; `--fetch` fetches missing bodies, `--apply` records the verdicts; ask Jason first for both). The checked laws (human review and fractalaw verdicts in the family) are a fixture test. `--org ID` keeps only the laws in one organisation's register (`org_applicabilities`): round 4 ran on QQ's (Round 4: Making laws, Decision 4).
 
 **Pass rule (Maritime Safety, first use).** The rule is unit-tested by kind; the classifier agrees with every checked law, or each disagreement is decided by Jason; every live law has a verdict or is on the list, and the list is at most 10% of the family; two runs give the same report; every law decided making has LAT rows after the parse, or is named with a reason.
 
@@ -994,7 +994,7 @@ Session files: `.claude/sessions/lat-change-pipeline/<date>-<family>-<step-name>
   - fixes are found once and batched, with one heavy check per batch;
   - each step's plan closes its parked bugs (a fix, or a known limit Jason decides), time-boxed at 1 day, 2 for the hard readers;
   - Merge to Switch-over runs as one session, with one plan and one close;
-  - Making laws measures the built size first: over about 2,000 built laws, the round splits in two there;
+  - Making laws measures the built size first: over about 2,000 built laws, the round splits in two there. Round 4's scope became QQ's register within the 31 families (244 laws, Round 4: Making laws Decision 4), so no split;
   - bugs owned outside the pipeline (Register, fractalaw, Definitions, LAT parser, the old label path) go to their own sessions.
 - **The agent check** (Decision 4): one read-only pass over 50 seeded switched rows (seed 1202), its findings parked by owner for round 4.
 
