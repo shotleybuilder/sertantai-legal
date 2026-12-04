@@ -8,7 +8,9 @@ defmodule SertantaiLegal.Scraper.Commencement.ReadVersion.Clause do
   """
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries:
+      ~w(lib/sertantai_legal/scraper/commencement/own_read.ex lib/sertantai_legal/scraper/commencement/amending_read.ex),
     patterns: ~w(
       lib/sertantai_legal/scraper/amending_law/doc.ex
       lib/sertantai_legal/scraper/amending_law/doc/list_items.ex
