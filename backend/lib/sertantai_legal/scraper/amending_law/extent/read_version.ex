@@ -24,7 +24,9 @@ defmodule SertantaiLegal.Scraper.AmendingLaw.Extent.ReadVersion do
   )
 
   use SertantaiLegal.Scraper.SourceVersion,
-    hash: :code,
+    hash: :reach,
+    entries:
+      ~w(lib/sertantai_legal/scraper/amending_law/extent/reader.ex lib/sertantai_legal/scraper/amending_law/extent/powers.ex),
     patterns: Document.patterns() ++ @placement ++ ParserVersion.patterns()
 
   @doc """
