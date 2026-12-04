@@ -36,8 +36,9 @@ defmodule SertantaiLegal.Scraper.Amendment.PatternSource do
   `column`, with its parameters as `$1`, matching exactly the register
   families `family` means (`Rounds.resolve/2`: a round's, the one named, or
   the one whose name contains it), the display marker dropped. Raises when
-  the name is in several families or none. Reads the register's family
-  names; `family_filter/3` is the pure form.
+  the name is in several families or none. A round kept to an
+  organisation's register (`Rounds.register/1`) adds its laws as `$2`.
+  Reads the register's family names; `family_filter/3` is the pure form.
   """
   @spec family_filter(String.t(), String.t()) :: {String.t(), [term()]}
   def family_filter(column, family), do: family_filter(column, family, register_families())
@@ -46,9 +47,25 @@ defmodule SertantaiLegal.Scraper.Amendment.PatternSource do
   @spec family_filter(String.t(), String.t(), [String.t()]) :: {String.t(), [term()]}
   def family_filter(column, family, register_families) do
     case Rounds.resolve(family, register_families) do
-      {:ok, names} -> {"regexp_replace(#{column}, '^[^[:alnum:]]+', '') = ANY($1)", [names]}
-      {:error, message} -> raise ArgumentError, message
+      {:ok, names} ->
+        {"regexp_replace(#{column}, '^[^[:alnum:]]+', '') = ANY($1)", [names]}
+        |> with_register(column, Rounds.register(family))
+
+      {:error, message} ->
+        raise ArgumentError, message
     end
+  end
+
+  # a round kept to an organisation's register (Round 4: Sources, Decision
+  # 1): the law name column beside `column` ("r.family" → "r.name")
+  defp with_register(filter, _column, nil), do: filter
+
+  defp with_register({sql, params}, column, org) do
+    name = String.replace_suffix(column, "family", "name")
+
+    {sql <>
+       " AND #{name} IN (SELECT law_name FROM org_applicabilities WHERE organization_id = $2)",
+     params ++ [Ecto.UUID.dump!(org)]}
   end
 
   defp register_families do

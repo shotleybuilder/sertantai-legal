@@ -9,7 +9,8 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Rounds do
   `resolve/2` turns any `--family` name into the families it means: a
   round's, the one family named exactly, or the one family the name is
   part of; a name inside several families is refused (Store and build,
-  2026-11-16: `--family "OH&S"` built four families).
+  2026-11-16: `--family "OH&S"` built four families). A round may keep to
+  one organisation's register (`register/1`: Round 4 is QQ's).
   Outside `ChangeVocabulary.Version`'s files: a scope, never what a build
   reads. Pure.
   """
@@ -68,6 +69,15 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.Rounds do
       "HR: Working Time"
     ]
   }
+
+  # a round run for one customer's register: its laws are only those the
+  # organisation's register holds (Round 4: Sources, Decision 1, Jason
+  # 2026-12-04: 199 of Round 4's 447 laws with rows are QQ's)
+  @registers %{"Round 4" => "c075d56b-8420-4408-b695-ccfbc1ba15ec"}
+
+  @doc "The organisation whose register a round keeps to, or nil (every law of its families)."
+  @spec register(String.t()) :: String.t() | nil
+  def register(name), do: Map.get(@registers, name)
 
   @doc "Every round's name."
   @spec names() :: [String.t()]

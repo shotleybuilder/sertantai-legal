@@ -101,6 +101,29 @@ defmodule SertantaiLegal.Scraper.ChangeVocabulary.RoundsTest do
                {"regexp_replace(family, '^[^[:alnum:]]+', '') = ANY($1)", [["FIRE"]]}
     end
 
+    # Round 4: Sources, Decision 1 (Jason 2026-12-04): the round is QQ's register
+    test "a round with a register keeps to that register's laws, by the alias's name column" do
+      {sql, [names, org]} = PatternSource.family_filter("r.family", "Round 4", @register)
+
+      assert sql ==
+               "regexp_replace(r.family, '^[^[:alnum:]]+', '') = ANY($1) AND r.name IN " <>
+                 "(SELECT law_name FROM org_applicabilities WHERE organization_id = $2)"
+
+      assert names == Rounds.families("Round 4")
+      assert org == Ecto.UUID.dump!(Rounds.register("Round 4"))
+
+      {bare, _} = PatternSource.family_filter("family", "Round 4", @register)
+      assert bare =~ " AND name IN (SELECT law_name"
+    end
+
+    test "a round without a register, or a plain family, adds no register" do
+      assert Rounds.register("Fire and OH&S") == nil
+      assert Rounds.register("FIRE") == nil
+
+      assert {_, [_]} =
+               PatternSource.family_filter("family", "Waste, Water and Climate", @register)
+    end
+
     test "an ambiguous name raises" do
       assert_raise ArgumentError, ~r/4 families/, fn ->
         PatternSource.family_filter("family", "OH&S", @register)
