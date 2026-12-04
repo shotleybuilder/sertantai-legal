@@ -26,10 +26,22 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
   `:text`, keeps every byte (`ParserVersion`, `LabelVersion`). Other files
   (data, `mix.lock`) are hashed by their bytes either way.
 
+  `hash: :reach, entries: [files]` (stamp reach by function, 2026-12-04)
+  narrows the digest, never `files/0`: only the functions the entry files'
+  public functions reach within the stamp's files, read from the compiled
+  code (`SourceVersion.Reach`), with the data files and lock entries as
+  before. An edit to a function the stage never runs then stales nothing
+  (`Store.counts/0`, used by the label switch alone, staled 1,250 builds).
+  Worked out at run time (it needs the compiled modules) and cached per
+  compiled stamp; `legacy/0` keeps the `:code` digest of the same files
+  for `mix lat.restamp`.
+
   `deps: ~w(sweet_xml)` adds only those dependencies' `mix.lock` entries,
   not the whole lock: another dependency's bump leaves the version as it is
   (run time 2026-10-26: `ChangeVocabulary.Version` hashed all of `mix.lock`).
   """
+
+  alias SertantaiLegal.Scraper.SourceVersion.Reach
 
   @root Path.expand("../../..", __DIR__)
 
@@ -125,6 +137,64 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
 
   defp content(file, :text), do: File.read!(Path.join(@root, file))
 
+  @doc """
+  A `hash: :reach` stamp's version: its entry files' reach by function
+  (`reach/1`), the data files by bytes and the named deps' lock entries.
+  Cached per compiled stamp (its module's md5 moves with any edit to its
+  files' code).
+  """
+  @spec reach_version(module()) :: String.t()
+  def reach_version(stamp) do
+    key = {__MODULE__, stamp, stamp.module_info(:md5)}
+
+    case :persistent_term.get(key, nil) do
+      nil ->
+        {index, result} = reach(stamp)
+        {files, _entries, deps} = stamp.__reach__()
+        v = Reach.digest(index, result, extra(files, deps))
+        :persistent_term.put(key, v)
+        v
+
+      v ->
+        v
+    end
+  end
+
+  @doc "A `hash: :reach` stamp's index and reach (`mix lat.stamps --reach`)."
+  @spec reach(module()) :: {Reach.t(), Reach.result()}
+  def reach(stamp) do
+    {files, entries, _deps} = stamp.__reach__()
+    by_file = modules_by_file()
+    scope = Enum.flat_map(files, &Map.get(by_file, &1, []))
+    index = Reach.index(for m <- scope, do: {m, object_code(m)})
+    {index, Reach.reach(index, Enum.flat_map(entries, &Map.get(by_file, &1, [])), scope)}
+  end
+
+  defp object_code(mod) do
+    {^mod, bin, _} = :code.get_object_code(mod)
+    bin
+  end
+
+  defp modules_by_file do
+    {:ok, mods} = :application.get_key(:sertantai_legal, :modules)
+    Enum.group_by(mods, &source_file/1)
+  end
+
+  @doc "A compiled module's source file, relative to the backend root."
+  @spec source_file(module()) :: String.t()
+  def source_file(mod),
+    do: mod.module_info(:compile)[:source] |> to_string() |> Path.relative_to(@root)
+
+  # the data files by bytes, the named deps' lock entries
+  defp extra(files, deps) do
+    data = for f <- files, Path.extname(f) not in [".ex", ".exs"], do: {f, File.read!(path(f))}
+
+    case deps do
+      [] -> data
+      deps -> data ++ lock_entries(File.read!(path("mix.lock")), deps)
+    end
+  end
+
   @doc "The absolute path of a backend-relative file."
   @spec path(String.t()) :: String.t()
   def path(file), do: Path.join(@root, file)
@@ -134,7 +204,8 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
             patterns: Keyword.fetch!(opts, :patterns),
             except: Keyword.get(opts, :except, []),
             deps: Keyword.get(opts, :deps, []),
-            hash: Keyword.get(opts, :hash, :text)
+            hash: Keyword.get(opts, :hash, :text),
+            entries: Keyword.get(opts, :entries, [])
           ] do
       @source_patterns patterns
       @source_except except
@@ -145,11 +216,33 @@ defmodule SertantaiLegal.Scraper.SourceVersion do
       if deps != [],
         do: @external_resource(SertantaiLegal.Scraper.SourceVersion.path("mix.lock"))
 
-      @source_version SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps, hash)
+      @source_deps deps
+      @source_entries entries
 
-      @doc "The version this build was compiled from."
-      @spec current() :: String.t()
-      def current, do: @source_version
+      if hash == :reach do
+        @source_legacy SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps, :code)
+
+        @doc "The version of the code this stage runs: its entry files' reach, by function."
+        @spec current() :: String.t()
+        def current, do: SertantaiLegal.Scraper.SourceVersion.reach_version(__MODULE__)
+
+        @doc "The `:code` digest of the same files: what stamps stored before reach (`mix lat.restamp`)."
+        @spec legacy() :: String.t()
+        def legacy, do: @source_legacy
+
+        @doc "The entry files, relative to the backend root."
+        @spec entries() :: [String.t()]
+        def entries, do: @source_entries
+
+        @doc false
+        def __reach__, do: {@source_files, @source_entries, @source_deps}
+      else
+        @source_version SertantaiLegal.Scraper.SourceVersion.of_files(@source_files, deps, hash)
+
+        @doc "The version this build was compiled from."
+        @spec current() :: String.t()
+        def current, do: @source_version
+      end
 
       @doc "The files the version covers, relative to the backend root."
       @spec files() :: [String.t()]
