@@ -15,7 +15,7 @@ defmodule Mix.Tasks.Lat.Restamp do
   """
   use Mix.Task
 
-  alias SertantaiLegal.Scraper.{ParserVersion, Restamp, SourceVersion}
+  alias SertantaiLegal.Scraper.{LabelVersion, ParserVersion, Restamp, SourceVersion}
   alias SertantaiLegal.Scraper.Restamp.{Git, Stores}
 
   @shortdoc "Translate stored stamps to reach by function (dry run first)"
@@ -48,11 +48,24 @@ defmodule Mix.Tasks.Lat.Restamp do
     {:ok, Restamp.parser_plan(history, ParserVersion.current())}
   end
 
+  def plan(LabelVersion, base) do
+    readers = {Git.reader(base), Git.disk()}
+
+    Restamp.pipeline_plan(
+      {LabelVersion.files(), []},
+      own(),
+      readers,
+      LabelVersion.current(),
+      :text
+    )
+  end
+
   def plan(stamp, base) do
     {files, _entries, deps} = stamp.__reach__()
-    own = Enum.map(reach_stamps(), &SourceVersion.source_file/1)
-    Restamp.pipeline_plan({files, deps}, own, {Git.reader(base), Git.disk()}, stamp.current())
+    Restamp.pipeline_plan({files, deps}, own(), {Git.reader(base), Git.disk()}, stamp.current())
   end
+
+  defp own, do: Enum.map(reach_stamps(), &SourceVersion.source_file/1)
 
   # the old method (every byte, all of mix.lock) and the new (the deps'
   # entries) at `rev`, over the patterns the stamp named there

@@ -6,7 +6,8 @@ defmodule SertantaiLegal.Scraper.Restamp do
   file contents come from reader functions (`Restamp.Git` reads them at a
   revision).
 
-  - A reach stamp: the stores hold the `:code` digest of its files at the
+  - A reach stamp (and `LabelVersion`, on `:text`, whose list holds the
+    stamps' own modules): the stores hold the `:code` digest of its files at the
     base revision (the commit before the reach work). That value becomes
     the stamp's value now only when none of its files' code changed since,
     other than the stamps' own modules (`pipeline_plan/4`). Any other
@@ -58,28 +59,30 @@ defmodule SertantaiLegal.Scraper.Restamp do
   defp lock(deps, read), do: SourceVersion.lock_entries(read.("mix.lock") || "", deps)
 
   @doc """
-  A reach stamp's translation. `files` and `deps` are its list; `own` the
-  stamps' own module files (their `use` options moved, nothing else);
-  `base` and `now` read the files at the base revision and today. Gives
-  `{:ok, %{old => current}}`, or `{:changed, files}` naming the files whose
-  code moved since the base (then nothing is translated).
+  A stamp's translation from the base. `files` and `deps` are its list;
+  `own` the stamps' own module files (their `use` options moved, nothing
+  else); `base` and `now` read the files at the base revision and today;
+  `hash` the stamp's method then (`:code`, or `:text` for a stamp left on
+  it that lists the stamps' own files, `LabelVersion`). Gives
+  `{:ok, %{old => current}}`, or `{:changed, files}` naming the files that
+  moved since the base (then nothing is translated).
   """
   @spec pipeline_plan(
           {[String.t()], [String.t()]},
           [String.t()],
           {reader(), reader()},
-          String.t()
-        ) ::
-          {:ok, plan()} | {:changed, [String.t()]}
-  def pipeline_plan({files, deps}, own, {base, now}, current) do
-    case changed(files -- own, deps, base, now) do
-      [] -> {:ok, %{code_digest(files, deps, base) => current}}
+          String.t(),
+          :code | :text
+        ) :: {:ok, plan()} | {:changed, [String.t()]}
+  def pipeline_plan({files, deps}, own, {base, now}, current, hash \\ :code) do
+    case changed(files -- own, deps, {base, now}, hash) do
+      [] -> {:ok, %{digest(files, deps, base, hash) => current}}
       changed -> {:changed, changed}
     end
   end
 
-  defp changed(files, deps, base, now) do
-    moved = for f <- files, content(f, base.(f), :code) != content(f, now.(f), :code), do: f
+  defp changed(files, deps, {base, now}, hash) do
+    moved = for f <- files, content(f, base.(f), hash) != content(f, now.(f), hash), do: f
     if lock(deps, base) == lock(deps, now), do: moved, else: moved ++ ["mix.lock"]
   end
 

@@ -72,6 +72,21 @@ defmodule SertantaiLegal.Scraper.RestampTest do
     end
   end
 
+  describe "pipeline_plan/5 by text (a stamp listing the stamps' own files, LabelVersion)" do
+    test "translates when only the stamps' own files moved, not when another file's text did" do
+      base = reader(%{"a.ex" => @a, "s.ex" => @stamp})
+      old = Restamp.text_digest(~w(a.ex s.ex), [], base)
+      own_moved = reader(%{"a.ex" => @a, "s.ex" => @stamp_moved})
+      comment = reader(%{"a.ex" => @a_doc, "s.ex" => @stamp})
+
+      assert Restamp.pipeline_plan({~w(a.ex s.ex), []}, ["s.ex"], {base, own_moved}, "new", :text) ==
+               {:ok, %{old => "new"}}
+
+      assert Restamp.pipeline_plan({~w(a.ex s.ex), []}, ["s.ex"], {base, comment}, "new", :text) ==
+               {:changed, ["a.ex"]}
+    end
+  end
+
   describe "parser_plan/2" do
     test "an old value whose every revision gives today's new value is translated" do
       assert Restamp.parser_plan([{"o1", "n"}, {"o1", "n"}, {"o2", "n"}], "n") == %{

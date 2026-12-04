@@ -12,6 +12,8 @@ defmodule SertantaiLegal.Scraper.Restamp.Stores do
     `commencement_rules.reader_version`
   - `Extent.ReadVersion`: `extent_rules.reader_version`
   - `Amendment.ReaderVersion`: `data/cache/amendment-index/*.json` `"reader"`
+  - `LabelVersion` (the old label path): `labels_refreshed` events'
+    `provenance.labels_version`, `lat_label_timeline.code_version`
   - `ParserVersion`: `parsed` events' `parser_version`
 
   Caches keyed on a stamp are not here: they go cold once.
@@ -58,6 +60,11 @@ defmodule SertantaiLegal.Scraper.Restamp.Stores do
       ],
       Module.concat(s, Amendment.ReaderVersion) => [
         {:json_dir, "data/cache/amendment-index", "reader"}
+      ],
+      # the old label path, on :text: its list holds stamps' own modules
+      Module.concat(s, LabelVersion) => [
+        {:provenance, "labels_refreshed", "labels_version"},
+        {:column, "lat_label_timeline", "code_version", nil}
       ],
       Module.concat(s, ParserVersion) => [
         {:column, "lat_events", "parser_version", "event = 'parsed'"}
