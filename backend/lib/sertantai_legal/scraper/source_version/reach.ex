@@ -170,13 +170,14 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
           {f, a} not in @generated,
           do: {m, f, a}
 
-    {seen, dynamic} = follow(start, MapSet.new(), [], index, scope)
+    # seen as a plain map: Dialyzer reads a MapSet accumulator as opaque
+    {seen, dynamic} = follow(start, %{}, [], index, scope)
     fallback = Enum.any?(dynamic, fn {_, d} -> d == :any end)
 
     reached =
       if fallback,
         do: for({m, _, _} = mfa <- Map.keys(index.functions), m in scope, do: mfa),
-        else: MapSet.to_list(seen)
+        else: Map.keys(seen)
 
     %{reached: Enum.sort(reached), fallback: fallback, dynamic: Enum.sort(dynamic)}
   end
@@ -186,14 +187,14 @@ defmodule SertantaiLegal.Scraper.SourceVersion.Reach do
   defp follow([mfa | rest], seen, dynamic, index, scope) do
     info = Map.get(index.functions, mfa)
 
-    if MapSet.member?(seen, mfa) or info == nil or not MapSet.member?(scope, elem(mfa, 0)) do
+    if Map.has_key?(seen, mfa) or info == nil or not MapSet.member?(scope, elem(mfa, 0)) do
       follow(rest, seen, dynamic, index, scope)
     else
       {next, dyn} = next(mfa, info, index, scope)
 
       follow(
         next ++ rest,
-        MapSet.put(seen, mfa),
+        Map.put(seen, mfa, true),
         Enum.map(dyn, &{mfa, &1}) ++ dynamic,
         index,
         scope
