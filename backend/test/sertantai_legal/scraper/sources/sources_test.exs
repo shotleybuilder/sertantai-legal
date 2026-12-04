@@ -47,21 +47,23 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
   # (Jason 2026-12-02): Schedules were needed only on the backlog, so 14,003
   # Schedule-made changes went unread; a blanket need would fetch 249
   # Schedules with no change made by one in a single family
-  test "own text and feed; every amending law's body, an Act's feed, Schedules where a change is made by one" do
-    law = Map.put(%{@law | gaps: []}, :schedule_made, ["UK_uksi_2023_914"])
+  # (Decision 3, Round 4: Sources: an amending law made from 2002 with no
+  # change in a feed gap is feed-trusted, its text not needed: SI 2023/914)
+  test "own text and feed; an amending law's body, an Act's feed, Schedules where a change is made by one" do
+    law = Map.put(@law, :schedule_made, ["UK_uksi_2011_1043"])
     b = by(Sources.needs(law, @amending))
     assert b[:own] == [{"UK_uksi_2010_404", "/uksi/2010/404/body/data.xml"}]
     assert b[:feed] == [{"UK_uksi_2010_404", :feed}]
 
     assert Enum.sort(b[:amending]) ==
-             Enum.sort(
-               Enum.map(@law.amenders, &{&1, :body}) ++
-                 [
-                   {"UK_uksi_2023_914", :schedules},
-                   {"UK_ukpga_2022_30", :feed},
-                   {"UK_ukpga_1974_37", :feed}
-                 ]
-             )
+             Enum.sort([
+               {"UK_ukpga_2022_30", :body},
+               {"UK_ukpga_2022_30", :feed},
+               {"UK_uksi_2011_1043", :body},
+               {"UK_uksi_2011_1043", :schedules},
+               {"UK_ukpga_1974_37", :body},
+               {"UK_ukpga_1974_37", :feed}
+             ])
 
     refute b[:territory]
     # never an amending law's introduction unless read (powers, Royal Assent)
@@ -205,6 +207,95 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
              Sources.needs(l, @amending),
              &(&1.category == :territory and &1.law == "UK_uksi_2010_404")
            )
+  end
+
+  # Jason 2026-12-04 (Decision 3, Round 4: Sources): the feed is trusted for
+  # amending laws made from 2002; their territory texts (body, Schedules,
+  # introduction, enabling parents) are needed only where a change by them
+  # falls in a feed gap; a seeded sample per family is held for the readers
+  describe "feed-trusted from 2002 (Decision 3)" do
+    test "feed_trusted?/2: made from 2002 with no change by it in a feed gap" do
+      gaps = [%{by: "UK_uksi_2011_1043", gap: :b, provisions: []}]
+      assert Sources.feed_trusted?("UK_uksi_2023_914", gaps)
+      assert Sources.feed_trusted?("UK_ukpga_2002_1", [])
+      refute Sources.feed_trusted?("UK_uksi_2001_3", [])
+      refute Sources.feed_trusted?("UK_uksi_2011_1043", gaps)
+
+      refute Sources.feed_trusted?("UK_uksi_2011_1043", [
+               %{by: "UK_uksi_2011_1043", gap: :a, provisions: []}
+             ])
+    end
+
+    test "a feed-trusted SI needs no body, Schedules, introduction or parent; an Act keeps its feed" do
+      law =
+        Map.merge(@law, %{
+          amenders: ["UK_uksi_2023_914", "UK_uksi_2001_3", "UK_ukpga_2022_30"],
+          gaps: [],
+          schedule_made: ["UK_uksi_2023_914"]
+        })
+
+      amending =
+        @amending
+        |> Map.put("UK_uksi_2023_914", %{
+          clause: false,
+          enabling: ["UK_ukpga_1974_37"],
+          commencing: []
+        })
+        |> Map.put("UK_uksi_2001_3", %{clause: true, commencing: []})
+
+      b = by(Sources.needs(law, amending))
+      assert Enum.sort(b[:amending]) == [{"UK_ukpga_2022_30", :feed}, {"UK_uksi_2001_3", :body}]
+      refute b[:introduction]
+      refute b[:enabling_parent]
+    end
+
+    test "a post-2002 SI with a change in a feed gap keeps its body and powers" do
+      law = %{
+        @law
+        | amenders: ["UK_uksi_2023_914"],
+          gaps: [%{by: "UK_uksi_2023_914", gap: :a, provisions: ["reg.2"]}]
+      }
+
+      amending = %{
+        "UK_uksi_2023_914" => %{clause: false, enabling: ["UK_ukpga_1974_37"], commencing: []}
+      }
+
+      b = by(Sources.needs(law, amending))
+      assert b[:amending] == [{"UK_uksi_2023_914", :body}]
+      assert b[:introduction] == [{"UK_uksi_2023_914", :introduction}]
+      assert b[:enabling_parent] == [{"UK_ukpga_1974_37", :body}]
+    end
+
+    @candidates %{
+      "WASTE" =>
+        ~w(UK_uksi_2005_1 UK_uksi_2006_2 UK_uksi_2007_3 UK_uksi_2008_4 UK_uksi_2009_5 UK_uksi_2010_6 UK_ukpga_2011_7),
+      "FIRE" => ~w(UK_uksi_2005_9)
+    }
+
+    test "sample/3: at most 5 per family, held laws first, repeatable by seed" do
+      held = MapSet.new(["UK_uksi_2010_6"])
+      s = Sources.sample(@candidates, held, seed: 1)
+      assert length(s["WASTE"]) == 5
+      assert "UK_uksi_2010_6" in s["WASTE"]
+      assert s["FIRE"] == ["UK_uksi_2005_9"]
+      assert s == Sources.sample(@candidates, held, seed: 1)
+      assert Enum.all?(s["WASTE"], &(&1 in @candidates["WASTE"]))
+      assert Enum.uniq(s["WASTE"]) == s["WASTE"]
+    end
+
+    test "sample_needs/2: each sampled law's body, Schedules where one makes a change, an SI's introduction" do
+      needs =
+        Sources.sample_needs(%{"FIRE" => ["UK_uksi_2005_9", "UK_ukpga_2011_7"]}, [
+          "UK_ukpga_2011_7"
+        ])
+
+      assert Enum.sort(Enum.map(needs, &{&1.category, &1.law, &1.part, &1.for})) == [
+               {:sample, "UK_ukpga_2011_7", :body, "FIRE"},
+               {:sample, "UK_ukpga_2011_7", :schedules, "FIRE"},
+               {:sample, "UK_uksi_2005_9", :body, "FIRE"},
+               {:sample, "UK_uksi_2005_9", :introduction, "FIRE"}
+             ]
+    end
   end
 
   describe "own text: the documents the build and the readers read (scoped-law-body-not-needed)" do

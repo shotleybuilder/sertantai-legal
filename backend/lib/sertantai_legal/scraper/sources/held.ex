@@ -36,6 +36,7 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
       gaps: gaps,
       schedule_made: schedule_made,
       register: register(law),
+      family: family(law),
       dated: Input.stated_made(law) != nil
     }
   end
@@ -88,6 +89,15 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
       Enum.uniq(laws)
     ]).rows
     |> Map.new(fn [n, d] -> {n, d} end)
+  end
+
+  @doc "A law's family in the register (nil: none)."
+  @spec family(String.t()) :: String.t() | nil
+  def family(law) do
+    case Repo.query!("SELECT family FROM uk_lrt WHERE name = $1", [law]).rows do
+      [[f] | _] -> f
+      [] -> nil
+    end
   end
 
   @doc "The register's change statistics for `law` (`Sources.register_stats/1`)."

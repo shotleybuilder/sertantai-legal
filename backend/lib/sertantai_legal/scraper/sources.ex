@@ -40,6 +40,18 @@ defmodule SertantaiLegal.Scraper.Sources do
      counting from Royal Assent can be dated (Planning (Wales) Act 2015
      s.58(2), Fire and OH&S: Store and build)
 
+  7. `:sample` — per family of the scope's laws, a seeded sample of up to
+     5 feed-trusted amending laws (held ones first): body, Schedules where
+     one makes a change, an SI's introduction; kept for the readers'
+     work (`sample/3`, `sample_needs/2`)
+
+  **Feed-trusted from 2002** (Jason 2026-12-04, Decision 3, Round 4:
+  Sources): an amending law made from 2002 with no change by it in a feed
+  gap (A or B) needs no body, Schedules, introduction or enabling parent:
+  legislation.gov.uk records its effects, and territory falls to the
+  feed's own extent (derived). An amending Act's own feed stays (its
+  dates); a law with a gap change keeps its text (`feed_trusted?/2`).
+
   A document needed twice is counted once, under the first.
 
   The report passes when every need is held and fresh, or legislation.gov.uk
@@ -61,7 +73,9 @@ defmodule SertantaiLegal.Scraper.Sources do
   alias SertantaiLegal.Scraper.{EffectKind, LatRef, LatScope}
 
   @act_types ~w(ukpga asp anaw asc nia apni)
-  @order ~w(own feed amending introduction enabling_parent dates backlog royal_assent)a
+  @order ~w(own feed amending introduction enabling_parent dates backlog royal_assent sample)a
+  @feed_from 2002
+  @sample_size 5
   @failing [:not_fetched, :incomplete, :stale]
 
   @type need :: %{category: atom(), law: String.t(), part: atom() | String.t(), for: String.t()}
@@ -91,14 +105,17 @@ defmodule SertantaiLegal.Scraper.Sources do
   @spec needs(map(), %{String.t() => map()}) :: [need()]
   def needs(%{law: law} = l, amending) do
     amenders = l.amenders |> Enum.reject(&(&1 == law)) |> Enum.uniq()
-    sis = Enum.reject(amenders, &act?/1)
-    unclaused = Enum.reject(sis, &get_in(amending, [&1, :clause]))
     gaps = Enum.reject(l.gaps, &(&1.by == law))
+    trusted = trusted(l)
+    read = amenders -- trusted
+    unclaused = read |> Enum.reject(&act?/1) |> Enum.reject(&get_in(amending, [&1, :clause]))
 
     [
       own: Enum.map(l.scope, &{law, &1}),
       feed: [{law, :feed}],
-      amending: Enum.flat_map(amenders, &amending_docs(&1, Map.get(l, :schedule_made, []))),
+      amending:
+        Enum.flat_map(read, &amending_docs(&1, Map.get(l, :schedule_made, []))) ++
+          for(a <- trusted, act?(a), do: {a, :feed}),
       introduction: Enum.map(unclaused, &{&1, :introduction}),
       enabling_parent:
         for(
@@ -117,6 +134,72 @@ defmodule SertantaiLegal.Scraper.Sources do
       Enum.map(docs, fn {x, part} -> %{category: category, law: x, part: part, for: law} end)
     end)
     |> Enum.uniq_by(&{&1.law, &1.part})
+  end
+
+  @doc """
+  Whether an amending law is feed-trusted (Decision 3): made from 2002, and
+  no change by it falls in a feed gap (`gaps`, the law's undated or
+  unrecorded changes).
+  """
+  @spec feed_trusted?(String.t(), [gap()]) :: boolean()
+  def feed_trusted?(law, gaps),
+    do: from_2002?(law) and not Enum.any?(gaps, &(&1.by == law))
+
+  @doc "A law's feed-trusted amending laws (`feed_trusted?/2`), itself never one."
+  @spec trusted(map()) :: [String.t()]
+  def trusted(%{law: law} = l) do
+    gaps = Enum.reject(l.gaps, &(&1.by == law))
+
+    l.amenders
+    |> Enum.reject(&(&1 == law))
+    |> Enum.uniq()
+    |> Enum.filter(&feed_trusted?(&1, gaps))
+  end
+
+  defp from_2002?(law) do
+    case law |> String.split("_") |> Enum.at(2, "") |> Integer.parse() do
+      {year, ""} -> year >= @feed_from
+      _ -> false
+    end
+  end
+
+  @doc """
+  A seeded sample per family of feed-trusted amending laws (`candidates`:
+  family → laws), at most #{@sample_size} each: the `held` ones first, the
+  rest in an order fixed by `seed:` (a hash, so repeatable).
+  """
+  @spec sample(%{String.t() => [String.t()]}, MapSet.t(), keyword()) :: %{
+          String.t() => [String.t()]
+        }
+  def sample(candidates, held, opts) do
+    seed = Keyword.fetch!(opts, :seed)
+
+    Map.new(candidates, fn {family, laws} ->
+      picked =
+        laws
+        |> Enum.uniq()
+        |> Enum.sort_by(&{not MapSet.member?(held, &1), :erlang.phash2({seed, &1})})
+        |> Enum.take(@sample_size)
+
+      {family, picked}
+    end)
+  end
+
+  @doc """
+  The sample's needs: per sampled law its body, its Schedules where one
+  makes a change (`schedule_made`), an SI's introduction; `for` the family.
+  """
+  @spec sample_needs(%{String.t() => [String.t()]}, [String.t()]) :: [need()]
+  def sample_needs(sampled, schedule_made) do
+    for {family, laws} <- sampled, law <- laws, part <- sample_parts(law, schedule_made) do
+      %{category: :sample, law: law, part: part, for: family}
+    end
+  end
+
+  defp sample_parts(law, schedule_made) do
+    [:body] ++
+      if(law in schedule_made, do: [:schedules], else: []) ++
+      if(act?(law), do: [], else: [:introduction])
   end
 
   # an amending Act's own feed, and the orders it names commencing the

@@ -36,6 +36,9 @@ defmodule Mix.Tasks.Lat.Sources do
 
   @shortdoc "Sources a scope's labels need, against what is held (read-only)"
 
+  # the readers' sample is fixed (Decision 3, Round 4: Sources)
+  @sample_seed 2002
+
   @impl Mix.Task
   def run(args) do
     {opts, _, _} =
@@ -55,7 +58,10 @@ defmodule Mix.Tasks.Lat.Sources do
     amending = Map.new(amenders, &{&1, Held.amending(&1, clauses)})
 
     needs =
-      facts |> Enum.flat_map(&Sources.needs(&1, amending)) |> Enum.uniq_by(&{&1.law, &1.part})
+      facts
+      |> Enum.flat_map(&Sources.needs(&1, amending))
+      |> Enum.concat(sample(facts))
+      |> Enum.uniq_by(&{&1.law, &1.part})
 
     valid = Held.valid_dates(Enum.map(needs, & &1.law))
     if opts[:stamp], do: stamp(needs, valid)
@@ -74,6 +80,28 @@ defmodule Mix.Tasks.Lat.Sources do
 
     if opts[:fetch], do: fetch(report.failures, valid)
     Sources.gate_step(report, opts[:family])
+  end
+
+  # the readers' sample of feed-trusted amending laws, per family
+  # (Decision 3, Round 4: Sources); held bodies count first
+  defp sample(facts) do
+    candidates =
+      facts
+      |> Enum.group_by(&(&1.family || "(none)"), &Sources.trusted/1)
+      |> Map.new(fn {family, laws} -> {family, List.flatten(laws)} end)
+
+    laws = candidates |> Map.values() |> List.flatten() |> Enum.uniq()
+    valid = Held.valid_dates(laws)
+
+    held =
+      for l <- laws,
+          Held.status(%{part: :body, law: l}, valid) == :held,
+          into: MapSet.new(),
+          do: l
+
+    schedule_made = Enum.flat_map(facts, &Map.get(&1, :schedule_made, []))
+
+    candidates |> Sources.sample(held, seed: @sample_seed) |> Sources.sample_needs(schedule_made)
   end
 
   # --fetch: only the documents the check failed — a missing one fetched, a
