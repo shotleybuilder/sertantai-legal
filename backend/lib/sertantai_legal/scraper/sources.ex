@@ -43,7 +43,9 @@ defmodule SertantaiLegal.Scraper.Sources do
   A document needed twice is counted once, under the first.
 
   The report passes when every need is held and fresh, or legislation.gov.uk
-  has none (a stored 404: `:absent`); `:not_fetched`, `:incomplete` (a feed
+  has none (a stored 404: `:absent`), or answers the path with another
+  instrument (`:other_instrument`: the Welsh SI 2005/423 for uksi/2005/423;
+  a fetch brings the same); `:not_fetched`, `:incomplete` (a feed
   missing pages) and `:stale` (older than legislation.gov.uk's latest) fail
   ("Enforce stale now"). Each law's feed, counted as the register counts it
   (`register_counts/2`), is compared with the register's change statistics;
@@ -54,6 +56,7 @@ defmodule SertantaiLegal.Scraper.Sources do
   alias SertantaiLegal.Scraper.ChangeVocabulary.Change
   alias SertantaiLegal.Scraper.ChangeVocabulary.Gate.Step
   alias SertantaiLegal.Scraper.Commencement.ClmlRef
+  alias SertantaiLegal.Scraper.Commencement.Order.HeldAs
   alias SertantaiLegal.Scraper.LegislationGovUk.ClmlStore
   alias SertantaiLegal.Scraper.{EffectKind, LatRef, LatScope}
 
@@ -62,7 +65,7 @@ defmodule SertantaiLegal.Scraper.Sources do
   @failing [:not_fetched, :incomplete, :stale]
 
   @type need :: %{category: atom(), law: String.t(), part: atom() | String.t(), for: String.t()}
-  @type status :: :held | :absent | :not_fetched | :incomplete | :stale
+  @type status :: :held | :absent | :other_instrument | :not_fetched | :incomplete | :stale
   @type gap :: %{by: String.t(), gap: :a | :b, provisions: [String.t()]}
 
   @doc """
@@ -383,6 +386,20 @@ defmodule SertantaiLegal.Scraper.Sources do
 
   def document_status({:missing, _}, _register_valid), do: :absent
   def document_status(:none, _register_valid), do: :not_fetched
+
+  @doc """
+  `document_status/2` for `law`'s document: a copy whose own type is
+  another instrument's (`Order.HeldAs`) is `:other_instrument`, never held
+  (Round 4: Sources, parked bug 2).
+  """
+  @spec document_status(term(), Date.t() | nil, String.t()) :: status()
+  def document_status({:ok, xml, _meta} = got, register_valid, law) do
+    if HeldAs.itself?(law, xml),
+      do: document_status(got, register_valid),
+      else: :other_instrument
+  end
+
+  def document_status(got, register_valid, _law), do: document_status(got, register_valid)
 
   @doc """
   An SI's introduction's status from its enabling cache

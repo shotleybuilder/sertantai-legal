@@ -365,6 +365,33 @@ defmodule SertantaiLegal.Scraper.SourcesTest do
       assert Sources.document_status(:none, nil) == :not_fetched
     end
 
+    # held-under-another-path (Round 4: Sources, parked bug 2):
+    # legislation.gov.uk answers uksi/2005/423 with the Welsh SI 2005/423
+    test "document_status/3: a copy that is another instrument is neither held nor a failure" do
+      meta = %{
+        dct_valid: ~D[2026-10-01],
+        register_valid: nil,
+        fetched_at: ~U[2026-10-30 00:00:00Z]
+      }
+
+      welsh = ~s(<ukm:DocumentMainType Value="WelshStatutoryInstrument"/>)
+      uk = ~s(<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/>)
+
+      assert Sources.document_status({:ok, welsh, meta}, nil, "UK_uksi_2005_423") ==
+               :other_instrument
+
+      assert Sources.document_status({:ok, uk, meta}, nil, "UK_uksi_2005_423") == :held
+      assert Sources.document_status({:ok, welsh, meta}, nil, "UK_wsi_2005_423") == :held
+
+      assert Sources.document_status({:ok, uk, meta}, ~D[2026-10-20], "UK_uksi_2005_423") ==
+               :stale
+
+      need = %{category: :amending, law: "UK_uksi_2005_423", part: :body, for: "X"}
+      report = Sources.report([{need, :other_instrument}], [])
+      assert report.failures == []
+      assert report.pass
+    end
+
     # enabling-cache-empty-counts-held (Maritime Safety: Extent reader): an
     # empty cache is a failed or pre-store fetch unless the introduction is
     # held and names no powers

@@ -118,7 +118,7 @@ defmodule SertantaiLegal.Scraper.Sources.Held do
     law
     |> Sources.doc_path(part)
     |> ClmlStore.get()
-    |> Sources.document_status(Map.get(valid, law))
+    |> Sources.document_status(Map.get(valid, law), law)
   end
 
   defp effects(law) do
