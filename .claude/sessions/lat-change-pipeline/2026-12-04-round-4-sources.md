@@ -1,7 +1,7 @@
 ---
 session: 'Round 4: Sources'
-status: active
-resumed: '2026-12-04'   # after stamp reach by function closed (4df51616)
+status: closed
+resumed: '2026-12-04'
 bugs:
   - pattern: "Switched families' builds, readings and labels stale on code changes proven output-identical (#219 store/fold; the Making laws caption regex), plus 111 builds the pre-round fetch staled: 1,250 builds, 1,080 fold stamps, commencement readings on 1,228 laws, amending readings on 853"
     category: switched-families-stale-on-code
@@ -101,13 +101,90 @@ bugs:
     fix: "closed as a known limit (a gap): RULES sources-known-limits-round-4 (Jason 2026-12-05, row 9)"
     step: Sources
     status: fixed
+  - pattern: "Regulations (EC) 273/2004 and 111/2005 read revoked after Round 4's register re-scrape, from SI 2026/607's revocation for N.I. only (the law's own regions unknown, so a one-territory revocation reads as whole)"
+    category: one-territory-revocation-read-as-whole
+    module: LiveStatus
+    affected: 2 laws (Round 4)
+    fix: "read a revocation's regions against the law's extent before calling it whole; then restore the two from the register restore point sources-round-4-register or re-scrape"
+    step: Register
+    status: open
+  - pattern: "The readers' sample of feed-trusted amending laws (up to 5 per family, seed 2002; 203 documents held) is not yet used to improve the reading of the full text (Decision 3)"
+    category: feed-trusted-sample-not-read
+    module: Amendment.ReadLaw
+    affected: 203 documents
+    fix: "after the round: read the sample with the Amending-law reader and compare with the feed, class by class"
+    step: Amending-law reader
+    status: open
 opened: '2026-12-04'
-plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # plan 1 approved 2026-12-04 (overwritten); plan 2 (Decision 3) approved 2026-12-04 is the file now; this doc's todos and pass rule are the record
+closed: '2026-12-05'
+outcome: success
+summary: >
+  Round 4's Sources gate passes on QQ's 199 laws: 4,902 needs held or absent with a reason, 0 failures and 0 register
+  differences, two runs identical. The feed is trusted for amending laws from 2002 (Decision 3), which cut the needs
+  from 7,220 to about 4,900, and the register now reads every page of a law's changes (Decision 4). The step close
+  passes Sources and fails only on inherited gates (checked rows 48, stale laws 199), as at Making laws.
+decisions:
+  - what: "The round keeps to QQ's register via Rounds.register/1 and family_filter (Decision 1)"
+    why: "Round 4 as a family read 447 laws, 248 outside QQ's register; lat.step_close has no --laws"
+    result: "199 laws in every task (f14d4aa4)"
+  - what: "Switched families' code-made staleness handed to Switch-over (Decision 2)"
+    why: "Jason: clearing now would be undone by the next reader fix; stamp reach by function first"
+    result: "pass item 6 reworded; stamp reach by function landed mid-step"
+  - what: "Trust the feed for amending laws from 2002: no territory texts unless a change by them is in a feed gap; a seeded sample per family instead (Decision 3)"
+    why: "After one fetch round the needs grew from 3,904 to 7,220, 1,749 of the 2,160 failures documents from 2002"
+    result: "failures 2,160 -> 1,138; needs 4,902 at the close (f3892c72; RULES feed-trusted-from-2002)"
+  - what: "The register reads every page of a law's changes table (Decision 4)"
+    why: "One page of 1,000 rows undercounted 15 laws and read the Data Protection Act 2018 as in force"
+    result: "18 register differences -> 0 (b025d3ba); DPA 2018 part revoked from all 2,214 changes"
+  - what: "2006 c.91 (a note's miscitation of the Road Safety Act 2006) and five parked items are known limits"
+    why: "legislation.gov.uk's own data, or outside QQ's needs; nothing to fetch"
+    result: "RULES a-law-legislation-gov-uk-does-not-have-is-absent, sources-known-limits-round-4"
+  - what: "Jason applied all 76 register re-scrapes over the 73 recommended"
+    why: "his call"
+    result: "two drug-precursor regulations read revoked from an N.I.-only revocation (parked with the Register)"
+metrics:
+  gate: { needs: 4902, failures: 0, register_differences: 0, repeatable: true }
+  needs_growth: { baseline: 3904, after_build_1: 7220, after_2002_rule: 4713, close: 4902 }
+  fetch: { rounds: 5, fetched: 2873, machine_time_min: 215 }
+  builds: { count: 6, laws: 199, failed: 0, minutes_each: "4.5-6" }
+  register: { rescraped: 94, live_moves: 6 }
+  tests: { mix_test_passed: 12846, failures: 0, golden_extended: "43/50 unchanged" }
+lessons:
+  - title: "Needs grow after the first build; measure them by the document's year before fetching again"
+    detail: "The first build of laws never built for the round named many more amending laws (3,904 -> 7,220). Splitting the failures by year showed 1,749 were from 2002, where the feed is trusted; the 2002 rule halved the fetch."
+    tag: data
+  - title: "A gate count and a register count can differ by counting, not by cap"
+    detail: "The Wildlife and Countryside Act 1981's feed counts 942 by the gate's rule but its changes table holds 1,085 rows, so it looked under the 1,000 cap when it was capped. Check the table's own total before calling a difference unexplained."
+    tag: data
+  - title: "A one-page read can flip a live status"
+    detail: "The register's 1,000-row read missed the Data Protection Act 2018's revocations and re-scraped it as in force; reading every page fixed it. Check live moves on capped laws before an apply."
+    tag: data
+  - title: "Watch the disk on long fetches"
+    detail: "/var fell to 669 MB during fetch round 2 (another session's Docker builds); pruning the build cache freed 6 GB. Check df before a build: Postgres stops on a full disk."
+    tag: infrastructure
+artifacts:
+  - backend/lib/sertantai_legal/scraper/sources.ex
+  - backend/lib/sertantai_legal/scraper/sources/held.ex
+  - backend/lib/mix/tasks/lat.sources.ex
+  - backend/lib/sertantai_legal/scraper/amending.ex
+  - backend/lib/sertantai_legal/scraper/change_vocabulary/rounds.ex
+  - backend/lib/sertantai_legal/scraper/amendment/pattern_source.ex
+  - docs/lat-change-pipeline/RULES.md
+  - docs/lat-change-pipeline/WORKFLOW.md
+  - backend/data/reports/sources/round-4-runs.md
+  - .claude/plans/2026-12-04-round-4-sources.md
+depends_on:
+  - 2026-12-03-round-4-making-laws.md
+  - 2026-12-01-round-four-sources-and-staleness.md
+  - 2026-12-04-stamp-reach-by-function.md
+enables:
+  - "Round 4: the Feed reader and the reader steps, with every needed source held"
+plan: .claude/plans/2026-12-04-round-4-sources.md   # plan 2 (Decision 3), approved 2026-12-04; plan 1's file was overwritten by the stamp-reach plan, so this doc's todos and pass rule are its record
 family: Round 4
 step: Sources
 ---
 
-# Session: Round 4: Sources (ACTIVE)
+# Session: Round 4: Sources (CLOSED)
 
 ## Problem
 
@@ -124,7 +201,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - ✅ Fix, test first (plan 2): the 2002 rule and `:sample` in `Sources` (f3892c72); RULES `feed-trusted-from-2002` and WORKFLOW
 - ✅ Measure (plan 2): the gate with no fetch under the rule, by category and year
 - ✅ Rebuild then fetch, round 2 and later (Jason's go each fetch): fetch; restore point `sources-round-4-build-2`; build the 199; gate; until 0 failures or the stop; then the register differences dry run → Jason → restore point → re-scrape
-- ⬜ Settle, Check and close: the 111 stale builds; known limits for rows 4, 5, 7, 8 and 9 (Jason); two identical gates; `mix test`, Credo, format, codegen; extended golden; step close (Jason's go); meta row; session close; push on Jason's go
+- ✅ Settle, Check and close: the 111 stale builds; known limits for rows 4, 5, 7, 8 and 9 (Jason); two identical gates; `mix test`, Credo, format, codegen; extended golden; step close (Jason's go); meta row; session close; push on Jason's go
 
 ## Dependencies
 
@@ -231,16 +308,6 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - **Rows 1 and 6 confirmed fixed** by their tests (`sources_test` "no clock"; Schedules where a change is made by one).
 - No stamp moved (`lat.stamps --reach` compared).
 
-## Rebuild then fetch, round 1 (todo 4)
-
-| Run | Machine time | Result |
-|---|---|---|
-| Gate + `--fetch` (`round-4-fetch-1.txt`) | 1 h 59 min | 3,904 needs; 1,560 failures; fetched 1,523, failed 37 (32 legislation.gov.uk 500s, 4 502s, one `:no_title` order for 2006 c.91) |
-| Restore point `2026-12-04-sources-round-4-build` | 17 s | provision_changes 394,950; provision_change_claims 3,269,914; lat_events 119,599 |
-| Build, QQ's 199 laws (`round-4-build-1.txt`) | 4 min 45 s (4 workers, MemoryMax 14G) | 199 built, 0 failed |
-| Full-needs gate (`round-4-1.txt`) | 9 min 36 s | FAIL: needs 7,220 (was 3,904), failures 2,160 |
-
-The needs grew because the build read the newly held feeds and amending laws, which name more amending laws, introductions, dates and backlog. Failures by category: amending 815 (767 not fetched, 48 stale), introduction 603, dates 340, backlog 333, royal assent 54, enabling parent 15. Own laws and feeds are all held. The next fetch round is todo 5 (Jason's go).
 
 ## Decision 3: trust the feed for laws made from 2002
 
@@ -274,119 +341,6 @@ The needs grew because the build read the newly held feeds and amending laws, wh
 
 **Decided: A** (Jason 2026-12-04). Plan 2 replaces todos 5–8 and pass item 2. Built as f3892c72; the rule is in RULES (`feed-trusted-from-2002`). The reader work on the sample is on the parking list.
 
-## Measure under the 2002 rule (plan 2)
-
-The gate run (`round-4-2.txt`) took 7 min 58 s and still FAILs: needs 4,713 (was 7,220), failures 1,138 (was 2,160).
-
-| Category | From 2002 | Before 2002 |
-|---|---|---|
-| amending (bodies, Schedules, Acts' feeds) | 150 | 87 |
-| introduction | 68 | 69 |
-| enabling parent | 0 | 9 |
-| dates | 305 | 35 |
-| backlog | 179 | 154 |
-| Royal Assent | 53 | 1 |
-| sample | 28 | — |
-
-From 2002, 150 amending and 68 introductions remain, from laws with a change in a feed gap. The sample is 201 documents across the families, 173 of them already held.
-
-## Rebuild then fetch, round 2 (Jason's go)
-
-| Run | Machine time | Result |
-|---|---|---|
-| Gate + `--fetch` (`round-4-fetch-2.txt`) | 1 h 10 min | 1,138 failures; fetched 1,134, failed 4 (2 legislation.gov.uk 500s, 1 502, the 2006 c.91 order list `:no_title`) |
-| Restore point `2026-12-04-sources-round-4-build-2` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 119,798 |
-| Build, the 199 (`round-4-build-2.txt`) | 4 min 29 s | 199 built, 0 failed |
-| Gate (`round-4-3.txt`) | 9 min 41 s | FAIL: needs 4,904, failures 214 |
-
-The failures are 207 commencing orders newly named by the rebuilt changes (dates 123, backlog 84; 103 for laws before 2002), 5 enabling parents and 2 stale backlog Schedules. Every amending text, introduction, Royal Assent and sample need is held.
-
-Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to prune Docker's build cache and dangling images, which freed 6 GB (now 7.7 GB free). No volume was touched.
-
-## Rebuild then fetch, round 3 (Jason's go)
-
-| Run | Machine time | Result |
-|---|---|---|
-| Gate + `--fetch` (`round-4-fetch-3.txt`) | 22 min | 214 failures; fetched 210, failed 4 |
-| Restore point `2026-12-04-sources-round-4-build-3` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 119,997 |
-| Build, the 199 (`round-4-build-3.txt`) | 4 min 47 s | 199 built, 0 failed |
-| Gate (`round-4-4.txt`) | 9 min 37 s | FAIL: needs 4,904; failures 4; register differences 80 |
-
-**The 4 failures:**
-- **Three are legislation.gov.uk gateway errors** (502 and 504), not a fault of ours: SI 2016/896's Schedules, and SI 2017/189's body and Schedules (for the Equality Act 2010). A retry should fetch them.
-- **One is legislation.gov.uk's own error:** the order list for "ukpga 2006/91" (for the Road Traffic Act 1988 s.91).
-  - One note in the Road Traffic Act 1988 (commentary c19274941, "Words in s. 91 substituted (27.2.2007)") cites the Road Safety Act 2006 as c.91.
-  - Its 113 other citations give c.49, the right chapter.
-  - There is no 2006 c.91: our stored copy is a 404.
-  - So one change on s.91 is credited to a law that doesn't exist. I had earlier called this "the Companies Act 2006 order list"; that was wrong.
-  - Recommendation: a known limit, per the rabbit-hole triage: one law, and legislation.gov.uk's own data.
-
-**Register differences:** 80 laws' feeds differ from the register's statistics (pass item 3). Next comes the dry run (`scripts/sources/register_dry_run.exs`). It re-reads them from legislation.gov.uk with no DB write, so it needs Jason's go.
-
-## Retry, known limit and register dry run (Jason's go)
-
-**The retry** (`round-4-fetch-4.txt`) fetched SI 2016/896's Schedules. SI 2017/189's body and Schedules failed again, with a 502 and a timeout.
-
-**The known limit** for "2006 c.91" (ba5e30e2, c1267b1c):
-- An Act that legislation.gov.uk doesn't have (its body a stored 404) has no order list. That need is absent, never a failure (`Sources.order_list_status/2`).
-- RULES `a-law-legislation-gov-uk-does-not-have-is-absent`.
-
-**The register dry run** (`round-4-register-dry-run.txt`) took 10 min 10 s over 80 laws and wrote nothing to the DB.
-- 76 re-read; 4 hit legislation.gov.uk 502s (asc 2023/3, asp 2003/2, SI 2006/3368, SI 2014/1643).
-- **56 of the 76 now match the feed.** The re-scrape clears them.
-- **20 still differ:**
-  - 11 are capped at one page of 1,000 effects (`register-stats-capped-at-1000`, as in `explained.json`): the Road Traffic Act 1988, the Town and Country Planning Act 1990, the Food Safety Act 1990, the New Roads and Street Works Act 1991, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078 and SI 2010/2214.
-  - 6 read more than our stored feed held, so legislation.gov.uk has moved. The dry run rewrote those feeds, and the next gate recounts them.
-  - 3 read fewer, below the cap (the Wildlife and Countryside Act 1981, the Energy Act 2004, the Building Safety Act 2022), and their cause is to be found.
-- **Live status moves (5):**
-
-| Law | Before → after | Read |
-|---|---|---|
-| Public Health Act 1961 | in force → part revoked | stored 0/0 before; plausible |
-| SI 2024/110 | in force → part revoked | fresh 56/6, more than the stored feed; plausible |
-| Regulation (EC) 273/2004 (drug precursors) | in force → **revoked** by SI 2026/607 | that revocation is for N.I. only, and the law's own regions are unknown. This is the parked Register bug (a one-territory revocation read as whole). **Wrong; don't apply** |
-| Regulation (EC) 111/2005 (drug precursors trade) | in force → **revoked** by SI 2026/607 | the same |
-| Data Protection Act 2018 | part revoked → **in force** | capped: it read 969 of 2,214 effects, so it missed the revocations. **Wrong; don't apply** |
-
-**Recommendation:**
-- Re-scrape the 73 others, after a restore point of `legal_register`.
-- Leave out those 3, and the 4 laws that hit errors, until a retry.
-- Then `lat.stale` names the laws whose feed moved, for a rebuild and the gate. The capped laws go into `explained.json` after Jason reviews them.
-
-## Register re-scrape (Jason's go: all 76)
-
-- **Restore point** `2026-12-04-sources-round-4-register`: legal_register_uk, 19,782 rows.
-- **The re-scrape** (`round-4-register-apply.txt`, the dry run's `--apply` over 76 laws) applied all 76. The 4 laws whose dry run hit gateway errors were left for a retry.
-- **Jason chose all 76** over the 73 recommended. So the three moves read as wrong are applied: Regulations (EC) 273/2004 and 111/2005 are now revoked (SI 2026/607 revokes them for N.I. only), and the Data Protection Act 2018 is now in force (the 1,000-effect cap). The restore point holds their earlier values. The N.I.-only case is the parked Register bug, a one-territory revocation read as whole.
-- **The other live moves:** the Public Health Act 1961 and SI 2024/110, both in force → part revoked.
-
-**`lat.stale` after it** (`round-4-stale-after-register.txt`). All 199 Round 4 laws are stale:
-- **feed, 73 laws:** this step's, rebuilt next.
-- **commencement reader 188, amending reader 157, extent reader 118:** the newly fetched documents aren't read yet (413 amending laws, 623 extent readings). Those re-reads are the round's reader steps', not Sources'.
-- **labels_version, 199 laws:** the known Switch-over staleness.
-
-## Rebuild after the re-scrape (Jason's go), 2026-12-05
-
-| Run | Machine time | Result |
-|---|---|---|
-| Restore point `2026-12-05-sources-round-4-build-4` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 120,196 |
-| SI 2017/189 retry | seconds | body fetched; Schedules failed again (no longer needed after the build) |
-| Dry run of the 4 (`round-4-register-dry-run-2.txt`) | ~1 min | all read. asp 2003/2, SI 2006/3368 and SI 2014/1643 now match the feed; asc 2023/3 reads 532/10 against a feed of 599–601; no live moves |
-| Build of the 199 (`round-4-build-4.txt`) | 5 min 26 s | 199 built, 0 failed |
-| Gate (`round-4-5.txt`) | 9 min 27 s | FAIL: needs 4,902; failures 4; register differences 18 |
-
-**The 4 failures** are new needs named by this build:
-- nia 2026/10, a new Northern Ireland Act amending the Climate Change Act 2009. It needs its feed and its introduction (for its Royal Assent).
-- The sample for a new family, Historic Environment: wsi 2026/143's body and introduction.
-
-**The 18 register differences:**
-
-| Group | Laws | Proposed |
-|---|---|---|
-| Now matching | asp 2003/2, SI 2006/3368, SI 2014/1643 | re-scrape (their dry run is clean) |
-| Capped at one page of 1,000 effects | the Road Traffic Act 1988, the Town and Country Planning Act 1990, the Food Safety Act 1990, the New Roads and Street Works Act 1991, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078, SI 2010/2214 (11) | `explained.json`, `register-stats-capped-at-1000` |
-| Below the cap, cause not found | the Wildlife and Countryside Act 1981 (feed 942 vs register 866), the Energy Act 2004 (994 vs 978), the Building Safety Act 2022 (642 vs 636), asc 2023/3 (601 vs 532) | Register's code (the stage reads fewer effects than the stored feed holds): park with the Register; `explained.json` as a known limit only on Jason's decision |
-
 ## Decision 4: the register's 1,000-row cap, fixed here (Jason 2026-12-05)
 
 - **Question:** the register read one page of a law's changes table, 1,000 rows. 11 Round 4 laws were undercounted, and the Data Protection Act 2018's re-scrape read "in force" because its revocations lie past row 1,000. Fix it here, or explain and fix later?
@@ -396,44 +350,78 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - **Checked live:** the Data Protection Act 2018 has 1,000 + 1,000 + 271 = 2,271 rows, the page's own total. The Wildlife and Countryside Act 1981 has 1,085 rows, so it is capped too. The gate counts its feed as 942, which is why it looked to be under the cap.
 - **Parked bug closed:** `register-stats-capped-at-1000` (Environmental Protection: Sources, 2026-11-08).
 
-## Re-scrape with every page (Decision 4), 2026-12-05
+## Runs
 
-- **Dry run** (`round-4-register-dry-run-3.txt`, 3 min 5 s): all 18 differing laws now read exactly their feed. That includes the 4 that looked to be below the cap: the Wildlife and Countryside Act 1981, the Energy Act 2004, the Building Safety Act 2022 and asc 2023/3. The only live move is the Data Protection Act 2018, in force → part revoked, which is right.
-- **Restore point** `2026-12-05-sources-round-4-register-2` (legal_register_uk, 19,782 rows). Then the re-scrape (`round-4-register-apply-2.txt`, 3 min 3 s) applied all 18. The Data Protection Act 2018 now reads 2,214 changes and is part revoked.
-- **`lat.stale`:** no Round 4 build is stale on its feed. Every law left stale is on reader readings (commencement 188, amending 157, extent 119) or on `labels_version`. Those are the reader steps' and Switch-over's.
-- **Still wrong, from Jason's choice of all 76:** Regulations (EC) 273/2004 and 111/2005 read revoked, from an N.I.-only revocation (the parked Register bug, a one-territory revocation read as whole). The restore point `sources-round-4-register` holds their earlier status.
+Every fetch round, build, gate, register run and check, with its machine time: `backend/data/reports/sources/round-4-runs.md`.
 
-## The gate passes (2026-12-05)
+## Step close
 
-- **Fetch round 5** (`round-4-fetch-5.txt`): nia 2026/10's feed and introduction, and wsi 2026/143's body and introduction. 4 fetched, 0 failed.
-- **The gate** (`round-4-6.txt`, 9 min 22 s) **PASSES:** needs 4,902, failures 0, register differences 0. Pass items 2 and 3 are met.
-- **Machine time for the fetch rounds,** recorded for the meta row:
-  - fetching about 3 h 35 min (1 h 59 min, 1 h 10 min, 22 min, and two short retries);
-  - builds about 25 min (5 builds);
-  - gates about 66 min;
-  - the register: about 16 min of dry runs and re-scrapes.
+`mix lat.step_close --family "Round 4" --step "Sources"` (10 min 35 s; `round-4-step-close.txt`):
+- PASS Sources.
+- FAIL Checked rows: 48 changed of 744. This is the same split as at the Making laws close and the Waste, Water and Climate switch-over (REACH, OSRPA 1963, NISR 1997/1774), parked with the Extent reader and Switch-over.
+- FAIL Stale laws: 199. These are reader readings of the newly fetched documents (commencement 188, amending 157, extent 119) and `labels_version`, owned by the round's reader steps and Switch-over. No build is stale on its feed.
 
-## Settle and Check (2026-12-05)
+## Outcome
 
-**Settle:**
-- **Known limits:** all five decided (Jason), written as RULES `sources-known-limits-round-4`.
-- **The 9 parked Sources items** are closed in the index: 4 fixed or fetched, 5 known limits (a188388d).
-- **Pass item 6:** the switched families' stale counts are recorded with their causes (`round-4-stale-after-register.txt`) and handed to Switch-over. Round 4's own reader staleness belongs to the reader steps.
+**PASSED** on its own pass rule. The close fails only on the two inherited gates, as Making laws did.
 
-**Check:**
+- **Docs changed:**
+  - RULES: `feed-trusted-from-2002`, `a-law-legislation-gov-uk-does-not-have-is-absent`, `sources-known-limits-round-4`, and a pointer in `sources-fetch-failures-swept-each-step`.
+  - WORKFLOW: the Sources note on the 2002 rule.
+- **Compliance follow-up:** compliance reads `legal_register`, and 94 laws' change statistics and 6 live statuses moved. They reach production by the next delta sync. The two drug-precursor regulations' "revoked" is wrong (parked with the Register), so hold them back from a sync until fixed.
+- **Knowledge:** none.
+- **Changelog:** none. Legal has no `CHANGELOG.md` or roadmap (`roadmap=none`).
 
-| Check | Machine time | Result |
+## Step report
+
+**1. Verdict and pass rule: PASSED** (the close fails on inherited gates only).
+
+| Pass rule | | Figure |
 |---|---|---|
-| Restore point `2026-12-05-sources-round-4-check` | ~20 s | taken |
-| Build of the 199 (`round-4-build-5.txt`) | 5 min 56 s | 199 built, 0 failed |
-| Gate twice (`round-4-7a.txt`, `round-4-7b.txt`) | 9 min 23 s + 9 min 21 s | identical (`cmp`); PASS, 0 failures, 0 register differences |
-| `mix test` | 3 min 8 s | 12,846 passed, 0 failures (2 skipped, 691 excluded) |
-| format, `ash.codegen --check` | — | clean; Credo by the hooks on every code commit |
-| Extended golden (`round-4-golden-extended.txt`) | 1 min 59 s | 43/50, the same verdicts as the baseline |
+| Scope: the round reads QQ's laws | ✅ | 199 laws in every task |
+| Held: every needed document held or absent with a reason | ✅ | 4,902 needs, 0 failures |
+| Register: feeds match the register | ✅ | 0 differences (after Decision 4) |
+| Repeatable | ✅ | two gate runs identical |
+| Parked bugs closed | ✅ | 9 of 9: 4 fixed or fetched, 5 known limits |
+| Stale builds handed on | ✅ | switched families' counts recorded, handed to Switch-over |
+| Checks | ✅ | `mix test` 12,846 passed, 0 failures; format and codegen clean; extended golden 43/50, unchanged |
+| Step close | ⚠️ | Sources PASS; checked rows 48 and stale laws 199 inherited |
+
+**2. The phases as run**
+
+| Phase | What happened |
+|---|---|
+| Measure | Baseline gate: 3,904 needs, 1,560 failing. The stale code was found, and the step paused for stamp reach by function. |
+| Find | The 9 parked bugs were sized against QQ's needs. Only one Northern Ireland item touches QQ. |
+| Fix | The round keeps to QQ's register. A held copy that is another instrument is no longer counted. After fetch round 1: the 2002 rule, the register reading every page, and the "2006 c.91" known limit. |
+| Rebuild then fetch | 5 fetch rounds, 2,873 documents, about 3½ h. 6 builds of 199 laws, none failed. 94 laws re-scraped into the register, after restore points. |
+| Settle | Five known limits decided. The 9 parked items were closed. |
+| Check and close | The gate ran twice, identical, PASS. Full tests and golden were green. The step close fails on inherited gates only. |
+
+**3. Decisions**
+
+| Question | Chosen | What it means |
+|---|---|---|
+| How does the round keep to QQ's laws? | The round carries QQ's register | Every task reads 199 laws, not 447 |
+| Clear the switched families' code-made staleness now? | No, at Switch-over | `lat.stale` stays non-zero until then |
+| Fetch every text for laws from 2002? | No: trust the feed, keep the date and missing-change texts, and keep a sample per family | Needs about 4,900 instead of 7,220+. Territory for those changes is derived from the feed. |
+| The register's 1,000-row cap | Fixed here | Change counts and live status are read from every page. The Data Protection Act 2018 is part revoked again. |
+| Which register re-scrapes to apply? | All 76 | Two drug-precursor regulations read revoked though only revoked in N.I. (parked). |
+| The five parked items and "2006 c.91" | Known limits | Written in RULES; nothing to fetch |
+
+**4. Bugs by owner**
+
+| | Bugs |
+|---|---|
+| This step fixed | the 30-day clock; copies held under another path; Schedules only on the backlog; amending parts not held (fetched); the register's 1,000-row cap (Register's code, on Jason's say) |
+| Closed as known limits | consolidation repeal not held; PDF-only repealing schedules; the Corporation Tax Act 2010's Schedules; SI 2019/473's Schedules; Northern Ireland orders' commencing orders; "2006 c.91" |
+| This step left open | none |
+| Passed to other steps | Register: a one-territory revocation read as whole (the two drug-precursor regulations). Amending-law reader: use the readers' sample. Switch-over: the switched families' code-made staleness (1,250 builds). |
+| Inherited | checked rows 48 (Extent reader, Switch-over); stale laws 199 (the round's reader steps, Switch-over) |
 
 ## Parking list
 
-- ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
+- ⬜ → bug `feed-trusted-sample-not-read` (Amending-law reader), after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
 
 - ✅ Done 2026-12-04 (`2026-12-04-stamp-reach-by-function.md`): stamp-reach-by-function: pipeline stamps hash whole files, so a logic edit stales every law the stamp covers even where the output can't move (e.g. the caption regex staled 1,228 laws' order readings).
 
@@ -441,3 +429,4 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 
 | Date | Agent | Model | Task | Tokens | Outcome |
 |---|---|---|---|---|---|
+| — | none | — | no agent in this step | — | — |

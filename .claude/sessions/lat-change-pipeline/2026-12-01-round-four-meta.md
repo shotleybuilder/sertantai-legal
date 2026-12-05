@@ -63,4 +63,4 @@ Round 4: Sources was suspended after its measure, and resumed on 2026-12-04 once
 | Step | Session | Opened | Closed | Session days | Machine time | Pass rule met | Bugs closed / parked | Agent tokens (model) | Commits |
 |---|---|---|---|---|---|---|---|---|---|
 | Making laws | `2026-12-03-round-4-making-laws.md` | 2026-12-03 | 2026-12-04 | 1 | 80 min (re-stamp 21, Welsh merge 12, round runs 11, golden 8, fetch 7, apply 6, text diff 5, rest 10) | yes on QQ's 244 laws (Decision 4); close FAIL on inherited gates only | 8 closed / 0 parked | code review ~1 call (Fable) | 8 code, 7 docs |
-| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | | | gate 5 min, stale 0.5 min | | | | |
+| Sources | `2026-12-04-round-4-sources.md` | 2026-12-04 | 2026-12-05 | 2 (paused for stamp reach) | ~6 h (fetch 3 h 35, gates ~85 min, builds ~31 min, register 16 min, tests and golden 5 min, step close 11 min) | yes on QQ's 199 laws (gate 0 failures, 0 register differences); close FAIL on inherited gates only | 13 closed (5 known limits) / 2 parked (Register, Amending-law reader) | none | 7 code, 14 docs |
