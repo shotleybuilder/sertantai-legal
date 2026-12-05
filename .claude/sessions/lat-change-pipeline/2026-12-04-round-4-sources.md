@@ -31,6 +31,13 @@ bugs:
     fix: "Schedules needed wherever a change is made by one; held by sources_test (confirmed Round 4: Sources)"
     step: Sources
     status: fixed
+  - pattern: "The register's change statistics read one page of 1,000 rows, so a law with more was undercounted and its live status could miss revocations past the first page (Data Protection Act 2018: 969 of 2,271)"
+    category: register-stats-capped-at-1000
+    module: Amending.fetch_all_rows/3
+    affected: 15 Round 4 laws
+    fix: "read every page until a short page or a 404 (Decision 4, Jason 2026-12-05)"
+    step: Register
+    status: fixed
 opened: '2026-12-04'
 plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # plan 1 approved 2026-12-04 (overwritten); plan 2 (Decision 3) approved 2026-12-04 is the file now; this doc's todos and pass rule are the record
 family: Round 4
@@ -316,6 +323,15 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 | Now matching | asp 2003/2, SI 2006/3368, SI 2014/1643 | re-scrape (their dry run is clean) |
 | Capped at one page of 1,000 effects | the Road Traffic Act 1988, the Town and Country Planning Act 1990, the Food Safety Act 1990, the New Roads and Street Works Act 1991, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078, SI 2010/2214 (11) | `explained.json`, `register-stats-capped-at-1000` |
 | Below the cap, cause not found | the Wildlife and Countryside Act 1981 (feed 942 vs register 866), the Energy Act 2004 (994 vs 978), the Building Safety Act 2022 (642 vs 636), asc 2023/3 (601 vs 532) | Register's code (the stage reads fewer effects than the stored feed holds): park with the Register; `explained.json` as a known limit only on Jason's decision |
+
+## Decision 4: the register's 1,000-row cap, fixed here (Jason 2026-12-05)
+
+- **Question:** the register read one page of a law's changes table, 1,000 rows. 11 Round 4 laws were undercounted, and the Data Protection Act 2018's re-scrape read "in force" because its revocations lie past row 1,000. Fix it here, or explain and fix later?
+- **Aim:** the time machine. A live status must not be read from part of the record.
+- **Decided:** fix it here, then re-scrape (Jason). This crosses into the Register's code on his say-so.
+- **Built** (b025d3ba): `Amending.fetch_all_rows/3` reads `&page=N` while a page is full, up to 50 pages.
+- **Checked live:** the Data Protection Act 2018 has 1,000 + 1,000 + 271 = 2,271 rows, the page's own total. The Wildlife and Countryside Act 1981 has 1,085 rows, so it is capped too. The gate counts its feed as 942, which is why it looked to be under the cap.
+- **Parked bug closed:** `register-stats-capped-at-1000` (Environmental Protection: Sources, 2026-11-08).
 
 ## Parking list
 
