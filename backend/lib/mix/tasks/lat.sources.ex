@@ -95,7 +95,7 @@ defmodule Mix.Tasks.Lat.Sources do
 
     held =
       for l <- laws,
-          Held.status(%{part: :body, law: l}, valid) == :held,
+          Held.status(%{category: :sample, law: l, part: :body, for: l}, valid) == :held,
           into: MapSet.new(),
           do: l
 
