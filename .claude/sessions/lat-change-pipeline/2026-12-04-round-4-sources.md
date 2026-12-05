@@ -60,7 +60,7 @@ Sources (step 1) for round 4. The aim: every document the later steps need for Q
 - ✅ Rebuild then fetch, round 1 (Jason's go): fetch the gate's failures; restore point `sources-round-4-build`; build QQ's 199 laws once (`lat.vocabulary --build --family "Round 4"`, under systemd-run MemoryMax); full-needs gate
 - ✅ Fix, test first (plan 2): the 2002 rule and `:sample` in `Sources` (f3892c72); RULES `feed-trusted-from-2002` and WORKFLOW
 - ✅ Measure (plan 2): the gate with no fetch under the rule, by category and year
-- ⬜ Rebuild then fetch, round 2 and later (Jason's go each fetch): fetch; restore point `sources-round-4-build-2`; build the 199; gate; until 0 failures or the stop; then the register differences dry run → Jason → restore point → re-scrape
+- ✅ Rebuild then fetch, round 2 and later (Jason's go each fetch): fetch; restore point `sources-round-4-build-2`; build the 199; gate; until 0 failures or the stop; then the register differences dry run → Jason → restore point → re-scrape
 - ⬜ Settle, Check and close: the 111 stale builds; known limits for rows 4, 5, 7, 8 and 9 (Jason); two identical gates; `mix test`, Credo, format, codegen; extended golden; step close (Jason's go); meta row; session close; push on Jason's go
 
 ## Dependencies
@@ -339,6 +339,16 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - **Restore point** `2026-12-05-sources-round-4-register-2` (legal_register_uk, 19,782 rows). Then the re-scrape (`round-4-register-apply-2.txt`, 3 min 3 s) applied all 18. The Data Protection Act 2018 now reads 2,214 changes and is part revoked.
 - **`lat.stale`:** no Round 4 build is stale on its feed. Every law left stale is on reader readings (commencement 188, amending 157, extent 119) or on `labels_version`. Those are the reader steps' and Switch-over's.
 - **Still wrong, from Jason's choice of all 76:** Regulations (EC) 273/2004 and 111/2005 read revoked, from an N.I.-only revocation (the parked Register bug, a one-territory revocation read as whole). The restore point `sources-round-4-register` holds their earlier status.
+
+## The gate passes (2026-12-05)
+
+- **Fetch round 5** (`round-4-fetch-5.txt`): nia 2026/10's feed and introduction, and wsi 2026/143's body and introduction. 4 fetched, 0 failed.
+- **The gate** (`round-4-6.txt`, 9 min 22 s) **PASSES:** needs 4,902, failures 0, register differences 0. Pass items 2 and 3 are met.
+- **Machine time for the fetch rounds,** recorded for the meta row:
+  - fetching about 3 h 35 min (1 h 59 min, 1 h 10 min, 22 min, and two short retries);
+  - builds about 25 min (5 builds);
+  - gates about 66 min;
+  - the register: about 16 min of dry runs and re-scrapes.
 
 ## Parking list
 
