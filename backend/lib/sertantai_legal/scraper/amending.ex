@@ -31,6 +31,8 @@ defmodule SertantaiLegal.Scraper.Amending do
   alias SertantaiLegal.Scraper.LiveStatus
 
   @results_count 1000
+  # a guard: legislation.gov.uk's largest tables run to a few thousand rows
+  @max_pages 50
 
   @type amendment :: %{
           name: String.t(),
@@ -177,11 +179,51 @@ defmodule SertantaiLegal.Scraper.Amending do
   # Fetch and Parse
   # ============================================================================
 
-  defp fetch_and_parse_amendments_with_self_filter(path, self_name, endpoint) do
-    case Client.fetch_html(path) do
-      {:ok, html} ->
-        all_amendments = parse_amendments_html(html, endpoint: endpoint)
+  @doc """
+  Every row of a changes table, page by page: legislation.gov.uk serves
+  #{@results_count} rows a page, so a full page reads the next (`&page=N`),
+  until a page is short or not found (Round 4: Sources, Decision 4: one page
+  undercounted a law with more, the Data Protection Act 2018 969 of 2,271).
+  A failure on the first page is the caller's. `fetch` is `Client.fetch_html/1`.
+  """
+  @spec fetch_all_rows(String.t(), keyword(), (String.t() -> term())) ::
+          {:ok, [amendment()]} | {:error, integer(), String.t()}
+  def fetch_all_rows(path, opts, fetch \\ &Client.fetch_html/1),
+    do: fetch_pages(path, opts, fetch, 1, [])
 
+  defp fetch_pages(path, opts, fetch, page, acc) do
+    case fetch.(page_path(path, page)) do
+      {:ok, html} ->
+        next_page(path, opts, fetch, page, [parse_amendments_html(html, opts) | acc], full?(html))
+
+      {:error, 404, _} when page > 1 ->
+        {:ok, rows(acc)}
+
+      error ->
+        error
+    end
+  end
+
+  defp next_page(path, opts, fetch, page, acc, true) when page < @max_pages,
+    do: fetch_pages(path, opts, fetch, page + 1, acc)
+
+  defp next_page(_path, _opts, _fetch, _page, acc, _full), do: {:ok, rows(acc)}
+
+  defp rows(acc), do: acc |> Enum.reverse() |> List.flatten()
+
+  defp page_path(path, 1), do: path
+  defp page_path(path, n), do: "#{path}&page=#{n}"
+
+  defp full?(html) do
+    case Floki.parse_document(html) do
+      {:ok, doc} -> length(Floki.find(doc, "tbody tr")) >= @results_count
+      _ -> false
+    end
+  end
+
+  defp fetch_and_parse_amendments_with_self_filter(path, self_name, endpoint) do
+    case fetch_all_rows(path, endpoint: endpoint) do
+      {:ok, all_amendments} ->
         # Separate self-references from other amendments
         {self_all, other_all} = Enum.split_with(all_amendments, &(&1.name == self_name))
 

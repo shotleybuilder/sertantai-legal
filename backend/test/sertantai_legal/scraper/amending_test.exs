@@ -224,6 +224,67 @@ defmodule SertantaiLegal.Scraper.AmendingTest do
     end
   end
 
+  # Round 4: Sources, Decision 4 (Jason 2026-12-05): the register read one
+  # page of 1,000 rows, so a law with more was undercounted and its live
+  # status could read wrong (the Data Protection Act 2018: 969 of 2,271
+  # rows, its revocations past the first page)
+  describe "fetch_all_rows/3: every page of a changes table" do
+    defp table(n) do
+      row =
+        fixture("amendments_affected_revocations.html")
+        |> then(&Regex.run(~r/<tr>.*?<\/tr>/s, String.split(&1, "<tbody>") |> Enum.at(1)))
+        |> hd()
+
+      "<html><body><table><tbody>" <> String.duplicate(row, n) <> "</tbody></table></body></html>"
+    end
+
+    defp pages(sizes) do
+      fn path ->
+        page =
+          case Regex.run(~r/&page=(\d+)/, path) do
+            [_, n] -> String.to_integer(n)
+            nil -> 1
+          end
+
+        send(self(), {:fetched, page})
+
+        case Enum.at(sizes, page - 1) do
+          nil -> {:error, 404, "Not found"}
+          n -> {:ok, table(n)}
+        end
+      end
+    end
+
+    test "a full page reads the next, until a page is short" do
+      {:ok, rows} =
+        Amending.fetch_all_rows(
+          "/changes/affected/x?results-count=1000",
+          [endpoint: :affected],
+          pages([1000, 1000, 271])
+        )
+
+      assert length(rows) == 2271
+      assert_received {:fetched, 3}
+      refute_received {:fetched, 4}
+    end
+
+    test "a short first page is the only one read" do
+      {:ok, rows} =
+        Amending.fetch_all_rows("/p?results-count=1000", [endpoint: :affected], pages([12]))
+
+      assert length(rows) == 12
+      refute_received {:fetched, 2}
+    end
+
+    test "a 404 after a full page ends the table; on the first page it is the caller's" do
+      {:ok, rows} =
+        Amending.fetch_all_rows("/p?results-count=1000", [endpoint: :affected], pages([1000]))
+
+      assert length(rows) == 1000
+      assert {:error, 404, _} = Amending.fetch_all_rows("/p?results-count=1000", [], pages([]))
+    end
+  end
+
   describe "get_laws_amending_this_law/1" do
     test "returns amended_by field" do
       record = %{type_code: "uksi", Year: 2024, Number: "100"}
