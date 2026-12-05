@@ -295,6 +295,28 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - **commencement reader 188, amending reader 157, extent reader 118:** the newly fetched documents aren't read yet (413 amending laws, 623 extent readings). Those re-reads are the round's reader steps', not Sources'.
 - **labels_version, 199 laws:** the known Switch-over staleness.
 
+## Rebuild after the re-scrape (Jason's go), 2026-12-05
+
+| Run | Machine time | Result |
+|---|---|---|
+| Restore point `2026-12-05-sources-round-4-build-4` | ~20 s | provision_changes 492,086; provision_change_claims 4,060,401; lat_events 120,196 |
+| SI 2017/189 retry | seconds | body fetched; Schedules failed again (no longer needed after the build) |
+| Dry run of the 4 (`round-4-register-dry-run-2.txt`) | ~1 min | all read. asp 2003/2, SI 2006/3368 and SI 2014/1643 now match the feed; asc 2023/3 reads 532/10 against a feed of 599–601; no live moves |
+| Build of the 199 (`round-4-build-4.txt`) | 5 min 26 s | 199 built, 0 failed |
+| Gate (`round-4-5.txt`) | 9 min 27 s | FAIL: needs 4,902; failures 4; register differences 18 |
+
+**The 4 failures** are new needs named by this build:
+- nia 2026/10, a new Northern Ireland Act amending the Climate Change Act 2009. It needs its feed and its introduction (for its Royal Assent).
+- The sample for a new family, Historic Environment: wsi 2026/143's body and introduction.
+
+**The 18 register differences:**
+
+| Group | Laws | Proposed |
+|---|---|---|
+| Now matching | asp 2003/2, SI 2006/3368, SI 2014/1643 | re-scrape (their dry run is clean) |
+| Capped at one page of 1,000 effects | the Road Traffic Act 1988, the Town and Country Planning Act 1990, the Food Safety Act 1990, the New Roads and Street Works Act 1991, the Road Traffic Act 1991, the Employment Rights Act 1996, the Town and Country Planning (Scotland) Act 1997, the Equality Act 2010, the Data Protection Act 2018, SI 1986/1078, SI 2010/2214 (11) | `explained.json`, `register-stats-capped-at-1000` |
+| Below the cap, cause not found | the Wildlife and Countryside Act 1981 (feed 942 vs register 866), the Energy Act 2004 (994 vs 978), the Building Safety Act 2022 (642 vs 636), asc 2023/3 (601 vs 532) | Register's code (the stage reads fewer effects than the stored feed holds): park with the Register; `explained.json` as a known limit only on Jason's decision |
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
