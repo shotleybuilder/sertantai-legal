@@ -283,6 +283,18 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - Leave out those 3, and the 4 laws that hit errors, until a retry.
 - Then `lat.stale` names the laws whose feed moved, for a rebuild and the gate. The capped laws go into `explained.json` after Jason reviews them.
 
+## Register re-scrape (Jason's go: all 76)
+
+- **Restore point** `2026-12-04-sources-round-4-register`: legal_register_uk, 19,782 rows.
+- **The re-scrape** (`round-4-register-apply.txt`, the dry run's `--apply` over 76 laws) applied all 76. The 4 laws whose dry run hit gateway errors were left for a retry.
+- **Jason chose all 76** over the 73 recommended. So the three moves read as wrong are applied: Regulations (EC) 273/2004 and 111/2005 are now revoked (SI 2026/607 revokes them for N.I. only), and the Data Protection Act 2018 is now in force (the 1,000-effect cap). The restore point holds their earlier values. The N.I.-only case is the parked Register bug, a one-territory revocation read as whole.
+- **The other live moves:** the Public Health Act 1961 and SI 2024/110, both in force → part revoked.
+
+**`lat.stale` after it** (`round-4-stale-after-register.txt`). All 199 Round 4 laws are stale:
+- **feed, 73 laws:** this step's, rebuilt next.
+- **commencement reader 188, amending reader 157, extent reader 118:** the newly fetched documents aren't read yet (413 amending laws, 623 extent readings). Those re-reads are the round's reader steps', not Sources'.
+- **labels_version, 199 laws:** the known Switch-over staleness.
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
