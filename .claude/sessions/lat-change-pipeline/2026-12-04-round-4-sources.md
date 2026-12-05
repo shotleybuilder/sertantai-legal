@@ -413,6 +413,24 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
   - gates about 66 min;
   - the register: about 16 min of dry runs and re-scrapes.
 
+## Settle and Check (2026-12-05)
+
+**Settle:**
+- **Known limits:** all five decided (Jason), written as RULES `sources-known-limits-round-4`.
+- **The 9 parked Sources items** are closed in the index: 4 fixed or fetched, 5 known limits (a188388d).
+- **Pass item 6:** the switched families' stale counts are recorded with their causes (`round-4-stale-after-register.txt`) and handed to Switch-over. Round 4's own reader staleness belongs to the reader steps.
+
+**Check:**
+
+| Check | Machine time | Result |
+|---|---|---|
+| Restore point `2026-12-05-sources-round-4-check` | ~20 s | taken |
+| Build of the 199 (`round-4-build-5.txt`) | 5 min 56 s | 199 built, 0 failed |
+| Gate twice (`round-4-7a.txt`, `round-4-7b.txt`) | 9 min 23 s + 9 min 21 s | identical (`cmp`); PASS, 0 failures, 0 register differences |
+| `mix test` | 3 min 8 s | 12,846 passed, 0 failures (2 skipped, 691 excluded) |
+| format, `ash.codegen --check` | — | clean; Credo by the hooks on every code commit |
+| Extended golden (`round-4-golden-extended.txt`) | 1 min 59 s | 43/50, the same verdicts as the baseline |
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
