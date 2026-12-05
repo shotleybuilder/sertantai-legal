@@ -1161,6 +1161,15 @@ Where a note cites an Act that legislation.gov.uk does not have, and its body is
 - **Below the triage size:** it is one law, and the error is legislation.gov.uk's own (`rabbit-hole triage`).
 - **Serves:** `coverage-from-lgu`, `unknown-over-guess` · **Code:** `Sources.order_list_status/2`, `Sources.Held.status/2` · **Test:** `sources_test` "an Act legislation.gov.uk doesn't have has no order list (absent)" · **Origin:** Jason 2026-12-04, Round 4: Sources (known limit)
 
+### `sources-known-limits-round-4`
+Five parked Sources items are known limits (Jason 2026-12-05, Round 4: Sources). None of them reaches QQ's gate except the Northern Ireland orders, and none can be fixed from our side until the text exists to fetch, or a round needs it.
+- **A repeal made by a later consolidation that is not held.** The Factories Act 1937 s.108(1)(a) was repealed by the Factories Act 1961 on 1962-04-01, but the 1961 Act's Seventh Schedule is itself repealed, and its revised text holds only dots. The row stays in force until the made text is held (extended golden).
+- **Repealing schedules held only as PDF** (6 laws), or in forms we don't read (27 rows; 39 rows in all). Their rows hold no repeal. The gate counts them as absent: legislation.gov.uk has no XML for them (SI 1995/2586, confirmed at the fetch).
+- **The Schedules of the Corporation Tax Act 2010 (2010 c.4)** are not held, so its Sch.1 gives no rule (186 changes). They are not in QQ's needs, and are fetched when a round needs them.
+- **The Schedules of SI 2019/473** (the Environment and Wildlife (Legislative Functions) (EU Exit) Regulations, amending Regulation (EC) 1013/2006) are not held. Not in QQ's needs; the same rule applies.
+- **Northern Ireland orders whose commencing orders aren't held** (NISI 1999/662, 1997/2778, 1994/1896, 1978/1049, 1981/158, 1997/2777 and 2006/3336; 239 rows). They have no law start, so each row begins at its first dated change. Two of them amend QQ's laws, so their dates stay unknown, a gap (`gap-is-not-wrong`).
+- **Serves:** `unknown-over-guess`, `coverage-from-lgu` · **Code:** `Sources.needs/2` (absent needs), `mix lat.sources` · **Test:** the sources gate · **Origin:** Jason 2026-12-05, Round 4: Sources (the Round 4 rule: every parked item closed in the step, by a fix or a known limit)
+
 ### `known-limits-keep-the-old-label`
 The named missing-repeal rows and the named date gaps keep the old register's label. Every other OH&S row, including the 47 known checked rows, takes the new one.
 - **Example:** Factories Act 1961 s.8 keeps "repealed" (by the PDF-only SI 1977/746).

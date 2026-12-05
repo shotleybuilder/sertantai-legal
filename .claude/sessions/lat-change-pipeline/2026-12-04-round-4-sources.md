@@ -38,6 +38,69 @@ bugs:
     fix: "read every page until a short page or a 404 (Decision 4, Jason 2026-12-05)"
     step: Register
     status: fixed
+  - pattern: "A held copy with no newer validity date counts as fresh only for 30 days from its fetch, so the Sources gate flips by the calendar with nothing changed upstream (Waste, Water and Climate: 12 Clean Air Act 1956 smoke-control SIs fetched 2026-10-19/20 went stale on 2026-11-19, between two runs of the same step close)"
+    category: sources-stale-by-calendar
+    module: "Sources.stale?/2"
+    affected: "12 documents in the round; any copy held 30 days"
+    fix: "fixed in this step: no clock since #201; confirmed by sources_test 'no clock' (Round 4: Sources, row 1)"
+    step: Sources
+    status: fixed
+  - pattern: "The store holds a document legislation.gov.uk served for another path under the path asked (the Welsh SI 2005/423, 2006/1279, 2002/2024 under uksi/)"
+    category: store-redirected-document
+    module: "Sources.document_status/3"
+    affected: "3 orders found; the reader now refuses them (Order.HeldAs)"
+    fix: "fixed in this step: the gate reads the copy's own type, :other_instrument (7b480481, row 2)"
+    step: Sources
+    status: fixed
+  - pattern: "Amending laws first read in this step lack Schedules, feeds or introductions in the store (19: SI 2019/583 Schedules for EU 2007/1497, asp 2012/5 feed, SI 1999/416 introduction \u2026)"
+    category: amending-sources-not-held
+    module: "mix lat.sources --fetch"
+    affected: 19
+    fix: "closed by Round 4's fetch rounds: every amending need held or absent, gate 0 failures (row 3)"
+    step: Sources
+    status: fixed
+  - pattern: "Extended golden: a repeal by a later consolidation is not held, so the row stays in force (e.g. Factories Act 1937 c.67 s.108(1)(a), repealed by the Factories Act 1961 on 1962-04-01; got in force to now) [re-homed from the Amending-law reader, 2026-11-26]"
+    category: golden-consolidation-repeal-missing
+    module: "none"
+    affected: "unknown"
+    fix: "closed as a known limit: RULES sources-known-limits-round-4 (Jason 2026-12-05, row 4)"
+    step: Sources
+    status: fixed
+  - pattern: "Repealing schedules held only as PDF (6 laws) or in forms not read (27 rows): their rows hold no repeal [re-homed from the Amending-law reader, 2026-11-26]"
+    category: repeal-schedules-pdf-only
+    module: "none"
+    affected: "unknown"
+    fix: "closed as a known limit: RULES sources-known-limits-round-4 (Jason 2026-12-05, row 5)"
+    step: Sources
+    status: fixed
+  - pattern: "An amending law's Schedules are needed only on the feed's backlog (Sources.needs/2, :backlog), so 14,003 Schedule-made text changes on held laws' bodies in 396 amending laws were never read from the law's text, though its body always is (e.g. 2018 c.22, asc 2026/7, SI 2014/892)"
+    category: amending-schedules-not-needed
+    module: "Sources.needs/2"
+    affected: "396 amending laws, 14,003 changes (fetched for this round, 2026-11-27)"
+    fix: "fixed: Schedules needed wherever a change is made by one; confirmed by sources_test (row 6)"
+    step: Sources
+    status: fixed
+  - pattern: "2010 c.4's Schedules are not in the CLML store (only its body), so its Sch.1 gives no rule (186 changes)"
+    category: amending-schedules-not-held
+    module: "none"
+    affected: "186 changes"
+    fix: "closed as a known limit: RULES sources-known-limits-round-4; fetched when a round needs them (Jason 2026-12-05, row 7)"
+    step: Sources
+    status: fixed
+  - pattern: "Regulation (EC) 1013/2006's amending SI 2019/473 Schedules not fetched (backlog), newly needed after the merge's joins"
+    category: backlog-not-fetched
+    module: "none"
+    affected: "1 law"
+    fix: "closed as a known limit: RULES sources-known-limits-round-4; fetched when a round needs them (Jason 2026-12-05, row 8)"
+    step: Sources
+    status: fixed
+  - pattern: "NI Orders commenced by orders none of which is held: no law start, each row begins at its first dated change with no made period (NISI 1999/662, 1997/2778, 1994/1896, 1978/1049, 1981/158, 1997/2777, 2006/3336)"
+    category: ni-order-commencement-orders-not-held
+    module: "none"
+    affected: "7 laws, 239 rows (named known: a gap)"
+    fix: "closed as a known limit (a gap): RULES sources-known-limits-round-4 (Jason 2026-12-05, row 9)"
+    step: Sources
+    status: fixed
 opened: '2026-12-04'
 plan: ~/.claude/plans/gleaming-doodling-matsumoto.md   # plan 1 approved 2026-12-04 (overwritten); plan 2 (Decision 3) approved 2026-12-04 is the file now; this doc's todos and pass rule are the record
 family: Round 4
