@@ -333,6 +333,13 @@ Disk: on 2026-12-04 `/var` fell to 669 MB free during the fetch. Jason chose to 
 - **Checked live:** the Data Protection Act 2018 has 1,000 + 1,000 + 271 = 2,271 rows, the page's own total. The Wildlife and Countryside Act 1981 has 1,085 rows, so it is capped too. The gate counts its feed as 942, which is why it looked to be under the cap.
 - **Parked bug closed:** `register-stats-capped-at-1000` (Environmental Protection: Sources, 2026-11-08).
 
+## Re-scrape with every page (Decision 4), 2026-12-05
+
+- **Dry run** (`round-4-register-dry-run-3.txt`, 3 min 5 s): all 18 differing laws now read exactly their feed. That includes the 4 that looked to be below the cap: the Wildlife and Countryside Act 1981, the Energy Act 2004, the Building Safety Act 2022 and asc 2023/3. The only live move is the Data Protection Act 2018, in force → part revoked, which is right.
+- **Restore point** `2026-12-05-sources-round-4-register-2` (legal_register_uk, 19,782 rows). Then the re-scrape (`round-4-register-apply-2.txt`, 3 min 3 s) applied all 18. The Data Protection Act 2018 now reads 2,214 changes and is part revoked.
+- **`lat.stale`:** no Round 4 build is stale on its feed. Every law left stale is on reader readings (commencement 188, amending 157, extent 119) or on `labels_version`. Those are the reader steps' and Switch-over's.
+- **Still wrong, from Jason's choice of all 76:** Regulations (EC) 273/2004 and 111/2005 read revoked, from an N.I.-only revocation (the parked Register bug, a one-territory revocation read as whole). The restore point `sources-round-4-register` holds their earlier status.
+
 ## Parking list
 
 - ⬜ Amending-law reader, after the round: improve the reading of the full text from the readers' sample (`:sample`, up to 5 feed-trusted amending laws per family, seed 2002; Decision 3).
